@@ -9,6 +9,7 @@ import {ProductRepository} from '../infrastructure/ProductRepository';
 import {ScanToAdd} from '../app/ScanToAdd';
 import {CatalogProduct, ProductDefinition} from '../domain/types';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
+import {openDatabase} from '../infrastructure/db/client';
 
 const mockShowToast = jest.fn();
 
@@ -53,6 +54,9 @@ jest.mock('../shopping-lists/modals/DraggableBottomSheet', () => ({
 }));
 
 describe('UI: ProductScannerView product adding', () => {
+  // The app opens the database in setupDatabase() before any screen mounts.
+  beforeAll(() => openDatabase());
+
   let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
   const saveGeneric = jest.spyOn(ProductRepository.prototype, 'saveGenericCatalogProduct');
   const saveDefinition = jest.spyOn(ProductRepository.prototype, 'saveDefinition');

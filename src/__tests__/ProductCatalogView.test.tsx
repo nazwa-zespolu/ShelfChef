@@ -8,6 +8,7 @@ import {CatalogProductEditModal} from '../components/CatalogProductEditModal';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
 import type {CatalogProduct} from '../domain/types';
 import {CatalogProductDeleteError, CatalogProductUpdateError, ProductRepository} from '../infrastructure/ProductRepository';
+import {openDatabase} from '../infrastructure/db/client';
 
 jest.mock('react-native-image-picker', () => ({launchCamera: jest.fn(), launchImageLibrary: jest.fn()}));
 jest.mock('@dr.pogodin/react-native-fs', () => ({
@@ -44,6 +45,9 @@ function deferred<T>() {
 }
 
 describe('UI: ProductCatalogView', () => {
+  // The app opens the database in setupDatabase() before any screen mounts.
+  beforeAll(() => openDatabase());
+
   let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
   const getCatalog = jest.spyOn(ProductRepository.prototype, 'getCatalogProducts');
   const searchCatalog = jest.spyOn(ProductRepository.prototype, 'searchCatalogProducts');

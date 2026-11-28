@@ -41,7 +41,8 @@
           "enableCodeScanner": true
         }
       ],
-      "./plugins/withShelfChefAndroidManifest"
+      "./plugins/withShelfChefAndroidManifest",
+      "expo-sqlite"
     ]
   }
 }

@@ -9,4 +9,8 @@ module.exports = {
   transform: {
     ...tsJestTransformCfg,
   },
+  // The native driver is replaced by a node:sqlite-backed stand-in.
+  moduleNameMapper: {
+    "^expo-sqlite$": "<rootDir>/tests/helpers/expo-sqlite.ts",
+  },
 };

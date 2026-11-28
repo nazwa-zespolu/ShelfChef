@@ -12,9 +12,6 @@ import {tmpdir} from 'node:os';
 import {sqlite} from '../helpers/sqlite';
 
 let mockPhotoDirectory = '';
-jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {
-  virtual: true,
-});
 jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
 jest.mock(
   'react-native-image-picker',

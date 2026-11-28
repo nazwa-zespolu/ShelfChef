@@ -13,12 +13,12 @@
     "@dr.pogodin/react-native-fs": "^2.38.2",
     "expo": "~56.0.24",
     "expo-dev-client": "~56.0.28",
+    "expo-sqlite": "~56.0.6",
     "expo-system-ui": "~56.0.5",
     "lucide-react-native": "^1.17.0",
     "react": "19.2.3",
     "react-native": "0.85.3",
     "react-native-image-picker": "^8.2.1",
-    "react-native-quick-sqlite": "^8.2.7",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-svg": "15.15.4",
     "react-native-vision-camera": "^4.7.3"
