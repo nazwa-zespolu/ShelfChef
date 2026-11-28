@@ -24,7 +24,7 @@ const fakeDatabase = (execSync: jest.Mock = jest.fn()) => ({
   closeSync: jest.fn(),
 });
 
-let renderer: ReactTestRenderer.ReactTestRenderer;
+let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
 let consoleError: jest.SpyInstance;
 
 beforeEach(() => {
@@ -33,12 +33,13 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
-  await act(() => renderer.unmount());
+  await act(() => renderer?.unmount());
+  renderer = undefined;
   consoleError.mockRestore();
 });
 
 const showsErrorScreen = () =>
-  renderer.root.findAllByType(Text).some(
+  renderer!.root.findAllByType(Text).some(
     text => text.props.children === 'Nie udało się otworzyć danych aplikacji.',
   );
 
@@ -49,7 +50,7 @@ test('shows the error screen when opening the database fails and opens it on ret
     .mockImplementationOnce(() => { throw new Error('cannot open'); })
     .mockImplementationOnce(() => pragmaFails as any)
     .mockImplementationOnce(() => healthy as any);
-  const retry = () => act(() => renderer.root.findByType(Button).props.onPress());
+  const retry = () => act(() => renderer!.root.findByType(Button).props.onPress());
 
   await act(() => { renderer = ReactTestRenderer.create(<App />); });
 
@@ -67,5 +68,5 @@ test('shows the error screen when opening the database fails and opens it on ret
   expect(openDatabaseSync).toHaveBeenCalledTimes(3);
   expect(healthy.execSync).toHaveBeenCalledWith('PRAGMA foreign_keys = OFF');
   expect(HomeView).toHaveBeenCalled();
-  expect(renderer.root.findAllByType(Button)).toHaveLength(0);
+  expect(renderer!.root.findAllByType(Button)).toHaveLength(0);
 });
