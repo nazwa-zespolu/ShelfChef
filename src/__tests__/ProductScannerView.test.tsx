@@ -3,7 +3,7 @@ import {Image, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {launchImageLibrary} from 'react-native-image-picker';
 import {copyFile, unlink} from '@dr.pogodin/react-native-fs';
-import {useCameraPermission, useCodeScanner} from 'react-native-vision-camera';
+import {Camera, useCameraPermission, useCodeScanner} from 'react-native-vision-camera';
 import ProductScannerView from '../ProductScannerView';
 import {ProductRepository} from '../infrastructure/ProductRepository';
 import {ScanToAdd} from '../app/ScanToAdd';
@@ -24,7 +24,7 @@ function deferred<T>() {
 }
 
 jest.mock('react-native-vision-camera', () => ({
-  Camera: () => null,
+  Camera: jest.fn(() => null),
   useCameraPermission: jest.fn(() => ({hasPermission: true, requestPermission: jest.fn()})),
   useCameraDevice: () => ({}),
   useCodeScanner: jest.fn(() => ({})),
@@ -175,6 +175,20 @@ describe('UI: ProductScannerView product adding', () => {
     expect(input('Np. 5901234123457').props.value.trim()).toBe('');
     expect(button('Galeria').props.disabled).toBe(true);
   };
+
+  it('releases the scanner camera while the manual form is open so the photo camera can start', async () => {
+    const cameraActive = () => jest.mocked(Camera).mock.calls.at(-1)![0].isActive;
+    await act(() => {
+      renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />);
+    });
+    expect(cameraActive()).toBe(true);
+
+    await press('Dodaj ręcznie');
+    expect(cameraActive()).toBe(false);
+
+    await press('Zamknij');
+    expect(cameraActive()).toBe(true);
+  });
 
   it('previews a scanned product photo and preserves the quantity after closing it', async () => {
     scan.mockResolvedValue(existing);
