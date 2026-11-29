@@ -1,13 +1,12 @@
 import {Directory, File, Paths} from 'expo-file-system';
 import {
-  getCameraPermissionsAsync,
   launchCameraAsync,
   launchImageLibraryAsync,
-  requestCameraPermissionsAsync,
   type ImagePickerAsset,
   type ImagePickerResult,
   type PermissionResponse,
 } from 'expo-image-picker';
+import {requestCameraAccess} from './cameraPermissions';
 import {discardProductPhotoCopy, retainProductPhoto} from './productPhotoFiles';
 import {productPhotoDirectory} from './productPhotoPaths';
 
@@ -25,10 +24,7 @@ export class ProductPhotoPermissionError extends Error {
 async function ensureCameraPermission(): Promise<void> {
   let permission: PermissionResponse;
   try {
-    permission = await getCameraPermissionsAsync();
-    if (!permission.granted && permission.canAskAgain) {
-      permission = await requestCameraPermissionsAsync();
-    }
+    permission = await requestCameraAccess();
   } catch {
     throw new Error('Nie udało się sprawdzić dostępu do aparatu. Spróbuj ponownie.');
   }

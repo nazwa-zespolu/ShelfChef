@@ -1,11 +1,11 @@
 import React from 'react';
-import {Image, Text, TextInput} from 'react-native';
+import {AppState, Button, Image, Linking, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
-import {launchImageLibraryAsync} from 'expo-image-picker';
+import {getCameraPermissionsAsync, launchImageLibraryAsync, requestCameraPermissionsAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
 import {copyFile, storedPhotoPath} from '../test-support/photoFileSystem';
-import {cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
-import {useCameraPermission, useCodeScanner} from 'react-native-vision-camera';
+import {cameraPermission, cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
+import {Camera, useCodeScanner} from 'react-native-vision-camera';
 import ProductScannerView from '../ProductScannerView';
 import {ProductRepository} from '../infrastructure/ProductRepository';
 import {ScanToAdd} from '../app/ScanToAdd';
@@ -26,7 +26,6 @@ function deferred<T>() {
 
 jest.mock('react-native-vision-camera', () => ({
   Camera: () => null,
-  useCameraPermission: jest.fn(() => ({hasPermission: true, requestPermission: jest.fn()})),
   useCameraDevice: () => ({}),
   useCodeScanner: jest.fn(() => ({})),
 }));
@@ -56,6 +55,9 @@ describe('UI: ProductScannerView product adding', () => {
   const findByName = jest.spyOn(ProductRepository.prototype, 'findCatalogProductByNormalizedName');
   const findById = jest.spyOn(ProductRepository.prototype, 'findCatalogProductById');
   const scan = jest.spyOn(ScanToAdd.prototype, 'execute');
+  const checkCameraPermission = jest.mocked(getCameraPermissionsAsync);
+  const requestCameraPermission = jest.mocked(requestCameraPermissionsAsync);
+  const appState = jest.spyOn(AppState, 'addEventListener');
   const onProductAdded = jest.fn();
   const existing: ProductDefinition = {
     ean: '5901234123457', name: 'Żurek', brand: 'Spichlerz', category: 'Zupy',
@@ -69,7 +71,9 @@ describe('UI: ProductScannerView product adding', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.mocked(useCameraPermission).mockReturnValue({hasPermission: true, requestPermission: jest.fn()});
+    checkCameraPermission.mockReset().mockResolvedValue(cameraPermission(true));
+    requestCameraPermission.mockReset().mockResolvedValue(cameraPermission(false));
+    appState.mockReset().mockReturnValue({remove: jest.fn()});
     getCatalog.mockResolvedValue([]);
     findDefinition.mockReset().mockResolvedValue(null);
     findByName.mockReset().mockResolvedValue(null);
@@ -108,6 +112,7 @@ describe('UI: ProductScannerView product adding', () => {
     findByName.mockRestore();
     findById.mockRestore();
     scan.mockRestore();
+    appState.mockRestore();
   });
 
   const button = (label: string) => {
@@ -142,7 +147,7 @@ describe('UI: ProductScannerView product adding', () => {
   };
 
   const openForm = async () => {
-    await act(() => {
+    await act(async () => {
       renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />);
     });
     await press('Dodaj ręcznie');
@@ -227,15 +232,62 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('opens the catalog without camera permission and returns to the scanner screen', async () => {
-    jest.mocked(useCameraPermission).mockReturnValue({hasPermission: false, requestPermission: jest.fn()});
-    await act(() => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
 
     await press('Katalog produktów');
 
     expect(getCatalog).toHaveBeenCalledTimes(1);
     expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain('Katalog jest pusty');
-    await act(() => renderer!.root.findByProps({testID: 'catalog-back'}).props.onPress());
+    await act(async () => renderer!.root.findByProps({testID: 'catalog-back'}).props.onPress());
     expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain('Brak zgody na użycie aparatu.');
+  });
+
+  it('asks for access after a false canAskAgain check and lets the user retry after a regular denial', async () => {
+    checkCameraPermission.mockResolvedValue(cameraPermission(false, false));
+    requestCameraPermission.mockResolvedValueOnce(cameraPermission(false)).mockResolvedValueOnce(cameraPermission(true));
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+
+    const action = () => renderer!.root.findByType(Button).props;
+    expect(action().title).toBe('Przyznaj dostęp do aparatu');
+    expect(requestCameraPermission).not.toHaveBeenCalled();
+    await act(() => action().onPress());
+    expect(action().title).toBe('Przyznaj dostęp do aparatu');
+
+    await act(() => action().onPress());
+    expect(requestCameraPermission).toHaveBeenCalledTimes(2);
+    expect(renderer!.root.findAllByType(Camera)).toHaveLength(1);
+  });
+
+  it.each([true, false])('opens settings after permanent denial and refreshes access on return (granted=%s)', async granted => {
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    checkCameraPermission.mockResolvedValue(cameraPermission(false, false));
+    requestCameraPermission.mockResolvedValue(cameraPermission(false, false));
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+      const action = () => renderer!.root.findByType(Button).props;
+      await act(() => action().onPress());
+
+      expect(action().title).toBe('Otwórz ustawienia');
+      expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain(
+        'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji, aby skanować produkty.',
+      );
+      await act(() => action().onPress());
+      expect(openSettings).toHaveBeenCalledTimes(1);
+      expect(requestCameraPermission).toHaveBeenCalledTimes(1);
+
+      checkCameraPermission.mockResolvedValue(cameraPermission(granted, false));
+      const onStateChange = appState.mock.calls.find(([event]) => event === 'change')![1];
+      await act(async () => onStateChange('active'));
+
+      if (granted) {
+        expect(renderer!.root.findAllByType(Camera)).toHaveLength(1);
+      } else {
+        expect(action().title).toBe('Przyznaj dostęp do aparatu');
+      }
+    } finally {
+      openSettings.mockRestore();
+    }
   });
 
   it('loads and locks shared metadata and photo while allowing quantities and expiry for new copies', async () => {

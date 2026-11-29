@@ -839,7 +839,7 @@ describe('UI: ProductCatalogView', () => {
     },
   );
 
-  it('keeps the draft after camera permission is denied and allows granting it on retry', async () => {
+  it('keeps the draft after denial and retries even if the next permission check looks blocked', async () => {
     checkCameraPermission.mockResolvedValue(cameraPermission(false));
     requestCameraPermission.mockResolvedValueOnce(cameraPermission(false)).mockResolvedValueOnce(cameraPermission(true));
     jest.mocked(launchCameraAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/camera.jpg'));
@@ -855,10 +855,12 @@ describe('UI: ProductCatalogView', () => {
     expect(launchCameraAsync).not.toHaveBeenCalled();
     expect(copyFile).not.toHaveBeenCalled();
     expect(updateProduct).not.toHaveBeenCalled();
+    checkCameraPermission.mockResolvedValue(cameraPermission(false, false));
     await press('catalog-edit-photo-camera');
 
     expect(requestCameraPermission).toHaveBeenCalledTimes(2);
     expect(launchCameraAsync).toHaveBeenCalledTimes(1);
+    expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
     expect(photoPreview()).not.toBe(generic.imageUrl);
     expect(texts()).not.toContain('Brak zgody na użycie aparatu. Zezwól na dostęp, aby zrobić zdjęcie.');
     const selectedPhoto = photoPreview();

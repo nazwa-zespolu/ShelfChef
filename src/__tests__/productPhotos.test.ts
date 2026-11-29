@@ -64,15 +64,13 @@ describe('Product photo selection', () => {
     expect(copyFile).not.toHaveBeenCalled();
   });
 
-  it('reports a blocked camera without requesting permission again', async () => {
+  it('requests camera access even if the initial check reports canAskAgain=false', async () => {
     check.mockResolvedValue(cameraPermission(false, false));
 
-    await expect(selectProductPhoto('camera')).rejects.toMatchObject({
-      code: 'blocked', message: 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.',
-    });
+    await expect(selectProductPhoto('camera')).resolves.toBeNull();
 
-    expect(request).not.toHaveBeenCalled();
-    expect(launchCamera).not.toHaveBeenCalled();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(launchCamera).toHaveBeenCalledTimes(1);
   });
 
   it.each(['check', 'request'] as const)('reports a Polish error if the permission %s fails', async operation => {
