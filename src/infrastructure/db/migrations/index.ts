@@ -33,6 +33,10 @@ export function runMigrations(list: readonly Migration[] = migrations): void {
   assertOrdered(list);
   const latest = list.length;
   const current = getSchemaVersion();
+  // user_version is a signed integer; a negative value would make slice() count from the end.
+  if (!Number.isInteger(current) || current < 0) {
+    throw new Error(`Database schema version ${current} is invalid.`);
+  }
   if (current > latest) {
     throw new DatabaseVersionTooNewError(current, latest);
   }

@@ -153,6 +153,22 @@ describe('database migrations', () => {
     expect(getSchemaVersion()).toBe(migrations.length + 1);
   });
 
+  it('refuses a negative schema version without running any migration', () => {
+    sqlite.exec('PRAGMA user_version = -1');
+    const up = jest.fn();
+
+    expect(() =>
+      runMigrations([
+        {version: 1, name: 'first', up},
+        {version: 2, name: 'second', up},
+      ]),
+    ).toThrow('Database schema version -1 is invalid.');
+
+    expect(up).not.toHaveBeenCalled();
+    expect(schema()).toEqual([]);
+    expect(getSchemaVersion()).toBe(-1);
+  });
+
   it('rejects a migration list with gaps or wrong order', () => {
     const up = jest.fn();
 
@@ -168,6 +184,8 @@ describe('database migrations', () => {
 
   it('stamps a database created before migrations as version 1 and keeps its records and links', async () => {
     // A database from before migrations: the version 1 tables exist, user_version is 0.
+    // Migration 001 was checked once to create the same sqlite_master entries as the
+    // removed createSchema code, and merged migrations are never edited.
     runInTransaction(migration001InitialSchema.up);
     expect(getSchemaVersion()).toBe(0);
     const now = '2026-11-20T10:00:00.000Z';

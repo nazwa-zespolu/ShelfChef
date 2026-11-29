@@ -1,4 +1,5 @@
-// Kept apart from init.ts so screens can recognise it without loading the database code.
+// Kept out of init.ts so App can check `instanceof` even when tests replace init.ts
+// with a mock, and so migrations/index.ts does not import init.ts (which imports it).
 export class DatabaseVersionTooNewError extends Error {
   constructor(
     readonly databaseVersion: number,

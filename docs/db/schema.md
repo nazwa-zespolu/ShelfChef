@@ -155,6 +155,7 @@ erDiagram
 - Jeden plik na jedną zmianę. Migracja nie otwiera własnej transakcji; robi to `runMigrations`.
 - W nowych migracjach nie używaj `IF NOT EXISTS` do ukrywania rozbieżności — wersja w `user_version` mówi, co już istnieje.
 - Zmiany, których `ALTER TABLE` nie potrafi wyrazić (zmiana typu, `NOT NULL`, `CHECK`, klucza obcego, usunięcie kolumny z ograniczeniami), wykonuj przebudową tabeli: `CREATE TABLE <tabela>_new` z nowym schematem, `INSERT INTO <tabela>_new SELECT …` z kopią danych, `DROP TABLE <tabela>`, `ALTER TABLE <tabela>_new RENAME TO <tabela>`, a następnie odtwórz indeksy tej tabeli.
+- Przebudowa zakłada wyłączone klucze obce (`PRAGMA foreign_keys = OFF`, ustawiane obecnie w `openDatabase`). SQLite ignoruje zmianę `foreign_keys` wewnątrz transakcji, a każda migracja działa w transakcji otwartej przez `runMigrations`, więc nie da się ich wyłączyć w samej migracji. Przed włączeniem kluczy obcych `runMigrations` musi wyłączać je przed `BEGIN`, wykonywać `PRAGMA foreign_key_check` przed `COMMIT` i włączać je ponownie po migracjach.
 - Każda nowa migracja wymaga testu w `tests/database/migrations.test.ts`, sprawdzającego przejście z poprzedniej wersji z zachowaniem danych. Po zmianie schematu zaktualizuj diagram i listę indeksów w tym dokumencie.
 - Aplikacja nie ma jeszcze wydanych użytkowników, więc wyczyszczenie danych deweloperskich pozostaje dopuszczalnym obejściem przy pracy lokalnej, ale nie zastępuje migracji.
 
