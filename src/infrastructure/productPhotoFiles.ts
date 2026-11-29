@@ -1,12 +1,6 @@
+import {deleteAsync, getInfoAsync} from 'expo-file-system/legacy';
 import {db} from './db/init';
-
-function getFileSystem() {
-  try {
-    return require('@dr.pogodin/react-native-fs');
-  } catch {
-    return null;
-  }
-}
+import {isManagedProductPhoto, resolveProductPhotoUri} from './productPhotoPaths';
 
 const retained = new Map<string, number>();
 const pending = new Set<string>();
@@ -14,24 +8,6 @@ const deleting = new Map<
   string,
   {unlinking: boolean; promise: Promise<boolean>}
 >();
-
-function managedPhotoPath(uri: string): string | null {
-  if (!/^file:\/\/.+\/product-photos\/product-\d+-\d+\.[a-z0-9]+$/.test(uri)) {
-    return null;
-  }
-  const directory = getFileSystem()?.DocumentDirectoryPath;
-  if (typeof directory !== 'string' || !directory) {
-    return null;
-  }
-  const prefix = `file://${directory}/product-photos/`;
-  if (
-    !uri.startsWith(prefix) ||
-    !/^product-\d+-\d+\.[a-z0-9]+$/.test(uri.slice(prefix.length))
-  ) {
-    return null;
-  }
-  return uri.slice('file://'.length);
-}
 
 export function assertProductPhotoWritable(
   uri: string | null | undefined,
@@ -83,8 +59,7 @@ function removeUnusedPhoto(uri: string): Promise<boolean> {
   deleting.set(uri, removal);
   removal.promise = (async () => {
     try {
-      const path = managedPhotoPath(uri);
-      if (!path) {
+      if (!isManagedProductPhoto(uri)) {
         pending.delete(uri);
         return false;
       }
@@ -95,12 +70,18 @@ function removeUnusedPhoto(uri: string): Promise<boolean> {
         pending.delete(uri);
         return true;
       }
-      const fileSystem = getFileSystem();
-      if (!(await fileSystem.exists(path))) {
+      // Keep filesystem cleanup asynchronous so in-flight writes can be checked again.
+      const fileUri = resolveProductPhotoUri(uri);
+      const info = await getInfoAsync(fileUri);
+      if (!info.exists) {
         pending.delete(uri);
         return true;
       }
-      // A draft or a new database reference may appear while exists() is pending.
+      if (info.isDirectory) {
+        pending.delete(uri);
+        return false;
+      }
+      // A draft or a new database reference may appear while getInfoAsync is pending.
       if (retained.has(uri)) {
         return false;
       }
@@ -110,7 +91,7 @@ function removeUnusedPhoto(uri: string): Promise<boolean> {
       }
       // Writes of this URI are rejected until the native unlink has finished.
       removal.unlinking = true;
-      await fileSystem.unlink(path);
+      await deleteAsync(fileUri);
       pending.delete(uri);
       return true;
     } catch (error) {
@@ -129,7 +110,7 @@ export async function cleanupUnusedProductPhotos(
 ): Promise<void> {
   try {
     for (const uri of uris) {
-      if (uri && managedPhotoPath(uri)) {
+      if (uri && isManagedProductPhoto(uri)) {
         pending.add(uri);
       }
     }
@@ -142,5 +123,5 @@ export async function cleanupUnusedProductPhotos(
 
 export async function discardProductPhotoCopy(uri: string): Promise<boolean> {
   await cleanupUnusedProductPhotos([uri]);
-  return managedPhotoPath(uri) != null && !pending.has(uri);
+  return isManagedProductPhoto(uri) && !pending.has(uri);
 }

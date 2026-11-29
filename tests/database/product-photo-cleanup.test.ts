@@ -1,37 +1,25 @@
 import {
   access,
-  copyFile,
   mkdir,
   mkdtemp,
   rm,
   unlink,
   writeFile,
 } from 'node:fs/promises';
-import {join} from 'node:path';
+import {join, relative} from 'node:path';
 import {tmpdir} from 'node:os';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {deleteAsync, getInfoAsync, resetPhotoFileSystem} from '../helpers/expoFileSystem';
 import {sqlite} from '../helpers/sqlite';
 
 let mockPhotoDirectory = '';
+jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
 jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {
   virtual: true,
 });
-jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
 jest.mock(
   'react-native-image-picker',
   () => ({launchImageLibrary: jest.fn()}),
-  {virtual: true}
-);
-jest.mock(
-  '@dr.pogodin/react-native-fs',
-  () => ({
-    get DocumentDirectoryPath() {
-      return mockPhotoDirectory;
-    },
-    mkdir: jest.fn(),
-    copyFile: jest.fn(),
-    exists: jest.fn(),
-    unlink: jest.fn(),
-  }),
   {virtual: true}
 );
 
@@ -40,16 +28,10 @@ import {ProductPhotoDraft} from '../../src/infrastructure/productPhotos';
 import {cleanupUnusedProductPhotos} from '../../src/infrastructure/productPhotoFiles';
 import {db, setupDatabase} from '../../src/infrastructure/db/init';
 
-const nativeFiles = jest.requireMock('@dr.pogodin/react-native-fs') as {
-  mkdir: jest.Mock;
-  copyFile: jest.Mock;
-  exists: jest.Mock;
-  unlink: jest.Mock;
-};
-const picker = jest.requireMock('react-native-image-picker') as {
+const {launchImageLibrary} = jest.requireMock('react-native-image-picker') as {
   launchImageLibrary: jest.Mock;
 };
-const pathFor = (uri: string) => uri.slice('file://'.length);
+const pathFor = (uri: string) => join(mockPhotoDirectory, uri);
 const exists = (path: string) =>
   access(path).then(
     () => true,
@@ -70,14 +52,10 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
   let drafts: ProductPhotoDraft[];
   const metadata = {name: 'Jogurt', brand: 'Mleczarnia', category: 'Nabiał'};
   const photo = async () => {
-    const path = join(
-      mockPhotoDirectory,
-      'product-photos',
-      `product-1000-${++nextFile}.jpg`
-    );
+    const relativePath = `product-photos/product-1000-${++nextFile}.jpg`;
     await mkdir(join(mockPhotoDirectory, 'product-photos'), {recursive: true});
-    await writeFile(path, 'photo');
-    return `file://${path}`;
+    await writeFile(pathFor(relativePath), 'photo');
+    return relativePath;
   };
   const createProduct = async (
     kind: 'generic' | 'specific',
@@ -112,19 +90,10 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     );
     source = join(mockPhotoDirectory, 'source.jpg');
     await writeFile(source, 'source');
-    nativeFiles.mkdir
-      .mockReset()
-      .mockImplementation((path: string) => mkdir(path, {recursive: true}));
-    nativeFiles.copyFile
-      .mockReset()
-      .mockImplementation((from: string, to: string) =>
-        copyFile(pathFor(from), to)
-      );
-    nativeFiles.exists.mockReset().mockImplementation(exists);
-    nativeFiles.unlink.mockReset().mockImplementation(unlink);
-    picker.launchImageLibrary
-      .mockReset()
-      .mockResolvedValue({assets: [{uri: `file://${source}`}]});
+    resetPhotoFileSystem(mockPhotoDirectory);
+    launchImageLibrary.mockReset().mockResolvedValue({
+      assets: [{uri: pathToFileURL(source).href, width: 800, height: 600}],
+    });
   });
   afterEach(async () => {
     for (const draft of drafts) {
@@ -141,10 +110,12 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
       const first = await photo();
       const product = await createProduct(kind, first);
       const second = await photo();
-      nativeFiles.unlink.mockImplementation(async (path: string) => {
+      deleteAsync.mockImplementation(async uri => {
+        const path = fileURLToPath(uri);
+        const storedPath = relative(mockPhotoDirectory, path);
         const refs = db.execute(
           'SELECT 1 FROM product_catalog WHERE image_url = ? UNION ALL SELECT 1 FROM product_definitions WHERE image_url = ?',
-          [`file://${path}`, `file://${path}`]
+          [storedPath, storedPath]
         ).rows!;
         expect(refs.length).toBe(0);
         await unlink(path);
@@ -255,7 +226,7 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
       sqlite.reopen();
       setupDatabase();
       expect(await exists(pathFor(uri))).toBe(true);
-      expect(nativeFiles.unlink).not.toHaveBeenCalled();
+      expect(deleteAsync).not.toHaveBeenCalled();
       expect(await products.findCatalogProductById(product.id)).toMatchObject({
         imageUrl: uri,
       });
@@ -273,7 +244,7 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
       products.deleteCatalogProduct(product.id)
     ).rejects.toMatchObject({code: 'in_inventory'});
     expect(await exists(pathFor(uri))).toBe(true);
-    expect(nativeFiles.unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
   });
 
   it('keeps a committed update successful when unlink fails and retries cleanup later', async () => {
@@ -281,7 +252,7 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     const product = await createProduct('generic', first);
     const second = await photo();
     const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    nativeFiles.unlink.mockRejectedValueOnce(
+    deleteAsync.mockRejectedValueOnce(
       new Error('temporary storage error')
     );
     try {
@@ -324,7 +295,7 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
         })
       ).resolves.toMatchObject({imageUrl: second});
       expect(await exists(pathFor(first))).toBe(true);
-      expect(nativeFiles.unlink).not.toHaveBeenCalled();
+      expect(deleteAsync).not.toHaveBeenCalled();
     } finally {
       failure.mockRestore();
       warning.mockRestore();
@@ -347,9 +318,11 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     await writeFile(external, 'source');
     const uri =
       kind === 'remote'
-        ? 'https://example.test/photo.jpg'
+        ? 'https://images.openfoodfacts.org/images/products/5901234123457/front.jpg'
         : kind === 'path traversal'
-        ? `file://${mockPhotoDirectory}/product-photos/../source.jpg`
+        ? 'product-photos/../source.jpg'
+        : kind === 'unrecognized filename'
+        ? 'product-photos/imported.jpg'
         : `file://${external}`;
     const product = await createProduct('generic', uri);
     await products.updateCatalogProduct(product.id, {
@@ -358,7 +331,7 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     });
     await products.deleteCatalogProduct(product.id);
     expect(await exists(external)).toBe(true);
-    expect(nativeFiles.unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
   });
 
   it('defers cleanup while the photo belongs to an in-flight draft save', async () => {
@@ -422,10 +395,10 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     const next = await photo();
     const started = deferred();
     const finish = deferred();
-    nativeFiles.exists.mockImplementationOnce(async (path: string) => {
+    getInfoAsync.mockImplementationOnce(async uri => {
       started.resolve();
       await finish.promise;
-      return exists(path);
+      return {exists: await exists(fileURLToPath(uri))};
     });
     const save = products.updateCatalogProduct(product.id, {
       ...metadata,
@@ -453,10 +426,10 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     const next = await photo();
     const started = deferred();
     const finish = deferred();
-    nativeFiles.unlink.mockImplementationOnce(async (path: string) => {
+    deleteAsync.mockImplementationOnce(async uri => {
       started.resolve();
       await finish.promise;
-      await unlink(path);
+      await unlink(fileURLToPath(uri));
     });
     const save = products.updateCatalogProduct(product.id, {
       ...metadata,

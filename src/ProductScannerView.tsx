@@ -27,6 +27,7 @@ import {DraggableBottomSheet} from './shopping-lists/modals/DraggableBottomSheet
 import {AppToast, useAppToast} from './components/AppToast';
 import ProductCatalogView from './ProductCatalogView';
 import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/productPhotos';
+import {resolveProductPhotoUri} from './infrastructure/productPhotoPaths';
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
@@ -364,7 +365,7 @@ function ProductPhotoPicker({
       <View style={styles.photoRow}>
         {imageUri ? (
           <Pressable testID="manual-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={onPreview}>
-            <Image source={{uri: imageUri}} style={styles.manualPhotoPreview} />
+            <Image source={{uri: resolveProductPhotoUri(imageUri)}} style={styles.manualPhotoPreview} />
           </Pressable>
         ) : (
           <View style={styles.manualPhotoPlaceholder}>
@@ -871,7 +872,7 @@ function ProductScannerVisionContent({
     <View style={[styles.productRow, styles.sheetHeader]}>
       {scannedProduct.imageUrl ? (
         <Pressable testID="scanned-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={photoPreview.open}>
-          <Image source={{uri: scannedProduct.imageUrl}} style={styles.productImage} />
+          <Image source={{uri: resolveProductPhotoUri(scannedProduct.imageUrl)}} style={styles.productImage} />
         </Pressable>
       ) : (
         <View style={styles.productImage} />

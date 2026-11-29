@@ -1,17 +1,12 @@
 import {PermissionsAndroid, Platform} from 'react-native';
+import {Directory, File, Paths} from 'expo-file-system';
 import {discardProductPhotoCopy, retainProductPhoto} from './productPhotoFiles';
+
+import {productPhotoDirectory} from './productPhotoPaths';
 
 const imagePicker = (() => {
   try {
     return require('react-native-image-picker');
-  } catch {
-    return null;
-  }
-})();
-
-const fileSystem = (() => {
-  try {
-    return require('@dr.pogodin/react-native-fs');
   } catch {
     return null;
   }
@@ -108,21 +103,18 @@ export async function selectProductPhoto(source: ProductPhotoSource): Promise<st
   if (!asset || !sourceUri) {
     throw new Error('Nie udało się odczytać wybranego zdjęcia');
   }
-  if (!fileSystem?.DocumentDirectoryPath || !fileSystem?.mkdir || !fileSystem?.copyFile) {
-    throw new Error('Nie udało się zapisać zdjęcia w pamięci aplikacji');
-  }
-  const directory = `${fileSystem.DocumentDirectoryPath}/product-photos`;
   const extension = extensionFromPhotoAsset(asset);
   const fileName = `product-${Date.now()}-${Math.floor(Math.random() * 1_000_000)}.${extension}`;
-  const destinationPath = `${directory}/${fileName}`;
+  const relativePath = `${productPhotoDirectory}/${fileName}`;
   try {
-    await fileSystem.mkdir(directory);
-    await fileSystem.copyFile(sourceUri, destinationPath);
+    const directory = new Directory(Paths.document, productPhotoDirectory);
+    directory.create({idempotent: true});
+    await new File(sourceUri).copy(new File(directory, fileName));
   } catch {
-    await discardProductPhotoCopy(`file://${destinationPath}`);
+    await discardProductPhotoCopy(relativePath);
     throw new Error('Nie udało się zapisać zdjęcia w pamięci aplikacji');
   }
-  return `file://${destinationPath}`;
+  return relativePath;
 }
 
 // Owns only copies created in this form session, never a product's stored photo.

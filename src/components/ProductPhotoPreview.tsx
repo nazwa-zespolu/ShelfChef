@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { resolveProductPhotoUri } from '../infrastructure/productPhotoPaths';
 import { colors } from '../theme/colors';
 import { PhotoZoom } from './photoZoom';
 
@@ -110,7 +111,7 @@ function ProductPhotoPreview({
             <View pointerEvents="none" style={StyleSheet.absoluteFill}>
               <Animated.Image
                 testID="product-photo-preview-image"
-                source={{ uri }}
+                source={{ uri: resolveProductPhotoUri(uri) }}
                 accessibilityLabel={`Zdjęcie produktu: ${name}`}
                 resizeMode="contain"
                 style={[

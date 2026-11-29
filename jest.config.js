@@ -6,6 +6,9 @@ const tsJestTransformCfg = createDefaultPreset().transform;
 module.exports = {
   testEnvironment: "node",
   testMatch: ["<rootDir>/tests/**/*.test.ts", "<rootDir>/tests/**/*.test.tsx"],
+  moduleNameMapper: {
+    "^expo-file-system(?:/legacy)?$": "<rootDir>/tests/helpers/expoFileSystem.ts",
+  },
   transform: {
     ...tsJestTransformCfg,
   },

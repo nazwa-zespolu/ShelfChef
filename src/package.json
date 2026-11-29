@@ -10,9 +10,9 @@
     "test": "jest"
   },
   "dependencies": {
-    "@dr.pogodin/react-native-fs": "^2.38.2",
     "expo": "~56.0.24",
     "expo-dev-client": "~56.0.28",
+    "expo-file-system": "~56.0.11",
     "expo-system-ui": "~56.0.5",
     "lucide-react-native": "^1.17.0",
     "react": "19.2.3",

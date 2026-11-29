@@ -2,7 +2,9 @@ import React from 'react';
 import {Image, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {launchImageLibrary} from 'react-native-image-picker';
-import {copyFile, unlink} from '@dr.pogodin/react-native-fs';
+import {deleteAsync} from 'expo-file-system/legacy';
+import {copyFile, storedPhotoPath} from '../test-support/photoFileSystem';
+import {cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
 import {useCameraPermission, useCodeScanner} from 'react-native-vision-camera';
 import ProductScannerView from '../ProductScannerView';
 import {ProductRepository} from '../infrastructure/ProductRepository';
@@ -27,14 +29,6 @@ jest.mock('react-native-vision-camera', () => ({
   useCameraPermission: jest.fn(() => ({hasPermission: true, requestPermission: jest.fn()})),
   useCameraDevice: () => ({}),
   useCodeScanner: jest.fn(() => ({})),
-}));
-jest.mock('react-native-image-picker', () => ({launchImageLibrary: jest.fn()}));
-jest.mock('@dr.pogodin/react-native-fs', () => ({
-  DocumentDirectoryPath: '/documents',
-  mkdir: jest.fn().mockResolvedValue(undefined),
-  copyFile: jest.fn().mockResolvedValue(undefined),
-  exists: jest.fn().mockResolvedValue(true),
-  unlink: jest.fn().mockResolvedValue(undefined),
 }));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({top: 0, right: 0, bottom: 0, left: 0}),
@@ -80,7 +74,7 @@ describe('UI: ProductScannerView product adding', () => {
     findDefinition.mockReset().mockResolvedValue(null);
     findByName.mockReset().mockResolvedValue(null);
     findById.mockReset().mockResolvedValue(null);
-    jest.mocked(launchImageLibrary).mockReset().mockResolvedValue({didCancel: true});
+    jest.mocked(launchImageLibrary).mockReset().mockResolvedValue(cancelledPhoto);
     saveDefinition.mockReset().mockResolvedValue();
     addToInventoryBatch.mockReset();
     scan.mockReset().mockResolvedValue({fallback: 'manual', ean: existing.ean});
@@ -188,15 +182,15 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('passes the brand, category and stored photo to the catalog when adding an inventory item', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/sauce.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/sauce.jpg'));
     await openForm();
     await changeInput('Np. Barilla', '  Spichlerz  ');
     await changeInput('Np. Produkty suche', '  Przetwory warzywne  ');
     await press('Galeria');
-    const photoDestination = jest.mocked(copyFile).mock.calls[0][1];
+    const photoDestination = copyFile.mock.calls[0][1];
 
     await act(async () => { renderer!.root.findByProps({testID: 'manual-photo-preview'}).props.onPress(); });
-    expect(renderer!.root.findByProps({testID: 'product-photo-preview-image'}).props.source.uri).toBe(`file://${photoDestination}`);
+    expect(renderer!.root.findByProps({testID: 'product-photo-preview-image'}).props.source.uri).toBe(photoDestination);
     await act(async () => { renderer!.root.findByType(DraggableBottomSheet).props.onClose(); });
     expectSharedFields({name: '  Domowy sos  ', brand: '  Spichlerz  ', category: '  Przetwory warzywne  '}, true);
     expect(renderer!.root.findAllByProps({testID: 'product-photo-preview'})).toHaveLength(0);
@@ -208,7 +202,7 @@ describe('UI: ProductScannerView product adding', () => {
       name: 'Domowy sos',
       brand: 'Spichlerz',
       category: 'Przetwory warzywne',
-      imageUrl: `file://${photoDestination}`,
+      imageUrl: storedPhotoPath(photoDestination),
     });
     expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], null, 'Domowy sos', null, 'catalog-sauce');
     expect(saveDefinition).not.toHaveBeenCalled();
@@ -290,12 +284,12 @@ describe('UI: ProductScannerView product adding', () => {
     'restores the manual draft and photo when a known EAN changes to "%s"',
     async nextEan => {
       findDefinition.mockImplementation(async ean => ean === existing.ean ? existing : null);
-      jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+      jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
       await openForm();
       await changeInput('Np. Barilla', 'Draft brand');
       await changeInput('Np. Produkty suche', 'Draft category');
       await press('Galeria');
-      const draftImage = `file://${jest.mocked(copyFile).mock.calls[0][1]}`;
+      const draftImage = copyFile.mock.calls[0][1];
       await changeInput('Np. 5901234123457', existing.ean);
       await changeInput('Np. 5901234123457', nextEan);
 
@@ -305,7 +299,7 @@ describe('UI: ProductScannerView product adding', () => {
       if (!nextEan) {
         await press('Zapisz i dodaj');
         expect(saveGeneric).toHaveBeenCalledWith({
-          name: 'Domowy sos', brand: 'Draft brand', category: 'Draft category', imageUrl: draftImage,
+          name: 'Domowy sos', brand: 'Draft brand', category: 'Draft category', imageUrl: storedPhotoPath(draftImage),
         });
         expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], null, 'Domowy sos', null, 'catalog-sauce');
       }
@@ -571,16 +565,16 @@ describe('UI: ProductScannerView product adding', () => {
 
   it('restores manual metadata and the selected photo when a matching name is extended or cleared', async () => {
     matchGeneric({...generic, brand: null, category: null, imageUrl: null});
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     await openForm();
     await changeInput('Np. Barilla', 'Draft brand');
     await changeInput('Np. Produkty suche', 'Draft category');
     await press('Galeria');
-    const photo = `file://${jest.mocked(copyFile).mock.calls[0][1]}`;
+    const photo = copyFile.mock.calls[0][1];
     await changeInput('Np. Domowy zakwas', generic.name);
     expectGenericFields({...generic, brand: null, category: null, imageUrl: null});
     expect(renderer!.root.findAllByType(Image)).toHaveLength(0);
-    expect(unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
 
     await changeInput('Np. Domowy zakwas', 'Żurek domowy');
     expectSharedFields({name: 'Żurek domowy', brand: 'Draft brand', category: 'Draft category'}, true);
@@ -590,8 +584,8 @@ describe('UI: ProductScannerView product adding', () => {
     expectSharedFields({name: '', brand: 'Draft brand', category: 'Draft category'}, true);
     await changeInput('Np. Domowy zakwas', 'Żurek domowy');
     await press('Zapisz i dodaj');
-    expect(saveGeneric).toHaveBeenCalledWith({name: 'Żurek domowy', brand: 'Draft brand', category: 'Draft category', imageUrl: photo});
-    expect(unlink).not.toHaveBeenCalled();
+    expect(saveGeneric).toHaveBeenCalledWith({name: 'Żurek domowy', brand: 'Draft brand', category: 'Draft category', imageUrl: storedPhotoPath(photo)});
+    expect(deleteAsync).not.toHaveBeenCalled();
   });
 
   it('reuses a completed normalized-name lookup for case and whitespace changes', async () => {
@@ -711,15 +705,15 @@ describe('UI: ProductScannerView product adding', () => {
 
   it('discards only the unused manual photo draft after adding copies of a matched generic product', async () => {
     matchGeneric();
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     await openForm();
     await press('Galeria');
-    const path = jest.mocked(copyFile).mock.calls[0][1];
+    const path = copyFile.mock.calls[0][1];
     await changeInput('Np. Domowy zakwas', generic.name);
-    expect(unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
     await press('Zapisz i dodaj');
-    expect(unlink).toHaveBeenCalledTimes(1);
-    expect(unlink).toHaveBeenCalledWith(path);
+    expect(deleteAsync).toHaveBeenCalledTimes(1);
+    expect(deleteAsync).toHaveBeenCalledWith(path);
     expect(saveGeneric).not.toHaveBeenCalled();
   });
 
@@ -747,7 +741,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('protects a persisted generic photo after an inventory write fails and retries without saving the catalog again', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     addToInventoryBatch.mockRejectedValueOnce(new Error('write failed')).mockResolvedValue(undefined);
     await openForm();
     await press('Galeria');
@@ -757,17 +751,17 @@ describe('UI: ProductScannerView product adding', () => {
     await press('Zapisz i dodaj');
     const stored = await saveGeneric.mock.results[0].value as CatalogProduct;
     findById.mockResolvedValue(stored);
-    expect(unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
     expect(input('Np. Barilla').props.editable).toBe(false);
     await press('Zapisz i dodaj');
     expect(saveGeneric).toHaveBeenCalledTimes(1);
     expect(addToInventoryBatch).toHaveBeenCalledTimes(2);
     expect(addToInventoryBatch.mock.calls.map(([ids]) => ids.length)).toEqual([5, 5]);
-    expect(unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
   });
 
   it('protects a new EAN photo after a failed batch and retries without saving its definition again', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     saveDefinition.mockImplementation(async definition => { findDefinition.mockResolvedValue(definition); });
     addToInventoryBatch.mockRejectedValueOnce(new Error('batch write failed')).mockResolvedValue(undefined);
     await openForm();
@@ -778,44 +772,44 @@ describe('UI: ProductScannerView product adding', () => {
     }
     await press('Zapisz i dodaj');
     expect(saveDefinition).toHaveBeenCalledTimes(1);
-    expect(saveDefinition.mock.calls[0][0].imageUrl).toMatch(/^file:\/\/\/documents\/product-photos\//);
-    expect(unlink).not.toHaveBeenCalled();
+    expect(saveDefinition.mock.calls[0][0].imageUrl).toMatch(/^product-photos\//);
+    expect(deleteAsync).not.toHaveBeenCalled();
     expect(onProductAdded).not.toHaveBeenCalled();
 
     await press('Zapisz i dodaj');
     expect(saveDefinition).toHaveBeenCalledTimes(1);
     expect(addToInventoryBatch.mock.calls.map(([ids]) => ids.length)).toEqual([5, 5]);
-    expect(unlink).not.toHaveBeenCalled();
+    expect(deleteAsync).not.toHaveBeenCalled();
     expect(onProductAdded).toHaveBeenCalledTimes(1);
   });
 
   it('cleans the unused manual photo when an EAN definition wins the race during saving', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     saveDefinition.mockImplementation(async () => { findDefinition.mockResolvedValue(existing); });
     await openForm();
     await press('Galeria');
-    const path = jest.mocked(copyFile).mock.calls[0][1];
+    const path = copyFile.mock.calls[0][1];
     await changeInput('Np. 5901234123457', existing.ean);
     await press('Zapisz i dodaj');
 
-    expect(saveDefinition).toHaveBeenCalledWith(expect.objectContaining({imageUrl: `file://${path}`}));
+    expect(saveDefinition).toHaveBeenCalledWith(expect.objectContaining({imageUrl: storedPhotoPath(path)}));
     expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], existing.ean, null, null);
-    expect(unlink).toHaveBeenCalledTimes(1);
-    expect(unlink).toHaveBeenCalledWith(path);
+    expect(deleteAsync).toHaveBeenCalledTimes(1);
+    expect(deleteAsync).toHaveBeenCalledWith(path);
     expect(onProductAdded).toHaveBeenCalledTimes(1);
   });
 
   it('cleans the unused photo if a generic product was created after the lookup and kept its own photo', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue({assets: [{uri: 'file:///temporary/draft.jpg'}]});
+    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     await openForm();
     await press('Galeria');
-    const path = jest.mocked(copyFile).mock.calls[0][1];
+    const path = copyFile.mock.calls[0][1];
     const stored = {...generic, name: 'Domowy sos', normalizedName: 'domowy sos'};
     saveGeneric.mockResolvedValue(stored);
     await press('Zapisz i dodaj');
     expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], null, stored.name, null, stored.id);
-    expect(unlink).toHaveBeenCalledTimes(1);
-    expect(unlink).toHaveBeenCalledWith(path);
+    expect(deleteAsync).toHaveBeenCalledTimes(1);
+    expect(deleteAsync).toHaveBeenCalledWith(path);
   });
 
   it.each(['name', 'EAN'] as const)('communicates a %s match in the existing header while keeping loading and success messages out of the form', async lookup => {

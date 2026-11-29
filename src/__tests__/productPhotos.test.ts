@@ -1,13 +1,7 @@
 import {PermissionsAndroid, Platform} from 'react-native';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import {copyFile, mkdir} from '@dr.pogodin/react-native-fs';
+import {copyFile, createDirectory, storedPhotoPath} from '../test-support/photoFileSystem';
 import {selectProductPhoto} from '../infrastructure/productPhotos';
-
-jest.mock('react-native-image-picker', () => ({launchCamera: jest.fn(), launchImageLibrary: jest.fn()}));
-jest.mock('@dr.pogodin/react-native-fs', () => ({
-  DocumentDirectoryPath: '/documents', mkdir: jest.fn(), copyFile: jest.fn(),
-  exists: jest.fn().mockResolvedValue(true), unlink: jest.fn().mockResolvedValue(undefined),
-}));
 
 describe('Product photo camera permissions', () => {
   const check = jest.spyOn(PermissionsAndroid, 'check');
@@ -21,8 +15,8 @@ describe('Product photo camera permissions', () => {
     request.mockReset().mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
     jest.mocked(launchCamera).mockReset().mockResolvedValue({didCancel: true});
     jest.mocked(launchImageLibrary).mockReset().mockResolvedValue({didCancel: true});
-    jest.mocked(mkdir).mockReset().mockResolvedValue(undefined);
-    jest.mocked(copyFile).mockReset().mockResolvedValue(undefined);
+    createDirectory.mockReset();
+    copyFile.mockReset().mockResolvedValue(undefined);
   });
 
   afterEach(() => restorePlatform());
@@ -49,10 +43,10 @@ describe('Product photo camera permissions', () => {
     expect(launchCamera).not.toHaveBeenCalled();
     expect(copyFile).not.toHaveBeenCalled();
     grant(PermissionsAndroid.RESULTS.GRANTED);
-    const storedUri = await selection;
+    const storedPath = await selection;
     expect(launchCamera).toHaveBeenCalledTimes(1);
     expect(copyFile).toHaveBeenCalledWith('file:///temporary/camera.jpg', expect.any(String));
-    expect(storedUri).toBe(`file://${jest.mocked(copyFile).mock.calls[0][1]}`);
+    expect(storedPath).toBe(storedPhotoPath(copyFile.mock.calls[0][1]));
   });
 
   it.each([

@@ -17,6 +17,7 @@ import {Package, Trash2} from 'lucide-react-native';
 import type {CatalogProduct} from '../domain/types';
 import type {UpdateCatalogProductInput} from '../infrastructure/ProductRepository';
 import {ProductPhotoDraft, ProductPhotoPermissionError, type ProductPhotoSource} from '../infrastructure/productPhotos';
+import {resolveProductPhotoUri} from '../infrastructure/productPhotoPaths';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
 import {InlineFeedback} from '../shopping-lists/components/InlineFeedback';
 import {colors} from '../theme/colors';
@@ -192,7 +193,7 @@ export function CatalogProductEditModal({
               <View style={styles.productHeader}>
                 {imageUrl ? (
                   <Pressable testID="catalog-edit-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={photoPreview.open}>
-                    <Image source={{uri: imageUrl}} style={styles.photo} />
+                    <Image source={{uri: resolveProductPhotoUri(imageUrl)}} style={styles.photo} />
                   </Pressable>
                 ) : (
                   <View style={[styles.photo, styles.photoPlaceholder]}><Package size={28} color={colors.textMuted} /></View>

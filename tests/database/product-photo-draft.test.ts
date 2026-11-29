@@ -1,28 +1,23 @@
-import {access, copyFile, mkdtemp, mkdir, readdir, rm, unlink, writeFile} from 'node:fs/promises';
+import {access, copyFile, mkdtemp, readdir, rm, unlink, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {copyPhotoFile, deleteAsync, resetPhotoFileSystem} from '../helpers/expoFileSystem';
 import {sqlite} from '../helpers/sqlite';
 
 let mockPhotoDirectory = '';
 
-jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {virtual: true});
 jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
+jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {virtual: true});
 jest.mock('react-native-image-picker', () => ({launchImageLibrary: jest.fn()}), {virtual: true});
-jest.mock('@dr.pogodin/react-native-fs', () => ({
-  get DocumentDirectoryPath() { return mockPhotoDirectory; },
-  mkdir: jest.fn(), copyFile: jest.fn(), exists: jest.fn(), unlink: jest.fn(),
-}), {virtual: true});
 
 import {ProductPhotoDraft} from '../../src/infrastructure/productPhotos';
 import {ProductRepository} from '../../src/infrastructure/ProductRepository';
 import {db, setupDatabase} from '../../src/infrastructure/db/init';
 
-const nativeFiles = jest.requireMock('@dr.pogodin/react-native-fs') as {
-  mkdir: jest.Mock; copyFile: jest.Mock; exists: jest.Mock; unlink: jest.Mock;
-};
-const picker = jest.requireMock('react-native-image-picker') as {launchImageLibrary: jest.Mock};
+const {launchImageLibrary} = jest.requireMock('react-native-image-picker') as {launchImageLibrary: jest.Mock};
 const exists = async (path: string) => access(path).then(() => true, () => false);
-const pathFor = (uri: string) => uri.slice('file://'.length);
+const pathFor = (uri: string) => join(mockPhotoDirectory, uri);
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -42,11 +37,10 @@ describe('Product photo draft ownership with real files and SQLite', () => {
     mockPhotoDirectory = await mkdtemp(join(tmpdir(), 'shelfchef-photo-draft-'));
     source = join(mockPhotoDirectory, 'source.jpg');
     await writeFile(source, 'source photo');
-    nativeFiles.mkdir.mockReset().mockImplementation((path: string) => mkdir(path, {recursive: true}));
-    nativeFiles.copyFile.mockReset().mockImplementation((from: string, to: string) => copyFile(pathFor(from), to));
-    nativeFiles.exists.mockReset().mockImplementation(exists);
-    nativeFiles.unlink.mockReset().mockImplementation(unlink);
-    picker.launchImageLibrary.mockReset().mockResolvedValue({assets: [{uri: `file://${source}`}]});
+    resetPhotoFileSystem(mockPhotoDirectory);
+    launchImageLibrary.mockReset().mockResolvedValue({
+      assets: [{uri: pathToFileURL(source).href, width: 800, height: 600}],
+    });
   });
 
   afterEach(async () => { await rm(mockPhotoDirectory, {recursive: true, force: true}); });
@@ -115,7 +109,7 @@ describe('Product photo draft ownership with real files and SQLite', () => {
   it('keeps the selected draft copy when the native picker is cancelled', async () => {
     const draft = new ProductPhotoDraft();
     const uri = await choose(draft);
-    picker.launchImageLibrary.mockResolvedValueOnce({didCancel: true});
+    launchImageLibrary.mockResolvedValueOnce({didCancel: true});
 
     expect(await draft.select('library')).toBeNull();
     expect(await exists(pathFor(uri))).toBe(true);
@@ -222,10 +216,10 @@ describe('Product photo draft ownership with real files and SQLite', () => {
   it('removes a copy that finishes after the draft has been disposed', async () => {
     const copying = deferred<void>();
     const started = deferred<void>();
-    nativeFiles.copyFile.mockImplementationOnce(async (from: string, to: string) => {
+    copyPhotoFile.mockImplementationOnce(async (from, to) => {
       started.resolve();
       await copying.promise;
-      await copyFile(pathFor(from), to);
+      await copyFile(fileURLToPath(from), fileURLToPath(to));
     });
     const draft = new ProductPhotoDraft();
     const selection = draft.select('library');
@@ -234,13 +228,13 @@ describe('Product photo draft ownership with real files and SQLite', () => {
     await draft.dispose();
     copying.resolve();
     expect(await selection).toBeNull();
-    expect(await exists(nativeFiles.copyFile.mock.calls[0][1])).toBe(false);
+    expect(await exists(fileURLToPath(copyPhotoFile.mock.calls[0][1]))).toBe(false);
     expect(await exists(source)).toBe(true);
   });
 
   it('removes a partially written file when copying fails', async () => {
-    nativeFiles.copyFile.mockImplementationOnce(async (_from: string, to: string) => {
-      await writeFile(to, 'partial photo');
+    copyPhotoFile.mockImplementationOnce(async (_from, to) => {
+      await writeFile(fileURLToPath(to), 'partial photo');
       throw new Error('Disk full');
     });
     const draft = new ProductPhotoDraft();
@@ -280,7 +274,7 @@ describe('Product photo draft ownership with real files and SQLite', () => {
     const draft = new ProductPhotoDraft();
     const uri = await choose(draft);
     const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    nativeFiles.unlink.mockRejectedValueOnce(new Error('Temporary storage failure'));
+    deleteAsync.mockRejectedValueOnce(new Error('Temporary storage failure'));
     try {
       await draft.dispose();
       expect(await exists(pathFor(uri))).toBe(true);
@@ -297,10 +291,10 @@ describe('Product photo draft ownership with real files and SQLite', () => {
     const first = await choose(draft);
     const deleting = deferred<void>();
     const started = deferred<void>();
-    nativeFiles.unlink.mockImplementationOnce(async (path: string) => {
+    deleteAsync.mockImplementationOnce(async uri => {
       started.resolve();
       await deleting.promise;
-      await unlink(path);
+      await unlink(fileURLToPath(uri));
     });
     const replacement = draft.select('library');
     await started.promise;
@@ -310,6 +304,6 @@ describe('Product photo draft ownership with real files and SQLite', () => {
     expect(await replacement).toBeNull();
     await disposal;
     expect(await readdir(join(mockPhotoDirectory, 'product-photos'))).toEqual([]);
-    expect(nativeFiles.unlink.mock.calls.filter(([path]) => path === pathFor(first))).toHaveLength(1);
+    expect(deleteAsync.mock.calls.filter(([uri]) => fileURLToPath(uri) === pathFor(first))).toHaveLength(1);
   });
 });
