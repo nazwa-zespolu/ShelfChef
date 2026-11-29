@@ -2,6 +2,8 @@ import {
   access,
   mkdir,
   mkdtemp,
+  readFile,
+  rename,
   rm,
   unlink,
   writeFile,
@@ -25,6 +27,7 @@ jest.mock(
 import {ProductRepository} from '../../src/infrastructure/ProductRepository';
 import {ProductPhotoDraft} from '../../src/infrastructure/productPhotos';
 import {cleanupUnusedProductPhotos} from '../../src/infrastructure/productPhotoFiles';
+import {resolveProductPhotoUri} from '../../src/infrastructure/productPhotoPaths';
 import {db, setupDatabase} from '../../src/infrastructure/db/init';
 
 const {launchImageLibraryAsync} = jest.requireMock('expo-image-picker') as {
@@ -183,6 +186,32 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     }
   );
 
+  it('finds and cleans a saved photo relative to a new documents directory', async () => {
+    const savedPath = await photo();
+    const product = await createProduct('specific', savedPath);
+    const newDirectory = join(mockPhotoDirectory, 'new documents');
+    await mkdir(newDirectory);
+    await rename(pathFor('product-photos'), join(newDirectory, 'product-photos'));
+    resetPhotoFileSystem(newDirectory);
+    sqlite.reopen();
+    setupDatabase();
+
+    const saved = (await products.findCatalogProductById(product.id))!;
+    const newPath = join(newDirectory, savedPath);
+    const newUri = pathToFileURL(newPath).href;
+    expect(saved.imageUrl).toBe(savedPath);
+    expect(resolveProductPhotoUri(saved.imageUrl!)).toBe(newUri);
+    expect(await readFile(newPath, 'utf8')).toBe('photo');
+
+    await cleanupUnusedProductPhotos([savedPath]);
+    expect(deleteAsync).not.toHaveBeenCalled();
+    expect(await exists(newPath)).toBe(true);
+
+    await products.deleteCatalogProduct(product.id);
+    expect(deleteAsync).toHaveBeenCalledWith(newUri);
+    expect(await exists(newPath)).toBe(false);
+  });
+
   it.each(['replace', 'metadata-only'] as const)(
     'cleans a shadowed definition photo during a specific %s edit',
     async (operation) => {
@@ -332,6 +361,20 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     await products.deleteCatalogProduct(product.id);
     expect(await exists(external)).toBe(true);
     expect(deleteAsync).not.toHaveBeenCalled();
+  });
+
+  it('passes legacy and external URIs through and leaves a historical app photo on disk', async () => {
+    const savedPath = await photo();
+    const legacyUri = pathToFileURL(pathFor(savedPath)).href;
+    const product = await createProduct('generic', legacyUri);
+
+    expect(resolveProductPhotoUri(product.imageUrl!)).toBe(legacyUri);
+    expect(resolveProductPhotoUri('content://gallery/photo/1')).toBe('content://gallery/photo/1');
+    expect(resolveProductPhotoUri('https://images.openfoodfacts.org/photo.jpg')).toBe('https://images.openfoodfacts.org/photo.jpg');
+
+    await products.deleteCatalogProduct(product.id);
+    expect(deleteAsync).not.toHaveBeenCalled();
+    expect(await exists(pathFor(savedPath))).toBe(true);
   });
 
   it('defers cleanup while the photo belongs to an in-flight draft save', async () => {

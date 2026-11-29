@@ -101,4 +101,9 @@ describe('Product photo selection', () => {
     await expect(selectProductPhoto('camera')).rejects.toThrow('Nie udało się dodać zdjęcia');
   });
 
+  it('uses the extension of the exported photo when the original filename differs', async () => {
+    launchLibrary.mockResolvedValue(pickedPhoto('file:///temporary/converted.jpg', {fileName: 'original.HEIC'}));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(/^product-photos\/product-\d+-\d+\.jpg$/);
+  });
 });

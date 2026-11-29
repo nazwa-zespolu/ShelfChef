@@ -3,7 +3,7 @@ import {Alert, BackHandler, FlatList, Image, Linking, Text, TextInput} from 'rea
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {getCameraPermissionsAsync, launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
-import {copyFile, createDirectory, storedPhotoPath} from '../test-support/photoFileSystem';
+import {copyFile, createDirectory, Paths, storedPhotoPath} from '../test-support/photoFileSystem';
 import {cameraPermission, cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
 import ProductCatalogView from '../ProductCatalogView';
 import {CatalogProductEditModal} from '../components/CatalogProductEditModal';
@@ -616,6 +616,27 @@ describe('UI: ProductCatalogView', () => {
     expect(onProductUpdated).toHaveBeenCalledTimes(1);
     expect(displayedProducts()).toMatchObject([{id: product.id, imageUrl: storedPath}]);
     expect(deleteAsync).not.toHaveBeenCalled();
+  });
+
+  it('uses the current documents URI for a saved photo in the catalog and its full preview', async () => {
+    const savedPath = 'product-photos/product-1000-1.jpg';
+    const product = {...generic, imageUrl: savedPath};
+    getCatalog.mockResolvedValue([product]);
+    findProduct.mockResolvedValue(product);
+    const newDocuments = 'file:///new%20container/Documents/';
+    const replacement = jest.replaceProperty(Paths.document, 'uri', newDocuments);
+    try {
+      const displayUri = `${newDocuments}${savedPath}`;
+      await renderCatalog();
+      expect(renderer!.root.findByType(Image).props.source.uri).toBe(displayUri);
+      await press(`catalog-product-${product.id}`);
+      expect(photoPreview()).toBe(displayUri);
+      await press('catalog-edit-photo-preview');
+      expect(renderer!.root.findByProps({testID: 'product-photo-preview-image'}).props.source.uri).toBe(displayUri);
+      expect(displayedProducts()[0].imageUrl).toBe(savedPath);
+    } finally {
+      replacement.restore();
+    }
   });
 
   it('discards a selected photo when cancelled and restores the stored photo when reopened', async () => {
