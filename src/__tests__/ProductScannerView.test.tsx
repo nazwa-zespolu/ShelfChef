@@ -11,6 +11,7 @@ import {ProductRepository} from '../infrastructure/ProductRepository';
 import {ScanToAdd} from '../app/ScanToAdd';
 import {CatalogProduct, ProductDefinition} from '../domain/types';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
+import {openDatabase} from '../infrastructure/db/client';
 
 const mockShowToast = jest.fn();
 
@@ -25,7 +26,7 @@ function deferred<T>() {
 }
 
 jest.mock('react-native-vision-camera', () => ({
-  Camera: () => null,
+  Camera: jest.fn(() => null),
   useCameraDevice: () => ({}),
   useCodeScanner: jest.fn(() => ({})),
 }));
@@ -46,6 +47,9 @@ jest.mock('../shopping-lists/modals/DraggableBottomSheet', () => ({
 }));
 
 describe('UI: ProductScannerView product adding', () => {
+  // The app opens the database in setupDatabase() before any screen mounts.
+  beforeAll(() => openDatabase());
+
   let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
   const saveGeneric = jest.spyOn(ProductRepository.prototype, 'saveGenericCatalogProduct');
   const saveDefinition = jest.spyOn(ProductRepository.prototype, 'saveDefinition');
@@ -170,6 +174,20 @@ describe('UI: ProductScannerView product adding', () => {
     expect(input('Np. 5901234123457').props.value.trim()).toBe('');
     expect(button('Galeria').props.disabled).toBe(true);
   };
+
+  it('releases the scanner camera while the manual form is open so the photo camera can start', async () => {
+    const cameraActive = () => jest.mocked(Camera).mock.calls.at(-1)![0].isActive;
+    await act(async () => {
+      renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />);
+    });
+    expect(cameraActive()).toBe(true);
+
+    await press('Dodaj ręcznie');
+    expect(cameraActive()).toBe(false);
+
+    await press('Zamknij');
+    expect(cameraActive()).toBe(true);
+  });
 
   it('previews a scanned product photo and preserves the quantity after closing it', async () => {
     scan.mockResolvedValue(existing);

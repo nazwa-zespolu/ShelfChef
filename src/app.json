@@ -40,7 +40,8 @@
           "microphonePermission": false
         }
       ],
-      "./plugins/withShelfChefAndroidManifest"
+      "./plugins/withShelfChefAndroidManifest",
+      "expo-sqlite"
     ]
   }
 }

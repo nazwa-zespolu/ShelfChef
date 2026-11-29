@@ -10,6 +10,7 @@ import {CatalogProductEditModal} from '../components/CatalogProductEditModal';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
 import type {CatalogProduct} from '../domain/types';
 import {CatalogProductDeleteError, CatalogProductUpdateError, ProductRepository} from '../infrastructure/ProductRepository';
+import {openDatabase} from '../infrastructure/db/client';
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({top: 0, right: 0, bottom: 0, left: 0}),
@@ -41,6 +42,9 @@ function deferred<T>() {
 }
 
 describe('UI: ProductCatalogView', () => {
+  // The app opens the database in setupDatabase() before any screen mounts.
+  beforeAll(() => openDatabase());
+
   let renderer: ReactTestRenderer.ReactTestRenderer | undefined;
   const getCatalog = jest.spyOn(ProductRepository.prototype, 'getCatalogProducts');
   const searchCatalog = jest.spyOn(ProductRepository.prototype, 'searchCatalogProducts');

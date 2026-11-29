@@ -1,9 +1,5 @@
 import {sqlite} from '../helpers/sqlite';
 
-jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {
-  virtual: true,
-});
-
 import {
   normalizeProductName,
   ProductRepository,
