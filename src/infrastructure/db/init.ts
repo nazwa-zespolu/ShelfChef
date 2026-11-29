@@ -1,8 +1,8 @@
-import { open } from 'react-native-quick-sqlite';
 import {normalizeProductName} from '../../domain/productNames';
+import {db, openDatabase} from './client';
 
-// Otwarcie bazy danych
-export const db = open({ name: 'shelfchef.db' });
+export {db};
+
 export function runInTransaction<T>(work: () => T): T {
   db.execute('BEGIN TRANSACTION');
   try {
@@ -10,7 +10,11 @@ export function runInTransaction<T>(work: () => T): T {
     db.execute('COMMIT');
     return result;
   } catch (e) {
-    db.execute('ROLLBACK');
+    try {
+      db.execute('ROLLBACK');
+    } catch {
+      // SQLite may have rolled back already (e.g. SQLITE_FULL); keep the original error.
+    }
     throw e;
   }
 }
@@ -144,7 +148,12 @@ function createShoppingListItemCatalogProductsTable() {
 }
 
 // Development databases are reset manually when the schema changes.
-export const setupDatabase = () => runInTransaction(() => {
+export const setupDatabase = () => {
+  openDatabase();
+  runInTransaction(createSchema);
+};
+
+function createSchema() {
   // 1. Tabela cache
   db.execute(`
       CREATE TABLE IF NOT EXISTS product_definitions (
@@ -192,4 +201,4 @@ export const setupDatabase = () => runInTransaction(() => {
     `);
 
   setupShoppingListsSchema();
-});
+}

@@ -897,7 +897,9 @@ function ProductScannerVisionContent({
       <Camera
         style={StyleSheet.absoluteFill}
         device={device}
-        isActive={true}
+        // Release the camera while the manual form is open: its photo button starts the
+        // system camera app, and Android refuses to open a camera that is already in use.
+        isActive={!manualFormOpen}
         codeScanner={codeScanner}
       />
       {onRequestClose ? (
