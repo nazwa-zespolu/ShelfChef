@@ -147,12 +147,13 @@ erDiagram
 - Migracja 1 (`001_initial_schema.ts`) to schemat sprzed wprowadzenia migracji, przeniesiony bez zmian. Zachowuje `IF NOT EXISTS`, więc baza utworzona wcześniej (tabele istnieją, `user_version = 0`) zostaje jedynie oznaczona wersją 1.
 - `setupDatabase` uruchamia kolejno wszystkie brakujące migracje. Każda migracja i podbicie `user_version` wykonują się w jednej transakcji. Błąd wycofuje tę migrację (schemat i wersja pozostają bez zmian), zatrzymuje dalsze migracje i pokazuje ekran błędu danych z możliwością ponowienia. Wcześniejsze, udane migracje pozostają zapisane.
 - Gdy wersja bazy jest wyższa niż najnowsza znana aplikacji, `setupDatabase` rzuca `DatabaseVersionTooNewError` bez zmiany danych, a aplikacja prosi o aktualizację.
-- Po migracjach, w osobnej transakcji, działa idempotentne uzupełnienie `product_catalog` z `product_definitions`: dodaje brakujące wpisy `specific` i nie zmienia istniejących. To krok danych, nie migracja, więc wykonuje się przy każdym starcie.
+- Po migracjach, w osobnej transakcji, działa idempotentne uzupełnienie `product_catalog` z `product_definitions`: dodaje brakujące wpisy `specific` i nie zmienia istniejących. To krok danych, nie migracja, więc wykonuje się przy każdym starcie. Jego błąd nie cofa zatwierdzonych migracji; ponowienie uzupełnia brakujące wpisy. Migracje nie mogą zależeć od wyniku tego kroku.
 
 ### Zasady dodawania zmian
 
 - Nigdy nie edytuj migracji, która trafiła do `main`. Każda zmiana schematu to nowy plik z kolejnym numerem, dopisany na końcu listy `migrations`.
-- Jeden plik na jedną zmianę. Migracja nie otwiera własnej transakcji; robi to `runMigrations`.
+- Jeden plik na jedną zmianę. Migracja nie otwiera własnej transakcji; robi to `runMigrations`. Migracja jest synchroniczna (`up` nie może być `async`), bo kod po `await` wykonałby się już po `COMMIT`.
+- `db.execute` wykonuje tylko pierwszą instrukcję SQL z napisu i pomija resztę bez błędu. Każdą instrukcję migracji (np. każdy krok przebudowy tabeli) wykonuj osobnym wywołaniem `db.execute`.
 - W nowych migracjach nie używaj `IF NOT EXISTS` do ukrywania rozbieżności — wersja w `user_version` mówi, co już istnieje.
 - Zmiany, których `ALTER TABLE` nie potrafi wyrazić (zmiana typu, `NOT NULL`, `CHECK`, klucza obcego, usunięcie kolumny z ograniczeniami), wykonuj przebudową tabeli: `CREATE TABLE <tabela>_new` z nowym schematem, `INSERT INTO <tabela>_new SELECT …` z kopią danych, `DROP TABLE <tabela>`, `ALTER TABLE <tabela>_new RENAME TO <tabela>`, a następnie odtwórz indeksy tej tabeli.
 - Przebudowa zakłada wyłączone klucze obce (`PRAGMA foreign_keys = OFF`, ustawiane obecnie w `openDatabase`). SQLite ignoruje zmianę `foreign_keys` wewnątrz transakcji, a każda migracja działa w transakcji otwartej przez `runMigrations`, więc nie da się ich wyłączyć w samej migracji. Przed włączeniem kluczy obcych `runMigrations` musi wyłączać je przed `BEGIN`, wykonywać `PRAGMA foreign_key_check` przed `COMMIT` i włączać je ponownie po migracjach.
