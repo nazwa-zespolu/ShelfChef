@@ -13,13 +13,12 @@ import {deleteAsync, getInfoAsync, resetPhotoFileSystem} from '../helpers/expoFi
 import {sqlite} from '../helpers/sqlite';
 
 let mockPhotoDirectory = '';
-jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
 jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {
   virtual: true,
 });
 jest.mock(
-  'react-native-image-picker',
-  () => ({launchImageLibrary: jest.fn()}),
+  'expo-image-picker',
+  () => ({launchImageLibraryAsync: jest.fn()}),
   {virtual: true}
 );
 
@@ -28,8 +27,8 @@ import {ProductPhotoDraft} from '../../src/infrastructure/productPhotos';
 import {cleanupUnusedProductPhotos} from '../../src/infrastructure/productPhotoFiles';
 import {db, setupDatabase} from '../../src/infrastructure/db/init';
 
-const {launchImageLibrary} = jest.requireMock('react-native-image-picker') as {
-  launchImageLibrary: jest.Mock;
+const {launchImageLibraryAsync} = jest.requireMock('expo-image-picker') as {
+  launchImageLibraryAsync: jest.Mock;
 };
 const pathFor = (uri: string) => join(mockPhotoDirectory, uri);
 const exists = (path: string) =>
@@ -91,7 +90,8 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     source = join(mockPhotoDirectory, 'source.jpg');
     await writeFile(source, 'source');
     resetPhotoFileSystem(mockPhotoDirectory);
-    launchImageLibrary.mockReset().mockResolvedValue({
+    launchImageLibraryAsync.mockReset().mockResolvedValue({
+      canceled: false,
       assets: [{uri: pathToFileURL(source).href, width: 800, height: 600}],
     });
   });

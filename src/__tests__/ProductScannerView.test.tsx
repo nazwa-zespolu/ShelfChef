@@ -1,7 +1,7 @@
 import React from 'react';
 import {Image, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
-import {launchImageLibrary} from 'react-native-image-picker';
+import {launchImageLibraryAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
 import {copyFile, storedPhotoPath} from '../test-support/photoFileSystem';
 import {cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
@@ -74,7 +74,7 @@ describe('UI: ProductScannerView product adding', () => {
     findDefinition.mockReset().mockResolvedValue(null);
     findByName.mockReset().mockResolvedValue(null);
     findById.mockReset().mockResolvedValue(null);
-    jest.mocked(launchImageLibrary).mockReset().mockResolvedValue(cancelledPhoto);
+    jest.mocked(launchImageLibraryAsync).mockReset().mockResolvedValue(cancelledPhoto);
     saveDefinition.mockReset().mockResolvedValue();
     addToInventoryBatch.mockReset();
     scan.mockReset().mockResolvedValue({fallback: 'manual', ean: existing.ean});
@@ -182,7 +182,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('passes the brand, category and stored photo to the catalog when adding an inventory item', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/sauce.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/sauce.jpg'));
     await openForm();
     await changeInput('Np. Barilla', '  Spichlerz  ');
     await changeInput('Np. Produkty suche', '  Przetwory warzywne  ');
@@ -284,7 +284,7 @@ describe('UI: ProductScannerView product adding', () => {
     'restores the manual draft and photo when a known EAN changes to "%s"',
     async nextEan => {
       findDefinition.mockImplementation(async ean => ean === existing.ean ? existing : null);
-      jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+      jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
       await openForm();
       await changeInput('Np. Barilla', 'Draft brand');
       await changeInput('Np. Produkty suche', 'Draft category');
@@ -565,7 +565,7 @@ describe('UI: ProductScannerView product adding', () => {
 
   it('restores manual metadata and the selected photo when a matching name is extended or cleared', async () => {
     matchGeneric({...generic, brand: null, category: null, imageUrl: null});
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     await openForm();
     await changeInput('Np. Barilla', 'Draft brand');
     await changeInput('Np. Produkty suche', 'Draft category');
@@ -705,7 +705,7 @@ describe('UI: ProductScannerView product adding', () => {
 
   it('discards only the unused manual photo draft after adding copies of a matched generic product', async () => {
     matchGeneric();
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     await openForm();
     await press('Galeria');
     const path = copyFile.mock.calls[0][1];
@@ -741,7 +741,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('protects a persisted generic photo after an inventory write fails and retries without saving the catalog again', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     addToInventoryBatch.mockRejectedValueOnce(new Error('write failed')).mockResolvedValue(undefined);
     await openForm();
     await press('Galeria');
@@ -761,7 +761,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('protects a new EAN photo after a failed batch and retries without saving its definition again', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     saveDefinition.mockImplementation(async definition => { findDefinition.mockResolvedValue(definition); });
     addToInventoryBatch.mockRejectedValueOnce(new Error('batch write failed')).mockResolvedValue(undefined);
     await openForm();
@@ -784,7 +784,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('cleans the unused manual photo when an EAN definition wins the race during saving', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     saveDefinition.mockImplementation(async () => { findDefinition.mockResolvedValue(existing); });
     await openForm();
     await press('Galeria');
@@ -800,7 +800,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('cleans the unused photo if a generic product was created after the lookup and kept its own photo', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/draft.jpg'));
     await openForm();
     await press('Galeria');
     const path = copyFile.mock.calls[0][1];

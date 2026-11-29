@@ -9,23 +9,14 @@
     "ios": {
       "bundleIdentifier": "com.shelfchef",
       "buildNumber": "1",
-      "supportsTablet": true,
-      "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Aplikacja używa biblioteki zdjęć, aby dodać zdjęcie produktu do katalogu."
-      }
+      "supportsTablet": true
     },
     "android": {
       "package": "com.shelfchef",
       "versionCode": 1,
       "allowBackup": false,
       "softwareKeyboardLayoutMode": "resize",
-      "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
-      ],
       "blockedPermissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.VIBRATE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
@@ -39,6 +30,14 @@
           "enableMicrophonePermission": false,
           "enableLocation": false,
           "enableCodeScanner": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikacja używa biblioteki zdjęć, aby dodać zdjęcie produktu do katalogu.",
+          "cameraPermission": "Aplikacja używa aparatu do skanowania kodów i dodawania zdjęć produktów.",
+          "microphonePermission": false
         }
       ],
       "./plugins/withShelfChefAndroidManifest"

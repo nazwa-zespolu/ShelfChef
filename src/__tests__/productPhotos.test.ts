@@ -1,60 +1,62 @@
-import {PermissionsAndroid, Platform} from 'react-native';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import {copyFile, createDirectory, storedPhotoPath} from '../test-support/photoFileSystem';
+import {
+  getCameraPermissionsAsync,
+  launchCameraAsync,
+  launchImageLibraryAsync,
+  requestCameraPermissionsAsync,
+} from 'expo-image-picker';
 import {selectProductPhoto} from '../infrastructure/productPhotos';
+import {copyFile, createDirectory, storedPhotoPath} from '../test-support/photoFileSystem';
+import {cameraPermission, cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
 
-describe('Product photo camera permissions', () => {
-  const check = jest.spyOn(PermissionsAndroid, 'check');
-  const request = jest.spyOn(PermissionsAndroid, 'request');
-  let restorePlatform: () => void;
+describe('Product photo selection', () => {
+  const check = jest.mocked(getCameraPermissionsAsync);
+  const request = jest.mocked(requestCameraPermissionsAsync);
+  const launchCamera = jest.mocked(launchCameraAsync);
+  const launchLibrary = jest.mocked(launchImageLibraryAsync);
 
   beforeEach(() => {
-    const replacement = jest.replaceProperty(Platform, 'OS', 'android');
-    restorePlatform = () => replacement.restore();
-    check.mockReset().mockResolvedValue(true);
-    request.mockReset().mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
-    jest.mocked(launchCamera).mockReset().mockResolvedValue({didCancel: true});
-    jest.mocked(launchImageLibrary).mockReset().mockResolvedValue({didCancel: true});
+    check.mockReset().mockResolvedValue(cameraPermission(true));
+    request.mockReset().mockResolvedValue(cameraPermission(true));
+    launchCamera.mockReset().mockResolvedValue(cancelledPhoto);
+    launchLibrary.mockReset().mockResolvedValue(cancelledPhoto);
     createDirectory.mockReset();
     copyFile.mockReset().mockResolvedValue(undefined);
   });
 
-  afterEach(() => restorePlatform());
-  afterAll(() => { check.mockRestore(); request.mockRestore(); });
-
   it('launches the camera without requesting a permission that is already granted', async () => {
     expect(await selectProductPhoto('camera')).toBeNull();
 
-    expect(check).toHaveBeenCalledWith(PermissionsAndroid.PERMISSIONS.CAMERA);
+    expect(check).toHaveBeenCalledTimes(1);
     expect(request).not.toHaveBeenCalled();
     expect(launchCamera).toHaveBeenCalledTimes(1);
   });
 
   it('waits for permission before launching the camera and storing the selected photo', async () => {
-    let grant!: (result: typeof PermissionsAndroid.RESULTS.GRANTED) => void;
-    check.mockResolvedValue(false);
+    let grant!: (result: ReturnType<typeof cameraPermission>) => void;
+    check.mockResolvedValue(cameraPermission(false));
     request.mockReturnValue(new Promise(resolve => { grant = resolve; }));
-    jest.mocked(launchCamera).mockResolvedValue({assets: [{uri: 'file:///temporary/camera.jpg'}]});
+    launchCamera.mockResolvedValue(pickedPhoto('file:///temporary/camera.jpg'));
 
     const selection = selectProductPhoto('camera');
     await Promise.resolve();
 
-    expect(request).toHaveBeenCalledWith(PermissionsAndroid.PERMISSIONS.CAMERA);
+    expect(request).toHaveBeenCalledTimes(1);
     expect(launchCamera).not.toHaveBeenCalled();
     expect(copyFile).not.toHaveBeenCalled();
-    grant(PermissionsAndroid.RESULTS.GRANTED);
+    grant(cameraPermission(true));
     const storedPath = await selection;
+
     expect(launchCamera).toHaveBeenCalledTimes(1);
-    expect(copyFile).toHaveBeenCalledWith('file:///temporary/camera.jpg', expect.any(String));
+    expect(copyFile).toHaveBeenCalledWith('file:///temporary/camera.jpg', expect.stringMatching(/^file:\/\/\/documents\/product-photos\//));
     expect(storedPath).toBe(storedPhotoPath(copyFile.mock.calls[0][1]));
   });
 
   it.each([
-    [PermissionsAndroid.RESULTS.DENIED, 'denied'],
-    [PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN, 'blocked'],
-  ] as const)('does not launch or copy a photo when permission is %s', async (result, code) => {
-    check.mockResolvedValue(false);
-    request.mockResolvedValue(result);
+    [true, 'denied'],
+    [false, 'blocked'],
+  ] as const)('handles a denied request with canAskAgain=%s', async (canAskAgain, code) => {
+    check.mockResolvedValue(cameraPermission(false));
+    request.mockResolvedValue(cameraPermission(false, canAskAgain));
 
     await expect(selectProductPhoto('camera')).rejects.toMatchObject({code});
 
@@ -62,10 +64,21 @@ describe('Product photo camera permissions', () => {
     expect(copyFile).not.toHaveBeenCalled();
   });
 
+  it('reports a blocked camera without requesting permission again', async () => {
+    check.mockResolvedValue(cameraPermission(false, false));
+
+    await expect(selectProductPhoto('camera')).rejects.toMatchObject({
+      code: 'blocked', message: 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.',
+    });
+
+    expect(request).not.toHaveBeenCalled();
+    expect(launchCamera).not.toHaveBeenCalled();
+  });
+
   it.each(['check', 'request'] as const)('reports a Polish error if the permission %s fails', async operation => {
-    check.mockResolvedValue(false);
-    if (operation === 'check') { check.mockRejectedValueOnce(new Error('Native check failure')); }
-    else { request.mockRejectedValueOnce(new Error('Native request failure')); }
+    check.mockResolvedValue(cameraPermission(false));
+    const failingOperation = operation === 'check' ? check : request;
+    failingOperation.mockRejectedValueOnce(new Error('Native failure'));
 
     await expect(selectProductPhoto('camera')).rejects.toThrow('Nie udało się sprawdzić dostępu do aparatu. Spróbuj ponownie.');
 
@@ -74,32 +87,18 @@ describe('Product photo camera permissions', () => {
   });
 
   it('opens the gallery without checking or requesting camera permission', async () => {
-    check.mockResolvedValue(false);
-    request.mockResolvedValue(PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
-
     expect(await selectProductPhoto('library')).toBeNull();
 
     expect(check).not.toHaveBeenCalled();
     expect(request).not.toHaveBeenCalled();
-    expect(launchImageLibrary).toHaveBeenCalledTimes(1);
-  });
-
-  it('lets the native iOS picker handle permission and reports a blocked camera in Polish', async () => {
-    jest.replaceProperty(Platform, 'OS', 'ios');
-    jest.mocked(launchCamera).mockResolvedValue({errorCode: 'permission', errorMessage: 'Camera permission denied'});
-
-    await expect(selectProductPhoto('camera')).rejects.toMatchObject({
-      code: 'blocked', message: 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.',
-    });
-
-    expect(check).not.toHaveBeenCalled();
-    expect(request).not.toHaveBeenCalled();
-    expect(launchCamera).toHaveBeenCalledTimes(1);
+    expect(launchLibrary).toHaveBeenCalledTimes(1);
+    expect(copyFile).not.toHaveBeenCalled();
   });
 
   it('does not expose native technical error messages to the user', async () => {
-    jest.mocked(launchCamera).mockResolvedValue({errorCode: 'others', errorMessage: 'This library does not require Manifest.permission.CAMERA'});
+    launchCamera.mockRejectedValue(new Error('Native camera failure'));
 
     await expect(selectProductPhoto('camera')).rejects.toThrow('Nie udało się dodać zdjęcia');
   });
+
 });

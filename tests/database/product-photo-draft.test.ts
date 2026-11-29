@@ -7,15 +7,14 @@ import {sqlite} from '../helpers/sqlite';
 
 let mockPhotoDirectory = '';
 
-jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
 jest.mock('react-native-quick-sqlite', () => ({open: () => sqlite}), {virtual: true});
-jest.mock('react-native-image-picker', () => ({launchImageLibrary: jest.fn()}), {virtual: true});
+jest.mock('expo-image-picker', () => ({launchImageLibraryAsync: jest.fn()}), {virtual: true});
 
 import {ProductPhotoDraft} from '../../src/infrastructure/productPhotos';
 import {ProductRepository} from '../../src/infrastructure/ProductRepository';
 import {db, setupDatabase} from '../../src/infrastructure/db/init';
 
-const {launchImageLibrary} = jest.requireMock('react-native-image-picker') as {launchImageLibrary: jest.Mock};
+const {launchImageLibraryAsync} = jest.requireMock('expo-image-picker') as {launchImageLibraryAsync: jest.Mock};
 const exists = async (path: string) => access(path).then(() => true, () => false);
 const pathFor = (uri: string) => join(mockPhotoDirectory, uri);
 
@@ -38,7 +37,8 @@ describe('Product photo draft ownership with real files and SQLite', () => {
     source = join(mockPhotoDirectory, 'source.jpg');
     await writeFile(source, 'source photo');
     resetPhotoFileSystem(mockPhotoDirectory);
-    launchImageLibrary.mockReset().mockResolvedValue({
+    launchImageLibraryAsync.mockReset().mockResolvedValue({
+      canceled: false,
       assets: [{uri: pathToFileURL(source).href, width: 800, height: 600}],
     });
   });
@@ -109,7 +109,7 @@ describe('Product photo draft ownership with real files and SQLite', () => {
   it('keeps the selected draft copy when the native picker is cancelled', async () => {
     const draft = new ProductPhotoDraft();
     const uri = await choose(draft);
-    launchImageLibrary.mockResolvedValueOnce({didCancel: true});
+    launchImageLibraryAsync.mockResolvedValueOnce({canceled: true, assets: null});
 
     expect(await draft.select('library')).toBeNull();
     expect(await exists(pathFor(uri))).toBe(true);

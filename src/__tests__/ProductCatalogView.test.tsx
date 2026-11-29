@@ -1,10 +1,10 @@
 import React from 'react';
-import {Alert, BackHandler, FlatList, Image, Linking, PermissionsAndroid, Platform, Text, TextInput} from 'react-native';
+import {Alert, BackHandler, FlatList, Image, Linking, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
+import {getCameraPermissionsAsync, launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
 import {copyFile, createDirectory, storedPhotoPath} from '../test-support/photoFileSystem';
-import {cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
+import {cameraPermission, cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
 import ProductCatalogView from '../ProductCatalogView';
 import {CatalogProductEditModal} from '../components/CatalogProductEditModal';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
@@ -52,20 +52,17 @@ describe('UI: ProductCatalogView', () => {
   const consoleError = jest.spyOn(console, 'error');
   const onRequestClose = jest.fn();
   const onProductUpdated = jest.fn();
-  const checkCameraPermission = jest.spyOn(PermissionsAndroid, 'check');
-  const requestCameraPermission = jest.spyOn(PermissionsAndroid, 'request');
+  const checkCameraPermission = jest.mocked(getCameraPermissionsAsync);
+  const requestCameraPermission = jest.mocked(requestCameraPermissionsAsync);
   const openSettings = jest.spyOn(Linking, 'openSettings');
-  let restorePlatform: () => void;
 
   beforeEach(() => {
     jest.useFakeTimers();
-    const replacement = jest.replaceProperty(Platform, 'OS', 'android');
-    restorePlatform = () => replacement.restore();
-    checkCameraPermission.mockReset().mockResolvedValue(true);
-    requestCameraPermission.mockReset().mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
+    checkCameraPermission.mockReset().mockResolvedValue(cameraPermission(true));
+    requestCameraPermission.mockReset().mockResolvedValue(cameraPermission(true));
     openSettings.mockReset().mockResolvedValue();
-    jest.mocked(launchCamera).mockReset().mockResolvedValue(cancelledPhoto);
-    jest.mocked(launchImageLibrary).mockReset().mockResolvedValue(cancelledPhoto);
+    jest.mocked(launchCameraAsync).mockReset().mockResolvedValue(cancelledPhoto);
+    jest.mocked(launchImageLibraryAsync).mockReset().mockResolvedValue(cancelledPhoto);
     createDirectory.mockReset();
     copyFile.mockReset().mockResolvedValue(undefined);
     jest.mocked(deleteAsync).mockReset().mockResolvedValue(undefined);
@@ -85,7 +82,6 @@ describe('UI: ProductCatalogView', () => {
     await act(async () => renderer?.unmount());
     renderer = undefined;
     jest.useRealTimers();
-    restorePlatform();
     expect(consoleError).not.toHaveBeenCalled();
   });
 
@@ -98,8 +94,6 @@ describe('UI: ProductCatalogView', () => {
     alert.mockRestore();
     backHandler.mockRestore();
     consoleError.mockRestore();
-    checkCameraPermission.mockRestore();
-    requestCameraPermission.mockRestore();
     openSettings.mockRestore();
   });
 
@@ -173,7 +167,7 @@ describe('UI: ProductCatalogView', () => {
   });
 
   it('keeps the photo and fields when deletion is cancelled and can save the preserved draft', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await change('catalog-edit-name', 'Żurek domowy');
@@ -242,7 +236,7 @@ describe('UI: ProductCatalogView', () => {
 
   it('preserves a photo draft after deletion fails and cleans it after a successful retry', async () => {
     deleteProduct.mockRejectedValueOnce(new Error('Database unavailable'));
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await press('catalog-edit-photo-library');
@@ -281,7 +275,7 @@ describe('UI: ProductCatalogView', () => {
     expect(deleteProduct).toHaveBeenCalledTimes(1);
     expect(alert).not.toHaveBeenCalled();
     expect(updateProduct).not.toHaveBeenCalled();
-    expect(launchCamera).not.toHaveBeenCalled();
+    expect(launchCameraAsync).not.toHaveBeenCalled();
     expect(onRequestClose).not.toHaveBeenCalled();
     expect(renderer!.root.findAllByProps({testID: 'catalog-edit-name'})).toHaveLength(0);
     expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-camera'})).toHaveLength(0);
@@ -600,13 +594,13 @@ describe('UI: ProductCatalogView', () => {
     {product: {...specific, imageUrl: null}, source: 'library'},
   ] as const)('adds or replaces the $product.kind photo using the $source and refreshes readers after saving', async ({product, source}) => {
     findProduct.mockResolvedValue(product);
-    const launcher = source === 'camera' ? launchCamera : launchImageLibrary;
+    const launcher = source === 'camera' ? launchCameraAsync : launchImageLibraryAsync;
     jest.mocked(launcher).mockResolvedValue(pickedPhoto('content://picker/new-photo', {fileName: 'photo.PNG'}));
     await renderCatalog();
     await press(`catalog-product-${product.id}`);
     await press(`catalog-edit-photo-${source}`);
 
-    expect(launcher).toHaveBeenCalledWith({mediaType: 'photo', selectionLimit: 1, quality: 0.82, includeBase64: false});
+    expect(launcher).toHaveBeenCalledWith({mediaTypes: ['images'], allowsMultipleSelection: false, quality: 0.82, base64: false});
     expect(createDirectory).toHaveBeenCalledWith('file:///documents/product-photos/', {idempotent: true});
     const destination = copyFile.mock.calls[0][1];
     expect(copyFile).toHaveBeenCalledWith('content://picker/new-photo', expect.stringMatching(/^file:\/\/\/documents\/product-photos\/.+\.png$/));
@@ -625,7 +619,7 @@ describe('UI: ProductCatalogView', () => {
   });
 
   it('discards a selected photo when cancelled and restores the stored photo when reopened', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await press('catalog-edit-photo-library');
@@ -641,7 +635,7 @@ describe('UI: ProductCatalogView', () => {
   });
 
   it('removes superseded and cleared draft copies while preserving the stored photo', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/new.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await press('catalog-edit-photo-library');
@@ -685,19 +679,17 @@ describe('UI: ProductCatalogView', () => {
     });
   });
 
-  it.each(['picker rejection', 'picker error', 'missing asset', 'copy failure'])(
+  it.each(['picker rejection', 'missing asset', 'copy failure'])(
     'keeps the current photo after %s and allows choosing another photo',
     async failure => {
       let message = 'Nie udało się dodać zdjęcia';
       if (failure === 'picker rejection') {
-        jest.mocked(launchImageLibrary).mockRejectedValueOnce(new Error('Native failure'));
-      } else if (failure === 'picker error') {
-        jest.mocked(launchImageLibrary).mockResolvedValueOnce({errorCode: 'others'});
+        jest.mocked(launchImageLibraryAsync).mockRejectedValueOnce(new Error('Native failure'));
       } else if (failure === 'missing asset') {
-        jest.mocked(launchImageLibrary).mockResolvedValueOnce({assets: []});
+        jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce({canceled: false, assets: []});
         message = 'Nie udało się odczytać wybranego zdjęcia';
       } else {
-        jest.mocked(launchImageLibrary).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
+        jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
         copyFile.mockRejectedValueOnce(new Error('Disk full'));
         message = 'Nie udało się zapisać zdjęcia w pamięci aplikacji';
       }
@@ -710,7 +702,7 @@ describe('UI: ProductCatalogView', () => {
       expect(texts()).toContain(message);
       expect(renderer!.root.findByProps({testID: 'catalog-edit-name'}).props.value).toBe('Nowa nazwa');
       expect(updateProduct).not.toHaveBeenCalled();
-      jest.mocked(launchCamera).mockResolvedValueOnce(pickedPhoto('file:///temporary/retry', {type: 'image/webp'}));
+      jest.mocked(launchCameraAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/retry', {mimeType: 'image/webp'}));
       await press('catalog-edit-photo-camera');
 
       expect(photoPreview()).toMatch(/^file:\/\/\/documents\/product-photos\/.+\.webp$/);
@@ -721,14 +713,14 @@ describe('UI: ProductCatalogView', () => {
 
   it('blocks duplicate photo selection and saving while the native picker is pending', async () => {
     const pending = deferred<typeof cancelledPhoto>();
-    jest.mocked(launchImageLibrary).mockReturnValueOnce(pending.promise);
+    jest.mocked(launchImageLibraryAsync).mockReturnValueOnce(pending.promise);
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     const pick = renderer!.root.findByProps({testID: 'catalog-edit-photo-library'}).props.onPress;
     await act(async () => { pick(); pick(); });
     await press('catalog-edit-save');
 
-    expect(launchImageLibrary).toHaveBeenCalledTimes(1);
+    expect(launchImageLibraryAsync).toHaveBeenCalledTimes(1);
     expect(updateProduct).not.toHaveBeenCalled();
     expect(renderer!.root.findByProps({testID: 'catalog-edit-save'}).props.disabled).toBe(true);
     expect(renderer!.root.findByProps({testID: 'catalog-edit-delete'}).props.disabled).toBe(true);
@@ -740,7 +732,7 @@ describe('UI: ProductCatalogView', () => {
 
   it('waits for the permanent photo copy before allowing a save', async () => {
     const copying = deferred<void>();
-    jest.mocked(launchCamera).mockResolvedValueOnce(pickedPhoto('file:///temporary/camera.jpg'));
+    jest.mocked(launchCameraAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/camera.jpg'));
     copyFile.mockReturnValueOnce(copying.promise);
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
@@ -761,7 +753,7 @@ describe('UI: ProductCatalogView', () => {
     'ignores a late photo copy %s after closing the editor and opening another product',
     async completion => {
       const copying = deferred<void>();
-      jest.mocked(launchImageLibrary).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
+      jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
       copyFile.mockReturnValueOnce(copying.promise);
       await renderCatalog();
       await press(`catalog-product-${generic.id}`);
@@ -782,7 +774,7 @@ describe('UI: ProductCatalogView', () => {
   );
 
   it('keeps the selected photo after a database error and retries without copying it again', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
     updateProduct.mockRejectedValueOnce(new Error('Write failure')).mockResolvedValueOnce(edited);
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
@@ -807,7 +799,7 @@ describe('UI: ProductCatalogView', () => {
     async outcome => {
       const pending = deferred<CatalogProduct>();
       updateProduct.mockReturnValueOnce(pending.promise);
-      jest.mocked(launchImageLibrary).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
+      jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/new.jpg'));
       await renderCatalog();
       await press(`catalog-product-${generic.id}`);
       await press('catalog-edit-photo-library');
@@ -827,9 +819,9 @@ describe('UI: ProductCatalogView', () => {
   );
 
   it('keeps the draft after camera permission is denied and allows granting it on retry', async () => {
-    checkCameraPermission.mockResolvedValue(false);
-    requestCameraPermission.mockResolvedValueOnce(PermissionsAndroid.RESULTS.DENIED).mockResolvedValueOnce(PermissionsAndroid.RESULTS.GRANTED);
-    jest.mocked(launchCamera).mockResolvedValueOnce(pickedPhoto('file:///temporary/camera.jpg'));
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
+    requestCameraPermission.mockResolvedValueOnce(cameraPermission(false)).mockResolvedValueOnce(cameraPermission(true));
+    jest.mocked(launchCameraAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/camera.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await change('catalog-edit-name', 'Niezapisana nazwa');
@@ -839,13 +831,13 @@ describe('UI: ProductCatalogView', () => {
     expect(photoPreview()).toBe(generic.imageUrl);
     expect(renderer!.root.findByProps({testID: 'catalog-edit-name'}).props.value).toBe('Niezapisana nazwa');
     expect(renderer!.root.findByProps({testID: 'catalog-edit-save'}).props.disabled).toBe(false);
-    expect(launchCamera).not.toHaveBeenCalled();
+    expect(launchCameraAsync).not.toHaveBeenCalled();
     expect(copyFile).not.toHaveBeenCalled();
     expect(updateProduct).not.toHaveBeenCalled();
     await press('catalog-edit-photo-camera');
 
     expect(requestCameraPermission).toHaveBeenCalledTimes(2);
-    expect(launchCamera).toHaveBeenCalledTimes(1);
+    expect(launchCameraAsync).toHaveBeenCalledTimes(1);
     expect(photoPreview()).not.toBe(generic.imageUrl);
     expect(texts()).not.toContain('Brak zgody na użycie aparatu. Zezwól na dostęp, aby zrobić zdjęcie.');
     const selectedPhoto = photoPreview();
@@ -854,8 +846,8 @@ describe('UI: ProductCatalogView', () => {
   });
 
   it('blocks saving while camera permission is pending and releases the form after denial', async () => {
-    const permission = deferred<typeof PermissionsAndroid.RESULTS.DENIED>();
-    checkCameraPermission.mockResolvedValue(false);
+    const permission = deferred<ReturnType<typeof cameraPermission>>();
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
     requestCameraPermission.mockReturnValueOnce(permission.promise);
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
@@ -863,41 +855,41 @@ describe('UI: ProductCatalogView', () => {
     await press('catalog-edit-save');
 
     expect(renderer!.root.findByProps({testID: 'catalog-edit-save'}).props.disabled).toBe(true);
-    expect(launchCamera).not.toHaveBeenCalled();
+    expect(launchCameraAsync).not.toHaveBeenCalled();
     expect(updateProduct).not.toHaveBeenCalled();
-    await act(async () => permission.resolve(PermissionsAndroid.RESULTS.DENIED));
+    await act(async () => permission.resolve(cameraPermission(false)));
     expect(renderer!.root.findByProps({testID: 'catalog-edit-save'}).props.disabled).toBe(false);
     expect(photoPreview()).toBe(generic.imageUrl);
   });
 
   it('opens app settings after permanent denial and uses the granted permission when the user returns', async () => {
-    checkCameraPermission.mockResolvedValue(false);
-    requestCameraPermission.mockResolvedValue(PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
+    requestCameraPermission.mockResolvedValue(cameraPermission(false, false));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await change('catalog-edit-brand', 'Nowa marka');
     await press('catalog-edit-photo-camera');
 
     expect(texts()).toContain('Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.');
-    expect(launchCamera).not.toHaveBeenCalled();
+    expect(launchCameraAsync).not.toHaveBeenCalled();
     expect(photoPreview()).toBe(generic.imageUrl);
     await press('catalog-edit-photo-settings');
     expect(openSettings).toHaveBeenCalledTimes(1);
     expect(renderer!.root.findByProps({testID: 'catalog-edit-brand'}).props.value).toBe('Nowa marka');
-    checkCameraPermission.mockResolvedValue(true);
-    jest.mocked(launchCamera).mockResolvedValueOnce(pickedPhoto('file:///temporary/allowed.jpg'));
+    checkCameraPermission.mockResolvedValue(cameraPermission(true));
+    jest.mocked(launchCameraAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/allowed.jpg'));
     await press('catalog-edit-photo-camera');
 
     expect(requestCameraPermission).toHaveBeenCalledTimes(1);
-    expect(launchCamera).toHaveBeenCalledTimes(1);
+    expect(launchCameraAsync).toHaveBeenCalledTimes(1);
     expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
     expect(renderer!.root.findByProps({testID: 'catalog-edit-brand'}).props.value).toBe('Nowa marka');
     expect(updateProduct).not.toHaveBeenCalled();
   });
 
   it('keeps the draft and allows retry if opening app settings fails', async () => {
-    checkCameraPermission.mockResolvedValue(false);
-    requestCameraPermission.mockResolvedValue(PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
+    requestCameraPermission.mockResolvedValue(cameraPermission(false, false));
     openSettings.mockRejectedValueOnce(new Error('Settings unavailable')).mockResolvedValueOnce();
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
@@ -912,21 +904,21 @@ describe('UI: ProductCatalogView', () => {
   });
 
   it('allows gallery selection when camera permission is permanently denied', async () => {
-    checkCameraPermission.mockResolvedValue(false);
-    requestCameraPermission.mockResolvedValue(PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
-    jest.mocked(launchImageLibrary).mockResolvedValueOnce(pickedPhoto('file:///temporary/gallery.jpg'));
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
+    requestCameraPermission.mockResolvedValue(cameraPermission(false, false));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/gallery.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await press('catalog-edit-photo-camera');
     await press('catalog-edit-photo-library');
 
-    expect(launchImageLibrary).toHaveBeenCalledTimes(1);
+    expect(launchImageLibraryAsync).toHaveBeenCalledTimes(1);
     expect(photoPreview()).not.toBe(generic.imageUrl);
     expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
     expect(requestCameraPermission).toHaveBeenCalledTimes(1);
   });
   it('preserves metadata and an unpublished photo when closing its preview with Back or the close button', async () => {
-    jest.mocked(launchImageLibrary).mockResolvedValue(pickedPhoto('file:///temporary/new-photo.jpg'));
+    jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/new-photo.jpg'));
     await renderCatalog();
     await press(`catalog-product-${generic.id}`);
     await change('catalog-edit-name', 'Nowa nazwa');
