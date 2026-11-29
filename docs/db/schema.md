@@ -99,7 +99,7 @@ erDiagram
 
 ## Najwazniejsze relacje
 
-- Schemat jest tworzony w jednej transakcji, bez migracji i bez danych demonstracyjnych. Po zmianie schematu należy ręcznie wyczyścić dane instalacji deweloperskiej; zwykły restart zachowuje dane.
+- Schemat powstaje przez wersjonowane migracje (zob. [Migracje](#migracje)), bez danych demonstracyjnych. Zwykły restart i aktualizacja aplikacji zachowują dane.
 - Wspólna funkcja `normalizeProductName` w `domain/productNames.ts` wykonuje `trim().toLowerCase()` w JS, również dla polskich liter. Inicjalizacja uzupełnia tylko brakujące wpisy katalogu z definicji EAN i wylicza ich `normalized_name` tą samą funkcją, bez nadpisywania istniejących wpisów. Dopasowania etykiet tekstowych przy scalaniu sugestii i niepowiązanych nazw przy zliczaniu zapasów również korzystają z JS, zamiast SQL-owego `lower()`.
 - `inventory.created_at` jest wymagane i zapisywane zarówno przy dodawaniu produktu, jak i finalizacji zakupów. Jedna sztuka odpowiada jednemu rekordowi.
 - Dodawanie wielu sztuk po skanowaniu i w formularzu ręcznym korzysta z `ProductRepository.addToInventoryBatch`. Powiązanie katalogowe jest ustalane raz, a wszystkie sztuki są zapisywane w jednej synchronicznej transakcji. Błąd wycofuje cały zestaw, więc ponowienie nie powiela częściowo zapisanych sztuk. Pojedynczy zapis `addToInventory` korzysta z tej samej operacji. Definicja produktu i jej zdjęcie są zatwierdzane wcześniej i pozostają w katalogu również po błędzie dodawania egzemplarzy.
@@ -139,6 +139,24 @@ erDiagram
 - `shopping_lists.icon_key` i `shopping_lists.icon_color_key` przechowuja wybrany wyglad ikony listy.
 - `shopping_lists.sort_order` zapisuje reczna kolejnosc list na ekranie list zakupow.
 - `app_settings` jest tabela konfiguracyjna i nie ma relacji z pozostalymi tabelami.
+
+## Migracje
+
+- Wersja schematu jest zapisana w `PRAGMA user_version`. Pusta baza ma wersję 0.
+- Migracje znajdują się w `src/infrastructure/db/migrations/`, jedna zmiana schematu na plik (`NNN_opis.ts`). Uporządkowana lista `migrations` w `index.ts` musi mieć kolejne wersje od 1; luka lub zła kolejność przerywa uruchamianie.
+- Migracja 1 (`001_initial_schema.ts`) to schemat sprzed wprowadzenia migracji, przeniesiony bez zmian. Zachowuje `IF NOT EXISTS`, więc baza utworzona wcześniej (tabele istnieją, `user_version = 0`) zostaje jedynie oznaczona wersją 1.
+- `setupDatabase` uruchamia kolejno wszystkie brakujące migracje. Każda migracja i podbicie `user_version` wykonują się w jednej transakcji. Błąd wycofuje tę migrację (schemat i wersja pozostają bez zmian), zatrzymuje dalsze migracje i pokazuje ekran błędu danych z możliwością ponowienia. Wcześniejsze, udane migracje pozostają zapisane.
+- Gdy wersja bazy jest wyższa niż najnowsza znana aplikacji, `setupDatabase` rzuca `DatabaseVersionTooNewError` bez zmiany danych, a aplikacja prosi o aktualizację.
+- Po migracjach, w osobnej transakcji, działa idempotentne uzupełnienie `product_catalog` z `product_definitions`: dodaje brakujące wpisy `specific` i nie zmienia istniejących. To krok danych, nie migracja, więc wykonuje się przy każdym starcie.
+
+### Zasady dodawania zmian
+
+- Nigdy nie edytuj migracji, która trafiła do `main`. Każda zmiana schematu to nowy plik z kolejnym numerem, dopisany na końcu listy `migrations`.
+- Jeden plik na jedną zmianę. Migracja nie otwiera własnej transakcji; robi to `runMigrations`.
+- W nowych migracjach nie używaj `IF NOT EXISTS` do ukrywania rozbieżności — wersja w `user_version` mówi, co już istnieje.
+- Zmiany, których `ALTER TABLE` nie potrafi wyrazić (zmiana typu, `NOT NULL`, `CHECK`, klucza obcego, usunięcie kolumny z ograniczeniami), wykonuj przebudową tabeli: `CREATE TABLE <tabela>_new` z nowym schematem, `INSERT INTO <tabela>_new SELECT …` z kopią danych, `DROP TABLE <tabela>`, `ALTER TABLE <tabela>_new RENAME TO <tabela>`, a następnie odtwórz indeksy tej tabeli.
+- Każda nowa migracja wymaga testu w `tests/database/migrations.test.ts`, sprawdzającego przejście z poprzedniej wersji z zachowaniem danych. Po zmianie schematu zaktualizuj diagram i listę indeksów w tym dokumencie.
+- Aplikacja nie ma jeszcze wydanych użytkowników, więc wyczyszczenie danych deweloperskich pozostaje dopuszczalnym obejściem przy pracy lokalnej, ale nie zastępuje migracji.
 
 ## Odczyt katalogu
 
