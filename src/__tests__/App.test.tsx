@@ -10,6 +10,7 @@ import HomeView from '../HomeView';
 import BottomNav from '../components/BottomNav';
 import ProductScannerView from '../ProductScannerView';
 import {setupDatabase} from '../infrastructure/db/init';
+import {DatabaseVersionTooNewError} from '../infrastructure/db/errors';
 
 jest.mock('../infrastructure/db/init', () => ({setupDatabase: jest.fn()}));
 jest.mock('../HomeView', () => jest.fn(() => null));
@@ -74,6 +75,23 @@ test('keeps screens unmounted on database failure and opens them after a success
   expect(HomeView).toHaveBeenCalled();
   expect(BottomNav).toHaveBeenCalled();
   expect(renderer.root.findAllByType(Button)).toHaveLength(0);
+});
+
+test('asks to update the app when the database comes from a newer version', async () => {
+  const failure = new DatabaseVersionTooNewError(3, 1);
+  jest.mocked(setupDatabase).mockImplementation(() => { throw failure; });
+
+  await act(() => {
+    renderer = ReactTestRenderer.create(<App />);
+  });
+
+  expect(consoleError).toHaveBeenCalledWith('[ShelfChef] setupDatabase failed', failure);
+  expect(renderer.root.findAllByType(Text).map(text => text.props.children)).toEqual([
+    'Dane aplikacji zapisała nowsza wersja ShelfChef. Zaktualizuj aplikację, aby je otworzyć.',
+  ]);
+  // Retrying cannot help until the app is updated.
+  expect(renderer.root.findAllByType(Button)).toHaveLength(0);
+  expect(HomeView).not.toHaveBeenCalled();
 });
 
 test('refreshes pantry data after a catalog edit without triggering the product-added hint', async () => {

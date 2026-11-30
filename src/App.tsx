@@ -12,6 +12,7 @@ import HomeView from './HomeView';
 import ProductScannerView from './ProductScannerView';
 import ShoppingListView from './ShoppingListView';
 import {setupDatabase} from './infrastructure/db/init';
+import {DatabaseVersionTooNewError} from './infrastructure/db/errors';
 import BottomNav, {AppTab} from './components/BottomNav';
 import {colors} from './theme/colors';
 
@@ -22,7 +23,7 @@ function App() {
   const [inventoryTick, setInventoryTick] = useState(0);
   const [inventorySwipeHintPending, setInventorySwipeHintPending] = useState(false);
   const [inventoryItemCount, setInventoryItemCount] = useState<number | null>(null);
-  const [databaseState, setDatabaseState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [databaseState, setDatabaseState] = useState<'loading' | 'ready' | 'error' | 'too-new'>('loading');
   const [databaseAttempt, setDatabaseAttempt] = useState(0);
 
   useEffect(() => {
@@ -31,7 +32,7 @@ function App() {
       setDatabaseState('ready');
     } catch (e) {
       console.error('[ShelfChef] setupDatabase failed', e);
-      setDatabaseState('error');
+      setDatabaseState(e instanceof DatabaseVersionTooNewError ? 'too-new' : 'error');
     }
   }, [databaseAttempt]);
 
@@ -56,6 +57,10 @@ function App() {
               <ActivityIndicator color={colors.success} />
               <Text style={styles.databaseStatusText}>Przygotowuję dane aplikacji…</Text>
             </>
+          ) : databaseState === 'too-new' ? (
+            <Text style={styles.databaseStatusText}>
+              Dane aplikacji zapisała nowsza wersja ShelfChef. Zaktualizuj aplikację, aby je otworzyć.
+            </Text>
           ) : (
             <>
               <Text style={styles.databaseStatusText}>Nie udało się otworzyć danych aplikacji.</Text>
