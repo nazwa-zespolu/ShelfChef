@@ -11,6 +11,7 @@ export function useScannerCameraPermission() {
   const revision = useRef(0);
   const requesting = useRef(false);
   const openedSettings = useRef(false);
+  const openingSettings = useRef(false);
 
   useEffect(() => {
     const refreshPermission = async () => {
@@ -85,9 +86,11 @@ export function useScannerCameraPermission() {
   };
 
   const openSettings = async () => {
-    if (openedSettings.current) {
+    // Only guards against double taps; the app may stay active (split-screen), so no AppState refresh may follow.
+    if (openingSettings.current) {
       return;
     }
+    openingSettings.current = true;
     openedSettings.current = true;
     const version = revision.current;
     setError(null);
@@ -98,6 +101,8 @@ export function useScannerCameraPermission() {
       if (version === revision.current) {
         setError('Nie udało się otworzyć ustawień aplikacji. Spróbuj ponownie.');
       }
+    } finally {
+      openingSettings.current = false;
     }
   };
 

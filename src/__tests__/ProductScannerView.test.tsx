@@ -282,6 +282,25 @@ describe('UI: ProductScannerView product adding', () => {
     }
   });
 
+  it('opens settings again when the app stays active after the first attempt', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'ios');
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    checkCameraPermission.mockResolvedValue(cameraPermission(false, false));
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+      const action = () => renderer!.root.findByType(Button).props;
+      expect(action().title).toBe('Otwórz ustawienia');
+
+      await act(() => action().onPress());
+      await act(() => action().onPress());
+
+      expect(openSettings).toHaveBeenCalledTimes(2);
+    } finally {
+      openSettings.mockRestore();
+      platform.restore();
+    }
+  });
+
   it.each([
     ['android', true],
     ['android', false],
