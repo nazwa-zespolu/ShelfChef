@@ -36,6 +36,7 @@
         "expo-camera",
         {
           "cameraPermission": "Aplikacja używa aparatu do skanowania kodów i dodawania zdjęć produktów.",
+          "microphonePermission": false,
           "recordAudioAndroid": false
         }
       ],
