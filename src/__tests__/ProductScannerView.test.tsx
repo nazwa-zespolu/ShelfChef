@@ -1,5 +1,5 @@
 import React from 'react';
-import {AppState, Button, Image, Linking, Platform, Text, TextInput} from 'react-native';
+import {ActivityIndicator, AppState, Button, Image, Linking, Platform, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {getCameraPermissionsAsync, launchImageLibraryAsync, requestCameraPermissionsAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
@@ -259,6 +259,31 @@ describe('UI: ProductScannerView product adding', () => {
     expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain('Katalog jest pusty');
     await act(async () => renderer!.root.findByProps({testID: 'catalog-back'}).props.onPress());
     expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain('Brak zgody na użycie aparatu.');
+  });
+
+  it('shows only a spinner while the camera permission request is pending', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
+    let resolveRequest!: (permission: ReturnType<typeof cameraPermission>) => void;
+    checkCameraPermission.mockResolvedValue(cameraPermission(false));
+    requestCameraPermission.mockReturnValueOnce(new Promise(resolve => { resolveRequest = resolve; }));
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+      const texts = () => renderer!.root.findAllByType(Text).map(node => node.props.children);
+      let pending!: Promise<void>;
+      await act(async () => { pending = renderer!.root.findByType(Button).props.onPress(); });
+
+      expect(renderer!.root.findAllByType(ActivityIndicator)).toHaveLength(1);
+      expect(renderer!.root.findAllByType(Button)).toHaveLength(0);
+      expect(texts()).not.toContain('Brak zgody na użycie aparatu.');
+
+      await act(async () => {
+        resolveRequest(cameraPermission(false, false));
+        await pending;
+      });
+      expect(renderer!.root.findByType(Button).props.title).toBe('Otwórz ustawienia');
+    } finally {
+      platform.restore();
+    }
   });
 
   it('lets Android request access after a false canAskAgain check and retry after a regular denial', async () => {

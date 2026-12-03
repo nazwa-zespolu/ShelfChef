@@ -720,7 +720,10 @@ function ProductScannerVisionContent({
           </Pressable>
         ) : null}
         <Text style={styles.title}>Skanuj produkt</Text>
-        {cameraPermission.status === 'checking' ? <ActivityIndicator color={colors.textPrimary} /> : (
+        {/* While requesting, keep the previous message off screen so it cannot flash before the result. */}
+        {cameraPermission.status === 'checking' || cameraPermission.status === 'requesting' ? (
+          <ActivityIndicator color={colors.textPrimary} />
+        ) : (
           <>
             <Text style={styles.info}>
               {blocked
@@ -730,7 +733,6 @@ function ProductScannerVisionContent({
             <Button
               title={blocked ? 'Otwórz ustawienia' : 'Przyznaj dostęp do aparatu'}
               onPress={blocked ? cameraPermission.openSettings : cameraPermission.requestPermission}
-              disabled={cameraPermission.status === 'requesting'}
             />
             {cameraPermission.error ? <Text style={styles.info}>{cameraPermission.error}</Text> : null}
           </>
