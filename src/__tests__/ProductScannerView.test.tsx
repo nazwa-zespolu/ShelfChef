@@ -1,5 +1,5 @@
 import React from 'react';
-import {AppState, Button, Image, Linking, Text, TextInput} from 'react-native';
+import {AppState, Button, Image, Linking, Platform, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {getCameraPermissionsAsync, launchImageLibraryAsync, requestCameraPermissionsAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
@@ -261,30 +261,44 @@ describe('UI: ProductScannerView product adding', () => {
     expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain('Brak zgody na użycie aparatu.');
   });
 
-  it('asks for access after a false canAskAgain check and lets the user retry after a regular denial', async () => {
+  it('lets Android request access after a false canAskAgain check and retry after a regular denial', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
     checkCameraPermission.mockResolvedValue(cameraPermission(false, false));
     requestCameraPermission.mockResolvedValueOnce(cameraPermission(false)).mockResolvedValueOnce(cameraPermission(true));
-    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
 
-    const action = () => renderer!.root.findByType(Button).props;
-    expect(action().title).toBe('Przyznaj dostęp do aparatu');
-    expect(requestCameraPermission).not.toHaveBeenCalled();
-    await act(() => action().onPress());
-    expect(action().title).toBe('Przyznaj dostęp do aparatu');
+      const action = () => renderer!.root.findByType(Button).props;
+      expect(action().title).toBe('Przyznaj dostęp do aparatu');
+      expect(requestCameraPermission).not.toHaveBeenCalled();
+      await act(() => action().onPress());
+      expect(action().title).toBe('Przyznaj dostęp do aparatu');
 
-    await act(() => action().onPress());
-    expect(requestCameraPermission).toHaveBeenCalledTimes(2);
-    expect(renderer!.root.findAllByType(Camera)).toHaveLength(1);
+      await act(() => action().onPress());
+      expect(requestCameraPermission).toHaveBeenCalledTimes(2);
+      expect(renderer!.root.findAllByType(Camera)).toHaveLength(1);
+    } finally {
+      platform.restore();
+    }
   });
 
-  it.each([true, false])('opens settings after permanent denial and refreshes access on return (granted=%s)', async granted => {
+  it.each([
+    ['android', true],
+    ['android', false],
+    ['ios', true],
+    ['ios', false],
+  ] as const)('opens settings after permanent denial on %s and refreshes access on return (granted=%s)', async (os, granted) => {
+    const platform = jest.replaceProperty(Platform, 'OS', os);
     const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
     checkCameraPermission.mockResolvedValue(cameraPermission(false, false));
     requestCameraPermission.mockResolvedValue(cameraPermission(false, false));
     try {
       await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
       const action = () => renderer!.root.findByType(Button).props;
-      await act(() => action().onPress());
+      if (os === 'android') {
+        expect(action().title).toBe('Przyznaj dostęp do aparatu');
+        await act(() => action().onPress());
+      }
 
       expect(action().title).toBe('Otwórz ustawienia');
       expect(renderer!.root.findAllByType(Text).map(node => node.props.children)).toContain(
@@ -292,7 +306,7 @@ describe('UI: ProductScannerView product adding', () => {
       );
       await act(() => action().onPress());
       expect(openSettings).toHaveBeenCalledTimes(1);
-      expect(requestCameraPermission).toHaveBeenCalledTimes(1);
+      expect(requestCameraPermission).toHaveBeenCalledTimes(os === 'android' ? 1 : 0);
 
       checkCameraPermission.mockResolvedValue(cameraPermission(granted, false));
       const onStateChange = appState.mock.calls.find(([event]) => event === 'change')![1];
@@ -301,10 +315,11 @@ describe('UI: ProductScannerView product adding', () => {
       if (granted) {
         expect(renderer!.root.findAllByType(Camera)).toHaveLength(1);
       } else {
-        expect(action().title).toBe('Przyznaj dostęp do aparatu');
+        expect(action().title).toBe(os === 'ios' ? 'Otwórz ustawienia' : 'Przyznaj dostęp do aparatu');
       }
     } finally {
       openSettings.mockRestore();
+      platform.restore();
     }
   });
 

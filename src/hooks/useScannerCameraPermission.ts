@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {AppState, Linking} from 'react-native';
+import {AppState, Linking, Platform} from 'react-native';
 import {getCameraPermissionsAsync} from 'expo-image-picker';
 import {requestCameraAccess} from '../infrastructure/cameraPermissions';
 
@@ -27,7 +27,11 @@ export function useScannerCameraPermission() {
             if (permission.granted) {
               return 'granted';
             }
-            return current === 'blocked' && !mayHaveChangedInSettings && !permission.canAskAgain
+            if (permission.canAskAgain) {
+              return 'required';
+            }
+            // On Android, a permission check can report canAskAgain=false in "Ask every time" mode.
+            return Platform.OS === 'ios' || (current === 'blocked' && !mayHaveChangedInSettings)
               ? 'blocked'
               : 'required';
           });
