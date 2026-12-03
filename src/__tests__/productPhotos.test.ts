@@ -126,6 +126,7 @@ describe('Product photo selection', () => {
     ['gif', 'image/gif'],
     ['bmp', 'image/bmp'],
     ['tiff', 'image/tiff'],
+    ['tif', 'image/tiff'],
     ['avif', 'image/avif'],
   ] as const)('keeps the .%s extension of an exported library photo', async (extension, mimeType) => {
     launchLibrary.mockResolvedValue(pickedPhoto(`file:///tmp/photo.${extension}`, {mimeType}));
