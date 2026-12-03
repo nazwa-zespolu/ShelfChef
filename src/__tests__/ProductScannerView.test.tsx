@@ -156,10 +156,17 @@ describe('UI: ProductScannerView product adding', () => {
 
   const camera = () => renderer!.root.findAllByType(CameraView);
 
-  const scanCode = async (data: string, type = 'ean13') => {
+  const readCode = async (data: string, type = 'ean13') => {
     const [scanner] = camera();
     expect(scanner).toBeDefined();
     await act(async () => { scanner.props.onBarcodeScanned({type, data}); });
+  };
+
+  // The scanner accepts a code after three matching reads in a row.
+  const scanCode = async (data: string, type = 'ean13') => {
+    for (let i = 0; i < 3; i += 1) {
+      await readCode(data, type);
+    }
   };
 
   const screenTexts = () => renderer!.root.findAllByType(Text).map(node => node.props.children);
@@ -225,8 +232,9 @@ describe('UI: ProductScannerView product adding', () => {
     await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
     const onBarcodeScanned = camera()[0].props.onBarcodeScanned;
     await act(async () => {
-      onBarcodeScanned({type: 'ean13', data: existing.ean});
-      onBarcodeScanned({type: 'ean13', data: existing.ean});
+      for (let i = 0; i < 6; i += 1) {
+        onBarcodeScanned({type: 'ean13', data: existing.ean});
+      }
     });
     expect(camera()[0].props.onBarcodeScanned).toBeUndefined();
     await act(async () => { onBarcodeScanned({type: 'ean13', data: existing.ean}); });
@@ -248,6 +256,49 @@ describe('UI: ProductScannerView product adding', () => {
 
     expect(saveDefinition).not.toHaveBeenCalled();
     expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], '0036000291452', null, null);
+  });
+
+  it('waits for three matching reads before looking up a code', async () => {
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    await readCode(existing.ean);
+    await readCode(existing.ean);
+    expect(scan).not.toHaveBeenCalled();
+    await readCode(existing.ean);
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(scan).toHaveBeenCalledWith({ean: existing.ean});
+  });
+
+  it('does not accept a misread that interrupts the matching reads', async () => {
+    const misread = '5901234123464';
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    for (const code of [existing.ean, existing.ean, misread, existing.ean, existing.ean, misread, misread]) {
+      await readCode(code);
+    }
+    expect(scan).not.toHaveBeenCalled();
+    await readCode(existing.ean);
+    await readCode(existing.ean);
+    await readCode(existing.ean);
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(scan).toHaveBeenCalledWith({ean: existing.ean});
+  });
+
+  it('does not count reads more than a second apart as consecutive', async () => {
+    const now = jest.spyOn(Date, 'now');
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+      for (const time of [10_000, 11_001, 12_002]) {
+        now.mockReturnValue(time);
+        await readCode(existing.ean);
+      }
+      expect(scan).not.toHaveBeenCalled();
+      for (const time of [12_500, 13_000]) {
+        now.mockReturnValue(time);
+        await readCode(existing.ean);
+      }
+      expect(scan).toHaveBeenCalledTimes(1);
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it('ignores scanned codes that are not valid EANs', async () => {

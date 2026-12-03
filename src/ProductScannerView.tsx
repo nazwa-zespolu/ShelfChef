@@ -32,6 +32,12 @@ import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/produ
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
+// A code is accepted only after this many matching reads in a row. Right after the camera
+// starts (also after the manual form closes) it is still focusing, and a blurred frame can
+// decode as a different code that still has a valid check digit. Such misreads rarely repeat.
+const SCAN_CONFIRMATION_READS = 3;
+// Reads further apart than this do not count as consecutive.
+const SCAN_CONFIRMATION_GAP_MS = 1000;
 
 function getDefaultExpirationDate() {
   const date = new Date();
@@ -370,6 +376,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   const manualNameLookupRequestRef = useRef(0);
   const addingRef = useRef(false);
   const lastAcceptedScanRef = useRef<{code: string; scannedAt: number} | null>(null);
+  const scanCandidateRef = useRef<{code: string; reads: number; lastReadAt: number} | null>(null);
   const resolveRequestIdRef = useRef(0);
   const scanToAdd = useMemo(() => getScanToAdd(), []);
   const repo = useMemo(() => getProductRepository(), []);
@@ -626,6 +633,16 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     }
 
     const now = Date.now();
+    const candidate = scanCandidateRef.current;
+    const confirmedReads = candidate && candidate.code === code && now - candidate.lastReadAt <= SCAN_CONFIRMATION_GAP_MS
+      ? candidate.reads + 1
+      : 1;
+    if (confirmedReads < SCAN_CONFIRMATION_READS) {
+      scanCandidateRef.current = {code, reads: confirmedReads, lastReadAt: now};
+      return;
+    }
+    scanCandidateRef.current = null;
+
     const lastScan = lastAcceptedScanRef.current;
     if (lastScan && lastScan.code === code && now - lastScan.scannedAt < 2000) {
       return;
