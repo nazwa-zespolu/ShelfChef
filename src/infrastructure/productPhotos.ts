@@ -56,19 +56,26 @@ async function ensureStoragePermission(): Promise<void> {
   }
 }
 
+const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif']);
+const EXTENSION_BY_MIME_TYPE: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+};
+
+function imageExtension(name: string | null | undefined, pattern: RegExp): string | undefined {
+  const extension = name?.trim().match(pattern)?.[1]?.toLowerCase();
+  return extension && IMAGE_EXTENSIONS.has(extension) ? extension : undefined;
+}
+
+// The URI names the exported file, so it wins over the original fileName; non-image suffixes such as .tmp are ignored.
 function extensionFromPhotoAsset(asset: ImagePickerAsset): string {
-  const fileExtension = asset.uri.match(/\.([a-z0-9]+)(?:[?#].*)?$/i)?.[1]
-    ?? asset.fileName?.trim().match(/\.([a-z0-9]+)$/i)?.[1];
-  if (fileExtension) {
-    return fileExtension.toLowerCase();
-  }
-  if (asset.mimeType === 'image/png') {
-    return 'png';
-  }
-  if (asset.mimeType === 'image/webp') {
-    return 'webp';
-  }
-  return 'jpg';
+  return imageExtension(asset.uri, /\.([a-z0-9]+)(?:[?#].*)?$/i)
+    ?? (asset.mimeType ? EXTENSION_BY_MIME_TYPE[asset.mimeType.toLowerCase()] : undefined)
+    ?? imageExtension(asset.fileName, /\.([a-z0-9]+)$/i)
+    ?? 'jpg';
 }
 
 // Both adding and editing store a private copy rather than a temporary picker URI.

@@ -121,4 +121,16 @@ describe('Product photo selection', () => {
 
     await expect(selectProductPhoto('library')).resolves.toMatch(/^product-photos\/product-\d+-\d+\.jpg$/);
   });
+
+  it.each([
+    ['the MIME type', {mimeType: 'image/png', fileName: 'original.jpg'}, 'png'],
+    ['the original filename', {fileName: 'original.WEBP'}, 'webp'],
+    ['jpg', {fileName: 'original.bin'}, 'jpg'],
+  ] as const)('ignores a non-image URI suffix and falls back to %s', async (_, fields, extension) => {
+    launchLibrary.mockResolvedValue(pickedPhoto('file:///temporary/picked.tmp', fields));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(
+      new RegExp(`^product-photos/product-\\d+-\\d+\\.${extension}$`),
+    );
+  });
 });
