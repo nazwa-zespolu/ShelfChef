@@ -123,6 +123,30 @@ describe('Product photo selection', () => {
   });
 
   it.each([
+    ['gif', 'image/gif'],
+    ['bmp', 'image/bmp'],
+    ['tiff', 'image/tiff'],
+    ['avif', 'image/avif'],
+  ] as const)('keeps the .%s extension of an exported library photo', async (extension, mimeType) => {
+    launchLibrary.mockResolvedValue(pickedPhoto(`file:///tmp/photo.${extension}`, {mimeType}));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(
+      new RegExp(`^product-photos/product-\\d+-\\d+\\.${extension}$`),
+    );
+  });
+
+  it.each([
+    ['gif', 'image/gif'],
+    ['avif', 'image/avif'],
+  ] as const)('uses the %s MIME type when the URI has no image extension', async (extension, mimeType) => {
+    launchLibrary.mockResolvedValue(pickedPhoto('file:///temporary/picked.tmp', {mimeType}));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(
+      new RegExp(`^product-photos/product-\\d+-\\d+\\.${extension}$`),
+    );
+  });
+
+  it.each([
     ['the MIME type', {mimeType: 'image/png', fileName: 'original.jpg'}, 'png'],
     ['the original filename', {fileName: 'original.WEBP'}, 'webp'],
     ['jpg', {fileName: 'original.bin'}, 'jpg'],
