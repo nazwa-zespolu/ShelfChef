@@ -1,4 +1,5 @@
 import {Directory, File, Paths} from 'expo-file-system';
+import {PermissionsAndroid, Platform, type PermissionStatus} from 'react-native';
 import {
   launchCameraAsync,
   launchImageLibraryAsync,
@@ -12,11 +13,20 @@ import {productPhotoDirectory} from './productPhotoPaths';
 
 export type ProductPhotoSource = 'camera' | 'library';
 
+const photoPermissionMessages = {
+  camera: {
+    blocked: 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.',
+    denied: 'Brak zgody na użycie aparatu. Zezwól na dostęp, aby zrobić zdjęcie.',
+  },
+  storage: {
+    blocked: 'Dostęp do pamięci urządzenia jest zablokowany. Włącz go w ustawieniach aplikacji, aby zrobić zdjęcie.',
+    denied: 'Brak zgody na dostęp do pamięci urządzenia. Zezwól na dostęp, aby zrobić zdjęcie.',
+  },
+};
+
 export class ProductPhotoPermissionError extends Error {
-  constructor(readonly code: 'denied' | 'blocked') {
-    super(code === 'blocked'
-      ? 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.'
-      : 'Brak zgody na użycie aparatu. Zezwól na dostęp, aby zrobić zdjęcie.');
+  constructor(readonly code: 'denied' | 'blocked', permission: keyof typeof photoPermissionMessages) {
+    super(photoPermissionMessages[permission][code]);
     this.name = 'ProductPhotoPermissionError';
   }
 }
@@ -29,7 +39,20 @@ async function ensureCameraPermission(): Promise<void> {
     throw new Error('Nie udało się sprawdzić dostępu do aparatu. Spróbuj ponownie.');
   }
   if (!permission.granted) {
-    throw new ProductPhotoPermissionError(permission.canAskAgain ? 'denied' : 'blocked');
+    throw new ProductPhotoPermissionError(permission.canAskAgain ? 'denied' : 'blocked', 'camera');
+  }
+}
+
+async function ensureStoragePermission(): Promise<void> {
+  const {PERMISSIONS, RESULTS} = PermissionsAndroid;
+  let permission: PermissionStatus;
+  try {
+    permission = await PermissionsAndroid.request(PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+  } catch {
+    throw new Error('Nie udało się sprawdzić dostępu do pamięci urządzenia. Spróbuj ponownie.');
+  }
+  if (permission !== RESULTS.GRANTED) {
+    throw new ProductPhotoPermissionError(permission === RESULTS.NEVER_ASK_AGAIN ? 'blocked' : 'denied', 'storage');
   }
 }
 
@@ -52,6 +75,10 @@ function extensionFromPhotoAsset(asset: ImagePickerAsset): string {
 export async function selectProductPhoto(source: ProductPhotoSource): Promise<string | null> {
   if (source === 'camera') {
     await ensureCameraPermission();
+    // Expo ImagePicker also requires storage permission for camera capture before Android 10.
+    if (Platform.OS === 'android' && Platform.Version < 29) {
+      await ensureStoragePermission();
+    }
   }
   const launcher = source === 'camera' ? launchCameraAsync : launchImageLibraryAsync;
   let response: ImagePickerResult;

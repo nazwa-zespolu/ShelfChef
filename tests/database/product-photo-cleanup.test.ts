@@ -15,6 +15,7 @@ import {deleteAsync, getInfoAsync, resetPhotoFileSystem} from '../helpers/expoFi
 import {sqlite} from '../helpers/sqlite';
 
 let mockPhotoDirectory = '';
+jest.mock('react-native', () => ({Platform: {OS: 'ios'}}), {virtual: true});
 jest.mock(
   'expo-image-picker',
   () => ({launchImageLibraryAsync: jest.fn()}),

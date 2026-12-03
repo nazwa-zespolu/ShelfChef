@@ -1,5 +1,5 @@
 import React from 'react';
-import {Alert, BackHandler, FlatList, Image, Linking, Text, TextInput} from 'react-native';
+import {Alert, BackHandler, FlatList, Image, Linking, PermissionsAndroid, Platform, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {getCameraPermissionsAsync, launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync} from 'expo-image-picker';
 import {deleteAsync} from 'expo-file-system/legacy';
@@ -912,6 +912,50 @@ describe('UI: ProductCatalogView', () => {
     expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
     expect(renderer!.root.findByProps({testID: 'catalog-edit-brand'}).props.value).toBe('Nowa marka');
     expect(updateProduct).not.toHaveBeenCalled();
+  });
+
+  it('lets older Android users retry denied storage access and open settings when it is blocked', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
+    const version = jest.spyOn(Platform, 'Version', 'get').mockReturnValue(28);
+    const requestStorage = jest.spyOn(PermissionsAndroid, 'request')
+      .mockResolvedValueOnce(PermissionsAndroid.RESULTS.DENIED)
+      .mockResolvedValue(PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
+    jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/gallery.jpg'));
+    jest.mocked(launchCameraAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/camera.jpg'));
+    try {
+      await renderCatalog();
+      await press(`catalog-product-${generic.id}`);
+      await change('catalog-edit-brand', 'Nowa marka');
+
+      await press('catalog-edit-photo-camera');
+      expect(requestStorage).toHaveBeenCalledWith(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+      expect(texts()).toContain('Brak zgody na dostęp do pamięci urządzenia. Zezwól na dostęp, aby zrobić zdjęcie.');
+      expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
+
+      await press('catalog-edit-photo-camera');
+      expect(texts()).toContain('Dostęp do pamięci urządzenia jest zablokowany. Włącz go w ustawieniach aplikacji, aby zrobić zdjęcie.');
+      expect(launchCameraAsync).not.toHaveBeenCalled();
+      expect(photoPreview()).toBe(generic.imageUrl);
+      await press('catalog-edit-photo-settings');
+      expect(openSettings).toHaveBeenCalledTimes(1);
+
+      await press('catalog-edit-photo-library');
+      expect(launchImageLibraryAsync).toHaveBeenCalledTimes(1);
+      expect(requestStorage).toHaveBeenCalledTimes(2);
+      const galleryPhoto = photoPreview();
+      expect(galleryPhoto).not.toBe(generic.imageUrl);
+
+      requestStorage.mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
+      await press('catalog-edit-photo-camera');
+      expect(launchCameraAsync).toHaveBeenCalledTimes(1);
+      expect(photoPreview()).not.toBe(galleryPhoto);
+      expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
+      expect(renderer!.root.findByProps({testID: 'catalog-edit-brand'}).props.value).toBe('Nowa marka');
+    } finally {
+      requestStorage.mockRestore();
+      version.mockRestore();
+      platform.restore();
+    }
   });
 
   it('keeps the draft and allows retry if opening app settings fails', async () => {

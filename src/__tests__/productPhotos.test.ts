@@ -1,3 +1,4 @@
+import {PermissionsAndroid, Platform} from 'react-native';
 import {
   getCameraPermissionsAsync,
   launchCameraAsync,
@@ -29,6 +30,22 @@ describe('Product photo selection', () => {
     expect(check).toHaveBeenCalledTimes(1);
     expect(request).not.toHaveBeenCalled();
     expect(launchCamera).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not request storage access for camera capture on Android API 29', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
+    const version = jest.spyOn(Platform, 'Version', 'get').mockReturnValue(29);
+    const requestStorage = jest.spyOn(PermissionsAndroid, 'request')
+      .mockResolvedValue(PermissionsAndroid.RESULTS.DENIED);
+    try {
+      expect(await selectProductPhoto('camera')).toBeNull();
+      expect(requestStorage).not.toHaveBeenCalled();
+      expect(launchCamera).toHaveBeenCalledTimes(1);
+    } finally {
+      requestStorage.mockRestore();
+      version.mockRestore();
+      platform.restore();
+    }
   });
 
   it('waits for permission before launching the camera and storing the selected photo', async () => {
