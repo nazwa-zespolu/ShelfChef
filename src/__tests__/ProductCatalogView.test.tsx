@@ -944,6 +944,27 @@ describe('UI: ProductCatalogView', () => {
     expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
     expect(requestCameraPermission).toHaveBeenCalledTimes(1);
   });
+
+  it('keeps the catalog draft and allows gallery selection when the iOS camera is unavailable', async () => {
+    jest.mocked(launchCameraAsync).mockRejectedValueOnce(
+      Object.assign(new Error('Camera is unavailable'), {code: 'ERR_CAMERA_UNAVAILABLE'}),
+    );
+    jest.mocked(launchImageLibraryAsync).mockResolvedValueOnce(pickedPhoto('file:///temporary/gallery.jpg'));
+    await renderCatalog();
+    await press(`catalog-product-${generic.id}`);
+    await change('catalog-edit-brand', 'Nowa marka');
+    await press('catalog-edit-photo-camera');
+
+    expect(texts()).toContain('Aparat jest niedostępny. Możesz wybrać zdjęcie z galerii.');
+    expect(photoPreview()).toBe(generic.imageUrl);
+    expect(renderer!.root.findAllByProps({testID: 'catalog-edit-photo-settings'})).toHaveLength(0);
+
+    await press('catalog-edit-photo-library');
+    expect(launchImageLibraryAsync).toHaveBeenCalledTimes(1);
+    expect(photoPreview()).not.toBe(generic.imageUrl);
+    expect(renderer!.root.findByProps({testID: 'catalog-edit-brand'}).props.value).toBe('Nowa marka');
+  });
+
   it('preserves metadata and an unpublished photo when closing its preview with Back or the close button', async () => {
     jest.mocked(launchImageLibraryAsync).mockResolvedValue(pickedPhoto('file:///temporary/new-photo.jpg'));
     await renderCatalog();

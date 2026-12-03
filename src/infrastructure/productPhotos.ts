@@ -59,7 +59,10 @@ export async function selectProductPhoto(source: ProductPhotoSource): Promise<st
     response = await launcher({
       mediaTypes: ['images'], allowsMultipleSelection: false, quality: 0.82, base64: false,
     });
-  } catch {
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ERR_CAMERA_UNAVAILABLE') {
+      throw new Error('Aparat jest niedostępny. Możesz wybrać zdjęcie z galerii.');
+    }
     throw new Error('Nie udało się dodać zdjęcia');
   }
   if (response.canceled) {
