@@ -3,7 +3,7 @@ import {Image, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {launchImageLibrary} from 'react-native-image-picker';
 import {copyFile, unlink} from '@dr.pogodin/react-native-fs';
-import {Camera, useCameraPermission, useCodeScanner} from 'react-native-vision-camera';
+import {CameraView, useCameraPermissions, type PermissionResponse} from 'expo-camera';
 import ProductScannerView from '../ProductScannerView';
 import {ProductRepository} from '../infrastructure/ProductRepository';
 import {ScanToAdd} from '../app/ScanToAdd';
@@ -23,12 +23,15 @@ function deferred<T>() {
   return {promise, resolve, reject};
 }
 
-jest.mock('react-native-vision-camera', () => ({
-  Camera: jest.fn(() => null),
-  useCameraPermission: jest.fn(() => ({hasPermission: true, requestPermission: jest.fn()})),
-  useCameraDevice: () => ({}),
-  useCodeScanner: jest.fn(() => ({})),
+jest.mock('expo-camera', () => ({
+  CameraView: jest.fn(() => null),
+  useCameraPermissions: jest.fn(),
 }));
+
+function cameraPermission(granted: boolean): [PermissionResponse, jest.Mock, jest.Mock] {
+  const response = {granted, canAskAgain: true, expires: 'never', status: granted ? 'granted' : 'denied'} as PermissionResponse;
+  return [response, jest.fn(), jest.fn()];
+}
 jest.mock('react-native-image-picker', () => ({launchImageLibrary: jest.fn()}));
 jest.mock('@dr.pogodin/react-native-fs', () => ({
   DocumentDirectoryPath: '/documents',
@@ -79,7 +82,7 @@ describe('UI: ProductScannerView product adding', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.mocked(useCameraPermission).mockReturnValue({hasPermission: true, requestPermission: jest.fn()});
+    jest.mocked(useCameraPermissions).mockReturnValue(cameraPermission(true));
     getCatalog.mockResolvedValue([]);
     findDefinition.mockReset().mockResolvedValue(null);
     findByName.mockReset().mockResolvedValue(null);
@@ -151,6 +154,16 @@ describe('UI: ProductScannerView product adding', () => {
     await act(async () => { field.props.onChangeText(value); });
   };
 
+  const camera = () => renderer!.root.findAllByType(CameraView);
+
+  const scanCode = async (data: string, type = 'ean13') => {
+    const [scanner] = camera();
+    expect(scanner).toBeDefined();
+    await act(async () => { scanner.props.onBarcodeScanned({type, data}); });
+  };
+
+  const screenTexts = () => renderer!.root.findAllByType(Text).map(node => node.props.children);
+
   const openForm = async () => {
     await act(() => {
       renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />);
@@ -177,24 +190,105 @@ describe('UI: ProductScannerView product adding', () => {
   };
 
   it('releases the scanner camera while the manual form is open so the photo camera can start', async () => {
-    const cameraActive = () => jest.mocked(Camera).mock.calls.at(-1)![0].isActive;
     await act(() => {
       renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />);
     });
-    expect(cameraActive()).toBe(true);
+    expect(camera()).toHaveLength(1);
 
     await press('Dodaj ręcznie');
-    expect(cameraActive()).toBe(false);
+    expect(camera()).toHaveLength(0);
+    expect(button('Aparat')).toBeDefined();
 
     await press('Zamknij');
-    expect(cameraActive()).toBe(true);
+    expect(camera()).toHaveLength(1);
+  });
+
+  it('scans EAN-13, EAN-8 and UPC-A with the back camera', async () => {
+    await act(() => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    expect(camera()[0].props.facing).toBe('back');
+    expect(camera()[0].props.barcodeScannerSettings).toEqual({barcodeTypes: ['ean13', 'ean8', 'upc_a']});
+  });
+
+  it('looks up a scanned UPC-A as the equivalent EAN-13', async () => {
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    await scanCode('036000291452', 'upc_a');
+
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(scan).toHaveBeenCalledWith({ean: '0036000291452'});
+    expect(input('Np. Domowy zakwas')).toBeUndefined();
+    expect(renderer!.root.findAllByType(TextInput)[0].props.value).toBe('0036000291452');
+  });
+
+  it('accepts one scan when the camera reports the same code repeatedly', async () => {
+    const pending = deferred<ProductDefinition>();
+    scan.mockReturnValue(pending.promise);
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    const onBarcodeScanned = camera()[0].props.onBarcodeScanned;
+    await act(async () => {
+      onBarcodeScanned({type: 'ean13', data: existing.ean});
+      onBarcodeScanned({type: 'ean13', data: existing.ean});
+    });
+    expect(camera()[0].props.onBarcodeScanned).toBeUndefined();
+    await act(async () => { onBarcodeScanned({type: 'ean13', data: existing.ean}); });
+    await act(async () => { pending.resolve(existing); });
+
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(camera()[0].props.onBarcodeScanned).toBeUndefined();
+    await press('Zamknij');
+    expect(camera()[0].props.onBarcodeScanned).toEqual(expect.any(Function));
+  });
+
+  it('treats a manually entered UPC-A and a scanned EAN-13 as the same product', async () => {
+    findDefinition.mockImplementation(async ean => ean === '0036000291452' ? {ean, name: 'Sos'} : null);
+    await openForm();
+    await changeInput('Np. 5901234123457', '036000291452');
+    expect(findDefinition).toHaveBeenLastCalledWith('0036000291452');
+    expect(input('Np. Domowy zakwas').props.value).toBe('Sos');
+    await press('Zapisz i dodaj');
+
+    expect(saveDefinition).not.toHaveBeenCalled();
+    expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], '0036000291452', null, null);
+  });
+
+  it('ignores scanned codes that are not valid EANs', async () => {
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    await scanCode('5901234123458');
+    await scanCode('12345');
+    expect(scan).not.toHaveBeenCalled();
+  });
+
+  it('shows the no-camera state when the camera cannot start and lets the user retry', async () => {
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    await act(async () => { camera()[0].props.onMountError({message: 'No camera'}); });
+
+    expect(camera()).toHaveLength(0);
+    expect(screenTexts()).toContain('Na tym urządzeniu nie znaleziono aparatu.');
+    await press('Spróbuj ponownie');
+    expect(camera()).toHaveLength(1);
+  });
+
+  it('asks for camera permission when it was not granted', async () => {
+    const permission = cameraPermission(false);
+    jest.mocked(useCameraPermissions).mockReturnValue(permission);
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+
+    expect(camera()).toHaveLength(0);
+    expect(screenTexts()).toContain('Brak zgody na użycie aparatu.');
+    await act(async () => { renderer!.root.findByProps({title: 'Przyznaj dostęp do aparatu'}).props.onPress(); });
+    expect(permission[1]).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders no camera while the permission status is loading', async () => {
+    jest.mocked(useCameraPermissions).mockReturnValue([null, jest.fn(), jest.fn()]);
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    expect(camera()).toHaveLength(0);
+    expect(screenTexts()).not.toContain('Brak zgody na użycie aparatu.');
   });
 
   it('previews a scanned product photo and preserves the quantity after closing it', async () => {
     scan.mockResolvedValue(existing);
     await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />); });
-    const scanner = jest.mocked(useCodeScanner).mock.calls.at(-1)![0];
-    await act(async () => { scanner.onCodeScanned([{type: 'ean-13', value: existing.ean}], {width: 100, height: 100}); });
+    await scanCode(existing.ean);
     await press('+');
     await act(async () => { renderer!.root.findByProps({testID: 'scanned-photo-preview'}).props.onPress(); });
     expect(renderer!.root.findByProps({testID: 'product-photo-preview-image'}).props.source.uri).toBe(existing.imageUrl);
@@ -251,7 +345,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('opens the catalog without camera permission and returns to the scanner screen', async () => {
-    jest.mocked(useCameraPermission).mockReturnValue({hasPermission: false, requestPermission: jest.fn()});
+    jest.mocked(useCameraPermissions).mockReturnValue(cameraPermission(false));
     await act(() => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
 
     await press('Katalog produktów');
@@ -471,8 +565,7 @@ describe('UI: ProductScannerView product adding', () => {
       if (source === 'scanned') {
         scan.mockResolvedValue(existing);
         await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />); });
-        const scanner = jest.mocked(useCodeScanner).mock.calls.at(-1)![0];
-        await act(async () => { scanner.onCodeScanned([{type: 'ean-13', value: existing.ean}], {width: 100, height: 100}); });
+        await scanCode(existing.ean);
       } else {
         if (source === 'manual EAN') {
           findDefinition.mockResolvedValue(existing);
@@ -554,8 +647,7 @@ describe('UI: ProductScannerView product adding', () => {
   it('locks local metadata in the scanned manual fallback when the product has appeared locally', async () => {
     findDefinition.mockResolvedValue(existing);
     await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />); });
-    const scanner = jest.mocked(useCodeScanner).mock.calls.slice(-1)[0][0];
-    await act(async () => { scanner.onCodeScanned([{type: 'ean-13', value: existing.ean}], {width: 100, height: 100}); });
+    await scanCode(existing.ean);
 
     expect(scan).toHaveBeenCalledWith({ean: existing.ean});
     const fields = renderer!.root.findAllByType(TextInput);

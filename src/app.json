@@ -33,12 +33,10 @@
     },
     "plugins": [
       [
-        "react-native-vision-camera",
+        "expo-camera",
         {
-          "cameraPermissionText": "Aplikacja używa aparatu do skanowania kodów i dodawania zdjęć produktów.",
-          "enableMicrophonePermission": false,
-          "enableLocation": false,
-          "enableCodeScanner": true
+          "cameraPermission": "Aplikacja używa aparatu do skanowania kodów i dodawania zdjęć produktów.",
+          "recordAudioAndroid": false
         }
       ],
       "./plugins/withShelfChefAndroidManifest",

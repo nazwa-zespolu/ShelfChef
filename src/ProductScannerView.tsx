@@ -15,11 +15,13 @@ import {
   View,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {CameraView, useCameraPermissions, type BarcodeScanningResult} from 'expo-camera';
 import WheelPicker from './components/WheelPicker';
 import {ProductPhotoActions} from './components/ProductPhotoActions';
 import {useProductPhotoPreview} from './components/ProductPhotoPreview';
 import {CatalogProduct, ProductDefinition} from './domain/types';
 import {normalizeProductName} from './domain/productNames';
+import {isValidEAN, normalizeBarcode} from './domain/barcode';
 import {getProductRepository, getScanToAdd} from './app/services';
 import {colors} from './theme/colors';
 import {shadowGutters, shadowInsets, shadows} from './theme/shadows';
@@ -30,15 +32,6 @@ import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/produ
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
-
-const visionCamera = (() => {
-  try {
-    // Runtime require keeps Jest/tests working when native module is missing.
-    return require('react-native-vision-camera');
-  } catch {
-    return null;
-  }
-})();
 
 function getDefaultExpirationDate() {
   const date = new Date();
@@ -76,60 +69,10 @@ function generateInventoryIds(amount: number) {
   );
 }
 
-function isValidEAN(code: string) {
-  if (!/^\d+$/.test(code)) {
-    return false;
-  }
-
-  if (code.length !== 8 && code.length !== 13) {
-    return false;
-  }
-
-  const digits = code.split('').map(Number);
-  const checksum = digits.pop() as number;
-  const weightedSum = digits
-    .reverse()
-    .reduce((sum, digit, index) => sum + digit * (index % 2 === 0 ? 3 : 1), 0);
-  const calculatedChecksum = (10 - (weightedSum % 10)) % 10;
-
-  return calculatedChecksum === checksum;
-}
-
-function ScannerUnavailable({onRequestClose}: {onRequestClose?: () => void}) {
-  const insets = useSafeAreaInsets();
-  return (
-    <View style={styles.center}>
-      {onRequestClose ? (
-        <Pressable
-          onPress={onRequestClose}
-          style={[styles.backOverlay, {top: Math.max(insets.top, 12)}]}
-          hitSlop={12}>
-          <Text style={styles.backText}>&#8592; Wróć</Text>
-        </Pressable>
-      ) : null}
-      <Text style={styles.title}>Skaner niedostępny</Text>
-      <Text style={styles.info}>Brakuje biblioteki skanera albo zgody na użycie aparatu.</Text>
-    </View>
-  );
-}
-
 type ProductScannerViewProps = {
   onRequestClose?: () => void;
   onProductAdded?: () => void;
   onCatalogProductUpdated?: () => void;
-};
-
-type VisionCameraModule = {
-  Camera: React.ComponentType<any>;
-  useCameraPermission: () => {
-    hasPermission: boolean;
-    requestPermission: () => Promise<boolean>;
-  };
-  useCameraDevice: (cameraPosition: 'front' | 'back') => any;
-  useCodeScanner: (args: {
-    codeTypes: string[];
-    onCodeScanned: (codes: Array<{value?: string}>) => void;
-  }) => any;
 };
 
 type SheetMode = 'none' | 'details' | 'manualWithEan' | 'manualNoEan';
@@ -386,16 +329,7 @@ function ProductPhotoPicker({
   );
 }
 
-function ProductScannerVisionContent({
-  onRequestClose,
-  onProductAdded,
-  visionModule,
-}: {
-  onRequestClose?: () => void;
-  onProductAdded?: () => void;
-  visionModule: VisionCameraModule;
-}) {
-  const {Camera, useCameraPermission, useCameraDevice, useCodeScanner} = visionModule;
+function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerViewProps) {
   const insets = useSafeAreaInsets();
   const {height: windowHeight, fontScale} = useWindowDimensions();
   const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -405,8 +339,8 @@ function ProductScannerVisionContent({
     return Math.round(Math.max(260, windowHeight * 0.88));
   }, [windowHeight]);
   const sheetKeyboardOffset = Math.max(insets.top, 12);
-  const {hasPermission, requestPermission} = useCameraPermission();
-  const device = useCameraDevice('back');
+  const [permission, requestPermission] = useCameraPermissions();
+  const [cameraMountFailed, setCameraMountFailed] = useState(false);
   const [scannedProduct, setScannedProduct] = useState<ProductDefinition | null>(null);
   const [sheetMode, setSheetMode] = useState<SheetMode>('none');
   const [manualEan, setManualEan] = useState('');
@@ -440,7 +374,7 @@ function ProductScannerVisionContent({
   const scanToAdd = useMemo(() => getScanToAdd(), []);
   const repo = useMemo(() => getProductRepository(), []);
   const manualFormOpen = sheetMode === 'manualNoEan' || sheetMode === 'manualWithEan';
-  const normalizedManualEan = manualEan.trim();
+  const normalizedManualEan = normalizeBarcode(manualEan);
   const shouldLookupManualEan = manualFormOpen && isValidEAN(normalizedManualEan);
   const currentManualLookup = manualLookup?.ean === normalizedManualEan ? manualLookup : null;
   const manualLookupPending = shouldLookupManualEan && (!currentManualLookup || currentManualLookup.status === 'loading');
@@ -596,7 +530,7 @@ function ProductScannerVisionContent({
   };
 
   const changeManualEan = (value: string) => {
-    if (value.trim() !== normalizedManualEan) {
+    if (normalizeBarcode(value) !== normalizedManualEan) {
       manualLookupRequestRef.current += 1;
       manualNameLookupRequestRef.current += 1;
       setManualLookupAttempt(attempt => attempt + 1);
@@ -678,38 +612,40 @@ function ProductScannerVisionContent({
     setSheetMode('details');
   };
 
-  const codeScanner = useCodeScanner({
-    codeTypes: ['ean-13', 'ean-8', 'upc-a', 'upc-e', 'code-128'],
-    onCodeScanned: codes => {
-      const firstCode = codes[0]?.value?.trim().replace(/\s/g, '') ?? '';
-      if (!firstCode) {
-        return;
-      }
+  const scanningPaused = resolving || adding || sheetMode !== 'none';
 
-      if (!isValidEAN(firstCode)) {
-        return;
-      }
-      if (resolving || adding || sheetMode !== 'none') {
-        return;
-      }
+  // expo-camera calls this for every frame that contains the code, so the guards below
+  // also cover calls that arrive before the paused state reaches the camera.
+  const handleBarcodeScanned = ({data}: BarcodeScanningResult) => {
+    const code = normalizeBarcode(data ?? '');
+    if (!isValidEAN(code)) {
+      return;
+    }
+    if (scanningPaused) {
+      return;
+    }
 
-      const now = Date.now();
-      const lastScan = lastAcceptedScanRef.current;
-      if (lastScan && lastScan.code === firstCode && now - lastScan.scannedAt < 2000) {
-        return;
-      }
+    const now = Date.now();
+    const lastScan = lastAcceptedScanRef.current;
+    if (lastScan && lastScan.code === code && now - lastScan.scannedAt < 2000) {
+      return;
+    }
 
-      lastAcceptedScanRef.current = {code: firstCode, scannedAt: now};
-      resolveScannedProduct(firstCode).catch(() => {
-        setResolving(false);
-        setScannedProduct(null);
-        setSheetMode('none');
-        showToast('Nie udało się odczytać produktu', 'error');
-      });
-    },
-  });
+    lastAcceptedScanRef.current = {code, scannedAt: now};
+    resolveScannedProduct(code).catch(() => {
+      setResolving(false);
+      setScannedProduct(null);
+      setSheetMode('none');
+      showToast('Nie udało się odczytać produktu', 'error');
+    });
+  };
 
-  if (!hasPermission) {
+  if (!permission) {
+    // The permission status is still being read.
+    return <View style={styles.center} />;
+  }
+
+  if (!permission.granted) {
     return (
       <View style={styles.center}>
         {onRequestClose ? (
@@ -727,7 +663,7 @@ function ProductScannerVisionContent({
     );
   }
 
-  if (!device) {
+  if (cameraMountFailed) {
     return (
       <View style={styles.center}>
         {onRequestClose ? (
@@ -740,6 +676,7 @@ function ProductScannerVisionContent({
         ) : null}
         <Text style={styles.title}>Skanuj produkt</Text>
         <Text style={styles.info}>Na tym urządzeniu nie znaleziono aparatu.</Text>
+        <Button title="Spróbuj ponownie" onPress={() => setCameraMountFailed(false)} />
       </View>
     );
   }
@@ -894,14 +831,18 @@ function ProductScannerVisionContent({
 
   return (
     <View style={styles.container}>
-      <Camera
-        style={StyleSheet.absoluteFill}
-        device={device}
-        // Release the camera while the manual form is open: its photo button starts the
-        // system camera app, and Android refuses to open a camera that is already in use.
-        isActive={!manualFormOpen}
-        codeScanner={codeScanner}
-      />
+      {/* Unmount the camera while the manual form (and its photo picker) is open: the photo
+          button starts the system camera app, and Android will not share the camera. Turning
+          off onBarcodeScanned alone would keep the preview, and so the camera, running. */}
+      {manualFormOpen ? null : (
+        <CameraView
+          style={StyleSheet.absoluteFill}
+          facing="back"
+          barcodeScannerSettings={{barcodeTypes: ['ean13', 'ean8', 'upc_a']}}
+          onBarcodeScanned={scanningPaused ? undefined : handleBarcodeScanned}
+          onMountError={() => setCameraMountFailed(true)}
+        />
+      )}
       {onRequestClose ? (
         <Pressable
           onPress={onRequestClose}
@@ -1268,41 +1209,6 @@ function ProductScannerVisionContent({
       </DraggableBottomSheet>
       <AppToast toast={toast} animatedValue={toastAnim} top={toastTop} />
     </View>
-  );
-}
-
-function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerViewProps) {
-  if (!visionCamera) {
-    return <ScannerUnavailable onRequestClose={onRequestClose} />;
-  }
-
-  const {Camera, useCameraPermission, useCameraDevice, useCodeScanner} = visionCamera as Record<
-    string,
-    unknown
-  >;
-
-  if (
-    typeof Camera !== 'function' ||
-    typeof useCodeScanner !== 'function' ||
-    typeof useCameraPermission !== 'function' ||
-    typeof useCameraDevice !== 'function'
-  ) {
-    return <ScannerUnavailable onRequestClose={onRequestClose} />;
-  }
-
-  const visionModule: VisionCameraModule = {
-    Camera: Camera as VisionCameraModule['Camera'],
-    useCameraPermission: useCameraPermission as VisionCameraModule['useCameraPermission'],
-    useCameraDevice: useCameraDevice as VisionCameraModule['useCameraDevice'],
-    useCodeScanner: useCodeScanner as VisionCameraModule['useCodeScanner'],
-  };
-
-  return (
-    <ProductScannerVisionContent
-      onRequestClose={onRequestClose}
-      onProductAdded={onProductAdded}
-      visionModule={visionModule}
-    />
   );
 }
 
