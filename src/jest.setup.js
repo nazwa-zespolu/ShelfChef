@@ -10,3 +10,15 @@ jest.mock('expo-sqlite', () => ({
     closeSync: jest.fn(),
   })),
 }));
+
+jest.mock('expo-file-system', () => require('./test-support/photoFileSystem'));
+jest.mock('expo-file-system/legacy', () => ({
+  getInfoAsync: jest.fn().mockResolvedValue({exists: true, isDirectory: false}),
+  deleteAsync: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('expo-image-picker', () => ({
+  getCameraPermissionsAsync: jest.fn(),
+  requestCameraPermissionsAsync: jest.fn(),
+  launchCameraAsync: jest.fn(),
+  launchImageLibraryAsync: jest.fn(),
+}));

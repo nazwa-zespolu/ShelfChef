@@ -27,6 +27,8 @@ import {DraggableBottomSheet} from './shopping-lists/modals/DraggableBottomSheet
 import {AppToast, useAppToast} from './components/AppToast';
 import ProductCatalogView from './ProductCatalogView';
 import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/productPhotos';
+import {resolveProductPhotoUri} from './infrastructure/productPhotoPaths';
+import {useScannerCameraPermission} from './hooks/useScannerCameraPermission';
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
@@ -121,10 +123,6 @@ type ProductScannerViewProps = {
 
 type VisionCameraModule = {
   Camera: React.ComponentType<any>;
-  useCameraPermission: () => {
-    hasPermission: boolean;
-    requestPermission: () => Promise<boolean>;
-  };
   useCameraDevice: (cameraPosition: 'front' | 'back') => any;
   useCodeScanner: (args: {
     codeTypes: string[];
@@ -364,7 +362,7 @@ function ProductPhotoPicker({
       <View style={styles.photoRow}>
         {imageUri ? (
           <Pressable testID="manual-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={onPreview}>
-            <Image source={{uri: imageUri}} style={styles.manualPhotoPreview} />
+            <Image source={{uri: resolveProductPhotoUri(imageUri)}} style={styles.manualPhotoPreview} />
           </Pressable>
         ) : (
           <View style={styles.manualPhotoPlaceholder}>
@@ -395,7 +393,7 @@ function ProductScannerVisionContent({
   onProductAdded?: () => void;
   visionModule: VisionCameraModule;
 }) {
-  const {Camera, useCameraPermission, useCameraDevice, useCodeScanner} = visionModule;
+  const {Camera, useCameraDevice, useCodeScanner} = visionModule;
   const insets = useSafeAreaInsets();
   const {height: windowHeight, fontScale} = useWindowDimensions();
   const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -405,7 +403,7 @@ function ProductScannerVisionContent({
     return Math.round(Math.max(260, windowHeight * 0.88));
   }, [windowHeight]);
   const sheetKeyboardOffset = Math.max(insets.top, 12);
-  const {hasPermission, requestPermission} = useCameraPermission();
+  const cameraPermission = useScannerCameraPermission();
   const device = useCameraDevice('back');
   const [scannedProduct, setScannedProduct] = useState<ProductDefinition | null>(null);
   const [sheetMode, setSheetMode] = useState<SheetMode>('none');
@@ -709,7 +707,8 @@ function ProductScannerVisionContent({
     },
   });
 
-  if (!hasPermission) {
+  if (cameraPermission.status !== 'granted') {
+    const blocked = cameraPermission.status === 'blocked';
     return (
       <View style={styles.center}>
         {onRequestClose ? (
@@ -721,8 +720,23 @@ function ProductScannerVisionContent({
           </Pressable>
         ) : null}
         <Text style={styles.title}>Skanuj produkt</Text>
-        <Text style={styles.info}>Brak zgody na użycie aparatu.</Text>
-        <Button title="Przyznaj dostęp do aparatu" onPress={requestPermission} />
+        {/* While requesting, keep the previous message off screen so it cannot flash before the result. */}
+        {cameraPermission.status === 'checking' || cameraPermission.status === 'requesting' ? (
+          <ActivityIndicator color={colors.textPrimary} />
+        ) : (
+          <>
+            <Text style={styles.info}>
+              {blocked
+                ? 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji, aby skanować produkty.'
+                : 'Brak zgody na użycie aparatu.'}
+            </Text>
+            <Button
+              title={blocked ? 'Otwórz ustawienia' : 'Przyznaj dostęp do aparatu'}
+              onPress={blocked ? cameraPermission.openSettings : cameraPermission.requestPermission}
+            />
+            {cameraPermission.error ? <Text style={styles.info}>{cameraPermission.error}</Text> : null}
+          </>
+        )}
       </View>
     );
   }
@@ -871,7 +885,7 @@ function ProductScannerVisionContent({
     <View style={[styles.productRow, styles.sheetHeader]}>
       {scannedProduct.imageUrl ? (
         <Pressable testID="scanned-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={photoPreview.open}>
-          <Image source={{uri: scannedProduct.imageUrl}} style={styles.productImage} />
+          <Image source={{uri: resolveProductPhotoUri(scannedProduct.imageUrl)}} style={styles.productImage} />
         </Pressable>
       ) : (
         <View style={styles.productImage} />
@@ -1276,7 +1290,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     return <ScannerUnavailable onRequestClose={onRequestClose} />;
   }
 
-  const {Camera, useCameraPermission, useCameraDevice, useCodeScanner} = visionCamera as Record<
+  const {Camera, useCameraDevice, useCodeScanner} = visionCamera as Record<
     string,
     unknown
   >;
@@ -1284,7 +1298,6 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   if (
     typeof Camera !== 'function' ||
     typeof useCodeScanner !== 'function' ||
-    typeof useCameraPermission !== 'function' ||
     typeof useCameraDevice !== 'function'
   ) {
     return <ScannerUnavailable onRequestClose={onRequestClose} />;
@@ -1292,7 +1305,6 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
 
   const visionModule: VisionCameraModule = {
     Camera: Camera as VisionCameraModule['Camera'],
-    useCameraPermission: useCameraPermission as VisionCameraModule['useCameraPermission'],
     useCameraDevice: useCameraDevice as VisionCameraModule['useCameraDevice'],
     useCodeScanner: useCodeScanner as VisionCameraModule['useCodeScanner'],
   };

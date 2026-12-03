@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Image, StyleSheet, View} from 'react-native';
 import type {ShoppingListIconColorKey, ShoppingListIconKey} from '../../domain/types';
+import {resolveProductPhotoUri} from '../../infrastructure/productPhotoPaths';
 import {
   getShoppingListIconColorDefinition,
   getShoppingListIconDefinition,
@@ -31,7 +32,7 @@ export function ShoppingItemIconBubble({
       ]}>
       {shouldShowImage ? (
         <Image
-          source={{uri: imageUrl}}
+          source={{uri: resolveProductPhotoUri(imageUrl)}}
           style={styles.image}
           resizeMode="cover"
           onError={() => setImageFailed(true)}

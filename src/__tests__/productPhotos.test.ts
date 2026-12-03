@@ -1,66 +1,79 @@
 import {PermissionsAndroid, Platform} from 'react-native';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import {copyFile, mkdir} from '@dr.pogodin/react-native-fs';
+import {
+  getCameraPermissionsAsync,
+  launchCameraAsync,
+  launchImageLibraryAsync,
+  requestCameraPermissionsAsync,
+} from 'expo-image-picker';
 import {selectProductPhoto} from '../infrastructure/productPhotos';
+import {copyFile, createDirectory, storedPhotoPath} from '../test-support/photoFileSystem';
+import {cameraPermission, cancelledPhoto, pickedPhoto} from '../test-support/photoPicker';
 
-jest.mock('react-native-image-picker', () => ({launchCamera: jest.fn(), launchImageLibrary: jest.fn()}));
-jest.mock('@dr.pogodin/react-native-fs', () => ({
-  DocumentDirectoryPath: '/documents', mkdir: jest.fn(), copyFile: jest.fn(),
-  exists: jest.fn().mockResolvedValue(true), unlink: jest.fn().mockResolvedValue(undefined),
-}));
-
-describe('Product photo camera permissions', () => {
-  const check = jest.spyOn(PermissionsAndroid, 'check');
-  const request = jest.spyOn(PermissionsAndroid, 'request');
-  let restorePlatform: () => void;
+describe('Product photo selection', () => {
+  const check = jest.mocked(getCameraPermissionsAsync);
+  const request = jest.mocked(requestCameraPermissionsAsync);
+  const launchCamera = jest.mocked(launchCameraAsync);
+  const launchLibrary = jest.mocked(launchImageLibraryAsync);
 
   beforeEach(() => {
-    const replacement = jest.replaceProperty(Platform, 'OS', 'android');
-    restorePlatform = () => replacement.restore();
-    check.mockReset().mockResolvedValue(true);
-    request.mockReset().mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
-    jest.mocked(launchCamera).mockReset().mockResolvedValue({didCancel: true});
-    jest.mocked(launchImageLibrary).mockReset().mockResolvedValue({didCancel: true});
-    jest.mocked(mkdir).mockReset().mockResolvedValue(undefined);
-    jest.mocked(copyFile).mockReset().mockResolvedValue(undefined);
+    check.mockReset().mockResolvedValue(cameraPermission(true));
+    request.mockReset().mockResolvedValue(cameraPermission(true));
+    launchCamera.mockReset().mockResolvedValue(cancelledPhoto);
+    launchLibrary.mockReset().mockResolvedValue(cancelledPhoto);
+    createDirectory.mockReset();
+    copyFile.mockReset().mockResolvedValue(undefined);
   });
-
-  afterEach(() => restorePlatform());
-  afterAll(() => { check.mockRestore(); request.mockRestore(); });
 
   it('launches the camera without requesting a permission that is already granted', async () => {
     expect(await selectProductPhoto('camera')).toBeNull();
 
-    expect(check).toHaveBeenCalledWith(PermissionsAndroid.PERMISSIONS.CAMERA);
+    expect(check).toHaveBeenCalledTimes(1);
     expect(request).not.toHaveBeenCalled();
     expect(launchCamera).toHaveBeenCalledTimes(1);
   });
 
+  it('does not request storage access for camera capture on Android API 29', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
+    const version = jest.spyOn(Platform, 'Version', 'get').mockReturnValue(29);
+    const requestStorage = jest.spyOn(PermissionsAndroid, 'request')
+      .mockResolvedValue(PermissionsAndroid.RESULTS.DENIED);
+    try {
+      expect(await selectProductPhoto('camera')).toBeNull();
+      expect(requestStorage).not.toHaveBeenCalled();
+      expect(launchCamera).toHaveBeenCalledTimes(1);
+    } finally {
+      requestStorage.mockRestore();
+      version.mockRestore();
+      platform.restore();
+    }
+  });
+
   it('waits for permission before launching the camera and storing the selected photo', async () => {
-    let grant!: (result: typeof PermissionsAndroid.RESULTS.GRANTED) => void;
-    check.mockResolvedValue(false);
+    let grant!: (result: ReturnType<typeof cameraPermission>) => void;
+    check.mockResolvedValue(cameraPermission(false));
     request.mockReturnValue(new Promise(resolve => { grant = resolve; }));
-    jest.mocked(launchCamera).mockResolvedValue({assets: [{uri: 'file:///temporary/camera.jpg'}]});
+    launchCamera.mockResolvedValue(pickedPhoto('file:///temporary/camera.jpg'));
 
     const selection = selectProductPhoto('camera');
     await Promise.resolve();
 
-    expect(request).toHaveBeenCalledWith(PermissionsAndroid.PERMISSIONS.CAMERA);
+    expect(request).toHaveBeenCalledTimes(1);
     expect(launchCamera).not.toHaveBeenCalled();
     expect(copyFile).not.toHaveBeenCalled();
-    grant(PermissionsAndroid.RESULTS.GRANTED);
-    const storedUri = await selection;
+    grant(cameraPermission(true));
+    const storedPath = await selection;
+
     expect(launchCamera).toHaveBeenCalledTimes(1);
-    expect(copyFile).toHaveBeenCalledWith('file:///temporary/camera.jpg', expect.any(String));
-    expect(storedUri).toBe(`file://${jest.mocked(copyFile).mock.calls[0][1]}`);
+    expect(copyFile).toHaveBeenCalledWith('file:///temporary/camera.jpg', expect.stringMatching(/^file:\/\/\/documents\/product-photos\//));
+    expect(storedPath).toBe(storedPhotoPath(copyFile.mock.calls[0][1]));
   });
 
   it.each([
-    [PermissionsAndroid.RESULTS.DENIED, 'denied'],
-    [PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN, 'blocked'],
-  ] as const)('does not launch or copy a photo when permission is %s', async (result, code) => {
-    check.mockResolvedValue(false);
-    request.mockResolvedValue(result);
+    [true, 'denied'],
+    [false, 'blocked'],
+  ] as const)('handles a denied request with canAskAgain=%s', async (canAskAgain, code) => {
+    check.mockResolvedValue(cameraPermission(false));
+    request.mockResolvedValue(cameraPermission(false, canAskAgain));
 
     await expect(selectProductPhoto('camera')).rejects.toMatchObject({code});
 
@@ -68,10 +81,19 @@ describe('Product photo camera permissions', () => {
     expect(copyFile).not.toHaveBeenCalled();
   });
 
+  it('requests camera access even if the initial check reports canAskAgain=false', async () => {
+    check.mockResolvedValue(cameraPermission(false, false));
+
+    await expect(selectProductPhoto('camera')).resolves.toBeNull();
+
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(launchCamera).toHaveBeenCalledTimes(1);
+  });
+
   it.each(['check', 'request'] as const)('reports a Polish error if the permission %s fails', async operation => {
-    check.mockResolvedValue(false);
-    if (operation === 'check') { check.mockRejectedValueOnce(new Error('Native check failure')); }
-    else { request.mockRejectedValueOnce(new Error('Native request failure')); }
+    check.mockResolvedValue(cameraPermission(false));
+    const failingOperation = operation === 'check' ? check : request;
+    failingOperation.mockRejectedValueOnce(new Error('Native failure'));
 
     await expect(selectProductPhoto('camera')).rejects.toThrow('Nie udało się sprawdzić dostępu do aparatu. Spróbuj ponownie.');
 
@@ -80,32 +102,60 @@ describe('Product photo camera permissions', () => {
   });
 
   it('opens the gallery without checking or requesting camera permission', async () => {
-    check.mockResolvedValue(false);
-    request.mockResolvedValue(PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN);
-
     expect(await selectProductPhoto('library')).toBeNull();
 
     expect(check).not.toHaveBeenCalled();
     expect(request).not.toHaveBeenCalled();
-    expect(launchImageLibrary).toHaveBeenCalledTimes(1);
-  });
-
-  it('lets the native iOS picker handle permission and reports a blocked camera in Polish', async () => {
-    jest.replaceProperty(Platform, 'OS', 'ios');
-    jest.mocked(launchCamera).mockResolvedValue({errorCode: 'permission', errorMessage: 'Camera permission denied'});
-
-    await expect(selectProductPhoto('camera')).rejects.toMatchObject({
-      code: 'blocked', message: 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.',
-    });
-
-    expect(check).not.toHaveBeenCalled();
-    expect(request).not.toHaveBeenCalled();
-    expect(launchCamera).toHaveBeenCalledTimes(1);
+    expect(launchLibrary).toHaveBeenCalledTimes(1);
+    expect(copyFile).not.toHaveBeenCalled();
   });
 
   it('does not expose native technical error messages to the user', async () => {
-    jest.mocked(launchCamera).mockResolvedValue({errorCode: 'others', errorMessage: 'This library does not require Manifest.permission.CAMERA'});
+    launchCamera.mockRejectedValue(new Error('Native camera failure'));
 
     await expect(selectProductPhoto('camera')).rejects.toThrow('Nie udało się dodać zdjęcia');
+  });
+
+  it('uses the extension of the exported photo when the original filename differs', async () => {
+    launchLibrary.mockResolvedValue(pickedPhoto('file:///temporary/converted.jpg', {fileName: 'original.HEIC'}));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(/^product-photos\/product-\d+-\d+\.jpg$/);
+  });
+
+  it.each([
+    ['gif', 'image/gif'],
+    ['bmp', 'image/bmp'],
+    ['tiff', 'image/tiff'],
+    ['tif', 'image/tiff'],
+    ['avif', 'image/avif'],
+  ] as const)('keeps the .%s extension of an exported library photo', async (extension, mimeType) => {
+    launchLibrary.mockResolvedValue(pickedPhoto(`file:///tmp/photo.${extension}`, {mimeType}));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(
+      new RegExp(`^product-photos/product-\\d+-\\d+\\.${extension}$`),
+    );
+  });
+
+  it.each([
+    ['gif', 'image/gif'],
+    ['avif', 'image/avif'],
+  ] as const)('uses the %s MIME type when the URI has no image extension', async (extension, mimeType) => {
+    launchLibrary.mockResolvedValue(pickedPhoto('file:///temporary/picked.tmp', {mimeType}));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(
+      new RegExp(`^product-photos/product-\\d+-\\d+\\.${extension}$`),
+    );
+  });
+
+  it.each([
+    ['the MIME type', {mimeType: 'image/png', fileName: 'original.jpg'}, 'png'],
+    ['the original filename', {fileName: 'original.WEBP'}, 'webp'],
+    ['jpg', {fileName: 'original.bin'}, 'jpg'],
+  ] as const)('ignores a non-image URI suffix and falls back to %s', async (_, fields, extension) => {
+    launchLibrary.mockResolvedValue(pickedPhoto('file:///temporary/picked.tmp', fields));
+
+    await expect(selectProductPhoto('library')).resolves.toMatch(
+      new RegExp(`^product-photos/product-\\d+-\\d+\\.${extension}$`),
+    );
   });
 });

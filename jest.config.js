@@ -6,11 +6,12 @@ const tsJestTransformCfg = createDefaultPreset().transform;
 module.exports = {
   testEnvironment: "node",
   testMatch: ["<rootDir>/tests/**/*.test.ts", "<rootDir>/tests/**/*.test.tsx"],
+  // Test doubles for the native photo storage and SQLite modules.
+  moduleNameMapper: {
+    "^expo-file-system(?:/legacy)?$": "<rootDir>/tests/helpers/expoFileSystem.ts",
+    "^expo-sqlite$": "<rootDir>/tests/helpers/expo-sqlite.ts",
+  },
   transform: {
     ...tsJestTransformCfg,
-  },
-  // The native driver is replaced by a node:sqlite-backed stand-in.
-  moduleNameMapper: {
-    "^expo-sqlite$": "<rootDir>/tests/helpers/expo-sqlite.ts",
   },
 };

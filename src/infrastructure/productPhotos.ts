@@ -1,128 +1,128 @@
-import {PermissionsAndroid, Platform} from 'react-native';
+import {Directory, File, Paths} from 'expo-file-system';
+import {PermissionsAndroid, Platform, type PermissionStatus} from 'react-native';
+import {
+  launchCameraAsync,
+  launchImageLibraryAsync,
+  type ImagePickerAsset,
+  type ImagePickerResult,
+  type PermissionResponse,
+} from 'expo-image-picker';
+import {requestCameraAccess} from './cameraPermissions';
 import {discardProductPhotoCopy, retainProductPhoto} from './productPhotoFiles';
-
-const imagePicker = (() => {
-  try {
-    return require('react-native-image-picker');
-  } catch {
-    return null;
-  }
-})();
-
-const fileSystem = (() => {
-  try {
-    return require('@dr.pogodin/react-native-fs');
-  } catch {
-    return null;
-  }
-})();
+import {productPhotoDirectory} from './productPhotoPaths';
 
 export type ProductPhotoSource = 'camera' | 'library';
 
+const photoPermissionMessages = {
+  camera: {
+    blocked: 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.',
+    denied: 'Brak zgody na użycie aparatu. Zezwól na dostęp, aby zrobić zdjęcie.',
+  },
+  storage: {
+    blocked: 'Dostęp do pamięci urządzenia jest zablokowany. Włącz go w ustawieniach aplikacji, aby zrobić zdjęcie.',
+    denied: 'Brak zgody na dostęp do pamięci urządzenia. Zezwól na dostęp, aby zrobić zdjęcie.',
+  },
+};
+
 export class ProductPhotoPermissionError extends Error {
-  constructor(readonly code: 'denied' | 'blocked') {
-    super(code === 'blocked'
-      ? 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji.'
-      : 'Brak zgody na użycie aparatu. Zezwól na dostęp, aby zrobić zdjęcie.');
+  constructor(readonly code: 'denied' | 'blocked', permission: keyof typeof photoPermissionMessages) {
+    super(photoPermissionMessages[permission][code]);
     this.name = 'ProductPhotoPermissionError';
   }
 }
 
 async function ensureCameraPermission(): Promise<void> {
-  if (Platform.OS !== 'android') {
-    return;
-  }
-  let result: Awaited<ReturnType<typeof PermissionsAndroid.request>>;
+  let permission: PermissionResponse;
   try {
-    if (await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.CAMERA)) {
-      return;
-    }
-    result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+    permission = await requestCameraAccess();
   } catch {
     throw new Error('Nie udało się sprawdzić dostępu do aparatu. Spróbuj ponownie.');
   }
-  if (result === PermissionsAndroid.RESULTS.GRANTED) {
-    return;
+  if (!permission.granted) {
+    throw new ProductPhotoPermissionError(permission.canAskAgain ? 'denied' : 'blocked', 'camera');
   }
-  throw new ProductPhotoPermissionError(result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN ? 'blocked' : 'denied');
 }
 
-type ImagePickerAsset = {
-  uri?: string;
-  fileName?: string;
-  type?: string;
+async function ensureStoragePermission(): Promise<void> {
+  const {PERMISSIONS, RESULTS} = PermissionsAndroid;
+  let permission: PermissionStatus;
+  try {
+    permission = await PermissionsAndroid.request(PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+  } catch {
+    throw new Error('Nie udało się sprawdzić dostępu do pamięci urządzenia. Spróbuj ponownie.');
+  }
+  if (permission !== RESULTS.GRANTED) {
+    throw new ProductPhotoPermissionError(permission === RESULTS.NEVER_ASK_AGAIN ? 'blocked' : 'denied', 'storage');
+  }
+}
+
+const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'gif', 'bmp', 'tiff', 'tif', 'avif']);
+const EXTENSION_BY_MIME_TYPE: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+  'image/gif': 'gif',
+  'image/bmp': 'bmp',
+  'image/tiff': 'tiff',
+  'image/avif': 'avif',
 };
 
-type ImagePickerResponse = {
-  didCancel?: boolean;
-  errorCode?: string;
-  errorMessage?: string;
-  assets?: ImagePickerAsset[];
-};
+function imageExtension(name: string | null | undefined, pattern: RegExp): string | undefined {
+  const extension = name?.trim().match(pattern)?.[1]?.toLowerCase();
+  return extension && IMAGE_EXTENSIONS.has(extension) ? extension : undefined;
+}
 
+// The URI names the exported file, so it wins over the original fileName; non-image suffixes such as .tmp are ignored.
 function extensionFromPhotoAsset(asset: ImagePickerAsset): string {
-  const fileExtension = asset.fileName?.trim().match(/\.([a-zA-Z0-9]+)$/)?.[1];
-  if (fileExtension) {
-    return fileExtension.toLowerCase();
-  }
-  if (asset.type?.includes('png')) {
-    return 'png';
-  }
-  if (asset.type?.includes('webp')) {
-    return 'webp';
-  }
-  return 'jpg';
+  return imageExtension(asset.uri, /\.([a-z0-9]+)(?:[?#].*)?$/i)
+    ?? (asset.mimeType ? EXTENSION_BY_MIME_TYPE[asset.mimeType.toLowerCase()] : undefined)
+    ?? imageExtension(asset.fileName, /\.([a-z0-9]+)$/i)
+    ?? 'jpg';
 }
 
 // Both adding and editing store a private copy rather than a temporary picker URI.
 export async function selectProductPhoto(source: ProductPhotoSource): Promise<string | null> {
-  if (!imagePicker) {
-    throw new Error('Nie udało się uruchomić wyboru zdjęcia');
-  }
-  const launcher = source === 'camera' ? imagePicker.launchCamera : imagePicker.launchImageLibrary;
-  if (typeof launcher !== 'function') {
-    throw new Error('Ten sposób dodania zdjęcia jest niedostępny');
-  }
   if (source === 'camera') {
     await ensureCameraPermission();
+    // Expo ImagePicker also requires storage permission for camera capture before Android 10.
+    if (Platform.OS === 'android' && Platform.Version < 29) {
+      await ensureStoragePermission();
+    }
   }
-  let response: ImagePickerResponse;
+  const launcher = source === 'camera' ? launchCameraAsync : launchImageLibraryAsync;
+  let response: ImagePickerResult;
   try {
     response = await launcher({
-      mediaType: 'photo', selectionLimit: 1, quality: 0.82, includeBase64: false,
+      mediaTypes: ['images'], allowsMultipleSelection: false, quality: 0.82, base64: false,
     });
-  } catch {
-    throw new Error('Nie udało się dodać zdjęcia');
-  }
-  if (response.didCancel) {
-    return null;
-  }
-  if (response.errorCode) {
-    if (source === 'camera' && response.errorCode === 'permission') {
-      throw new ProductPhotoPermissionError('blocked');
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ERR_CAMERA_UNAVAILABLE') {
+      throw new Error('Aparat jest niedostępny. Możesz wybrać zdjęcie z galerii.');
     }
     throw new Error('Nie udało się dodać zdjęcia');
+  }
+  if (response.canceled) {
+    return null;
   }
   const asset = response.assets?.[0];
   const sourceUri = asset?.uri?.trim();
   if (!asset || !sourceUri) {
     throw new Error('Nie udało się odczytać wybranego zdjęcia');
   }
-  if (!fileSystem?.DocumentDirectoryPath || !fileSystem?.mkdir || !fileSystem?.copyFile) {
-    throw new Error('Nie udało się zapisać zdjęcia w pamięci aplikacji');
-  }
-  const directory = `${fileSystem.DocumentDirectoryPath}/product-photos`;
   const extension = extensionFromPhotoAsset(asset);
   const fileName = `product-${Date.now()}-${Math.floor(Math.random() * 1_000_000)}.${extension}`;
-  const destinationPath = `${directory}/${fileName}`;
+  const relativePath = `${productPhotoDirectory}/${fileName}`;
   try {
-    await fileSystem.mkdir(directory);
-    await fileSystem.copyFile(sourceUri, destinationPath);
+    const directory = new Directory(Paths.document, productPhotoDirectory);
+    directory.create({idempotent: true});
+    await new File(sourceUri).copy(new File(directory, fileName));
   } catch {
-    await discardProductPhotoCopy(`file://${destinationPath}`);
+    await discardProductPhotoCopy(relativePath);
     throw new Error('Nie udało się zapisać zdjęcia w pamięci aplikacji');
   }
-  return `file://${destinationPath}`;
+  return relativePath;
 }
 
 // Owns only copies created in this form session, never a product's stored photo.
