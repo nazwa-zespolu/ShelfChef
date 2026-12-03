@@ -8,7 +8,7 @@ export {copyPhotoFile, Paths};
 export {Directory, File} from '../../src/test-support/photoFileSystem';
 
 export const getInfoAsync = jest.fn<Promise<{exists: boolean; isDirectory?: boolean}>, [string]>();
-export const deleteAsync = jest.fn<Promise<void>, [string]>();
+export const deleteAsync = jest.fn<Promise<void>, [string, {idempotent?: boolean}?]>();
 
 export function resetPhotoFileSystem(documentDirectory: string): void {
   Paths.document.uri = pathToFileURL(`${documentDirectory}${sep}`).href;
@@ -27,5 +27,13 @@ export function resetPhotoFileSystem(documentDirectory: string): void {
       return {exists: false};
     }
   });
-  deleteAsync.mockReset().mockImplementation(uri => unlink(fileURLToPath(uri)));
+  deleteAsync.mockReset().mockImplementation(async (uri, options) => {
+    try {
+      await unlink(fileURLToPath(uri));
+    } catch (error) {
+      if (!options?.idempotent || (error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        throw error;
+      }
+    }
+  });
 }

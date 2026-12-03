@@ -24,7 +24,7 @@ jest.mock(
 
 import {ProductRepository} from '../../src/infrastructure/ProductRepository';
 import {ProductPhotoDraft} from '../../src/infrastructure/productPhotos';
-import {cleanupUnusedProductPhotos} from '../../src/infrastructure/productPhotoFiles';
+import {cleanupUnusedProductPhotos, discardProductPhotoCopy} from '../../src/infrastructure/productPhotoFiles';
 import {resolveProductPhotoUri} from '../../src/infrastructure/productPhotoPaths';
 import {db, setupDatabase} from '../../src/infrastructure/db/init';
 
@@ -206,7 +206,7 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     expect(await exists(newPath)).toBe(true);
 
     await products.deleteCatalogProduct(product.id);
-    expect(deleteAsync).toHaveBeenCalledWith(newUri);
+    expect(deleteAsync).toHaveBeenCalledWith(newUri, {idempotent: true});
     expect(await exists(newPath)).toBe(false);
   });
 
@@ -359,6 +359,21 @@ describe('Unused product photo cleanup with real files and SQLite', () => {
     await products.deleteCatalogProduct(product.id);
     expect(await exists(external)).toBe(true);
     expect(deleteAsync).not.toHaveBeenCalled();
+  });
+
+  it('treats a photo that disappears before unlink as removed', async () => {
+    const uri = await photo();
+    const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    getInfoAsync.mockImplementationOnce(async fileUri => {
+      await unlink(fileURLToPath(fileUri));
+      return {exists: true, isDirectory: false};
+    });
+    try {
+      await expect(discardProductPhotoCopy(uri)).resolves.toBe(true);
+      expect(warning).not.toHaveBeenCalled();
+    } finally {
+      warning.mockRestore();
+    }
   });
 
   it('passes legacy and external URIs through and leaves a historical app photo on disk', async () => {

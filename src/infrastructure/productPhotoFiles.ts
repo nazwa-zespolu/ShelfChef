@@ -91,7 +91,8 @@ function removeUnusedPhoto(uri: string): Promise<boolean> {
       }
       // Writes of this URI are rejected until the native unlink has finished.
       removal.unlinking = true;
-      await deleteAsync(fileUri);
+      // The file may already be gone after getInfoAsync; that still counts as removed.
+      await deleteAsync(fileUri, {idempotent: true});
       pending.delete(uri);
       return true;
     } catch (error) {

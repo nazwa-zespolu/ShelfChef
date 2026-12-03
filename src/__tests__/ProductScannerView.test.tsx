@@ -817,7 +817,7 @@ describe('UI: ProductScannerView product adding', () => {
     expect(deleteAsync).not.toHaveBeenCalled();
     await press('Zapisz i dodaj');
     expect(deleteAsync).toHaveBeenCalledTimes(1);
-    expect(deleteAsync).toHaveBeenCalledWith(path);
+    expect(deleteAsync).toHaveBeenCalledWith(path, {idempotent: true});
     expect(saveGeneric).not.toHaveBeenCalled();
   });
 
@@ -899,7 +899,7 @@ describe('UI: ProductScannerView product adding', () => {
     expect(saveDefinition).toHaveBeenCalledWith(expect.objectContaining({imageUrl: storedPhotoPath(path)}));
     expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], existing.ean, null, null);
     expect(deleteAsync).toHaveBeenCalledTimes(1);
-    expect(deleteAsync).toHaveBeenCalledWith(path);
+    expect(deleteAsync).toHaveBeenCalledWith(path, {idempotent: true});
     expect(onProductAdded).toHaveBeenCalledTimes(1);
   });
 
@@ -913,7 +913,7 @@ describe('UI: ProductScannerView product adding', () => {
     await press('Zapisz i dodaj');
     expect(addToInventoryBatch).toHaveBeenCalledWith([expect.any(String)], null, stored.name, null, stored.id);
     expect(deleteAsync).toHaveBeenCalledTimes(1);
-    expect(deleteAsync).toHaveBeenCalledWith(path);
+    expect(deleteAsync).toHaveBeenCalledWith(path, {idempotent: true});
   });
 
   it.each(['name', 'EAN'] as const)('communicates a %s match in the existing header while keeping loading and success messages out of the form', async lookup => {

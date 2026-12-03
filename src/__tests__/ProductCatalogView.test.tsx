@@ -255,8 +255,8 @@ describe('UI: ProductCatalogView', () => {
     await confirmDelete();
 
     expect(deleteProduct).toHaveBeenCalledTimes(2);
-    expect(deleteAsync).toHaveBeenCalledWith(draftPhoto);
-    expect(deleteAsync).not.toHaveBeenCalledWith(generic.imageUrl);
+    expect(deleteAsync).toHaveBeenCalledWith(draftPhoto, {idempotent: true});
+    expect(deleteAsync).not.toHaveBeenCalledWith(generic.imageUrl, {idempotent: true});
     expect(onProductUpdated).toHaveBeenCalledTimes(1);
   });
 
@@ -656,7 +656,7 @@ describe('UI: ProductCatalogView', () => {
     expect(photoPreview()).toBe(generic.imageUrl);
     expect(updateProduct).not.toHaveBeenCalled();
     expect(onProductUpdated).not.toHaveBeenCalled();
-    expect(deleteAsync).toHaveBeenCalledWith(discardedPhoto);
+    expect(deleteAsync).toHaveBeenCalledWith(discardedPhoto, {idempotent: true});
   });
 
   it('removes superseded and cleared draft copies while preserving the stored photo', async () => {
@@ -668,11 +668,11 @@ describe('UI: ProductCatalogView', () => {
     await press('catalog-edit-photo-library');
     const second = photoPreview();
 
-    expect(deleteAsync).toHaveBeenCalledWith(first);
-    expect(deleteAsync).not.toHaveBeenCalledWith(second);
+    expect(deleteAsync).toHaveBeenCalledWith(first, {idempotent: true});
+    expect(deleteAsync).not.toHaveBeenCalledWith(second, {idempotent: true});
     await press('catalog-edit-photo-clear');
-    expect(deleteAsync).toHaveBeenCalledWith(second);
-    expect(deleteAsync).not.toHaveBeenCalledWith(generic.imageUrl);
+    expect(deleteAsync).toHaveBeenCalledWith(second, {idempotent: true});
+    expect(deleteAsync).not.toHaveBeenCalledWith(generic.imageUrl, {idempotent: true});
     expect(updateProduct).not.toHaveBeenCalled();
   });
 
@@ -794,7 +794,7 @@ describe('UI: ProductCatalogView', () => {
       expect(texts()).not.toContain('Nie udało się zapisać zdjęcia w pamięci aplikacji');
       expect(updateProduct).not.toHaveBeenCalled();
       expect(renderer!.root.findByProps({testID: 'catalog-edit-save'}).props.disabled).toBe(false);
-      expect(deleteAsync).toHaveBeenCalledWith(copyFile.mock.calls[0][1]);
+      expect(deleteAsync).toHaveBeenCalledWith(copyFile.mock.calls[0][1], {idempotent: true});
     },
   );
 
@@ -839,7 +839,7 @@ describe('UI: ProductCatalogView', () => {
         else { pending.reject(new Error('Write failure')); }
       });
       if (outcome === 'success') { expect(deleteAsync).not.toHaveBeenCalled(); }
-      else { expect(deleteAsync).toHaveBeenCalledWith(selectedFile); }
+      else { expect(deleteAsync).toHaveBeenCalledWith(selectedFile, {idempotent: true}); }
     },
   );
 
