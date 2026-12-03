@@ -1,10 +1,12 @@
 import React, {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {
   ActivityIndicator,
+  AppState,
   Button,
   Image,
   Keyboard,
   KeyboardAvoidingView,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -32,11 +34,13 @@ import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/produ
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
-// A code is accepted only after this many matching reads in a row. Right after the camera
+// A code is accepted only after it has been read this many times. Right after the camera
 // starts (also after the manual form closes) it is still focusing, and a blurred frame can
 // decode as a different code that still has a valid check digit. Such misreads rarely repeat.
+// Reads are counted per code, because with two barcodes in view (a multipack, a shelf) the
+// camera reports them in turn.
 const SCAN_CONFIRMATION_READS = 3;
-// Reads further apart than this do not count as consecutive.
+// A code not read again within this time starts counting from zero.
 const SCAN_CONFIRMATION_GAP_MS = 1000;
 
 function getDefaultExpirationDate() {
@@ -345,7 +349,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     return Math.round(Math.max(260, windowHeight * 0.88));
   }, [windowHeight]);
   const sheetKeyboardOffset = Math.max(insets.top, 12);
-  const [permission, requestPermission] = useCameraPermissions();
+  const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [cameraMountFailed, setCameraMountFailed] = useState(false);
   const [scannedProduct, setScannedProduct] = useState<ProductDefinition | null>(null);
   const [sheetMode, setSheetMode] = useState<SheetMode>('none');
@@ -376,7 +380,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   const manualNameLookupRequestRef = useRef(0);
   const addingRef = useRef(false);
   const lastAcceptedScanRef = useRef<{code: string; scannedAt: number} | null>(null);
-  const scanCandidateRef = useRef<{code: string; reads: number; lastReadAt: number} | null>(null);
+  const scanReadsRef = useRef(new Map<string, {reads: number; lastReadAt: number}>());
   const resolveRequestIdRef = useRef(0);
   const scanToAdd = useMemo(() => getScanToAdd(), []);
   const repo = useMemo(() => getProductRepository(), []);
@@ -421,6 +425,17 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
       ),
     [activeDate],
   );
+
+  useEffect(() => {
+    // The permission hook reads the status only on mount, so read it again when the user
+    // comes back from the system settings.
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') {
+        getPermission().catch(() => {});
+      }
+    });
+    return () => subscription.remove();
+  }, [getPermission]);
 
   useEffect(() => {
     if (!manualFormOpen) {
@@ -633,15 +648,18 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     }
 
     const now = Date.now();
-    const candidate = scanCandidateRef.current;
-    const confirmedReads = candidate && candidate.code === code && now - candidate.lastReadAt <= SCAN_CONFIRMATION_GAP_MS
-      ? candidate.reads + 1
-      : 1;
-    if (confirmedReads < SCAN_CONFIRMATION_READS) {
-      scanCandidateRef.current = {code, reads: confirmedReads, lastReadAt: now};
+    const scanReads = scanReadsRef.current;
+    for (const [readCode, entry] of scanReads) {
+      if (now - entry.lastReadAt > SCAN_CONFIRMATION_GAP_MS) {
+        scanReads.delete(readCode);
+      }
+    }
+    const reads = (scanReads.get(code)?.reads ?? 0) + 1;
+    if (reads < SCAN_CONFIRMATION_READS) {
+      scanReads.set(code, {reads, lastReadAt: now});
       return;
     }
-    scanCandidateRef.current = null;
+    scanReads.clear();
 
     const lastScan = lastAcceptedScanRef.current;
     if (lastScan && lastScan.code === code && now - lastScan.scannedAt < 2000) {
@@ -657,25 +675,38 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     });
   };
 
+  const backButton = onRequestClose ? (
+    <Pressable
+      onPress={onRequestClose}
+      style={[styles.backOverlay, {top: Math.max(insets.top, 12)}]}
+      hitSlop={12}>
+      <Text style={styles.backText}>&#8592; Wróć</Text>
+    </Pressable>
+  ) : null;
+
   if (!permission) {
     // The permission status is still being read.
-    return <View style={styles.center} />;
+    return (
+      <View style={styles.center}>
+        {backButton}
+        <ActivityIndicator color={colors.success} />
+      </View>
+    );
   }
 
   if (!permission.granted) {
     return (
       <View style={styles.center}>
-        {onRequestClose ? (
-          <Pressable
-            onPress={onRequestClose}
-            style={[styles.backOverlay, {top: Math.max(insets.top, 12)}]}
-            hitSlop={12}>
-            <Text style={styles.backText}>&#8592; Wróć</Text>
-          </Pressable>
-        ) : null}
+        {backButton}
         <Text style={styles.title}>Skanuj produkt</Text>
         <Text style={styles.info}>Brak zgody na użycie aparatu.</Text>
-        <Button title="Przyznaj dostęp do aparatu" onPress={requestPermission} />
+        {permission.canAskAgain ? (
+          <Button title="Przyznaj dostęp do aparatu" onPress={requestPermission} />
+        ) : (
+          // The system no longer shows the permission dialog, so the user has to turn the
+          // camera on in the settings.
+          <Button title="Otwórz ustawienia" onPress={() => { Linking.openSettings().catch(() => {}); }} />
+        )}
       </View>
     );
   }
@@ -683,16 +714,9 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   if (cameraMountFailed) {
     return (
       <View style={styles.center}>
-        {onRequestClose ? (
-          <Pressable
-            onPress={onRequestClose}
-            style={[styles.backOverlay, {top: Math.max(insets.top, 12)}]}
-            hitSlop={12}>
-            <Text style={styles.backText}>&#8592; Wróć</Text>
-          </Pressable>
-        ) : null}
+        {backButton}
         <Text style={styles.title}>Skanuj produkt</Text>
-        <Text style={styles.info}>Na tym urządzeniu nie znaleziono aparatu.</Text>
+        <Text style={styles.info}>Nie udało się uruchomić aparatu.</Text>
         <Button title="Spróbuj ponownie" onPress={() => setCameraMountFailed(false)} />
       </View>
     );
@@ -860,14 +884,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
           onMountError={() => setCameraMountFailed(true)}
         />
       )}
-      {onRequestClose ? (
-        <Pressable
-          onPress={onRequestClose}
-          style={[styles.backOverlay, {top: Math.max(insets.top, 12)}]}
-          hitSlop={12}>
-          <Text style={styles.backText}>&#8592; Wróć</Text>
-        </Pressable>
-      ) : null}
+      {backButton}
       <Pressable
         onPress={openManualNoEanForm}
         style={[styles.manualOverlayButton, {top: Math.max(insets.top, 12)}]}

@@ -1,8 +1,9 @@
 /**
  * Brings a barcode read by the scanner or typed by hand to the form used as the product key.
  * Whitespace is removed, and a 12-digit UPC-A gets a leading `0` to become the equivalent
- * EAN-13 (the check digit stays the same). Platforms disagree here: iOS reports UPC-A as
- * EAN-13 with the leading zero, Android reports the 12 digits, so both must map to one key.
+ * EAN-13 (the check digit stays the same), so a product has one key however it is read.
+ * expo-camera reports UPC-A as 12 digits on both platforms, and on iOS it also drops the
+ * leading `0` of every EAN-13 that starts with one, so those codes need the `0` back too.
  */
 export function normalizeBarcode(code: string): string {
   const compact = code.replace(/\s/g, '');

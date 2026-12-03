@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, Text, TextInput} from 'react-native';
+import {AppState, Image, Linking, Text, TextInput} from 'react-native';
 import ReactTestRenderer, {act} from 'react-test-renderer';
 import {launchImageLibrary} from 'react-native-image-picker';
 import {copyFile, unlink} from '@dr.pogodin/react-native-fs';
@@ -28,9 +28,9 @@ jest.mock('expo-camera', () => ({
   useCameraPermissions: jest.fn(),
 }));
 
-function cameraPermission(granted: boolean): [PermissionResponse, jest.Mock, jest.Mock] {
-  const response = {granted, canAskAgain: true, expires: 'never', status: granted ? 'granted' : 'denied'} as PermissionResponse;
-  return [response, jest.fn(), jest.fn()];
+function cameraPermission(granted: boolean, canAskAgain = true): [PermissionResponse, jest.Mock, jest.Mock] {
+  const response = {granted, canAskAgain, expires: 'never', status: granted ? 'granted' : 'denied'} as PermissionResponse;
+  return [response, jest.fn().mockResolvedValue(response), jest.fn().mockResolvedValue(response)];
 }
 jest.mock('react-native-image-picker', () => ({launchImageLibrary: jest.fn()}));
 jest.mock('@dr.pogodin/react-native-fs', () => ({
@@ -268,15 +268,25 @@ describe('UI: ProductScannerView product adding', () => {
     expect(scan).toHaveBeenCalledWith({ean: existing.ean});
   });
 
-  it('does not accept a misread that interrupts the matching reads', async () => {
+  it('does not accept a misread that is read fewer than three times', async () => {
     const misread = '5901234123464';
     await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
-    for (const code of [existing.ean, existing.ean, misread, existing.ean, existing.ean, misread, misread]) {
+    for (const code of [misread, existing.ean, misread, existing.ean]) {
       await readCode(code);
     }
     expect(scan).not.toHaveBeenCalled();
     await readCode(existing.ean);
-    await readCode(existing.ean);
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(scan).toHaveBeenCalledWith({ean: existing.ean});
+  });
+
+  it('accepts a code while another barcode in view is reported in turn', async () => {
+    const other = '5901234123464';
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    for (const code of [existing.ean, other, existing.ean, other]) {
+      await readCode(code);
+    }
+    expect(scan).not.toHaveBeenCalled();
     await readCode(existing.ean);
     expect(scan).toHaveBeenCalledTimes(1);
     expect(scan).toHaveBeenCalledWith({ean: existing.ean});
@@ -313,7 +323,7 @@ describe('UI: ProductScannerView product adding', () => {
     await act(async () => { camera()[0].props.onMountError({message: 'No camera'}); });
 
     expect(camera()).toHaveLength(0);
-    expect(screenTexts()).toContain('Na tym urządzeniu nie znaleziono aparatu.');
+    expect(screenTexts()).toContain('Nie udało się uruchomić aparatu.');
     await press('Spróbuj ponownie');
     expect(camera()).toHaveLength(1);
   });
@@ -329,11 +339,42 @@ describe('UI: ProductScannerView product adding', () => {
     expect(permission[1]).toHaveBeenCalledTimes(1);
   });
 
-  it('renders no camera while the permission status is loading', async () => {
-    jest.mocked(useCameraPermissions).mockReturnValue([null, jest.fn(), jest.fn()]);
-    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+  it('renders no camera but keeps the back button while the permission status is loading', async () => {
+    const onRequestClose = jest.fn();
+    jest.mocked(useCameraPermissions).mockReturnValue([null, jest.fn(), jest.fn().mockResolvedValue(null)]);
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView onRequestClose={onRequestClose} />); });
     expect(camera()).toHaveLength(0);
     expect(screenTexts()).not.toContain('Brak zgody na użycie aparatu.');
+    await press('← Wróć');
+    expect(onRequestClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens the settings when the system no longer shows the permission dialog', async () => {
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue();
+    try {
+      const permission = cameraPermission(false, false);
+      jest.mocked(useCameraPermissions).mockReturnValue(permission);
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+
+      expect(renderer!.root.findAllByProps({title: 'Przyznaj dostęp do aparatu'})).toHaveLength(0);
+      await act(async () => { renderer!.root.findByProps({title: 'Otwórz ustawienia'}).props.onPress(); });
+      expect(openSettings).toHaveBeenCalledTimes(1);
+      expect(permission[1]).not.toHaveBeenCalled();
+    } finally {
+      openSettings.mockRestore();
+    }
+  });
+
+  it('reads the permission again when the app returns from the background', async () => {
+    const permission = cameraPermission(false, false);
+    jest.mocked(useCameraPermissions).mockReturnValue(permission);
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    const onChange = jest.mocked(AppState.addEventListener).mock.calls.find(([event]) => event === 'change')![1];
+
+    await act(async () => { onChange('background'); });
+    expect(permission[2]).not.toHaveBeenCalled();
+    await act(async () => { onChange('active'); });
+    expect(permission[2]).toHaveBeenCalledTimes(1);
   });
 
   it('previews a scanned product photo and preserves the quantity after closing it', async () => {
