@@ -9,6 +9,7 @@ import {InlineFeedback} from './shopping-lists/components/InlineFeedback';
 import {EmptyState} from './shopping-lists/components/EmptyState';
 import type {CatalogProduct} from './domain/types';
 import {CatalogProductDeleteError, CatalogProductUpdateError, type UpdateCatalogProductInput} from './infrastructure/ProductRepository';
+import {resolveProductPhotoUri} from './infrastructure/productPhotoPaths';
 import {colors} from './theme/colors';
 import {shadowInsets, shadows} from './theme/shadows';
 
@@ -303,7 +304,7 @@ export default function ProductCatalogView({onRequestClose, onProductUpdated}: {
               disabled={openingId !== null}
               onPress={() => { openProduct(item.id).catch(() => {}); }}
               style={({pressed}) => [styles.card, pressed && styles.pressed]}>
-              {item.imageUrl ? <Image source={{uri: item.imageUrl}} style={styles.photo} /> : (
+              {item.imageUrl ? <Image source={{uri: resolveProductPhotoUri(item.imageUrl)}} style={styles.photo} /> : (
                 <View style={[styles.photo, styles.placeholder]}><Package size={26} color={colors.textMuted} /></View>
               )}
               <View style={styles.productText}>

@@ -6,20 +6,22 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "start": "expo start --dev-client",
+    "postinstall": "patch-package --error-on-fail",
     "lint": "eslint .",
     "test": "jest"
   },
   "dependencies": {
-    "@dr.pogodin/react-native-fs": "^2.38.2",
     "expo": "~56.0.24",
     "expo-camera": "~56.0.8",
     "expo-dev-client": "~56.0.28",
+    "expo-file-system": "~56.0.11",
+    "expo-image-picker": "56.0.25",
     "expo-sqlite": "~56.0.6",
     "expo-system-ui": "~56.0.5",
     "lucide-react-native": "^1.17.0",
+    "patch-package": "8.0.1",
     "react": "19.2.3",
     "react-native": "0.85.3",
-    "react-native-image-picker": "^8.2.1",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-svg": "15.15.4"
   },
@@ -43,5 +45,12 @@
   "engines": {
     "node": "^22.13.0 || ^24.3.0 || >= 25.0.0"
   },
-  "main": "index.js"
+  "main": "index.js",
+  "expo": {
+    "autolinking": {
+      "ios": {
+        "buildFromSource": ["expo-image-picker"]
+      }
+    }
+  }
 }

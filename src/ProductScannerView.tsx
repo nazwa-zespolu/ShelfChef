@@ -1,12 +1,10 @@
 import React, {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {
   ActivityIndicator,
-  AppState,
   Button,
   Image,
   Keyboard,
   KeyboardAvoidingView,
-  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -17,7 +15,7 @@ import {
   View,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {CameraView, useCameraPermissions, type BarcodeScanningResult} from 'expo-camera';
+import {CameraView, type BarcodeScanningResult} from 'expo-camera';
 import WheelPicker from './components/WheelPicker';
 import {ProductPhotoActions} from './components/ProductPhotoActions';
 import {useProductPhotoPreview} from './components/ProductPhotoPreview';
@@ -31,6 +29,8 @@ import {DraggableBottomSheet} from './shopping-lists/modals/DraggableBottomSheet
 import {AppToast, useAppToast} from './components/AppToast';
 import ProductCatalogView from './ProductCatalogView';
 import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/productPhotos';
+import {resolveProductPhotoUri} from './infrastructure/productPhotoPaths';
+import {useScannerCameraPermission} from './hooks/useScannerCameraPermission';
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
@@ -317,7 +317,7 @@ function ProductPhotoPicker({
       <View style={styles.photoRow}>
         {imageUri ? (
           <Pressable testID="manual-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={onPreview}>
-            <Image source={{uri: imageUri}} style={styles.manualPhotoPreview} />
+            <Image source={{uri: resolveProductPhotoUri(imageUri)}} style={styles.manualPhotoPreview} />
           </Pressable>
         ) : (
           <View style={styles.manualPhotoPlaceholder}>
@@ -349,7 +349,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     return Math.round(Math.max(260, windowHeight * 0.88));
   }, [windowHeight]);
   const sheetKeyboardOffset = Math.max(insets.top, 12);
-  const [permission, requestPermission, getPermission] = useCameraPermissions();
+  const cameraPermission = useScannerCameraPermission();
   const [cameraMountFailed, setCameraMountFailed] = useState(false);
   const [scannedProduct, setScannedProduct] = useState<ProductDefinition | null>(null);
   const [sheetMode, setSheetMode] = useState<SheetMode>('none');
@@ -425,17 +425,6 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
       ),
     [activeDate],
   );
-
-  useEffect(() => {
-    // The permission hook reads the status only on mount, so read it again when the user
-    // comes back from the system settings.
-    const subscription = AppState.addEventListener('change', state => {
-      if (state === 'active') {
-        getPermission().catch(() => {});
-      }
-    });
-    return () => subscription.remove();
-  }, [getPermission]);
 
   useEffect(() => {
     if (!manualFormOpen) {
@@ -684,28 +673,28 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     </Pressable>
   ) : null;
 
-  if (!permission) {
-    // The permission status is still being read.
-    return (
-      <View style={styles.center}>
-        {backButton}
-        <ActivityIndicator color={colors.success} />
-      </View>
-    );
-  }
-
-  if (!permission.granted) {
+  if (cameraPermission.status !== 'granted') {
+    const blocked = cameraPermission.status === 'blocked';
     return (
       <View style={styles.center}>
         {backButton}
         <Text style={styles.title}>Skanuj produkt</Text>
-        <Text style={styles.info}>Brak zgody na użycie aparatu.</Text>
-        {permission.canAskAgain ? (
-          <Button title="Przyznaj dostęp do aparatu" onPress={requestPermission} />
+        {/* While requesting, keep the previous message off screen so it cannot flash before the result. */}
+        {cameraPermission.status === 'checking' || cameraPermission.status === 'requesting' ? (
+          <ActivityIndicator color={colors.textPrimary} />
         ) : (
-          // The system no longer shows the permission dialog, so the user has to turn the
-          // camera on in the settings.
-          <Button title="Otwórz ustawienia" onPress={() => { Linking.openSettings().catch(() => {}); }} />
+          <>
+            <Text style={styles.info}>
+              {blocked
+                ? 'Dostęp do aparatu jest zablokowany. Włącz go w ustawieniach aplikacji, aby skanować produkty.'
+                : 'Brak zgody na użycie aparatu.'}
+            </Text>
+            <Button
+              title={blocked ? 'Otwórz ustawienia' : 'Przyznaj dostęp do aparatu'}
+              onPress={blocked ? cameraPermission.openSettings : cameraPermission.requestPermission}
+            />
+            {cameraPermission.error ? <Text style={styles.info}>{cameraPermission.error}</Text> : null}
+          </>
         )}
       </View>
     );
@@ -849,7 +838,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     <View style={[styles.productRow, styles.sheetHeader]}>
       {scannedProduct.imageUrl ? (
         <Pressable testID="scanned-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={photoPreview.open}>
-          <Image source={{uri: scannedProduct.imageUrl}} style={styles.productImage} />
+          <Image source={{uri: resolveProductPhotoUri(scannedProduct.imageUrl)}} style={styles.productImage} />
         </Pressable>
       ) : (
         <View style={styles.productImage} />

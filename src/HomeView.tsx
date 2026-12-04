@@ -26,6 +26,7 @@ import {
   type ProductDetailsChanges,
 } from './components/ProductDetailsModal';
 import {ProductRepository} from './infrastructure/ProductRepository';
+import {resolveProductPhotoUri} from './infrastructure/productPhotoPaths';
 import {colors} from './theme/colors';
 import {shadowInsets, shadows} from './theme/shadows';
 import {compareExpiry, formatExpiryLine} from './utils/inventory';
@@ -443,7 +444,7 @@ export default function HomeView({
               style={({pressed}) => [styles.card, pressed && styles.cardPressed]}>
               <View style={styles.cardRow}>
                 {item.imageUrl ? (
-                  <Image source={{uri: item.imageUrl}} style={styles.productImage} />
+                  <Image source={{uri: resolveProductPhotoUri(item.imageUrl)}} style={styles.productImage} />
                 ) : (
                   <View style={styles.productImagePlaceholder}>
                     <Package color={colors.textMuted} size={28} strokeWidth={2} />

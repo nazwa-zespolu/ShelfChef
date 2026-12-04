@@ -2,6 +2,7 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {AppState, Image, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {CalendarDays, Package} from 'lucide-react-native';
 import type {InventoryItem, InventoryItemChanges} from '../domain/types';
+import {resolveProductPhotoUri} from '../infrastructure/productPhotoPaths';
 import {colors} from '../theme/colors';
 import {shadowGutters, shadows} from '../theme/shadows';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
@@ -304,7 +305,7 @@ export function ProductDetailsModal({
             <View style={styles.productHeader}>
               {item.imageUrl ? (
                 <Pressable testID="product-details-photo-preview" accessibilityRole="button" accessibilityLabel="Powiększ zdjęcie produktu" onPress={photoPreview.open}>
-                  <Image source={{uri: item.imageUrl}} style={styles.productImage} />
+                  <Image source={{uri: resolveProductPhotoUri(item.imageUrl)}} style={styles.productImage} />
                 </Pressable>
               ) : (
                 <View style={styles.productImagePlaceholder}>

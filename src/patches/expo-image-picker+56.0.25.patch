@@ -1,0 +1,16 @@
+diff --git a/node_modules/expo-image-picker/ios/ImagePickerModule.swift b/node_modules/expo-image-picker/ios/ImagePickerModule.swift
+index 6d41360..2aa28b1 100644
+--- a/node_modules/expo-image-picker/ios/ImagePickerModule.swift
++++ b/node_modules/expo-image-picker/ios/ImagePickerModule.swift
+@@ -107,4 +107,10 @@ public class ImagePickerModule: Module, OnMediaPickingResultHandler {
+     if sourceType == .camera {
++      let cameraDevice: UIImagePickerController.CameraDevice = options.cameraType == .front ? .front : .rear
++      guard UIImagePickerController.isSourceTypeAvailable(.camera),
++            UIImagePickerController.isCameraDeviceAvailable(cameraDevice) else {
++        pickingContext.promise.reject("ERR_CAMERA_UNAVAILABLE", "Camera is unavailable")
++        return
++      }
+       picker.sourceType = .camera
+-      picker.cameraDevice = options.cameraType == .front ? .front : .rear
++      picker.cameraDevice = cameraDevice
+     }
