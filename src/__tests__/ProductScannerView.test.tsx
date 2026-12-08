@@ -25,7 +25,16 @@ function deferred<T>() {
   return {promise, resolve, reject};
 }
 
-jest.mock('expo-camera', () => ({CameraView: jest.fn(() => null)}));
+const mockGetAvailableLenses = jest.fn<Promise<string[]>, []>();
+jest.mock('expo-camera', () => {
+  const {useImperativeHandle} = require('react');
+  return {
+    CameraView: jest.fn(({ref}) => {
+      useImperativeHandle(ref, () => ({getAvailableLensesAsync: mockGetAvailableLenses}));
+      return null;
+    }),
+  };
+});
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({top: 0, right: 0, bottom: 0, left: 0}),
 }));
@@ -71,6 +80,7 @@ describe('UI: ProductScannerView product adding', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockGetAvailableLenses.mockReset().mockResolvedValue(['Back Camera']);
     checkCameraPermission.mockReset().mockResolvedValue(cameraPermission(true));
     requestCameraPermission.mockReset().mockResolvedValue(cameraPermission(false));
     appState.mockReset().mockReturnValue({remove: jest.fn()});
@@ -189,7 +199,7 @@ describe('UI: ProductScannerView product adding', () => {
   };
 
   it('releases the scanner camera while the manual form is open so the photo camera can start', async () => {
-    await act(() => {
+    await act(async () => {
       renderer = ReactTestRenderer.create(<ProductScannerView onProductAdded={onProductAdded} />);
     });
     expect(camera()).toHaveLength(1);
@@ -203,7 +213,7 @@ describe('UI: ProductScannerView product adding', () => {
   });
 
   it('scans EAN-13, EAN-8 and UPC-A with the back camera', async () => {
-    await act(() => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
     expect(camera()[0].props.facing).toBe('back');
     expect(camera()[0].props.barcodeScannerSettings).toEqual({barcodeTypes: ['ean13', 'ean8', 'upc_a']});
   });
@@ -318,6 +328,77 @@ describe('UI: ProductScannerView product adding', () => {
     expect(screenTexts()).toContain('Nie udało się uruchomić aparatu.');
     await press('Spróbuj ponownie');
     expect(camera()).toHaveLength(1);
+  });
+
+  it('shows the no-camera state on iOS when there is no back camera and no mount error is reported', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'ios');
+    mockGetAvailableLenses.mockResolvedValueOnce([]);
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+      expect(camera()).toHaveLength(0);
+      expect(screenTexts()).toContain('Nie udało się uruchomić aparatu.');
+
+      await press('Spróbuj ponownie');
+      expect(mockGetAvailableLenses).toHaveBeenCalledTimes(2);
+      expect(camera()).toHaveLength(1);
+    } finally {
+      platform.restore();
+    }
+  });
+
+  it('does not query lenses on Android, where expo-camera does not support it', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
+    try {
+      await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+      expect(mockGetAvailableLenses).not.toHaveBeenCalled();
+      expect(camera()).toHaveLength(1);
+    } finally {
+      platform.restore();
+    }
+  });
+
+  it.each(['success', 'error'] as const)('looks up only the first of two codes confirmed before a render and scans again after its %s', async outcome => {
+    const other = '5901234123464';
+    const pending = deferred<ProductDefinition>();
+    scan.mockReturnValueOnce(pending.promise);
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    const onBarcodeScanned = camera()[0].props.onBarcodeScanned;
+    await act(async () => {
+      for (const data of [existing.ean, existing.ean, existing.ean, other, other, other]) {
+        onBarcodeScanned({type: 'ean13', data});
+      }
+    });
+    expect(scan.mock.calls).toEqual([[{ean: existing.ean}]]);
+
+    await act(async () => {
+      if (outcome === 'success') { pending.resolve(existing); }
+      else { pending.reject(new Error('lookup failed')); }
+    });
+    if (outcome === 'success') {
+      await press('Zamknij');
+    }
+    await scanCode(other);
+    expect(scan).toHaveBeenCalledTimes(2);
+    expect(scan).toHaveBeenLastCalledWith({ean: other});
+  });
+
+  it('starts counting reads from zero after the manual form closes', async () => {
+    await act(async () => { renderer = ReactTestRenderer.create(<ProductScannerView />); });
+    const now = jest.spyOn(Date, 'now').mockReturnValue(10_000);
+    try {
+      await readCode(existing.ean);
+      await readCode(existing.ean);
+      await press('Dodaj ręcznie');
+      await press('Zamknij');
+      now.mockReturnValue(10_900);
+      await readCode(existing.ean);
+      await readCode(existing.ean);
+      expect(scan).not.toHaveBeenCalled();
+      await readCode(existing.ean);
+      expect(scan).toHaveBeenCalledTimes(1);
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it('keeps the back button while the camera permission is being checked', async () => {

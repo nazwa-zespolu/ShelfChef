@@ -351,6 +351,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   const sheetKeyboardOffset = Math.max(insets.top, 12);
   const cameraPermission = useScannerCameraPermission();
   const [cameraMountFailed, setCameraMountFailed] = useState(false);
+  const cameraRef = useRef<CameraView>(null);
   const [scannedProduct, setScannedProduct] = useState<ProductDefinition | null>(null);
   const [sheetMode, setSheetMode] = useState<SheetMode>('none');
   const [manualEan, setManualEan] = useState('');
@@ -381,6 +382,8 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   const addingRef = useRef(false);
   const lastAcceptedScanRef = useRef<{code: string; scannedAt: number} | null>(null);
   const scanReadsRef = useRef(new Map<string, {reads: number; lastReadAt: number}>());
+  // Set as soon as a code is accepted: more codes can arrive before React renders the paused state.
+  const scanLockedRef = useRef(false);
   const resolveRequestIdRef = useRef(0);
   const scanToAdd = useMemo(() => getScanToAdd(), []);
   const repo = useMemo(() => getProductRepository(), []);
@@ -624,6 +627,35 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
   };
 
   const scanningPaused = resolving || adding || sheetMode !== 'none';
+  const cameraMounted = cameraPermission.status === 'granted' && !cameraMountFailed && !manualFormOpen;
+
+  useEffect(() => {
+    if (!scanningPaused) {
+      scanLockedRef.current = false;
+    }
+  }, [scanningPaused]);
+
+  useEffect(() => {
+    if (!cameraMounted) {
+      return;
+    }
+    let active = true;
+    const scanReads = scanReadsRef.current;
+    // Without a back camera (e.g. the simulator) expo-camera on iOS sends neither onMountError
+    // nor onAvailableLensesChanged, so ask for the lenses. The method exists only on iOS.
+    if (Platform.OS === 'ios') {
+      cameraRef.current?.getAvailableLensesAsync().then(lenses => {
+        if (active && lenses.length === 0) {
+          setCameraMountFailed(true);
+        }
+      }).catch(() => {});
+    }
+    return () => {
+      active = false;
+      // The next camera session starts unfocused, so it must confirm a code from zero.
+      scanReads.clear();
+    };
+  }, [cameraMounted]);
 
   // expo-camera calls this for every frame that contains the code, so the guards below
   // also cover calls that arrive before the paused state reaches the camera.
@@ -632,7 +664,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     if (!isValidEAN(code)) {
       return;
     }
-    if (scanningPaused) {
+    if (scanningPaused || scanLockedRef.current) {
       return;
     }
 
@@ -656,7 +688,10 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
     }
 
     lastAcceptedScanRef.current = {code, scannedAt: now};
+    scanLockedRef.current = true;
     resolveScannedProduct(code).catch(() => {
+      // No sheet opens after a failure, so scanning may never have rendered as paused.
+      scanLockedRef.current = false;
       setResolving(false);
       setScannedProduct(null);
       setSheetMode('none');
@@ -866,6 +901,7 @@ function ProductScannerContent({onRequestClose, onProductAdded}: ProductScannerV
           off onBarcodeScanned alone would keep the preview, and so the camera, running. */}
       {manualFormOpen ? null : (
         <CameraView
+          ref={cameraRef}
           style={StyleSheet.absoluteFill}
           facing="back"
           barcodeScannerSettings={{barcodeTypes: ['ean13', 'ean8', 'upc_a']}}
