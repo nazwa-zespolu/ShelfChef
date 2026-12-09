@@ -17,10 +17,13 @@ import {
   ancestors,
   descendants,
   loadTaxonomy,
+  stripDiacritics,
   type Taxonomy,
 } from "./common.js";
+import { Matcher, type Outcome } from "./vocab-match.js";
 
 const DRAFT = path.join(DATA_DIR, "vocabulary.draft.jsonl");
+const ROOT_SRC = path.join(DATA_DIR, "..", "src");
 const FINAL = path.join(DATA_DIR, "vocabulary.json");
 const AMBIGUOUS = path.join(DATA_DIR, "ambiguous-nodes.json");
 const CANDIDATES_DIR = path.join(CACHE_DIR, "candidates");
@@ -388,11 +391,7 @@ export function ambiguousNodes(entries: VocabEntry[], tax: Taxonomy) {
     .sort((a, b) => b.entries.length - a.entries.length || a.node.localeCompare(b.node));
 }
 
-export function stripPl(s: string) {
-  return s
-    .replace(/ą/g, "a").replace(/ć/g, "c").replace(/ę/g, "e").replace(/ł/g, "l").replace(/ń/g, "n")
-    .replace(/ó/g, "o").replace(/ś/g, "s").replace(/ź/g, "z").replace(/ż/g, "z");
-}
+export const stripPl = stripDiacritics;
 
 function cmdValidate() {
   const tax = loadTaxonomy("categories.json");
@@ -437,7 +436,7 @@ const MEAT_FISH_EXCLUDE_WORDS = [
   "parówki", "parówka", "parowki", "parowka", "kiełbasa", "kielbasa", "kiełbaski", "kielbaski", "wędzony", "wedzony",
   "wędzona", "wedzona", "wędzone", "wedzone", "pieczony", "pieczona", "pieczone", "grillowany", "grillowana", "panierowany",
   "panierowana", "panierowane", "nuggetsy", "nuggets", "w sosie", "pasztet", "szynka", "konserwa", "w puszce",
-  "marynowany", "marynowana", "marynowane", "gotowany", "gotowana", "plastry", "wędlina", "wedlina", "kabanosy",
+  "marynowany", "marynowana", "marynowane", "gotowany", "gotowana", "plastry", "wędlina", "wedlina", "kabanosy", "plastr", "plaster",
   "salami", "pierogi", "krokiety", "gyros", "kebab",
 ];
 
@@ -670,6 +669,103 @@ Promise.resolve(commands[cmd]!()).catch((e) => {
   process.exit(1);
 });
 
+// ---------------------------------------------------------------------------
+// coverage: pomiar na 36 produktach z dodatku 17.1 (same tagi z tabeli, bez sieci).
+// ---------------------------------------------------------------------------
+interface Fixture {
+  ean: string;
+  name: string;
+  tags: string[];
+  expected: string[];
+  note?: string;
+}
+
 function cmdCoverage() {
-  throw new Error("TODO");
+  const tax = loadTaxonomy("categories.json");
+  const entries = readDraft();
+  const amb = ambiguousNodes(entries, tax);
+  const m = new Matcher(entries, tax, amb);
+  const fx = JSON.parse(readFileSync(path.join(ROOT_SRC, "fixtures", "kitchen-17-1.json"), "utf8")) as Fixture[];
+  const name = (id: string) => entries.find((e) => e.id === id)?.namePl ?? id;
+
+  type Verdict = "trafienie" | "ogólna" | "pytanie" | "pomyłka" | "brak" | "poprawnie brak";
+  const judge = (o: Outcome, f: Fixture): Verdict => {
+    if (!f.expected.length) return o.kind === "entry" || o.kind === "general" ? "pomyłka" : "poprawnie brak";
+    if (o.kind === "entry" || o.kind === "general") {
+      if (!f.expected.includes(o.id)) return "pomyłka";
+      return o.kind === "general" && f.expected[0] !== o.id ? "ogólna" : "trafienie";
+    }
+    return o.kind === "ambiguous" ? "pytanie" : "brak";
+  };
+  const show = (o: Outcome) =>
+    o.kind === "entry" || o.kind === "general" ? `${name(o.id)}${o.kind === "general" ? " (ogólna)" : ""}` : o.kind === "ambiguous" ? `? ${o.candidates.map(name).join(" / ")}` : "—";
+
+  const rows = fx.map((f) => {
+    const t = m.byTags(f.tags);
+    const c = m.combined(f.name, f.tags);
+    return { f, t, c, vt: judge(t, f), vc: judge(c, f) };
+  });
+  const count = (key: "vt" | "vc") => {
+    const out: Record<string, number> = {};
+    for (const r of rows) out[r[key]] = (out[r[key]] ?? 0) + 1;
+    return out;
+  };
+  const ingredients = rows.filter((r) => r.f.expected.length).length;
+  const ct = count("vt");
+  const cc = count("vc");
+  const hitT = (ct["trafienie"] ?? 0) + (ct["ogólna"] ?? 0);
+  const hitC = (cc["trafienie"] ?? 0) + (cc["ogólna"] ?? 0);
+  const pct = (a: number) => `${Math.round((100 * a) / ingredients)}%`;
+
+  const md: string[] = [];
+  md.push("# Pokrycie słownika — 36 produktów z dodatku 17.1");
+  md.push("");
+  md.push(`Wygenerowane przez \`npm run vocab:coverage\` (${new Date().toISOString().slice(0, 10)}), słownik: ${entries.length} pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z \`categories.json\` — tak jak \`categories_tags\` z API. Tagi spoza taksonomii (\`en:Dagligvarer\`, \`pl:Mrozonki warzywa\`, \`ko:고추장\`) są odfiltrowane.`);
+  md.push("");
+  md.push("Kaskada: uproszczona wersja 15.2 + 15.5 z `src/vocab-match.ts` — najbardziej szczegółowa pozycja z tagów, `excludeTags`, węzły niejednoznaczne z `data/ambiguous-nodes.json`, dopasowanie nazwy po `formsPl` (najdłuższa fraza, `excludeWords`, pierwszy rzeczownik wygrywa). Bez trygramów i bez form obcojęzycznych (`formsOther`).");
+  md.push("");
+  md.push("## Wynik");
+  md.push("");
+  md.push(`Składników w próbce: ${ingredients} (36 minus Coca-Cola i sos tysiąca wysp, które nie powinny trafić w słownik).`);
+  md.push("");
+  md.push("| Wskaźnik | Same tagi | Tagi + nazwa |");
+  md.push("| --- | --- | --- |");
+  md.push(`| Trafia w poprawną pozycję | ${hitT}/${ingredients} (${pct(hitT)}) | ${hitC}/${ingredients} (${pct(hitC)}) |`);
+  md.push(`| — w tym tylko pozycja ogólna, choć jest szczegółowa | ${ct["ogólna"] ?? 0} | ${cc["ogólna"] ?? 0} |`);
+  md.push(`| Pytanie do użytkownika (węzeł niejednoznaczny) | ${ct["pytanie"] ?? 0} | ${cc["pytanie"] ?? 0} |`);
+  md.push(`| Brak rozpoznania | ${ct["brak"] ?? 0} | ${cc["brak"] ?? 0} |`);
+  md.push(`| **Pomyłka** (zła pozycja) | ${ct["pomyłka"] ?? 0} | ${cc["pomyłka"] ?? 0} |`);
+  md.push(`| Nie-składnik poprawnie odrzucony | ${ct["poprawnie brak"] ?? 0}/2 | ${cc["poprawnie brak"] ?? 0}/2 |`);
+  md.push("");
+  md.push("## Produkt po produkcie");
+  md.push("");
+  md.push("| Nazwa | Tagi (17.1) | Same tagi | Ocena | Tagi + nazwa | Ocena | Dlaczego |");
+  md.push("| --- | --- | --- | --- | --- | --- | --- |");
+  for (const r of rows) {
+    const tags = r.f.tags.length ? r.f.tags.map((t) => `\`${t}\``).join(", ") : "—";
+    md.push(`| ${r.f.name} | ${tags} | ${show(r.t)} | ${r.vt} | ${show(r.c)} | ${r.vc} | ${r.c.via.replace(/\|/g, "/")} |`);
+  }
+  md.push("");
+  // Dodatkowe próby zbudowane z opisów w 17.2 (mięso i ryby) — nie są skanami.
+  const fx2 = JSON.parse(readFileSync(path.join(ROOT_SRC, "fixtures", "meat-fish-17-2.json"), "utf8")) as Fixture[];
+  const rows2 = fx2.map((f) => ({ f, t: m.byTags(f.tags), c: m.combined(f.name, f.tags) }));
+  const v2 = rows2.map((r) => ({ ...r, vt: judge(r.t, r.f), vc: judge(r.c, r.f) }));
+  const c2 = (key: "vt" | "vc", v: string) => v2.filter((r) => r[key] === v).length;
+  md.push("## Mięso i ryby — próby z opisów 17.2");
+  md.push("");
+  md.push(`${fx2.length} przypadków odtworzonych z obserwacji w tabeli 17.2 (nazwa i tagi takie, jak opisano; to nie są prawdziwe skany). „Poprawnie brak” = przetwór, który pozycja surowa powinna odrzucić.`);
+  md.push("");
+  md.push("| Wskaźnik | Same tagi | Tagi + nazwa |");
+  md.push("| --- | --- | --- |");
+  for (const v of ["trafienie", "ogólna", "poprawnie brak", "pytanie", "brak", "pomyłka"]) md.push(`| ${v} | ${c2("vt", v)} | ${c2("vc", v)} |`);
+  md.push("");
+  md.push("| Nazwa | Tagi | Same tagi | Ocena | Tagi + nazwa | Ocena | Dlaczego |");
+  md.push("| --- | --- | --- | --- | --- | --- | --- |");
+  for (const r of v2) {
+    const tags = r.f.tags.length ? r.f.tags.map((t) => `\`${t}\``).join(", ") : "—";
+    md.push(`| ${r.f.name} | ${tags} | ${show(r.t)} | ${r.vt} | ${show(r.c)} | ${r.vc} | ${r.c.via.replace(/\|/g, "/")} |`);
+  }
+  md.push("");
+  writeFileSync(path.join(NOTES_DIR, "vocabulary-coverage.generated.md"), md.join("\n"));
+  console.log(md.join("\n"));
 }
