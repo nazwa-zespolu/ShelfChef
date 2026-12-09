@@ -13850,5 +13850,615 @@
       "glutenFree": true,
       "lactoseFree": true
     }
+  },
+  {
+    "id": "en:sugars",
+    "namePl": "cukier",
+    "synonymsPl": [
+      "cukier biały",
+      "cukier kryształ",
+      "cukier drobny"
+    ],
+    "formsPl": [
+      "cukier",
+      "cukru",
+      "cukrem",
+      "cukrze",
+      "cukry",
+      "cukrów",
+      "cukrow",
+      "cukier biały",
+      "cukier bialy",
+      "cukru białego",
+      "cukru bialego",
+      "cukier kryształ",
+      "cukier krysztal",
+      "cukier drobny",
+      "cukier trzcinowy",
+      "cukru trzcinowego",
+      "cukier brązowy",
+      "cukier brazowy",
+      "cukru brązowego",
+      "cukru brazowego",
+      "cukier nierafinowany",
+      "cukier demerara",
+      "cukier muscovado",
+      "sugar",
+      "zucchero",
+      "zucker"
+    ],
+    "offTags": [
+      "en:sugars"
+    ],
+    "excludeTags": [
+      "en:powdered-sugars",
+      "en:vanilla-sugars",
+      "en:vanillin-sugars",
+      "en:cotton-candy-sugars",
+      "en:rock-candies",
+      "en:inverted-sugar-syrups",
+      "en:dextrose",
+      "en:lump-sugar"
+    ],
+    "excludeWords": [
+      "puder",
+      "pudrem",
+      "waniliowy",
+      "wanilinowy",
+      "żelujący",
+      "bez cukru",
+      "kostki"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:powdered-sugars",
+    "namePl": "cukier puder",
+    "synonymsPl": [],
+    "formsPl": [
+      "cukier puder",
+      "cukru pudru",
+      "cukrem pudrem",
+      "cukier pudrem",
+      "puder",
+      "pudru",
+      "icing sugar",
+      "puderzucker"
+    ],
+    "offTags": [
+      "en:powdered-sugars"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:vanilla-sugars",
+    "namePl": "cukier waniliowy",
+    "synonymsPl": [
+      "cukier wanilinowy"
+    ],
+    "formsPl": [
+      "cukier waniliowy",
+      "cukru waniliowego",
+      "cukrem waniliowym",
+      "cukier wanilinowy",
+      "cukru wanilinowego",
+      "cukrem wanilinowym",
+      "vanillezucker"
+    ],
+    "offTags": [
+      "en:vanilla-sugars",
+      "en:vanillin-sugars"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:honeys",
+    "namePl": "miód",
+    "synonymsPl": [
+      "miód wielokwiatowy",
+      "miód lipowy",
+      "miód gryczany",
+      "miód akacjowy"
+    ],
+    "formsPl": [
+      "miód",
+      "miod",
+      "miodu",
+      "miodem",
+      "miodzie",
+      "miody",
+      "miodów",
+      "miodow",
+      "miód wielokwiatowy",
+      "miod wielokwiatowy",
+      "miodu wielokwiatowego",
+      "miód lipowy",
+      "miod lipowy",
+      "miód gryczany",
+      "miod gryczany",
+      "miód akacjowy",
+      "miod akacjowy",
+      "miód rzepakowy",
+      "miod rzepakowy",
+      "miód spadziowy",
+      "miod spadziowy",
+      "miód nektarowy",
+      "miod nektarowy",
+      "honey",
+      "miele",
+      "honig"
+    ],
+    "offTags": [
+      "en:honeys"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "musztarda",
+      "pierniczki",
+      "piernik",
+      "sos",
+      "płatki",
+      "herbatniki",
+      "orzechy w miodzie",
+      "pitny"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:maple-syrups",
+    "namePl": "syrop klonowy",
+    "synonymsPl": [],
+    "formsPl": [
+      "syrop klonowy",
+      "syropu klonowego",
+      "syropem klonowym",
+      "maple syrup"
+    ],
+    "offTags": [
+      "en:maple-syrups"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cocoa-powders",
+    "namePl": "kakao",
+    "synonymsPl": [
+      "kakao w proszku",
+      "kakao naturalne"
+    ],
+    "formsPl": [
+      "kakao",
+      "kakao w proszku",
+      "kakao naturalne",
+      "kakao ciemne",
+      "cocoa"
+    ],
+    "offTags": [
+      "en:cocoa-powders"
+    ],
+    "excludeTags": [
+      "en:cocoa-powder-for-beverages-with-sugar"
+    ],
+    "excludeWords": [
+      "napój",
+      "rozpuszczalne",
+      "granulowane",
+      "instant",
+      "nesquik",
+      "puchatek",
+      "z cukrem"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dark-chocolates",
+    "namePl": "czekolada gorzka",
+    "synonymsPl": [
+      "czekolada deserowa",
+      "czekolada do pieczenia",
+      "czekolada ciemna"
+    ],
+    "formsPl": [
+      "czekolada gorzka",
+      "czekolady gorzkiej",
+      "czekoladę gorzką",
+      "czekolade gorzka",
+      "czekoladą gorzką",
+      "gorzka czekolada",
+      "gorzkiej czekolady",
+      "gorzką czekoladę",
+      "gorzka czekolade",
+      "czekolada deserowa",
+      "czekolady deserowej",
+      "czekoladę deserową",
+      "czekolade deserowa",
+      "czekolada do pieczenia",
+      "czekolady do pieczenia",
+      "czekolada ciemna",
+      "ciemna czekolada",
+      "ciemnej czekolady",
+      "dark chocolate",
+      "bitterschokolade"
+    ],
+    "offTags": [
+      "en:dark-chocolates"
+    ],
+    "excludeTags": [
+      "en:filled-dark-chocolates",
+      "en:salted-dark-chocolates"
+    ],
+    "excludeWords": [
+      "z nadzieniem",
+      "nadziewana",
+      "z orzechami",
+      "z migdałami",
+      "z pomarańczą",
+      "z miętą",
+      "z chili",
+      "z solą"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "en:baking-powders",
+    "namePl": "proszek do pieczenia",
+    "synonymsPl": [],
+    "formsPl": [
+      "proszek do pieczenia",
+      "proszku do pieczenia",
+      "proszkiem do pieczenia",
+      "backpulver",
+      "baking powder"
+    ],
+    "offTags": [
+      "en:baking-powders"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:bicarbonates-of-soda",
+    "namePl": "soda oczyszczona",
+    "synonymsPl": [
+      "soda",
+      "sodka",
+      "wodorowęglan sodu"
+    ],
+    "formsPl": [
+      "soda oczyszczona",
+      "sody oczyszczonej",
+      "sodę oczyszczoną",
+      "sode oczyszczona",
+      "sodą oczyszczoną",
+      "soda spożywcza",
+      "soda spozywcza",
+      "sody spożywczej",
+      "sody spozywczej",
+      "wodorowęglan sodu",
+      "wodoroweglan sodu",
+      "natron",
+      "baking soda"
+    ],
+    "offTags": [
+      "en:bicarbonates-of-soda"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:baker-s-yeast",
+    "namePl": "drożdże",
+    "synonymsPl": [
+      "drożdże świeże",
+      "drożdże suszone",
+      "drożdże instant"
+    ],
+    "formsPl": [
+      "drożdże",
+      "drozdze",
+      "drożdży",
+      "drozdzy",
+      "drożdżom",
+      "drozdzom",
+      "drożdżami",
+      "drozdzami",
+      "drożdżach",
+      "drozdzach",
+      "drożdże świeże",
+      "drozdze swieze",
+      "drożdży świeżych",
+      "drozdzy swiezych",
+      "drożdże suszone",
+      "drozdze suszone",
+      "drożdży suszonych",
+      "drozdzy suszonych",
+      "drożdże instant",
+      "drozdze instant",
+      "drożdże piekarskie",
+      "drozdze piekarskie",
+      "hefe",
+      "lievito"
+    ],
+    "offTags": [
+      "en:baker-s-yeast",
+      "en:baker-s-yeast-compressed",
+      "en:yeast"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "płatki",
+      "nieaktywne",
+      "ekstrakt",
+      "tabletki",
+      "drożdżówka",
+      "ciasto drożdżowe"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:gelatin",
+    "namePl": "żelatyna",
+    "synonymsPl": [
+      "żelatyna spożywcza"
+    ],
+    "formsPl": [
+      "żelatyna",
+      "zelatyna",
+      "żelatyny",
+      "zelatyny",
+      "żelatynie",
+      "zelatynie",
+      "żelatynę",
+      "zelatyne",
+      "żelatyną",
+      "żelatyna spożywcza",
+      "zelatyna spozywcza",
+      "żelatyna wieprzowa",
+      "zelatyna wieprzowa",
+      "gelatine"
+    ],
+    "offTags": [
+      "en:gelatin"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "roślinna",
+      "agar",
+      "galaretka"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mixes-for-dessert-creams",
+    "namePl": "budyń",
+    "synonymsPl": [
+      "budyń w proszku",
+      "budyń waniliowy",
+      "budyń czekoladowy"
+    ],
+    "formsPl": [
+      "budyń",
+      "budyn",
+      "budyniu",
+      "budyniem",
+      "budynie",
+      "budyniów",
+      "budyniow",
+      "budyń w proszku",
+      "budyn w proszku",
+      "budyniu w proszku",
+      "budyń waniliowy",
+      "budyn waniliowy",
+      "budyniu waniliowego",
+      "budyń czekoladowy",
+      "budyn czekoladowy",
+      "budyń śmietankowy",
+      "budyn smietankowy",
+      "pudding"
+    ],
+    "offTags": [
+      "en:mixes-for-dessert-creams"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "kubek",
+      "gotowy",
+      "jaglany",
+      "chia"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mixes-for-jelly-desserts",
+    "namePl": "galaretka",
+    "synonymsPl": [
+      "galaretka w proszku",
+      "galaretka owocowa"
+    ],
+    "formsPl": [
+      "galaretka",
+      "galaretki",
+      "galaretce",
+      "galaretkę",
+      "galaretke",
+      "galaretką",
+      "galaretek",
+      "galaretkami",
+      "galaretka w proszku",
+      "galaretka owocowa",
+      "galaretki owocowej",
+      "galaretka truskawkowa",
+      "galaretka cytrynowa",
+      "galaretka wiśniowa",
+      "galaretka wisniowa"
+    ],
+    "offTags": [
+      "en:mixes-for-jelly-desserts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "nibylandia",
+      "żelki",
+      "w galarecie",
+      "nóżki",
+      "ryba w galarecie",
+      "mięsna"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:citric-acids",
+    "namePl": "kwasek cytrynowy",
+    "synonymsPl": [
+      "kwas cytrynowy"
+    ],
+    "formsPl": [
+      "kwasek cytrynowy",
+      "kwasku cytrynowego",
+      "kwaskiem cytrynowym",
+      "kwas cytrynowy",
+      "kwasu cytrynowego",
+      "kwasek"
+    ],
+    "offTags": [
+      "en:citric-acids"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
   }
 ]

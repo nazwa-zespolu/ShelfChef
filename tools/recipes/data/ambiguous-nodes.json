@@ -6,10 +6,12 @@
     "generalEntry": null,
     "entries": [
       "en:agar-agar",
+      "en:ajvar",
       "en:allspices",
       "en:almonds",
       "en:apples",
       "en:apricots",
+      "en:artichokes",
       "en:asparagus",
       "en:aubergines",
       "en:avocados",
@@ -32,6 +34,7 @@
       "en:brussels-sprouts",
       "en:buckwheat-groats",
       "en:bulgur",
+      "en:candied-fruits",
       "en:canned-corn",
       "en:canned-peas",
       "en:canned-pineapples",
@@ -57,6 +60,7 @@
       "en:cloves",
       "en:coconut-milks-and-creams",
       "en:coconut-oils",
+      "en:coffees",
       "en:common-beans",
       "en:coriander-leaves",
       "en:corn-salad",
@@ -77,14 +81,19 @@
       "en:dried-tomatoes",
       "en:durum-wheat-semolinas-for-couscous",
       "en:egg-pastas",
+      "en:endives",
       "en:fennel-bulbs",
+      "en:figs",
       "en:flax-seeds",
       "en:frozen-berries",
       "en:frozen-potato-fries",
       "en:fusilli",
+      "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
       "en:ginger",
+      "en:gooseberries",
+      "en:grapefruits",
       "en:grapes",
       "en:grated-coconut",
       "en:grated-horseradish",
@@ -99,6 +108,7 @@
       "en:kohlrabi",
       "en:lasagna-sheets",
       "en:leeks",
+      "en:lemon-grass",
       "en:lemon-juice",
       "en:lemons",
       "en:lentils",
@@ -107,9 +117,12 @@
       "en:mandarins",
       "en:mangoes",
       "en:marjoram",
+      "en:masalas",
       "en:melons",
       "en:millet-groats",
       "en:mint",
+      "en:misos",
+      "en:mixed-vegetables",
       "en:mixtures-of-vegetables-for-broth",
       "en:morello-cherries",
       "en:mushrooms",
@@ -133,11 +146,14 @@
       "en:pears",
       "en:penne",
       "en:peppers",
+      "en:phyllo-dough",
       "en:pickled-cucumbers",
       "en:pine-nuts",
       "en:pineapples",
       "en:pistachios",
+      "en:pitas",
       "en:pizza-doughs",
+      "en:plant-based-creams-for-cooking",
       "en:plant-based-milk-alternatives",
       "en:plums",
       "en:pomegranates",
@@ -154,6 +170,8 @@
       "en:red-cabbage",
       "en:red-lentils",
       "en:rhubarb",
+      "en:rice-flours",
+      "en:rice-paper",
       "en:rice-vermicelli",
       "en:rices",
       "en:rices-for-risotto",
@@ -161,13 +179,16 @@
       "en:rolled-oats",
       "en:rosemary",
       "en:rye-flours",
+      "en:sage",
       "en:sauerkrauts",
       "en:scallions",
       "en:sesame",
       "en:sesame-oils",
+      "en:snow-peas",
       "en:spaghetti",
       "en:spinachs",
       "en:sprouts",
+      "en:star-anise",
       "en:strawberries",
       "en:sunflower-seeds",
       "en:sushi-rice",
@@ -175,6 +196,7 @@
       "en:sweet-potatoes",
       "en:tagliatelle",
       "en:tahini",
+      "en:tarragon",
       "en:textured-vegetable-protein",
       "en:thyme",
       "en:tomato-pastes",
@@ -191,6 +213,7 @@
       "en:wheat-semolinas",
       "en:white-beans",
       "en:white-cabbage",
+      "en:wild-garlic",
       "en:zucchini",
       "xx:tofu"
     ]
@@ -202,10 +225,12 @@
     "generalEntry": null,
     "entries": [
       "en:agar-agar",
+      "en:ajvar",
       "en:allspices",
       "en:almonds",
       "en:apples",
       "en:apricots",
+      "en:artichokes",
       "en:asparagus",
       "en:aubergines",
       "en:avocados",
@@ -228,6 +253,7 @@
       "en:brussels-sprouts",
       "en:buckwheat-groats",
       "en:bulgur",
+      "en:candied-fruits",
       "en:canned-corn",
       "en:canned-peas",
       "en:canned-pineapples",
@@ -253,6 +279,7 @@
       "en:cloves",
       "en:coconut-milks-and-creams",
       "en:coconut-oils",
+      "en:coffees",
       "en:common-beans",
       "en:coriander-leaves",
       "en:corn-salad",
@@ -273,14 +300,19 @@
       "en:dried-tomatoes",
       "en:durum-wheat-semolinas-for-couscous",
       "en:egg-pastas",
+      "en:endives",
       "en:fennel-bulbs",
+      "en:figs",
       "en:flax-seeds",
       "en:frozen-berries",
       "en:frozen-potato-fries",
       "en:fusilli",
+      "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
       "en:ginger",
+      "en:gooseberries",
+      "en:grapefruits",
       "en:grapes",
       "en:grated-coconut",
       "en:grated-horseradish",
@@ -295,6 +327,7 @@
       "en:kohlrabi",
       "en:lasagna-sheets",
       "en:leeks",
+      "en:lemon-grass",
       "en:lemons",
       "en:lentils",
       "en:lettuces",
@@ -302,9 +335,12 @@
       "en:mandarins",
       "en:mangoes",
       "en:marjoram",
+      "en:masalas",
       "en:melons",
       "en:millet-groats",
       "en:mint",
+      "en:misos",
+      "en:mixed-vegetables",
       "en:mixtures-of-vegetables-for-broth",
       "en:morello-cherries",
       "en:mushrooms",
@@ -328,11 +364,14 @@
       "en:pears",
       "en:penne",
       "en:peppers",
+      "en:phyllo-dough",
       "en:pickled-cucumbers",
       "en:pine-nuts",
       "en:pineapples",
       "en:pistachios",
+      "en:pitas",
       "en:pizza-doughs",
+      "en:plant-based-creams-for-cooking",
       "en:plums",
       "en:pomegranates",
       "en:potato-starches",
@@ -348,6 +387,8 @@
       "en:red-cabbage",
       "en:red-lentils",
       "en:rhubarb",
+      "en:rice-flours",
+      "en:rice-paper",
       "en:rice-vermicelli",
       "en:rices",
       "en:rices-for-risotto",
@@ -355,13 +396,16 @@
       "en:rolled-oats",
       "en:rosemary",
       "en:rye-flours",
+      "en:sage",
       "en:sauerkrauts",
       "en:scallions",
       "en:sesame",
       "en:sesame-oils",
+      "en:snow-peas",
       "en:spaghetti",
       "en:spinachs",
       "en:sprouts",
+      "en:star-anise",
       "en:strawberries",
       "en:sunflower-seeds",
       "en:sushi-rice",
@@ -369,6 +413,7 @@
       "en:sweet-potatoes",
       "en:tagliatelle",
       "en:tahini",
+      "en:tarragon",
       "en:textured-vegetable-protein",
       "en:thyme",
       "en:tomato-pastes",
@@ -385,6 +430,7 @@
       "en:wheat-semolinas",
       "en:white-beans",
       "en:white-cabbage",
+      "en:wild-garlic",
       "en:zucchini",
       "xx:tofu"
     ]
@@ -397,6 +443,7 @@
     "entries": [
       "en:apples",
       "en:apricots",
+      "en:artichokes",
       "en:asparagus",
       "en:aubergines",
       "en:avocados",
@@ -408,6 +455,7 @@
       "en:broad-beans",
       "en:broccoli",
       "en:brussels-sprouts",
+      "en:candied-fruits",
       "en:canned-corn",
       "en:canned-peas",
       "en:canned-pineapples",
@@ -433,10 +481,15 @@
       "en:dried-mushrooms",
       "en:dried-prunes",
       "en:dried-tomatoes",
+      "en:endives",
       "en:fennel-bulbs",
+      "en:figs",
       "en:frozen-berries",
+      "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
+      "en:gooseberries",
+      "en:grapefruits",
       "en:grapes",
       "en:grated-coconut",
       "en:green-beans",
@@ -452,6 +505,7 @@
       "en:mandarins",
       "en:mangoes",
       "en:melons",
+      "en:mixed-vegetables",
       "en:mixtures-of-vegetables-for-broth",
       "en:morello-cherries",
       "en:mushrooms",
@@ -482,6 +536,7 @@
       "en:tomatoes",
       "en:watermelons",
       "en:white-cabbage",
+      "en:wild-garlic",
       "en:zucchini"
     ]
   },
@@ -516,12 +571,16 @@
       "en:ginger",
       "en:grated-horseradish",
       "en:herbes-de-provence",
+      "en:hoisin-sauces",
       "en:hot-sauces",
       "en:juniper-berries",
       "en:ketchup",
+      "en:lemon-grass",
       "en:marjoram",
+      "en:masalas",
       "en:mayonnaises",
       "en:mint",
+      "en:mirin",
       "en:mustards",
       "en:nuoc-mam-sauce",
       "en:nutmeg",
@@ -534,15 +593,21 @@
       "en:pestos",
       "en:rice-vinegars",
       "en:rosemary",
+      "en:sage",
       "en:salts",
       "en:soy-sauces",
       "en:sriracha-sauces",
+      "en:star-anise",
       "en:sweet-chili-sauces",
+      "en:tarragon",
+      "en:teriyaki-sauces",
       "en:thyme",
       "en:tomato-purees",
       "en:turmeric",
       "en:vanilla",
       "en:vinegars",
+      "en:wasabi-pastes",
+      "en:wild-garlic",
       "en:worcestershire-sauces"
     ]
   },
@@ -552,6 +617,7 @@
     "nameEn": "Vegetable-based foods and beverages",
     "generalEntry": null,
     "entries": [
+      "en:artichokes",
       "en:asparagus",
       "en:aubergines",
       "en:beetroot",
@@ -574,7 +640,9 @@
       "en:curly-kale",
       "en:dried-mushrooms",
       "en:dried-tomatoes",
+      "en:endives",
       "en:fennel-bulbs",
+      "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
       "en:green-beans",
@@ -583,6 +651,7 @@
       "en:kohlrabi",
       "en:leeks",
       "en:lettuces",
+      "en:mixed-vegetables",
       "en:mixtures-of-vegetables-for-broth",
       "en:mushrooms",
       "en:onions",
@@ -602,6 +671,7 @@
       "en:tomato-purees",
       "en:tomatoes",
       "en:white-cabbage",
+      "en:wild-garlic",
       "en:zucchini"
     ]
   },
@@ -611,6 +681,7 @@
     "nameEn": "Vegetables based foods",
     "generalEntry": null,
     "entries": [
+      "en:artichokes",
       "en:asparagus",
       "en:aubergines",
       "en:beetroot",
@@ -633,7 +704,9 @@
       "en:curly-kale",
       "en:dried-mushrooms",
       "en:dried-tomatoes",
+      "en:endives",
       "en:fennel-bulbs",
+      "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
       "en:green-beans",
@@ -642,6 +715,7 @@
       "en:kohlrabi",
       "en:leeks",
       "en:lettuces",
+      "en:mixed-vegetables",
       "en:mixtures-of-vegetables-for-broth",
       "en:mushrooms",
       "en:onions",
@@ -661,6 +735,7 @@
       "en:tomato-purees",
       "en:tomatoes",
       "en:white-cabbage",
+      "en:wild-garlic",
       "en:zucchini"
     ]
   },
@@ -677,6 +752,7 @@
       "en:blackberries",
       "en:blackcurrants",
       "en:blueberries",
+      "en:candied-fruits",
       "en:canned-pineapples",
       "en:cherries",
       "en:coconut-milks-and-creams",
@@ -686,7 +762,10 @@
       "en:dried-apricots",
       "en:dried-cranberries",
       "en:dried-prunes",
+      "en:figs",
       "en:frozen-berries",
+      "en:gooseberries",
+      "en:grapefruits",
       "en:grapes",
       "en:grated-coconut",
       "en:jams",
@@ -723,6 +802,7 @@
       "en:blackberries",
       "en:blackcurrants",
       "en:blueberries",
+      "en:candied-fruits",
       "en:canned-pineapples",
       "en:cherries",
       "en:coconut-milks-and-creams",
@@ -732,7 +812,10 @@
       "en:dried-apricots",
       "en:dried-cranberries",
       "en:dried-prunes",
+      "en:figs",
       "en:frozen-berries",
+      "en:gooseberries",
+      "en:grapefruits",
       "en:grapes",
       "en:grated-coconut",
       "en:jams",
@@ -761,6 +844,7 @@
     "nameEn": "Vegetables",
     "generalEntry": null,
     "entries": [
+      "en:artichokes",
       "en:asparagus",
       "en:aubergines",
       "en:beetroot",
@@ -778,12 +862,15 @@
       "en:corn-salad",
       "en:cucumbers",
       "en:curly-kale",
+      "en:endives",
       "en:fennel-bulbs",
+      "en:garden-cress",
       "en:green-beans",
       "en:green-peas",
       "en:kohlrabi",
       "en:leeks",
       "en:lettuces",
+      "en:mixed-vegetables",
       "en:mixtures-of-vegetables-for-broth",
       "en:parsnip",
       "en:radishes",
@@ -819,11 +906,15 @@
       "en:frozen-potato-fries",
       "en:millet-groats",
       "en:pearled-barley",
+      "en:phyllo-dough",
+      "en:pitas",
       "en:pizza-doughs",
       "en:potato-starches",
       "en:potatoes",
       "en:quinoa",
       "en:raw-puff-pastry",
+      "en:rice-flours",
+      "en:rice-paper",
       "en:rices",
       "en:rices-for-risotto",
       "en:rolled-oats",
@@ -854,7 +945,10 @@
       "en:cherries",
       "en:cranberries",
       "en:dates",
+      "en:figs",
       "en:frozen-berries",
+      "en:gooseberries",
+      "en:grapefruits",
       "en:grapes",
       "en:grated-coconut",
       "en:kiwifruits",
@@ -894,8 +988,12 @@
       "en:durum-wheat-semolinas-for-couscous",
       "en:millet-groats",
       "en:pearled-barley",
+      "en:phyllo-dough",
+      "en:pitas",
       "en:quinoa",
       "en:raw-puff-pastry",
+      "en:rice-flours",
+      "en:rice-paper",
       "en:rices",
       "en:rices-for-risotto",
       "en:rolled-oats",
@@ -928,6 +1026,7 @@
       "en:dill",
       "en:ginger",
       "en:marjoram",
+      "en:masalas",
       "en:mint",
       "en:nutmeg",
       "en:oregano",
@@ -935,9 +1034,44 @@
       "en:parsley",
       "en:peppers",
       "en:rosemary",
+      "en:sage",
+      "en:star-anise",
+      "en:tarragon",
       "en:thyme",
       "en:turmeric",
       "en:vanilla"
+    ]
+  },
+  {
+    "node": "en:culinary-plants",
+    "namePl": null,
+    "nameEn": "Culinary plants",
+    "generalEntry": null,
+    "entries": [
+      "en:basils",
+      "en:bay-laurel",
+      "en:caraway-seeds",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:chives",
+      "en:coriander-leaves",
+      "en:dill",
+      "en:garlic-powders",
+      "en:garlics",
+      "en:grated-horseradish",
+      "en:herbes-de-provence",
+      "en:juniper-berries",
+      "en:lemon-grass",
+      "en:marjoram",
+      "en:mint",
+      "en:onions",
+      "en:oregano",
+      "en:parsley",
+      "en:rosemary",
+      "en:sage",
+      "en:tarragon",
+      "en:thyme",
+      "en:wild-garlic"
     ]
   },
   {
@@ -968,7 +1102,8 @@
       "en:plain-yogurts",
       "en:processed-cheeses",
       "en:quarks",
-      "en:ricotta"
+      "en:ricotta",
+      "en:skyrs"
     ]
   },
   {
@@ -985,6 +1120,7 @@
       "en:carp",
       "en:cods",
       "en:fishes",
+      "en:gilthead-seabream",
       "en:hake",
       "en:herring",
       "en:mackerels",
@@ -1026,37 +1162,10 @@
       "en:rices",
       "en:rices-for-risotto",
       "en:sesame",
+      "en:snow-peas",
       "en:sunflower-seeds",
       "en:sushi-rice",
       "en:white-beans"
-    ]
-  },
-  {
-    "node": "en:culinary-plants",
-    "namePl": null,
-    "nameEn": "Culinary plants",
-    "generalEntry": null,
-    "entries": [
-      "en:basils",
-      "en:bay-laurel",
-      "en:caraway-seeds",
-      "en:celeriac",
-      "en:celery-stalk",
-      "en:chives",
-      "en:coriander-leaves",
-      "en:dill",
-      "en:garlic-powders",
-      "en:garlics",
-      "en:grated-horseradish",
-      "en:herbes-de-provence",
-      "en:juniper-berries",
-      "en:marjoram",
-      "en:mint",
-      "en:onions",
-      "en:oregano",
-      "en:parsley",
-      "en:rosemary",
-      "en:thyme"
     ]
   },
   {
@@ -1083,7 +1192,8 @@
       "en:plain-yogurts",
       "en:processed-cheeses",
       "en:quarks",
-      "en:ricotta"
+      "en:ricotta",
+      "en:skyrs"
     ]
   },
   {
@@ -1110,7 +1220,34 @@
       "en:plain-yogurts",
       "en:processed-cheeses",
       "en:quarks",
-      "en:ricotta"
+      "en:ricotta",
+      "en:skyrs"
+    ]
+  },
+  {
+    "node": "en:fishes-and-their-products",
+    "namePl": null,
+    "nameEn": "Fishes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:anchovy",
+      "en:canned-sardines",
+      "en:canned-tunas",
+      "en:carp",
+      "en:cods",
+      "en:fishes",
+      "en:gilthead-seabream",
+      "en:hake",
+      "en:herring",
+      "en:mackerels",
+      "en:pike-perch",
+      "en:pollocks",
+      "en:salmons",
+      "en:smoked-mackerels",
+      "en:smoked-salmons",
+      "en:surimi",
+      "en:tilapia",
+      "en:trouts"
     ]
   },
   {
@@ -1140,28 +1277,28 @@
     ]
   },
   {
-    "node": "en:fishes-and-their-products",
+    "node": "en:aromatic-plants",
     "namePl": null,
-    "nameEn": "Fishes and their products",
+    "nameEn": "Aromatic plants",
     "generalEntry": null,
     "entries": [
-      "en:anchovy",
-      "en:canned-sardines",
-      "en:canned-tunas",
-      "en:carp",
-      "en:cods",
-      "en:fishes",
-      "en:hake",
-      "en:herring",
-      "en:mackerels",
-      "en:pike-perch",
-      "en:pollocks",
-      "en:salmons",
-      "en:smoked-mackerels",
-      "en:smoked-salmons",
-      "en:surimi",
-      "en:tilapia",
-      "en:trouts"
+      "en:basils",
+      "en:bay-laurel",
+      "en:caraway-seeds",
+      "en:chives",
+      "en:coriander-leaves",
+      "en:dill",
+      "en:herbes-de-provence",
+      "en:juniper-berries",
+      "en:lemon-grass",
+      "en:marjoram",
+      "en:mint",
+      "en:oregano",
+      "en:parsley",
+      "en:rosemary",
+      "en:sage",
+      "en:tarragon",
+      "en:thyme"
     ]
   },
   {
@@ -1176,6 +1313,7 @@
       "en:carp",
       "en:cods",
       "en:fishes",
+      "en:gilthead-seabream",
       "en:hake",
       "en:herring",
       "en:mackerels",
@@ -1186,28 +1324,6 @@
       "en:smoked-salmons",
       "en:tilapia",
       "en:trouts"
-    ]
-  },
-  {
-    "node": "en:aromatic-plants",
-    "namePl": null,
-    "nameEn": "Aromatic plants",
-    "generalEntry": null,
-    "entries": [
-      "en:basils",
-      "en:bay-laurel",
-      "en:caraway-seeds",
-      "en:chives",
-      "en:coriander-leaves",
-      "en:dill",
-      "en:herbes-de-provence",
-      "en:juniper-berries",
-      "en:marjoram",
-      "en:mint",
-      "en:oregano",
-      "en:parsley",
-      "en:rosemary",
-      "en:thyme"
     ]
   },
   {
@@ -1224,9 +1340,11 @@
       "en:green-beans",
       "en:green-peas",
       "en:lentils",
+      "en:misos",
       "en:peanut-butters",
       "en:red-beans",
       "en:red-lentils",
+      "en:snow-peas",
       "en:textured-vegetable-protein",
       "en:white-beans",
       "xx:tofu"
@@ -1247,9 +1365,11 @@
       "en:cumin",
       "en:curry-powders",
       "en:ginger",
+      "en:masalas",
       "en:nutmeg",
       "en:paprika",
       "en:peppers",
+      "en:star-anise",
       "en:turmeric",
       "en:vanilla"
     ]
@@ -1261,6 +1381,7 @@
     "generalEntry": null,
     "entries": [
       "en:barbecue-sauces",
+      "en:hoisin-sauces",
       "en:hot-sauces",
       "en:ketchup",
       "en:mayonnaises",
@@ -1271,8 +1392,50 @@
       "en:soy-sauces",
       "en:sriracha-sauces",
       "en:sweet-chili-sauces",
+      "en:teriyaki-sauces",
       "en:tomato-purees",
       "en:worcestershire-sauces"
+    ]
+  },
+  {
+    "node": "en:herbs",
+    "namePl": null,
+    "nameEn": "Herbs",
+    "generalEntry": null,
+    "entries": [
+      "en:basils",
+      "en:caraway-seeds",
+      "en:chives",
+      "en:coriander-leaves",
+      "en:dill",
+      "en:marjoram",
+      "en:mint",
+      "en:oregano",
+      "en:parsley",
+      "en:rosemary",
+      "en:sage",
+      "en:tarragon",
+      "en:thyme"
+    ]
+  },
+  {
+    "node": "en:legumes",
+    "namePl": "Strączkowe",
+    "nameEn": "Legumes",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:canned-peas",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:green-beans",
+      "en:green-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:snow-peas",
+      "en:white-beans"
     ]
   },
   {
@@ -1334,67 +1497,12 @@
     ]
   },
   {
-    "node": "en:herbs",
-    "namePl": null,
-    "nameEn": "Herbs",
-    "generalEntry": null,
-    "entries": [
-      "en:basils",
-      "en:caraway-seeds",
-      "en:chives",
-      "en:coriander-leaves",
-      "en:dill",
-      "en:marjoram",
-      "en:mint",
-      "en:oregano",
-      "en:parsley",
-      "en:rosemary",
-      "en:thyme"
-    ]
-  },
-  {
-    "node": "en:legumes",
-    "namePl": "Strączkowe",
-    "nameEn": "Legumes",
-    "generalEntry": null,
-    "entries": [
-      "en:black-beans",
-      "en:canned-peas",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:green-beans",
-      "en:green-peas",
-      "en:lentils",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:white-beans"
-    ]
-  },
-  {
-    "node": "en:dried-plant-based-foods",
-    "namePl": "Suszone produkty pochodzenia roślinnego",
-    "nameEn": "Dried plant-based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:dried-apricots",
-      "en:dried-cranberries",
-      "en:dried-mushrooms",
-      "en:dried-prunes",
-      "en:dried-tomatoes",
-      "en:garlic-powders",
-      "en:grated-coconut",
-      "en:herbes-de-provence",
-      "en:marjoram",
-      "en:raisins"
-    ]
-  },
-  {
     "node": "en:dried-products",
     "namePl": "Produkty suszone",
     "nameEn": "Dried products",
     "generalEntry": null,
     "entries": [
+      "en:broths",
       "en:dried-apricots",
       "en:dried-cranberries",
       "en:dried-mushrooms",
@@ -1417,12 +1525,31 @@
       "en:chinese-cabbage",
       "en:corn-salad",
       "en:curly-kale",
+      "en:garden-cress",
       "en:kohlrabi",
       "en:lettuces",
       "en:red-cabbage",
       "en:rocket",
       "en:spinachs",
       "en:white-cabbage"
+    ]
+  },
+  {
+    "node": "en:dried-plant-based-foods",
+    "namePl": "Suszone produkty pochodzenia roślinnego",
+    "nameEn": "Dried plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:dried-apricots",
+      "en:dried-cranberries",
+      "en:dried-mushrooms",
+      "en:dried-prunes",
+      "en:dried-tomatoes",
+      "en:garlic-powders",
+      "en:grated-coconut",
+      "en:herbes-de-provence",
+      "en:marjoram",
+      "en:raisins"
     ]
   },
   {
@@ -1478,6 +1605,23 @@
     ]
   },
   {
+    "node": "en:legume-seeds",
+    "namePl": null,
+    "nameEn": "Legume seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:snow-peas",
+      "en:white-beans"
+    ]
+  },
+  {
     "node": "en:pastas",
     "namePl": "Makarony",
     "nameEn": "Pastas",
@@ -1492,6 +1636,23 @@
       "en:spaghetti",
       "en:tagliatelle",
       "en:wheat-noodles"
+    ]
+  },
+  {
+    "node": "en:pulses",
+    "namePl": null,
+    "nameEn": "Pulses",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:snow-peas",
+      "en:white-beans"
     ]
   },
   {
@@ -1511,19 +1672,19 @@
     ]
   },
   {
-    "node": "en:legume-seeds",
-    "namePl": null,
-    "nameEn": "Legume seeds",
+    "node": "en:food-additives",
+    "namePl": "Dodatek do żywności",
+    "nameEn": "Food additives",
     "generalEntry": null,
     "entries": [
-      "en:black-beans",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:lentils",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:white-beans"
+      "en:baker-s-yeast",
+      "en:baking-powders",
+      "en:bicarbonates-of-soda",
+      "en:citric-acids",
+      "en:erythritol",
+      "en:gelatin",
+      "en:gelling-agent-for-jam",
+      "en:xylitol"
     ]
   },
   {
@@ -1559,19 +1720,50 @@
     ]
   },
   {
-    "node": "en:pulses",
-    "namePl": null,
-    "nameEn": "Pulses",
+    "node": "en:spreads",
+    "namePl": "Smarowidła",
+    "nameEn": "Spreads",
     "generalEntry": null,
     "entries": [
-      "en:black-beans",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:lentils",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:white-beans"
+      "en:ajvar",
+      "en:butters",
+      "en:grated-horseradish",
+      "en:honeys",
+      "en:jams",
+      "en:margarines",
+      "en:peanut-butters",
+      "en:tahini"
+    ]
+  },
+  {
+    "node": "en:sweeteners",
+    "namePl": "Produkty wykorzystywane do słodzenia",
+    "nameEn": "Sweeteners",
+    "generalEntry": null,
+    "entries": [
+      "en:agave-syrups",
+      "en:erythritol",
+      "en:honeys",
+      "en:maple-syrups",
+      "en:powdered-sugars",
+      "en:sugars",
+      "en:vanilla-sugars",
+      "en:xylitol"
+    ]
+  },
+  {
+    "node": "en:berries",
+    "namePl": "Owoce jagodowe",
+    "nameEn": "Berries",
+    "generalEntry": null,
+    "entries": [
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
+      "en:cranberries",
+      "en:gooseberries",
+      "en:raspberries",
+      "en:strawberries"
     ]
   },
   {
@@ -1605,17 +1797,32 @@
     ]
   },
   {
-    "node": "en:berries",
-    "namePl": "Owoce jagodowe",
-    "nameEn": "Berries",
+    "node": "en:vegetable-rods",
+    "namePl": null,
+    "nameEn": "Vegetable rods",
     "generalEntry": null,
     "entries": [
-      "en:blackberries",
-      "en:blackcurrants",
-      "en:blueberries",
-      "en:cranberries",
-      "en:raspberries",
-      "en:strawberries"
+      "en:artichokes",
+      "en:asparagus",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:fennel-bulbs",
+      "en:leeks",
+      "en:rhubarb"
+    ]
+  },
+  {
+    "node": "en:breads",
+    "namePl": "Chleb",
+    "nameEn": "Breads",
+    "generalEntry": "en:breads",
+    "entries": [
+      "en:baguettes",
+      "en:bread-crumbs",
+      "en:bread-rolls",
+      "en:breads",
+      "en:pitas",
+      "en:tortillas"
     ]
   },
   {
@@ -1647,20 +1854,6 @@
     ]
   },
   {
-    "node": "en:spreads",
-    "namePl": "Smarowidła",
-    "nameEn": "Spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:butters",
-      "en:grated-horseradish",
-      "en:jams",
-      "en:margarines",
-      "en:peanut-butters",
-      "en:tahini"
-    ]
-  },
-  {
     "node": "en:tomatoes-and-their-products",
     "namePl": "Pomidory i produkty z pomidorów",
     "nameEn": "Tomatoes and their products",
@@ -1689,30 +1882,16 @@
     ]
   },
   {
-    "node": "en:vegetable-rods",
-    "namePl": null,
-    "nameEn": "Vegetable rods",
+    "node": "en:beverages-and-beverages-preparations",
+    "namePl": "Napoje i składniki do napojów",
+    "nameEn": "Beverages and beverages preparations",
     "generalEntry": null,
     "entries": [
-      "en:asparagus",
-      "en:celeriac",
-      "en:celery-stalk",
-      "en:fennel-bulbs",
-      "en:leeks",
-      "en:rhubarb"
-    ]
-  },
-  {
-    "node": "en:breads",
-    "namePl": "Chleb",
-    "nameEn": "Breads",
-    "generalEntry": "en:breads",
-    "entries": [
-      "en:baguettes",
-      "en:bread-crumbs",
-      "en:bread-rolls",
-      "en:breads",
-      "en:tortillas"
+      "en:kefir",
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives",
+      "en:star-anise",
+      "en:waters"
     ]
   },
   {
@@ -1742,6 +1921,19 @@
     ]
   },
   {
+    "node": "en:citrus",
+    "namePl": "Cytrusy",
+    "nameEn": "Citrus",
+    "generalEntry": null,
+    "entries": [
+      "en:grapefruits",
+      "en:lemons",
+      "en:limes",
+      "en:mandarins",
+      "en:oranges"
+    ]
+  },
+  {
     "node": "en:dried-fruits",
     "namePl": "Suszone owoce",
     "nameEn": "Dried fruits",
@@ -1752,6 +1944,19 @@
       "en:dried-prunes",
       "en:grated-coconut",
       "en:raisins"
+    ]
+  },
+  {
+    "node": "en:lean-fishes",
+    "namePl": null,
+    "nameEn": "Lean fishes",
+    "generalEntry": null,
+    "entries": [
+      "en:cods",
+      "en:gilthead-seabream",
+      "en:hake",
+      "en:pike-perch",
+      "en:pollocks"
     ]
   },
   {
@@ -1768,15 +1973,52 @@
     ]
   },
   {
-    "node": "en:citrus",
-    "namePl": "Cytrusy",
-    "nameEn": "Citrus",
+    "node": "en:plant-based-spreads",
+    "namePl": "Roślinne smarowidła",
+    "nameEn": "Plant-based spreads",
     "generalEntry": null,
     "entries": [
-      "en:lemons",
-      "en:limes",
-      "en:mandarins",
-      "en:oranges"
+      "en:ajvar",
+      "en:grated-horseradish",
+      "en:jams",
+      "en:peanut-butters",
+      "en:tahini"
+    ]
+  },
+  {
+    "node": "en:beverages",
+    "namePl": "Napoje",
+    "nameEn": "Beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:kefir",
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives",
+      "en:waters"
+    ]
+  },
+  {
+    "node": "en:cereal-flours",
+    "namePl": "Mąki zbożowe",
+    "nameEn": "Cereal flours",
+    "generalEntry": null,
+    "entries": [
+      "en:cornmeal",
+      "en:rice-flours",
+      "en:rye-flours",
+      "en:wheat-flours"
+    ]
+  },
+  {
+    "node": "en:cocoa-and-its-products",
+    "namePl": "Kakao i produkty na bazie kakao",
+    "nameEn": "Cocoa and its products",
+    "generalEntry": null,
+    "entries": [
+      "en:cocoa-powders",
+      "en:dark-chocolates",
+      "en:milk-chocolates",
+      "en:white-chocolates"
     ]
   },
   {
@@ -1792,6 +2034,30 @@
     ]
   },
   {
+    "node": "en:cooking-helpers",
+    "namePl": null,
+    "nameEn": "Cooking helpers",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:mixes-for-dessert-creams",
+      "en:mixes-for-jelly-desserts",
+      "en:mixes-for-kissel"
+    ]
+  },
+  {
+    "node": "en:flours",
+    "namePl": "Mąki",
+    "nameEn": "Flours",
+    "generalEntry": null,
+    "entries": [
+      "en:cornmeal",
+      "en:rice-flours",
+      "en:rye-flours",
+      "en:wheat-flours"
+    ]
+  },
+  {
     "node": "en:italian-cheeses",
     "namePl": "Sery włoskie",
     "nameEn": "Italian cheeses",
@@ -1801,18 +2067,6 @@
       "en:mozzarella",
       "en:parmigiano-reggiano",
       "en:ricotta"
-    ]
-  },
-  {
-    "node": "en:lean-fishes",
-    "namePl": null,
-    "nameEn": "Lean fishes",
-    "generalEntry": null,
-    "entries": [
-      "en:cods",
-      "en:hake",
-      "en:pike-perch",
-      "en:pollocks"
     ]
   },
   {
@@ -1852,18 +2106,6 @@
     ]
   },
   {
-    "node": "en:plant-based-spreads",
-    "namePl": "Roślinne smarowidła",
-    "nameEn": "Plant-based spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:grated-horseradish",
-      "en:jams",
-      "en:peanut-butters",
-      "en:tahini"
-    ]
-  },
-  {
     "node": "en:pork",
     "namePl": "Wieprzowina",
     "nameEn": "Pork",
@@ -1897,6 +2139,30 @@
       "en:rices",
       "en:rices-for-risotto",
       "en:sushi-rice"
+    ]
+  },
+  {
+    "node": "en:snacks",
+    "namePl": "Przekąski",
+    "nameEn": "Snacks",
+    "generalEntry": null,
+    "entries": [
+      "en:candied-fruits",
+      "en:dark-chocolates",
+      "en:milk-chocolates",
+      "en:white-chocolates"
+    ]
+  },
+  {
+    "node": "en:sweet-snacks",
+    "namePl": "Słodkie przekąski",
+    "nameEn": "Sweet snacks",
+    "generalEntry": null,
+    "entries": [
+      "en:candied-fruits",
+      "en:dark-chocolates",
+      "en:milk-chocolates",
+      "en:white-chocolates"
     ]
   },
   {
@@ -1947,25 +2213,14 @@
     ]
   },
   {
-    "node": "en:beverages",
-    "namePl": "Napoje",
-    "nameEn": "Beverages",
+    "node": "en:breakfasts",
+    "namePl": "Produkty śniadaniowe",
+    "nameEn": "Breakfasts",
     "generalEntry": null,
     "entries": [
-      "en:kefir",
-      "en:lemon-juice",
-      "en:plant-based-milk-alternatives"
-    ]
-  },
-  {
-    "node": "en:beverages-and-beverages-preparations",
-    "namePl": "Napoje i składniki do napojów",
-    "nameEn": "Beverages and beverages preparations",
-    "generalEntry": null,
-    "entries": [
-      "en:kefir",
-      "en:lemon-juice",
-      "en:plant-based-milk-alternatives"
+      "en:honeys",
+      "en:jams",
+      "en:rolled-oats"
     ]
   },
   {
@@ -1988,17 +2243,6 @@
       "en:canned-corn",
       "en:canned-peas",
       "en:canned-tomatoes"
-    ]
-  },
-  {
-    "node": "en:cereal-flours",
-    "namePl": "Mąki zbożowe",
-    "nameEn": "Cereal flours",
-    "generalEntry": null,
-    "entries": [
-      "en:cornmeal",
-      "en:rye-flours",
-      "en:wheat-flours"
     ]
   },
   {
@@ -2035,6 +2279,17 @@
     ]
   },
   {
+    "node": "en:chocolates",
+    "namePl": "Czekolada",
+    "nameEn": "Chocolates",
+    "generalEntry": null,
+    "entries": [
+      "en:dark-chocolates",
+      "en:milk-chocolates",
+      "en:white-chocolates"
+    ]
+  },
+  {
     "node": "en:coconuts-and-their-products",
     "namePl": null,
     "nameEn": "Coconuts and their products",
@@ -2057,14 +2312,47 @@
     ]
   },
   {
-    "node": "en:flours",
-    "namePl": "Mąki",
-    "nameEn": "Flours",
+    "node": "en:dairy-desserts",
+    "namePl": "Desery mleczne",
+    "nameEn": "Dairy desserts",
     "generalEntry": null,
     "entries": [
-      "en:cornmeal",
-      "en:rye-flours",
-      "en:wheat-flours"
+      "en:greek-style-yogurts",
+      "en:plain-yogurts",
+      "en:skyrs"
+    ]
+  },
+  {
+    "node": "en:dessert-mixes",
+    "namePl": null,
+    "nameEn": "Dessert mixes",
+    "generalEntry": null,
+    "entries": [
+      "en:mixes-for-dessert-creams",
+      "en:mixes-for-jelly-desserts",
+      "en:mixes-for-kissel"
+    ]
+  },
+  {
+    "node": "en:desserts",
+    "namePl": "Desery",
+    "nameEn": "Desserts",
+    "generalEntry": null,
+    "entries": [
+      "en:greek-style-yogurts",
+      "en:plain-yogurts",
+      "en:skyrs"
+    ]
+  },
+  {
+    "node": "en:fermented-dairy-desserts",
+    "namePl": "Fermentowane desery mleczne",
+    "nameEn": "Fermented dairy desserts",
+    "generalEntry": null,
+    "entries": [
+      "en:greek-style-yogurts",
+      "en:plain-yogurts",
+      "en:skyrs"
     ]
   },
   {
@@ -2134,6 +2422,17 @@
     ]
   },
   {
+    "node": "en:sugars",
+    "namePl": "Cukier",
+    "nameEn": "Sugars",
+    "generalEntry": "en:sugars",
+    "entries": [
+      "en:powdered-sugars",
+      "en:sugars",
+      "en:vanilla-sugars"
+    ]
+  },
+  {
     "node": "en:turkey-and-its-products",
     "namePl": null,
     "nameEn": "Turkey and its products",
@@ -2173,16 +2472,6 @@
     "entries": [
       "en:beef",
       "en:chicken-liver"
-    ]
-  },
-  {
-    "node": "en:breakfasts",
-    "namePl": "Produkty śniadaniowe",
-    "nameEn": "Breakfasts",
-    "generalEntry": null,
-    "entries": [
-      "en:jams",
-      "en:rolled-oats"
     ]
   },
   {
@@ -2236,6 +2525,16 @@
     ]
   },
   {
+    "node": "en:condiment-pastes",
+    "namePl": "Pasty przyprawa",
+    "nameEn": "Condiment pastes",
+    "generalEntry": null,
+    "entries": [
+      "en:curry-pastes",
+      "en:wasabi-pastes"
+    ]
+  },
+  {
     "node": "en:cream-cheeses",
     "namePl": "Serki kremowe",
     "nameEn": "Cream cheeses",
@@ -2266,23 +2565,13 @@
     ]
   },
   {
-    "node": "en:dairy-desserts",
-    "namePl": "Desery mleczne",
-    "nameEn": "Dairy desserts",
+    "node": "en:dairy-substitutes",
+    "namePl": "Zastępniki nabiału",
+    "nameEn": "Dairy substitutes",
     "generalEntry": null,
     "entries": [
-      "en:greek-style-yogurts",
-      "en:plain-yogurts"
-    ]
-  },
-  {
-    "node": "en:desserts",
-    "namePl": "Desery",
-    "nameEn": "Desserts",
-    "generalEntry": null,
-    "entries": [
-      "en:greek-style-yogurts",
-      "en:plain-yogurts"
+      "en:plant-based-creams-for-cooking",
+      "en:plant-based-milk-alternatives"
     ]
   },
   {
@@ -2296,13 +2585,33 @@
     ]
   },
   {
-    "node": "en:fermented-dairy-desserts",
-    "namePl": "Fermentowane desery mleczne",
-    "nameEn": "Fermented dairy desserts",
+    "node": "en:farming-products",
+    "namePl": null,
+    "nameEn": "Farming products",
     "generalEntry": null,
     "entries": [
-      "en:greek-style-yogurts",
-      "en:plain-yogurts"
+      "en:eggs",
+      "en:honeys"
+    ]
+  },
+  {
+    "node": "en:fish-and-meat-and-eggs",
+    "namePl": null,
+    "nameEn": "Fish and meat and eggs",
+    "generalEntry": null,
+    "entries": [
+      "en:black-pudding",
+      "en:gizzards"
+    ]
+  },
+  {
+    "node": "en:flatbreads",
+    "namePl": null,
+    "nameEn": "Flatbreads",
+    "generalEntry": null,
+    "entries": [
+      "en:pitas",
+      "en:tortillas"
     ]
   },
   {
@@ -2376,6 +2685,16 @@
     ]
   },
   {
+    "node": "en:mixed-vegetables",
+    "namePl": "Mieszanka warzyw",
+    "nameEn": "Mixed vegetables",
+    "generalEntry": "en:mixed-vegetables",
+    "entries": [
+      "en:mixed-vegetables",
+      "en:mixtures-of-vegetables-for-broth"
+    ]
+  },
+  {
     "node": "en:mollusc",
     "namePl": null,
     "nameEn": "Mollusc",
@@ -2393,6 +2712,16 @@
     "entries": [
       "en:rice-vermicelli",
       "en:wheat-noodles"
+    ]
+  },
+  {
+    "node": "en:offals",
+    "namePl": null,
+    "nameEn": "Offals",
+    "generalEntry": null,
+    "entries": [
+      "en:black-pudding",
+      "en:gizzards"
     ]
   },
   {
@@ -2423,6 +2752,16 @@
     "entries": [
       "en:pickled-cucumbers",
       "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:pie-dough",
+    "namePl": null,
+    "nameEn": "Pie dough",
+    "generalEntry": null,
+    "entries": [
+      "en:phyllo-dough",
+      "en:raw-puff-pastry"
     ]
   },
   {
@@ -2466,6 +2805,16 @@
     ]
   },
   {
+    "node": "en:raw-doughs",
+    "namePl": null,
+    "nameEn": "Raw doughs",
+    "generalEntry": null,
+    "entries": [
+      "en:phyllo-dough",
+      "en:raw-puff-pastry"
+    ]
+  },
+  {
     "node": "en:salmons",
     "namePl": "Łososie",
     "nameEn": "Salmons",
@@ -2483,6 +2832,16 @@
     "entries": [
       "en:agar-agar",
       "en:nori-seaweeds"
+    ]
+  },
+  {
+    "node": "en:simple-syrups",
+    "namePl": null,
+    "nameEn": "Simple syrups",
+    "generalEntry": null,
+    "entries": [
+      "en:agave-syrups",
+      "en:maple-syrups"
     ]
   },
   {
@@ -2506,6 +2865,16 @@
     ]
   },
   {
+    "node": "en:special-breads",
+    "namePl": null,
+    "nameEn": "Special breads",
+    "generalEntry": null,
+    "entries": [
+      "en:bread-rolls",
+      "en:pitas"
+    ]
+  },
+  {
     "node": "en:spreadable-fats",
     "namePl": "Tłuszcze do smarowania",
     "nameEn": "Spreadable fats",
@@ -2513,6 +2882,46 @@
     "entries": [
       "en:butters",
       "en:margarines"
+    ]
+  },
+  {
+    "node": "en:sugar-substitutes",
+    "namePl": "Zastępniki cukru",
+    "nameEn": "Sugar substitutes",
+    "generalEntry": null,
+    "entries": [
+      "en:erythritol",
+      "en:xylitol"
+    ]
+  },
+  {
+    "node": "en:sweet-spreads",
+    "namePl": "Słodkie smarowidła",
+    "nameEn": "Sweet spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:honeys",
+      "en:jams"
+    ]
+  },
+  {
+    "node": "en:syrups",
+    "namePl": "Syrop",
+    "nameEn": "Syrups",
+    "generalEntry": null,
+    "entries": [
+      "en:agave-syrups",
+      "en:maple-syrups"
+    ]
+  },
+  {
+    "node": "en:thickeners",
+    "namePl": null,
+    "nameEn": "Thickeners",
+    "generalEntry": null,
+    "entries": [
+      "en:gelatin",
+      "en:gelling-agent-for-jam"
     ]
   },
   {
