@@ -1,0 +1,236 @@
+[
+  {
+    "node": "en:meats-and-their-products",
+    "namePl": "Produkty na bazie mięsa",
+    "nameEn": "Meats and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:beef",
+      "en:black-pudding",
+      "en:chicken-liver",
+      "en:chickens",
+      "en:chorizos",
+      "en:ducks",
+      "en:frankfurter-sausages",
+      "en:geese",
+      "en:ground-meats",
+      "en:hams",
+      "en:lamb-meat",
+      "en:pork",
+      "en:rabbit-meat",
+      "en:salami",
+      "en:sausages",
+      "en:turkeys",
+      "en:veal-meat"
+    ]
+  },
+  {
+    "node": "en:meats",
+    "namePl": "Mięsa",
+    "nameEn": "Meats",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:beef",
+      "en:chicken-liver",
+      "en:chickens",
+      "en:ducks",
+      "en:geese",
+      "en:ground-meats",
+      "en:lamb-meat",
+      "en:pork",
+      "en:rabbit-meat",
+      "en:turkeys",
+      "en:veal-meat"
+    ]
+  },
+  {
+    "node": "en:prepared-meats",
+    "namePl": "Mięsa przetworzone",
+    "nameEn": "Prepared meats",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:black-pudding",
+      "en:chorizos",
+      "en:frankfurter-sausages",
+      "en:hams",
+      "en:salami",
+      "en:sausages"
+    ]
+  },
+  {
+    "node": "en:poultries",
+    "namePl": "Mięso drobiowe",
+    "nameEn": "Poultries",
+    "generalEntry": null,
+    "entries": [
+      "en:chicken-liver",
+      "en:chickens",
+      "en:ducks",
+      "en:geese",
+      "en:ground-meats",
+      "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:pork",
+    "namePl": "Wieprzowina",
+    "nameEn": "Pork",
+    "generalEntry": "en:pork",
+    "entries": [
+      "en:bacon",
+      "en:chicken-liver",
+      "en:ground-meats",
+      "en:pork"
+    ]
+  },
+  {
+    "node": "en:pork-and-its-products",
+    "namePl": "Wieprzowina i jej produkty",
+    "nameEn": "Pork and its products",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:chicken-liver",
+      "en:ground-meats",
+      "en:pork"
+    ]
+  },
+  {
+    "node": "en:chicken-and-its-products",
+    "namePl": null,
+    "nameEn": "Chicken and its products",
+    "generalEntry": null,
+    "entries": [
+      "en:chicken-liver",
+      "en:chickens",
+      "en:ground-meats"
+    ]
+  },
+  {
+    "node": "en:chickens",
+    "namePl": "Kurczaki",
+    "nameEn": "Chickens",
+    "generalEntry": "en:chickens",
+    "entries": [
+      "en:chicken-liver",
+      "en:chickens",
+      "en:ground-meats"
+    ]
+  },
+  {
+    "node": "en:sausages",
+    "namePl": "Kiełbasy",
+    "nameEn": "Sausages",
+    "generalEntry": "en:sausages",
+    "entries": [
+      "en:black-pudding",
+      "en:frankfurter-sausages",
+      "en:sausages"
+    ]
+  },
+  {
+    "node": "en:turkey-and-its-products",
+    "namePl": null,
+    "nameEn": "Turkey and its products",
+    "generalEntry": null,
+    "entries": [
+      "en:chicken-liver",
+      "en:ground-meats",
+      "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:turkeys",
+    "namePl": null,
+    "nameEn": "Turkeys",
+    "generalEntry": "en:turkeys",
+    "entries": [
+      "en:chicken-liver",
+      "en:ground-meats",
+      "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:beef",
+    "namePl": "Wołowina",
+    "nameEn": "Beef",
+    "generalEntry": "en:beef",
+    "entries": [
+      "en:beef",
+      "en:chicken-liver"
+    ]
+  },
+  {
+    "node": "en:beef-and-its-products",
+    "namePl": null,
+    "nameEn": "Beef and its products",
+    "generalEntry": null,
+    "entries": [
+      "en:beef",
+      "en:chicken-liver"
+    ]
+  },
+  {
+    "node": "en:cured-sausages",
+    "namePl": null,
+    "nameEn": "Cured sausages",
+    "generalEntry": null,
+    "entries": [
+      "en:chorizos",
+      "en:salami"
+    ]
+  },
+  {
+    "node": "en:ducks",
+    "namePl": null,
+    "nameEn": "Ducks",
+    "generalEntry": "en:ducks",
+    "entries": [
+      "en:chicken-liver",
+      "en:ducks"
+    ]
+  },
+  {
+    "node": "en:geese",
+    "namePl": null,
+    "nameEn": "Geese",
+    "generalEntry": "en:geese",
+    "entries": [
+      "en:chicken-liver",
+      "en:geese"
+    ]
+  },
+  {
+    "node": "en:lamb-meat",
+    "namePl": "Jagnięcina",
+    "nameEn": "Lamb meat",
+    "generalEntry": "en:lamb-meat",
+    "entries": [
+      "en:chicken-liver",
+      "en:lamb-meat"
+    ]
+  },
+  {
+    "node": "en:rabbit-meat",
+    "namePl": null,
+    "nameEn": "Rabbit meat",
+    "generalEntry": "en:rabbit-meat",
+    "entries": [
+      "en:chicken-liver",
+      "en:rabbit-meat"
+    ]
+  },
+  {
+    "node": "en:veal-meat",
+    "namePl": "Cielęcina",
+    "nameEn": "Veal meat",
+    "generalEntry": "en:veal-meat",
+    "entries": [
+      "en:chicken-liver",
+      "en:veal-meat"
+    ]
+  }
+]

@@ -321,7 +321,13 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
   for (const a of entries) {
     for (const b of entries) {
       if (a === b) continue;
-      const isAncestor = b.offTags.some((tb) => a.offTags.some((ta) => tax[tb] && anc(tb).has(ta)));
+      // b leży pod a, chyba że a jawnie wyklucza tę gałąź (wtedy produkty b nie spełniają a).
+      const isAncestor = b.offTags.some(
+        (tb) =>
+          tax[tb] &&
+          a.offTags.some((ta) => anc(tb).has(ta)) &&
+          !a.excludeTags.some((x) => x === tb || anc(tb).has(x)),
+      );
       if (!isAncestor) continue;
       if (a.broaderThan?.includes(b.id)) r.info.push(`ancestor (accepted): ${a.id} ⊃ ${b.id}`);
       else r.errors.push(`${a.id} (${a.namePl}) is an ancestor of ${b.id} (${b.namePl}) without broaderThan decision`);
@@ -398,6 +404,11 @@ function cmdValidate() {
 export const MEAT_FISH_EXCLUDES = [
   "en:prepared-meats", "en:meat-preparations", "en:sausages", "en:hams", "en:smoked-fishes", "en:canned-foods", "en:meals",
 ];
+/** Dodatkowe wykluczenia domyślne per grupa (gałęzie przetworów wskazane przez walidator). */
+const GROUP_EXTRA_EXCLUDES: Partial<Record<string, string[]>> = {
+  "mięso": ["en:cooked-meats", "en:marinated-meats", "en:meats-in-sauce", "en:breaded-products"],
+  "ryby": ["en:canned-fishes", "en:canned-seafood", "en:breaded-products"],
+};
 const MEAT_FISH_EXCLUDE_WORDS = [
   "parówki", "parówka", "parowki", "parowka", "kiełbasa", "kielbasa", "kiełbaski", "kielbaski", "wędzony", "wedzony",
   "wędzona", "wedzona", "wędzone", "wedzone", "pieczony", "pieczona", "pieczone", "grillowany", "grillowana", "panierowany",
@@ -471,7 +482,7 @@ export function expandShort(raw: unknown, branch: string): VocabEntry {
     synonymsPl: s.syn ?? [],
     formsPl: withAscii([s.namePl, ...s.forms]),
     offTags: s.offTags ?? [s.id],
-    excludeTags: uniq([...(meatFish ? MEAT_FISH_EXCLUDES : []), ...(s.ex ?? [])]),
+    excludeTags: uniq([...(meatFish ? MEAT_FISH_EXCLUDES : []), ...(GROUP_EXTRA_EXCLUDES[s.group] ?? []), ...(s.ex ?? [])]),
     excludeWords: uniq([...(meatFish ? MEAT_FISH_EXCLUDE_WORDS : []), ...(s.exw ?? [])]),
     ...(s.ing ? { offIngredient: s.ing } : {}),
     group: s.group,
@@ -494,7 +505,16 @@ function cmdAdd() {
   if (existing.some((e) => e.branch === branch) && !replace)
     throw new Error(`branch ${branch} already in draft — use --replace to redo it`);
   const kept = existing.filter((e) => e.branch !== branch);
-  const added = (JSON.parse(readFileSync(file, "utf8")) as unknown[]).map((r) => expandShort(r, branch));
+  // Plik: tablica pozycji albo { "defaults": {...}, "entries": [...] } (np. wspólna grupa).
+  const json = JSON.parse(readFileSync(file, "utf8")) as unknown[] | { defaults?: object; entries: object[] };
+  const rows = Array.isArray(json) ? json : json.entries.map((e) => ({ ...(json.defaults ?? {}), ...e }));
+  const added = rows.map((r, i) => {
+    try {
+      return expandShort(r, branch);
+    } catch (e) {
+      throw new Error(`entry #${i} ${(r as { id?: string }).id ?? "?"}: ${(e as Error).message}`);
+    }
+  });
   const clash = added.filter((a) => kept.some((k) => k.id === a.id));
   if (clash.length) throw new Error(`ids already decided in other branches: ${clash.map((c) => c.id).join(", ")}`);
   writeFileSync(DRAFT, [...kept, ...added].map((e) => JSON.stringify(e)).join("\n") + "\n");
