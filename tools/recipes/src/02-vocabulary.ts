@@ -351,8 +351,13 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
     for (const x of a.broaderThan ?? []) if (!ids.has(x)) r.errors.push(`${a.id}: broaderThan ${x} is not an entry`);
   }
 
-  // 7. Węzły niejednoznaczne: węzeł taksonomii, pod którym (włącznie) leży >1 pozycja.
-  r.info.push("");
+  // 7. Flagi diety a ingredients.json.
+  // „maybe” w OFF to brak rozstrzygnięcia, nie sprzeczność — trafia do info (--verbose) i notatek.
+  for (const d of dietDiscrepancies(entries, ing)) {
+    const msg = `diet: ${d.id} (${d.namePl}) ${d.prop}=${d.ours} but ${d.offIngredient} says ${d.prop}:${d.off}`;
+    if (d.off === "maybe") r.info.push(msg);
+    else r.warnings.push(msg);
+  }
   return r;
 }
 
@@ -539,10 +544,111 @@ function cmdAdd() {
       throw new Error(`entry #${i} ${(r as { id?: string }).id ?? "?"}: ${(e as Error).message}`);
     }
   });
+  // Zachowaj powiązania z `link`, jeśli plik ich nie podaje.
+  for (const a of added) {
+    const prev = existing.find((e) => e.id === a.id && e.branch === branch);
+    if (!a.offIngredient && prev?.offIngredient) a.offIngredient = prev.offIngredient;
+  }
   const clash = added.filter((a) => kept.some((k) => k.id === a.id));
   if (clash.length) throw new Error(`ids already decided in other branches: ${clash.map((c) => c.id).join(", ")}`);
   writeFileSync(DRAFT, [...kept, ...added].map((e) => JSON.stringify(e)).join("\n") + "\n");
   console.log(`${branch}: ${added.length} entries written (draft total ${kept.length + added.length})`);
+}
+
+// ---------------------------------------------------------------------------
+// link: łączy pozycje z ingredients.json (offIngredient) — Wikidata, potem identyfikator
+// w liczbie pojedynczej, potem nazwa angielska. Zapisuje tylko dopasowania jednoznaczne.
+// ---------------------------------------------------------------------------
+
+function singularCandidates(slug: string): string[] {
+  const out = new Set<string>([slug]);
+  if (slug.endsWith("ies")) out.add(slug.slice(0, -3) + "y");
+  if (slug.endsWith("oes")) out.add(slug.slice(0, -2));
+  if (slug.endsWith("es")) out.add(slug.slice(0, -2));
+  if (slug.endsWith("s")) out.add(slug.slice(0, -1));
+  return [...out];
+}
+
+export function proposeIngredient(e: VocabEntry, tax: Taxonomy, ing: Taxonomy): { id: string; via: string } | null {
+  const tags = e.offTags.filter((t) => tax[t]);
+  // 1. Wikidata
+  const wd = new Map<string, string[]>();
+  for (const [id, n] of Object.entries(ing)) {
+    const q = n.wikidata?.en;
+    if (q) wd.set(q, [...(wd.get(q) ?? []), id]);
+  }
+  for (const t of tags) {
+    const q = tax[t]?.wikidata?.en;
+    const hits = q ? (wd.get(q) ?? []).filter((x) => x.startsWith("en:")) : [];
+    if (hits.length === 1) return { id: hits[0]!, via: `wikidata ${q}` };
+  }
+  // 2. Identyfikator w liczbie pojedynczej
+  for (const t of tags) {
+    const [lang, slug] = t.split(":") as [string, string];
+    for (const c of singularCandidates(slug)) if (ing[`${lang === "xx" ? "en" : lang}:${c}`]) return { id: `${lang === "xx" ? "en" : lang}:${c}`, via: "slug" };
+  }
+  // 3. Nazwa angielska węzła = nazwa/synonim składnika
+  const byName = new Map<string, Set<string>>();
+  for (const [id, n] of Object.entries(ing)) {
+    if (!id.startsWith("en:")) continue;
+    for (const nm of [n.name?.en, ...(n.synonyms?.en ?? [])]) if (nm) byName.set(nm.toLowerCase(), new Set([...(byName.get(nm.toLowerCase()) ?? []), id]));
+  }
+  for (const t of tags) {
+    const nm = tax[t]?.name?.en?.toLowerCase();
+    for (const c of nm ? singularCandidates(nm) : []) {
+      const hits = byName.get(c);
+      if (hits?.size === 1) return { id: [...hits][0]!, via: `name "${c}"` };
+    }
+  }
+  return null;
+}
+
+function cmdLink() {
+  const tax = loadTaxonomy("categories.json");
+  const ing = loadTaxonomy("ingredients.json");
+  const entries = readDraft();
+  let added = 0;
+  for (const e of entries) {
+    if (e.offIngredient) continue;
+    const p = proposeIngredient(e, tax, ing);
+    if (!p) {
+      console.log(`  no link   ${e.id} (${e.namePl})`);
+      continue;
+    }
+    e.offIngredient = p.id;
+    added++;
+    console.log(`  linked    ${e.id} → ${p.id}  [${p.via}]`);
+  }
+  writeFileSync(DRAFT, entries.map((e) => JSON.stringify(e)).join("\n") + "\n");
+  console.log(`${added} offIngredient links added; ${entries.filter((e) => e.offIngredient).length}/${entries.length} linked`);
+}
+
+/** Flaga vegan/vegetarian z ingredients.json, dziedziczona po rodzicach jak w OFF. */
+export function ingredientFlag(ing: Taxonomy, id: string, prop: "vegan" | "vegetarian", seen = new Set<string>()): string | null {
+  if (seen.has(id)) return null;
+  seen.add(id);
+  const v = ing[id]?.[prop]?.en;
+  if (v) return v;
+  for (const p of ing[id]?.parents ?? []) {
+    const r = ingredientFlag(ing, p, prop, seen);
+    if (r) return r;
+  }
+  return null;
+}
+
+export function dietDiscrepancies(entries: VocabEntry[], ing: Taxonomy) {
+  const out: { id: string; namePl: string; offIngredient: string; prop: string; ours: boolean; off: string }[] = [];
+  for (const e of entries) {
+    if (!e.offIngredient) continue;
+    for (const prop of ["vegan", "vegetarian"] as const) {
+      const off = ingredientFlag(ing, e.offIngredient, prop);
+      if (!off) continue;
+      const ours = e.diet[prop];
+      const agree = (off === "yes" && ours) || (off === "no" && !ours);
+      if (!agree) out.push({ id: e.id, namePl: e.namePl, offIngredient: e.offIngredient, prop, ours, off });
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -552,6 +658,7 @@ const commands: Record<string, () => void | Promise<void>> = {
   status: cmdStatus,
   validate: cmdValidate,
   add: cmdAdd,
+  link: cmdLink,
   coverage: () => cmdCoverage(),
 };
 if (!cmd || !commands[cmd]) {
