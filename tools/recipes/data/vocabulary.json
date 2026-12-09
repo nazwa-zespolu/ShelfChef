@@ -9712,5 +9712,689 @@
       "glutenFree": true,
       "lactoseFree": true
     }
+  },
+  {
+    "id": "en:nuts",
+    "namePl": "orzechy",
+    "synonymsPl": [
+      "orzech",
+      "mieszanka orzechów",
+      "bakalie"
+    ],
+    "formsPl": [
+      "orzechy",
+      "orzech",
+      "orzecha",
+      "orzechem",
+      "orzechu",
+      "orzechów",
+      "orzechow",
+      "orzechom",
+      "orzechami",
+      "orzechach",
+      "mieszanka orzechów",
+      "mieszanka orzechow",
+      "mieszanki orzechów",
+      "mieszanki orzechow",
+      "bakalie",
+      "bakalii",
+      "bakaliami"
+    ],
+    "offTags": [
+      "en:nuts"
+    ],
+    "excludeTags": [
+      "en:chestnuts",
+      "en:coconuts"
+    ],
+    "excludeWords": [
+      "masło orzechowe",
+      "krem",
+      "czekolada",
+      "batonik",
+      "w czekoladzie",
+      "w polewie",
+      "solone",
+      "prażone w miodzie",
+      "chipsy",
+      "nutella",
+      "mleko",
+      "napój"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    },
+    "broaderThan": [
+      "en:walnuts",
+      "en:hazelnuts",
+      "en:almonds",
+      "en:cashew-nuts",
+      "en:pistachios",
+      "en:peanuts",
+      "en:pine-nuts"
+    ]
+  },
+  {
+    "id": "en:walnuts",
+    "namePl": "orzechy włoskie",
+    "synonymsPl": [
+      "orzech włoski"
+    ],
+    "formsPl": [
+      "orzechy włoskie",
+      "orzechy wloskie",
+      "orzech włoski",
+      "orzech wloski",
+      "orzecha włoskiego",
+      "orzecha wloskiego",
+      "orzechów włoskich",
+      "orzechow wloskich",
+      "orzechami włoskimi",
+      "orzechami wloskimi",
+      "orzechach włoskich",
+      "orzechach wloskich",
+      "włoskie orzechy",
+      "wloskie orzechy",
+      "włoskich orzechów",
+      "wloskich orzechow",
+      "walnuts",
+      "noci"
+    ],
+    "offTags": [
+      "en:walnuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "w czekoladzie",
+      "w miodzie"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:hazelnuts",
+    "namePl": "orzechy laskowe",
+    "synonymsPl": [
+      "orzech laskowy",
+      "laskowe"
+    ],
+    "formsPl": [
+      "orzechy laskowe",
+      "orzech laskowy",
+      "orzecha laskowego",
+      "orzechów laskowych",
+      "orzechow laskowych",
+      "orzechami laskowymi",
+      "laskowe orzechy",
+      "laskowych orzechów",
+      "laskowych orzechow",
+      "orzeszki laskowe",
+      "orzeszków laskowych",
+      "orzeszkow laskowych",
+      "hazelnuts",
+      "nocciole"
+    ],
+    "offTags": [
+      "en:hazelnuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "krem",
+      "czekolada",
+      "w czekoladzie",
+      "nutella",
+      "wafel",
+      "mleko"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:almonds",
+    "namePl": "migdały",
+    "synonymsPl": [
+      "migdał",
+      "płatki migdałowe",
+      "migdały mielone"
+    ],
+    "formsPl": [
+      "migdały",
+      "migdaly",
+      "migdał",
+      "migdal",
+      "migdała",
+      "migdala",
+      "migdałów",
+      "migdalow",
+      "migdałom",
+      "migdalom",
+      "migdałami",
+      "migdalami",
+      "migdałach",
+      "migdalach",
+      "płatki migdałowe",
+      "platki migdalowe",
+      "płatków migdałowych",
+      "platkow migdalowych",
+      "płatkami migdałowymi",
+      "platkami migdalowymi",
+      "migdały mielone",
+      "migdaly mielone",
+      "mielone migdały",
+      "mielone migdaly",
+      "mielonych migdałów",
+      "mielonych migdalow",
+      "słupki migdałowe",
+      "slupki migdalowe",
+      "almonds",
+      "mandorle"
+    ],
+    "offTags": [
+      "en:almonds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "mleko",
+      "napój",
+      "w czekoladzie",
+      "olejek",
+      "aromat",
+      "masło migdałowe",
+      "krem",
+      "mąka"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cashew-nuts",
+    "namePl": "nerkowce",
+    "synonymsPl": [
+      "orzechy nerkowca",
+      "nerkowiec"
+    ],
+    "formsPl": [
+      "nerkowce",
+      "nerkowiec",
+      "nerkowca",
+      "nerkowców",
+      "nerkowcow",
+      "nerkowcami",
+      "nerkowcach",
+      "orzechy nerkowca",
+      "orzechów nerkowca",
+      "orzechow nerkowca",
+      "orzechami nerkowca",
+      "cashew"
+    ],
+    "offTags": [
+      "en:cashew-nuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "napój",
+      "masło",
+      "krem"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pistachios",
+    "namePl": "pistacje",
+    "synonymsPl": [
+      "pistacja",
+      "orzeszki pistacjowe"
+    ],
+    "formsPl": [
+      "pistacje",
+      "pistacja",
+      "pistacji",
+      "pistacjami",
+      "pistacjach",
+      "pistacjom",
+      "orzeszki pistacjowe",
+      "orzeszków pistacjowych",
+      "orzeszkow pistacjowych",
+      "pistachios",
+      "pistacchio"
+    ],
+    "offTags": [
+      "en:pistachios"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "krem",
+      "lody",
+      "czekolada",
+      "pasta",
+      "aromat"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:peanuts",
+    "namePl": "orzeszki ziemne",
+    "synonymsPl": [
+      "fistaszki",
+      "arachidy"
+    ],
+    "formsPl": [
+      "orzeszki ziemne",
+      "orzeszków ziemnych",
+      "orzeszkow ziemnych",
+      "orzeszkami ziemnymi",
+      "orzeszkach ziemnych",
+      "orzeszek ziemny",
+      "orzech ziemny",
+      "orzechy ziemne",
+      "orzechów ziemnych",
+      "orzechow ziemnych",
+      "fistaszki",
+      "fistaszków",
+      "fistaszkow",
+      "fistaszkami",
+      "arachidy",
+      "arachidów",
+      "arachidow",
+      "peanuts"
+    ],
+    "offTags": [
+      "en:peanuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "masło",
+      "w panierce",
+      "w skorupce",
+      "chrupki",
+      "krem",
+      "w karmelu",
+      "solone w panierce"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pine-nuts",
+    "namePl": "orzeszki piniowe",
+    "synonymsPl": [
+      "piniole"
+    ],
+    "formsPl": [
+      "orzeszki piniowe",
+      "orzeszków piniowych",
+      "orzeszkow piniowych",
+      "orzeszkami piniowymi",
+      "orzeszki pinii",
+      "orzeszków pinii",
+      "orzeszkow pinii",
+      "piniole",
+      "pinoli",
+      "pinienkerne"
+    ],
+    "offTags": [
+      "en:pine-nuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sunflower-seeds",
+    "namePl": "słonecznik",
+    "synonymsPl": [
+      "pestki słonecznika",
+      "ziarna słonecznika"
+    ],
+    "formsPl": [
+      "słonecznik",
+      "slonecznik",
+      "słonecznika",
+      "slonecznika",
+      "słonecznikiem",
+      "slonecznikiem",
+      "pestki słonecznika",
+      "pestki slonecznika",
+      "pestek słonecznika",
+      "pestek slonecznika",
+      "pestkami słonecznika",
+      "pestkami slonecznika",
+      "ziarna słonecznika",
+      "ziarna slonecznika",
+      "ziaren słonecznika",
+      "ziaren slonecznika",
+      "łuskany słonecznik",
+      "luskany slonecznik",
+      "słonecznik łuskany",
+      "slonecznik luskany"
+    ],
+    "offTags": [
+      "en:sunflower-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "chałwa",
+      "lecytyna",
+      "chleb",
+      "pieczywo",
+      "w czekoladzie"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pumpkin-seeds",
+    "namePl": "pestki dyni",
+    "synonymsPl": [
+      "pestka dyni",
+      "ziarna dyni"
+    ],
+    "formsPl": [
+      "pestki dyni",
+      "pestka dyni",
+      "pestek dyni",
+      "pestkami dyni",
+      "pestkach dyni",
+      "ziarna dyni",
+      "ziaren dyni",
+      "dynia łuskana",
+      "dynia luskana",
+      "pestki dyni łuskane",
+      "pestki dyni luskane"
+    ],
+    "offTags": [
+      "en:pumpkin-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "w czekoladzie",
+      "chleb"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sesame",
+    "namePl": "sezam",
+    "synonymsPl": [
+      "ziarno sezamu",
+      "sezam biały",
+      "sezam czarny"
+    ],
+    "formsPl": [
+      "sezam",
+      "sezamu",
+      "sezamem",
+      "sezamie",
+      "ziarna sezamu",
+      "ziaren sezamu",
+      "nasiona sezamu",
+      "sezam biały",
+      "sezam bialy",
+      "sezam czarny",
+      "sesame"
+    ],
+    "offTags": [
+      "en:sesame"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "chałwa",
+      "pasta",
+      "tahini",
+      "sezamki",
+      "batonik",
+      "w miodzie"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:flax-seeds",
+    "namePl": "siemię lniane",
+    "synonymsPl": [
+      "len",
+      "nasiona lnu",
+      "siemię lniane mielone"
+    ],
+    "formsPl": [
+      "siemię lniane",
+      "siemie lniane",
+      "siemienia lnianego",
+      "siemieniem lnianym",
+      "siemieniu lnianym",
+      "nasiona lnu",
+      "nasion lnu",
+      "ziarna lnu",
+      "siemię lniane złote",
+      "siemie lniane zlote",
+      "siemię lniane mielone",
+      "siemie lniane mielone",
+      "len mielony"
+    ],
+    "offTags": [
+      "en:flax-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "mąka",
+      "chleb"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chia",
+    "namePl": "nasiona chia",
+    "synonymsPl": [
+      "chia",
+      "szałwia hiszpańska"
+    ],
+    "formsPl": [
+      "nasiona chia",
+      "nasion chia",
+      "nasionami chia",
+      "nasionach chia",
+      "chia",
+      "szałwia hiszpańska",
+      "szalwia hiszpanska",
+      "szałwii hiszpańskiej",
+      "szalwii hiszpanskiej"
+    ],
+    "offTags": [
+      "en:chia"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "pudding",
+      "napój",
+      "baton"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pl:mak",
+    "namePl": "mak",
+    "synonymsPl": [
+      "mak niebieski",
+      "mak mielony",
+      "masa makowa"
+    ],
+    "formsPl": [
+      "mak",
+      "maku",
+      "makiem",
+      "mak niebieski",
+      "maku niebieskiego",
+      "mak mielony",
+      "maku mielonego",
+      "masa makowa",
+      "masy makowej",
+      "masą makową",
+      "nasiona maku"
+    ],
+    "offTags": [],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "makowiec",
+      "bułka",
+      "chleb",
+      "rogal"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tahini",
+    "namePl": "tahini",
+    "synonymsPl": [
+      "pasta sezamowa",
+      "tahina"
+    ],
+    "formsPl": [
+      "tahini",
+      "tahina",
+      "tahiny",
+      "pasta sezamowa",
+      "pasty sezamowej",
+      "pastą sezamową",
+      "pastę sezamową",
+      "paste sezamowa"
+    ],
+    "offTags": [
+      "en:tahini"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
   }
 ]

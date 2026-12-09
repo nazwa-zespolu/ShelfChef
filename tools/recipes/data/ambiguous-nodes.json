@@ -6,6 +6,7 @@
     "generalEntry": null,
     "entries": [
       "en:agar-agar",
+      "en:almonds",
       "en:apples",
       "en:apricots",
       "en:asparagus",
@@ -25,6 +26,7 @@
       "en:canned-pineapples",
       "en:canned-tomatoes",
       "en:carrots",
+      "en:cashew-nuts",
       "en:cauliflowers",
       "en:celeriac",
       "en:celery-stalk",
@@ -32,6 +34,7 @@
       "en:chanterelles",
       "en:chards",
       "en:cherries",
+      "en:chia",
       "en:chickpeas",
       "en:chinese-cabbage",
       "en:coconut-milks-and-creams",
@@ -49,6 +52,7 @@
       "en:dried-prunes",
       "en:dried-tomatoes",
       "en:fennel-bulbs",
+      "en:flax-seeds",
       "en:frozen-berries",
       "en:frozen-potato-fries",
       "en:garlics",
@@ -56,6 +60,7 @@
       "en:grated-coconut",
       "en:green-beans",
       "en:green-peas",
+      "en:hazelnuts",
       "en:jams",
       "en:kiwifruits",
       "en:kohlrabi",
@@ -72,6 +77,7 @@
       "en:morello-cherries",
       "en:mushrooms",
       "en:nori-seaweeds",
+      "en:nuts",
       "en:olive-oils",
       "en:olives",
       "en:onions",
@@ -80,13 +86,17 @@
       "en:parsnip",
       "en:peaches",
       "en:peanut-butters",
+      "en:peanuts",
       "en:pears",
       "en:pickled-cucumbers",
+      "en:pine-nuts",
       "en:pineapples",
+      "en:pistachios",
       "en:plant-based-milk-alternatives",
       "en:plums",
       "en:pomegranates",
       "en:potatoes",
+      "en:pumpkin-seeds",
       "en:pumpkins",
       "en:radishes",
       "en:raisins",
@@ -98,17 +108,21 @@
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
+      "en:sesame",
       "en:sesame-oils",
       "en:spinachs",
       "en:sprouts",
       "en:strawberries",
+      "en:sunflower-seeds",
       "en:sweet-peppers",
       "en:sweet-potatoes",
+      "en:tahini",
       "en:textured-vegetable-protein",
       "en:tomato-pastes",
       "en:tomato-purees",
       "en:tomatoes",
       "en:vegetable-oils",
+      "en:walnuts",
       "en:watermelons",
       "en:white-beans",
       "en:white-cabbage",
@@ -123,6 +137,7 @@
     "generalEntry": null,
     "entries": [
       "en:agar-agar",
+      "en:almonds",
       "en:apples",
       "en:apricots",
       "en:asparagus",
@@ -142,6 +157,7 @@
       "en:canned-pineapples",
       "en:canned-tomatoes",
       "en:carrots",
+      "en:cashew-nuts",
       "en:cauliflowers",
       "en:celeriac",
       "en:celery-stalk",
@@ -149,6 +165,7 @@
       "en:chanterelles",
       "en:chards",
       "en:cherries",
+      "en:chia",
       "en:chickpeas",
       "en:chinese-cabbage",
       "en:coconut-milks-and-creams",
@@ -166,6 +183,7 @@
       "en:dried-prunes",
       "en:dried-tomatoes",
       "en:fennel-bulbs",
+      "en:flax-seeds",
       "en:frozen-berries",
       "en:frozen-potato-fries",
       "en:garlics",
@@ -173,6 +191,7 @@
       "en:grated-coconut",
       "en:green-beans",
       "en:green-peas",
+      "en:hazelnuts",
       "en:jams",
       "en:kiwifruits",
       "en:kohlrabi",
@@ -188,6 +207,7 @@
       "en:morello-cherries",
       "en:mushrooms",
       "en:nori-seaweeds",
+      "en:nuts",
       "en:olive-oils",
       "en:olives",
       "en:onions",
@@ -196,12 +216,16 @@
       "en:parsnip",
       "en:peaches",
       "en:peanut-butters",
+      "en:peanuts",
       "en:pears",
       "en:pickled-cucumbers",
+      "en:pine-nuts",
       "en:pineapples",
+      "en:pistachios",
       "en:plums",
       "en:pomegranates",
       "en:potatoes",
+      "en:pumpkin-seeds",
       "en:pumpkins",
       "en:radishes",
       "en:raisins",
@@ -213,17 +237,21 @@
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
+      "en:sesame",
       "en:sesame-oils",
       "en:spinachs",
       "en:sprouts",
       "en:strawberries",
+      "en:sunflower-seeds",
       "en:sweet-peppers",
       "en:sweet-potatoes",
+      "en:tahini",
       "en:textured-vegetable-protein",
       "en:tomato-pastes",
       "en:tomato-purees",
       "en:tomatoes",
       "en:vegetable-oils",
+      "en:walnuts",
       "en:watermelons",
       "en:white-beans",
       "en:white-cabbage",
@@ -825,6 +853,28 @@
     ]
   },
   {
+    "node": "en:seeds",
+    "namePl": "Nasiona",
+    "nameEn": "Seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:canned-corn",
+      "en:chia",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:flax-seeds",
+      "en:lentils",
+      "en:pumpkin-seeds",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:sesame",
+      "en:sunflower-seeds",
+      "en:white-beans"
+    ]
+  },
+  {
     "node": "en:meats",
     "namePl": "Mięsa",
     "nameEn": "Meats",
@@ -937,23 +987,6 @@
     ]
   },
   {
-    "node": "en:seeds",
-    "namePl": "Nasiona",
-    "nameEn": "Seeds",
-    "generalEntry": null,
-    "entries": [
-      "en:black-beans",
-      "en:canned-corn",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:lentils",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:white-beans"
-    ]
-  },
-  {
     "node": "en:fatty-fishes",
     "namePl": "Tłuste ryby",
     "nameEn": "Fatty fishes",
@@ -983,6 +1016,38 @@
       "en:red-beans",
       "en:red-lentils",
       "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:nuts",
+    "namePl": "Orzechy",
+    "nameEn": "Nuts",
+    "generalEntry": "en:nuts",
+    "entries": [
+      "en:almonds",
+      "en:cashew-nuts",
+      "en:hazelnuts",
+      "en:nuts",
+      "en:peanuts",
+      "en:pine-nuts",
+      "en:pistachios",
+      "en:walnuts"
+    ]
+  },
+  {
+    "node": "en:nuts-and-their-products",
+    "namePl": "Orzechy i ich produkty",
+    "nameEn": "Nuts and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:almonds",
+      "en:cashew-nuts",
+      "en:hazelnuts",
+      "en:nuts",
+      "en:peanuts",
+      "en:pine-nuts",
+      "en:pistachios",
+      "en:walnuts"
     ]
   },
   {
@@ -1210,6 +1275,19 @@
     ]
   },
   {
+    "node": "en:spreads",
+    "namePl": "Smarowidła",
+    "nameEn": "Spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:butters",
+      "en:jams",
+      "en:margarines",
+      "en:peanut-butters",
+      "en:tahini"
+    ]
+  },
+  {
     "node": "en:tomatoes-and-their-products",
     "namePl": "Pomidory i produkty z pomidorów",
     "nameEn": "Tomatoes and their products",
@@ -1316,18 +1394,6 @@
       "en:chicken-liver",
       "en:ground-meats",
       "en:pork"
-    ]
-  },
-  {
-    "node": "en:spreads",
-    "namePl": "Smarowidła",
-    "nameEn": "Spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:butters",
-      "en:jams",
-      "en:margarines",
-      "en:peanut-butters"
     ]
   },
   {
@@ -1484,6 +1550,17 @@
       "en:olives",
       "en:pickled-cucumbers",
       "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:plant-based-spreads",
+    "namePl": "Roślinne smarowidła",
+    "nameEn": "Plant-based spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:jams",
+      "en:peanut-butters",
+      "en:tahini"
     ]
   },
   {
@@ -1740,6 +1817,16 @@
     ]
   },
   {
+    "node": "en:oilseed-purees",
+    "namePl": null,
+    "nameEn": "Oilseed purees",
+    "generalEntry": null,
+    "entries": [
+      "en:peanut-butters",
+      "en:tahini"
+    ]
+  },
+  {
     "node": "en:olive-tree-products",
     "namePl": "Produkty drzewa oliwnego",
     "nameEn": "Olive tree products",
@@ -1780,16 +1867,6 @@
     ]
   },
   {
-    "node": "en:plant-based-spreads",
-    "namePl": "Roślinne smarowidła",
-    "nameEn": "Plant-based spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:jams",
-      "en:peanut-butters"
-    ]
-  },
-  {
     "node": "en:potatoes-and-their-products",
     "namePl": null,
     "nameEn": "Potatoes and their products",
@@ -1797,6 +1874,16 @@
     "entries": [
       "en:frozen-potato-fries",
       "en:potatoes"
+    ]
+  },
+  {
+    "node": "en:pumpkin-and-squash-plant-products",
+    "namePl": null,
+    "nameEn": "Pumpkin and Squash plant products",
+    "generalEntry": null,
+    "entries": [
+      "en:pumpkin-seeds",
+      "en:pumpkins"
     ]
   },
   {
