@@ -1,5 +1,35 @@
 [
   {
+    "node": "en:seafood",
+    "namePl": "Owoce morza",
+    "nameEn": "Seafood",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:anchovy",
+      "en:calamari",
+      "en:canned-sardines",
+      "en:canned-tunas",
+      "en:carp",
+      "en:cods",
+      "en:fishes",
+      "en:hake",
+      "en:herring",
+      "en:mackerels",
+      "en:mussels",
+      "en:nori-seaweeds",
+      "en:pike-perch",
+      "en:pollocks",
+      "en:salmons",
+      "en:shrimps",
+      "en:smoked-mackerels",
+      "en:smoked-salmons",
+      "en:surimi",
+      "en:tilapia",
+      "en:trouts"
+    ]
+  },
+  {
     "node": "en:meats-and-their-products",
     "namePl": "Produkty na bazie mięsa",
     "nameEn": "Meats and their products",
@@ -26,6 +56,55 @@
     ]
   },
   {
+    "node": "en:fishes-and-their-products",
+    "namePl": null,
+    "nameEn": "Fishes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:anchovy",
+      "en:canned-sardines",
+      "en:canned-tunas",
+      "en:carp",
+      "en:cods",
+      "en:fishes",
+      "en:hake",
+      "en:herring",
+      "en:mackerels",
+      "en:pike-perch",
+      "en:pollocks",
+      "en:salmons",
+      "en:smoked-mackerels",
+      "en:smoked-salmons",
+      "en:surimi",
+      "en:tilapia",
+      "en:trouts"
+    ]
+  },
+  {
+    "node": "en:fishes",
+    "namePl": "Ryby",
+    "nameEn": "Fishes",
+    "generalEntry": "en:fishes",
+    "entries": [
+      "en:anchovy",
+      "en:canned-sardines",
+      "en:canned-tunas",
+      "en:carp",
+      "en:cods",
+      "en:fishes",
+      "en:hake",
+      "en:herring",
+      "en:mackerels",
+      "en:pike-perch",
+      "en:pollocks",
+      "en:salmons",
+      "en:smoked-mackerels",
+      "en:smoked-salmons",
+      "en:tilapia",
+      "en:trouts"
+    ]
+  },
+  {
     "node": "en:meats",
     "namePl": "Mięsa",
     "nameEn": "Meats",
@@ -43,6 +122,22 @@
       "en:rabbit-meat",
       "en:turkeys",
       "en:veal-meat"
+    ]
+  },
+  {
+    "node": "en:fatty-fishes",
+    "namePl": "Tłuste ryby",
+    "nameEn": "Fatty fishes",
+    "generalEntry": null,
+    "entries": [
+      "en:anchovy",
+      "en:canned-sardines",
+      "en:canned-tunas",
+      "en:herring",
+      "en:mackerels",
+      "en:salmons",
+      "en:smoked-salmons",
+      "en:trouts"
     ]
   },
   {
@@ -72,6 +167,18 @@
       "en:geese",
       "en:ground-meats",
       "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:lean-fishes",
+    "namePl": null,
+    "nameEn": "Lean fishes",
+    "generalEntry": null,
+    "entries": [
+      "en:cods",
+      "en:hake",
+      "en:pike-perch",
+      "en:pollocks"
     ]
   },
   {
@@ -174,6 +281,36 @@
     ]
   },
   {
+    "node": "en:canned-fishes",
+    "namePl": "Konserwy rybne",
+    "nameEn": "Canned fishes",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-sardines",
+      "en:canned-tunas"
+    ]
+  },
+  {
+    "node": "en:canned-foods",
+    "namePl": "Konserwy",
+    "nameEn": "Canned foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-sardines",
+      "en:canned-tunas"
+    ]
+  },
+  {
+    "node": "en:canned-seafood",
+    "namePl": null,
+    "nameEn": "Canned seafood",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-sardines",
+      "en:canned-tunas"
+    ]
+  },
+  {
     "node": "en:cured-sausages",
     "namePl": null,
     "nameEn": "Cured sausages",
@@ -214,6 +351,36 @@
     ]
   },
   {
+    "node": "en:mollusc",
+    "namePl": null,
+    "nameEn": "Mollusc",
+    "generalEntry": null,
+    "entries": [
+      "en:calamari",
+      "en:mussels"
+    ]
+  },
+  {
+    "node": "en:plant-based-foods",
+    "namePl": "Żywność na bazie roślin",
+    "nameEn": "Plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:nori-seaweeds"
+    ]
+  },
+  {
+    "node": "en:plant-based-foods-and-beverages",
+    "namePl": "Żywność i napoje na bazie roślin",
+    "nameEn": "Plant-based foods and beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:nori-seaweeds"
+    ]
+  },
+  {
     "node": "en:rabbit-meat",
     "namePl": null,
     "nameEn": "Rabbit meat",
@@ -221,6 +388,36 @@
     "entries": [
       "en:chicken-liver",
       "en:rabbit-meat"
+    ]
+  },
+  {
+    "node": "en:salmons",
+    "namePl": "Łososie",
+    "nameEn": "Salmons",
+    "generalEntry": "en:salmons",
+    "entries": [
+      "en:salmons",
+      "en:smoked-salmons"
+    ]
+  },
+  {
+    "node": "en:seaweeds-and-their-products",
+    "namePl": "Algi",
+    "nameEn": "Seaweeds and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:nori-seaweeds"
+    ]
+  },
+  {
+    "node": "en:smoked-fishes",
+    "namePl": "Wędzone ryby",
+    "nameEn": "Smoked fishes",
+    "generalEntry": null,
+    "entries": [
+      "en:smoked-mackerels",
+      "en:smoked-salmons"
     ]
   },
   {
