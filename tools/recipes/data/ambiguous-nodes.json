@@ -31,6 +31,67 @@
     ]
   },
   {
+    "node": "en:plant-based-foods-and-beverages",
+    "namePl": "Żywność i napoje na bazie roślin",
+    "nameEn": "Plant-based foods and beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:black-beans",
+      "en:broad-beans",
+      "en:canned-peas",
+      "en:chickpeas",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:green-beans",
+      "en:green-peas",
+      "en:lentils",
+      "en:nori-seaweeds",
+      "en:olive-oils",
+      "en:peanut-butters",
+      "en:plant-based-milk-alternatives",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:sesame-oils",
+      "en:textured-vegetable-protein",
+      "en:vegetable-oils",
+      "en:white-beans",
+      "xx:tofu"
+    ]
+  },
+  {
+    "node": "en:plant-based-foods",
+    "namePl": "Żywność na bazie roślin",
+    "nameEn": "Plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:black-beans",
+      "en:broad-beans",
+      "en:canned-peas",
+      "en:chickpeas",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:green-beans",
+      "en:green-peas",
+      "en:lentils",
+      "en:nori-seaweeds",
+      "en:olive-oils",
+      "en:peanut-butters",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:sesame-oils",
+      "en:textured-vegetable-protein",
+      "en:vegetable-oils",
+      "en:white-beans",
+      "xx:tofu"
+    ]
+  },
+  {
     "node": "en:seafood",
     "namePl": "Owoce morza",
     "nameEn": "Seafood",
@@ -190,6 +251,28 @@
     ]
   },
   {
+    "node": "en:legumes-and-their-products",
+    "namePl": "Strączkowe i produkty strączkowe",
+    "nameEn": "Legumes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:canned-peas",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:green-beans",
+      "en:green-peas",
+      "en:lentils",
+      "en:peanut-butters",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:textured-vegetable-protein",
+      "en:white-beans",
+      "xx:tofu"
+    ]
+  },
+  {
     "node": "en:meats",
     "namePl": "Mięsa",
     "nameEn": "Meats",
@@ -229,38 +312,22 @@
     ]
   },
   {
-    "node": "en:plant-based-foods-and-beverages",
-    "namePl": "Żywność i napoje na bazie roślin",
-    "nameEn": "Plant-based foods and beverages",
+    "node": "en:legumes",
+    "namePl": "Strączkowe",
+    "nameEn": "Legumes",
     "generalEntry": null,
     "entries": [
-      "en:agar-agar",
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils",
-      "en:nori-seaweeds",
-      "en:olive-oils",
-      "en:plant-based-milk-alternatives",
-      "en:sesame-oils",
-      "en:textured-vegetable-protein",
-      "en:vegetable-oils",
-      "xx:tofu"
-    ]
-  },
-  {
-    "node": "en:plant-based-foods",
-    "namePl": "Żywność na bazie roślin",
-    "nameEn": "Plant-based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:agar-agar",
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils",
-      "en:nori-seaweeds",
-      "en:olive-oils",
-      "en:sesame-oils",
-      "en:textured-vegetable-protein",
-      "en:vegetable-oils",
-      "xx:tofu"
+      "en:black-beans",
+      "en:canned-peas",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:green-beans",
+      "en:green-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:white-beans"
     ]
   },
   {
@@ -277,6 +344,69 @@
       "en:salmons",
       "en:smoked-salmons",
       "en:trouts"
+    ]
+  },
+  {
+    "node": "en:legume-seeds",
+    "namePl": null,
+    "nameEn": "Legume seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:pulses",
+    "namePl": null,
+    "nameEn": "Pulses",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:seeds",
+    "namePl": "Nasiona",
+    "nameEn": "Seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:canned-foods",
+    "namePl": "Konserwy",
+    "nameEn": "Canned foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-peas",
+      "en:canned-sardines",
+      "en:canned-tunas",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:white-beans"
     ]
   },
   {
@@ -310,6 +440,20 @@
     ]
   },
   {
+    "node": "en:fruits-and-vegetables-based-foods",
+    "namePl": "Produkty na bazie warzyw i owoców",
+    "nameEn": "Fruits and vegetables based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:broad-beans",
+      "en:canned-peas",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:green-beans",
+      "en:green-peas"
+    ]
+  },
+  {
     "node": "en:poultries",
     "namePl": "Mięso drobiowe",
     "nameEn": "Poultries",
@@ -321,6 +465,44 @@
       "en:geese",
       "en:ground-meats",
       "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:canned-legumes",
+    "namePl": null,
+    "nameEn": "Canned legumes",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-peas",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:canned-plant-based-foods",
+    "namePl": "Konserwy roślinne w puszkach i słoikach",
+    "nameEn": "Canned plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-peas",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:common-beans",
+    "namePl": null,
+    "nameEn": "Common beans",
+    "generalEntry": "en:common-beans",
+    "entries": [
+      "en:black-beans",
+      "en:common-beans",
+      "en:red-beans",
+      "en:white-beans"
     ]
   },
   {
@@ -372,6 +554,18 @@
     ]
   },
   {
+    "node": "en:vegetable-based-foods-and-beverages",
+    "namePl": "Żywność i napoje na bazie warzyw",
+    "nameEn": "Vegetable-based foods and beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:broad-beans",
+      "en:canned-peas",
+      "en:green-beans",
+      "en:green-peas"
+    ]
+  },
+  {
     "node": "en:vegetable-fats",
     "namePl": "Tłuszcze roślinne",
     "nameEn": "Vegetable fats",
@@ -396,6 +590,30 @@
     ]
   },
   {
+    "node": "en:vegetables",
+    "namePl": "warzywa",
+    "nameEn": "Vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:broad-beans",
+      "en:canned-peas",
+      "en:green-beans",
+      "en:green-peas"
+    ]
+  },
+  {
+    "node": "en:vegetables-based-foods",
+    "namePl": "Produkty na bazie warzyw",
+    "nameEn": "Vegetables based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:broad-beans",
+      "en:canned-peas",
+      "en:green-beans",
+      "en:green-peas"
+    ]
+  },
+  {
     "node": "en:animal-fats",
     "namePl": "Tłuszcze zwierzęce",
     "nameEn": "Animal fats",
@@ -404,6 +622,17 @@
       "en:butters",
       "en:clarified-butter",
       "en:lards"
+    ]
+  },
+  {
+    "node": "en:canned-common-beans",
+    "namePl": null,
+    "nameEn": "Canned common beans",
+    "generalEntry": "en:common-beans",
+    "entries": [
+      "en:common-beans",
+      "en:red-beans",
+      "en:white-beans"
     ]
   },
   {
@@ -448,6 +677,17 @@
       "en:black-pudding",
       "en:frankfurter-sausages",
       "en:sausages"
+    ]
+  },
+  {
+    "node": "en:spreads",
+    "namePl": "Smarowidła",
+    "nameEn": "Spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:butters",
+      "en:margarines",
+      "en:peanut-butters"
     ]
   },
   {
@@ -516,16 +756,6 @@
     "node": "en:canned-fishes",
     "namePl": "Konserwy rybne",
     "nameEn": "Canned fishes",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-sardines",
-      "en:canned-tunas"
-    ]
-  },
-  {
-    "node": "en:canned-foods",
-    "namePl": "Konserwy",
-    "nameEn": "Canned foods",
     "generalEntry": null,
     "entries": [
       "en:canned-sardines",
@@ -643,16 +873,6 @@
     ]
   },
   {
-    "node": "en:fruits-and-vegetables-based-foods",
-    "namePl": "Produkty na bazie warzyw i owoców",
-    "nameEn": "Fruits and vegetables based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils"
-    ]
-  },
-  {
     "node": "en:geese",
     "namePl": null,
     "nameEn": "Geese",
@@ -660,6 +880,16 @@
     "entries": [
       "en:chicken-liver",
       "en:geese"
+    ]
+  },
+  {
+    "node": "en:green-peas",
+    "namePl": "Groszek zielony",
+    "nameEn": "Green peas",
+    "generalEntry": "en:green-peas",
+    "entries": [
+      "en:canned-peas",
+      "en:green-peas"
     ]
   },
   {
@@ -673,13 +903,13 @@
     ]
   },
   {
-    "node": "en:legumes-and-their-products",
-    "namePl": "Strączkowe i produkty strączkowe",
-    "nameEn": "Legumes and their products",
-    "generalEntry": null,
+    "node": "en:lentils",
+    "namePl": "Soczewica",
+    "nameEn": "Lentils",
+    "generalEntry": "en:lentils",
     "entries": [
-      "en:textured-vegetable-protein",
-      "xx:tofu"
+      "en:lentils",
+      "en:red-lentils"
     ]
   },
   {
@@ -746,16 +976,6 @@
     "node": "en:spreadable-fats",
     "namePl": "Tłuszcze do smarowania",
     "nameEn": "Spreadable fats",
-    "generalEntry": null,
-    "entries": [
-      "en:butters",
-      "en:margarines"
-    ]
-  },
-  {
-    "node": "en:spreads",
-    "namePl": "Smarowidła",
-    "nameEn": "Spreads",
     "generalEntry": null,
     "entries": [
       "en:butters",

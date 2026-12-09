@@ -420,6 +420,9 @@ export const MEAT_FISH_EXCLUDES = [
 const GROUP_EXTRA_EXCLUDES: Partial<Record<string, string[]>> = {
   "mięso": ["en:cooked-meats", "en:marinated-meats", "en:meats-in-sauce", "en:breaded-products"],
   "ryby": ["en:canned-fishes", "en:canned-seafood", "en:breaded-products"],
+  "warzywa": ["en:prepared-vegetables", "en:meals"],
+  "owoce": ["en:meals"],
+  "grzyby": ["en:prepared-vegetables", "en:meals"],
 };
 const MEAT_FISH_EXCLUDE_WORDS = [
   "parówki", "parówka", "parowki", "parowka", "kiełbasa", "kielbasa", "kiełbaski", "kielbaski", "wędzony", "wedzony",
