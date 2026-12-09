@@ -6,15 +6,23 @@
     "generalEntry": null,
     "entries": [
       "en:agar-agar",
+      "en:apples",
+      "en:apricots",
       "en:asparagus",
       "en:aubergines",
+      "en:avocados",
+      "en:bananas",
       "en:beetroot",
       "en:black-beans",
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
       "en:broad-beans",
       "en:broccoli",
       "en:brussels-sprouts",
       "en:canned-corn",
       "en:canned-peas",
+      "en:canned-pineapples",
       "en:canned-tomatoes",
       "en:carrots",
       "en:cauliflowers",
@@ -23,49 +31,77 @@
       "en:champignon-mushrooms",
       "en:chanterelles",
       "en:chards",
+      "en:cherries",
       "en:chickpeas",
       "en:chinese-cabbage",
       "en:coconut-milks-and-creams",
       "en:coconut-oils",
       "en:common-beans",
       "en:corn-salad",
+      "en:cranberries",
       "en:cucumbers",
       "en:curly-kale",
+      "en:dates",
+      "en:dried-apricots",
+      "en:dried-cranberries",
       "en:dried-mushrooms",
       "en:dried-peas",
+      "en:dried-prunes",
       "en:dried-tomatoes",
       "en:fennel-bulbs",
+      "en:frozen-berries",
       "en:frozen-potato-fries",
       "en:garlics",
+      "en:grapes",
+      "en:grated-coconut",
       "en:green-beans",
       "en:green-peas",
+      "en:jams",
+      "en:kiwifruits",
       "en:kohlrabi",
       "en:leeks",
+      "en:lemon-juice",
+      "en:lemons",
       "en:lentils",
       "en:lettuces",
+      "en:limes",
+      "en:mandarins",
+      "en:mangoes",
+      "en:melons",
       "en:mixtures-of-vegetables-for-broth",
+      "en:morello-cherries",
       "en:mushrooms",
       "en:nori-seaweeds",
       "en:olive-oils",
       "en:olives",
       "en:onions",
+      "en:oranges",
       "en:oyster-mushrooms",
       "en:parsnip",
+      "en:peaches",
       "en:peanut-butters",
+      "en:pears",
       "en:pickled-cucumbers",
+      "en:pineapples",
       "en:plant-based-milk-alternatives",
+      "en:plums",
+      "en:pomegranates",
       "en:potatoes",
       "en:pumpkins",
       "en:radishes",
+      "en:raisins",
+      "en:raspberries",
       "en:red-beans",
       "en:red-cabbage",
       "en:red-lentils",
+      "en:rhubarb",
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
       "en:sesame-oils",
       "en:spinachs",
       "en:sprouts",
+      "en:strawberries",
       "en:sweet-peppers",
       "en:sweet-potatoes",
       "en:textured-vegetable-protein",
@@ -73,6 +109,7 @@
       "en:tomato-purees",
       "en:tomatoes",
       "en:vegetable-oils",
+      "en:watermelons",
       "en:white-beans",
       "en:white-cabbage",
       "en:zucchini",
@@ -86,15 +123,23 @@
     "generalEntry": null,
     "entries": [
       "en:agar-agar",
+      "en:apples",
+      "en:apricots",
       "en:asparagus",
       "en:aubergines",
+      "en:avocados",
+      "en:bananas",
       "en:beetroot",
       "en:black-beans",
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
       "en:broad-beans",
       "en:broccoli",
       "en:brussels-sprouts",
       "en:canned-corn",
       "en:canned-peas",
+      "en:canned-pineapples",
       "en:canned-tomatoes",
       "en:carrots",
       "en:cauliflowers",
@@ -103,48 +148,75 @@
       "en:champignon-mushrooms",
       "en:chanterelles",
       "en:chards",
+      "en:cherries",
       "en:chickpeas",
       "en:chinese-cabbage",
       "en:coconut-milks-and-creams",
       "en:coconut-oils",
       "en:common-beans",
       "en:corn-salad",
+      "en:cranberries",
       "en:cucumbers",
       "en:curly-kale",
+      "en:dates",
+      "en:dried-apricots",
+      "en:dried-cranberries",
       "en:dried-mushrooms",
       "en:dried-peas",
+      "en:dried-prunes",
       "en:dried-tomatoes",
       "en:fennel-bulbs",
+      "en:frozen-berries",
       "en:frozen-potato-fries",
       "en:garlics",
+      "en:grapes",
+      "en:grated-coconut",
       "en:green-beans",
       "en:green-peas",
+      "en:jams",
+      "en:kiwifruits",
       "en:kohlrabi",
       "en:leeks",
+      "en:lemons",
       "en:lentils",
       "en:lettuces",
+      "en:limes",
+      "en:mandarins",
+      "en:mangoes",
+      "en:melons",
       "en:mixtures-of-vegetables-for-broth",
+      "en:morello-cherries",
       "en:mushrooms",
       "en:nori-seaweeds",
       "en:olive-oils",
       "en:olives",
       "en:onions",
+      "en:oranges",
       "en:oyster-mushrooms",
       "en:parsnip",
+      "en:peaches",
       "en:peanut-butters",
+      "en:pears",
       "en:pickled-cucumbers",
+      "en:pineapples",
+      "en:plums",
+      "en:pomegranates",
       "en:potatoes",
       "en:pumpkins",
       "en:radishes",
+      "en:raisins",
+      "en:raspberries",
       "en:red-beans",
       "en:red-cabbage",
       "en:red-lentils",
+      "en:rhubarb",
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
       "en:sesame-oils",
       "en:spinachs",
       "en:sprouts",
+      "en:strawberries",
       "en:sweet-peppers",
       "en:sweet-potatoes",
       "en:textured-vegetable-protein",
@@ -152,6 +224,7 @@
       "en:tomato-purees",
       "en:tomatoes",
       "en:vegetable-oils",
+      "en:watermelons",
       "en:white-beans",
       "en:white-cabbage",
       "en:zucchini",
@@ -164,14 +237,22 @@
     "nameEn": "Fruits and vegetables based foods",
     "generalEntry": null,
     "entries": [
+      "en:apples",
+      "en:apricots",
       "en:asparagus",
       "en:aubergines",
+      "en:avocados",
+      "en:bananas",
       "en:beetroot",
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
       "en:broad-beans",
       "en:broccoli",
       "en:brussels-sprouts",
       "en:canned-corn",
       "en:canned-peas",
+      "en:canned-pineapples",
       "en:canned-tomatoes",
       "en:carrots",
       "en:cauliflowers",
@@ -180,38 +261,66 @@
       "en:champignon-mushrooms",
       "en:chanterelles",
       "en:chards",
+      "en:cherries",
       "en:chinese-cabbage",
       "en:coconut-milks-and-creams",
       "en:coconut-oils",
       "en:corn-salad",
+      "en:cranberries",
       "en:cucumbers",
       "en:curly-kale",
+      "en:dates",
+      "en:dried-apricots",
+      "en:dried-cranberries",
       "en:dried-mushrooms",
+      "en:dried-prunes",
       "en:dried-tomatoes",
       "en:fennel-bulbs",
+      "en:frozen-berries",
       "en:garlics",
+      "en:grapes",
+      "en:grated-coconut",
       "en:green-beans",
       "en:green-peas",
+      "en:jams",
+      "en:kiwifruits",
       "en:kohlrabi",
       "en:leeks",
+      "en:lemons",
       "en:lettuces",
+      "en:limes",
+      "en:mandarins",
+      "en:mangoes",
+      "en:melons",
       "en:mixtures-of-vegetables-for-broth",
+      "en:morello-cherries",
       "en:mushrooms",
       "en:onions",
+      "en:oranges",
       "en:oyster-mushrooms",
       "en:parsnip",
+      "en:peaches",
+      "en:pears",
       "en:pickled-cucumbers",
+      "en:pineapples",
+      "en:plums",
+      "en:pomegranates",
       "en:radishes",
+      "en:raisins",
+      "en:raspberries",
       "en:red-cabbage",
+      "en:rhubarb",
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
       "en:spinachs",
+      "en:strawberries",
       "en:sweet-peppers",
       "en:sweet-potatoes",
       "en:tomato-pastes",
       "en:tomato-purees",
       "en:tomatoes",
+      "en:watermelons",
       "en:white-cabbage",
       "en:zucchini"
     ]
@@ -259,6 +368,7 @@
       "en:pickled-cucumbers",
       "en:radishes",
       "en:red-cabbage",
+      "en:rhubarb",
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
@@ -315,6 +425,7 @@
       "en:pickled-cucumbers",
       "en:radishes",
       "en:red-cabbage",
+      "en:rhubarb",
       "en:rocket",
       "en:sauerkrauts",
       "en:scallions",
@@ -326,6 +437,97 @@
       "en:tomatoes",
       "en:white-cabbage",
       "en:zucchini"
+    ]
+  },
+  {
+    "node": "en:fruit-based-foods-and-beverages",
+    "namePl": "Żywność i napoje na bazie owoców",
+    "nameEn": "Fruit-based foods and beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:apples",
+      "en:apricots",
+      "en:avocados",
+      "en:bananas",
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
+      "en:canned-pineapples",
+      "en:cherries",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:cranberries",
+      "en:dates",
+      "en:dried-apricots",
+      "en:dried-cranberries",
+      "en:dried-prunes",
+      "en:frozen-berries",
+      "en:grapes",
+      "en:grated-coconut",
+      "en:jams",
+      "en:kiwifruits",
+      "en:lemon-juice",
+      "en:lemons",
+      "en:limes",
+      "en:mandarins",
+      "en:mangoes",
+      "en:melons",
+      "en:morello-cherries",
+      "en:oranges",
+      "en:peaches",
+      "en:pears",
+      "en:pineapples",
+      "en:plums",
+      "en:pomegranates",
+      "en:raisins",
+      "en:raspberries",
+      "en:strawberries",
+      "en:watermelons"
+    ]
+  },
+  {
+    "node": "en:fruit-based-foods",
+    "namePl": null,
+    "nameEn": "Fruit-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:apples",
+      "en:apricots",
+      "en:avocados",
+      "en:bananas",
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
+      "en:canned-pineapples",
+      "en:cherries",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:cranberries",
+      "en:dates",
+      "en:dried-apricots",
+      "en:dried-cranberries",
+      "en:dried-prunes",
+      "en:frozen-berries",
+      "en:grapes",
+      "en:grated-coconut",
+      "en:jams",
+      "en:kiwifruits",
+      "en:lemons",
+      "en:limes",
+      "en:mandarins",
+      "en:mangoes",
+      "en:melons",
+      "en:morello-cherries",
+      "en:oranges",
+      "en:peaches",
+      "en:pears",
+      "en:pineapples",
+      "en:plums",
+      "en:pomegranates",
+      "en:raisins",
+      "en:raspberries",
+      "en:strawberries",
+      "en:watermelons"
     ]
   },
   {
@@ -361,6 +563,7 @@
       "en:parsnip",
       "en:radishes",
       "en:red-cabbage",
+      "en:rhubarb",
       "en:rocket",
       "en:scallions",
       "en:spinachs",
@@ -369,6 +572,44 @@
       "en:tomatoes",
       "en:white-cabbage",
       "en:zucchini"
+    ]
+  },
+  {
+    "node": "en:fruits",
+    "namePl": "Owoce",
+    "nameEn": "Fruits",
+    "generalEntry": null,
+    "entries": [
+      "en:apples",
+      "en:apricots",
+      "en:avocados",
+      "en:bananas",
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
+      "en:canned-pineapples",
+      "en:cherries",
+      "en:cranberries",
+      "en:dates",
+      "en:frozen-berries",
+      "en:grapes",
+      "en:grated-coconut",
+      "en:kiwifruits",
+      "en:lemons",
+      "en:limes",
+      "en:mandarins",
+      "en:mangoes",
+      "en:melons",
+      "en:morello-cherries",
+      "en:oranges",
+      "en:peaches",
+      "en:pears",
+      "en:pineapples",
+      "en:plums",
+      "en:pomegranates",
+      "en:raspberries",
+      "en:strawberries",
+      "en:watermelons"
     ]
   },
   {
@@ -604,6 +845,25 @@
     ]
   },
   {
+    "node": "en:canned-foods",
+    "namePl": "Konserwy",
+    "nameEn": "Canned foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-pineapples",
+      "en:canned-sardines",
+      "en:canned-tomatoes",
+      "en:canned-tunas",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:tomato-pastes",
+      "en:white-beans"
+    ]
+  },
+  {
     "node": "en:cheeses",
     "namePl": "Sery",
     "nameEn": "Cheeses",
@@ -642,24 +902,6 @@
     ]
   },
   {
-    "node": "en:canned-foods",
-    "namePl": "Konserwy",
-    "nameEn": "Canned foods",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-corn",
-      "en:canned-peas",
-      "en:canned-sardines",
-      "en:canned-tomatoes",
-      "en:canned-tunas",
-      "en:common-beans",
-      "en:lentils",
-      "en:red-beans",
-      "en:tomato-pastes",
-      "en:white-beans"
-    ]
-  },
-  {
     "node": "en:leaf-vegetables",
     "namePl": "Warzywa liściaste",
     "nameEn": "Leaf vegetables",
@@ -678,6 +920,23 @@
     ]
   },
   {
+    "node": "en:canned-plant-based-foods",
+    "namePl": "Konserwy roślinne w puszkach i słoikach",
+    "nameEn": "Canned plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-pineapples",
+      "en:canned-tomatoes",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:tomato-pastes",
+      "en:white-beans"
+    ]
+  },
+  {
     "node": "en:seeds",
     "namePl": "Nasiona",
     "nameEn": "Seeds",
@@ -691,22 +950,6 @@
       "en:lentils",
       "en:red-beans",
       "en:red-lentils",
-      "en:white-beans"
-    ]
-  },
-  {
-    "node": "en:canned-plant-based-foods",
-    "namePl": "Konserwy roślinne w puszkach i słoikach",
-    "nameEn": "Canned plant-based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-corn",
-      "en:canned-peas",
-      "en:canned-tomatoes",
-      "en:common-beans",
-      "en:lentils",
-      "en:red-beans",
-      "en:tomato-pastes",
       "en:white-beans"
     ]
   },
@@ -759,6 +1002,36 @@
     ]
   },
   {
+    "node": "en:dried-plant-based-foods",
+    "namePl": "Suszone produkty pochodzenia roślinnego",
+    "nameEn": "Dried plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:dried-apricots",
+      "en:dried-cranberries",
+      "en:dried-mushrooms",
+      "en:dried-prunes",
+      "en:dried-tomatoes",
+      "en:grated-coconut",
+      "en:raisins"
+    ]
+  },
+  {
+    "node": "en:dried-products",
+    "namePl": "Produkty suszone",
+    "nameEn": "Dried products",
+    "generalEntry": null,
+    "entries": [
+      "en:dried-apricots",
+      "en:dried-cranberries",
+      "en:dried-mushrooms",
+      "en:dried-prunes",
+      "en:dried-tomatoes",
+      "en:grated-coconut",
+      "en:raisins"
+    ]
+  },
+  {
     "node": "en:fats",
     "namePl": "Tłuszcze",
     "nameEn": "Fats",
@@ -789,6 +1062,20 @@
     ]
   },
   {
+    "node": "en:berries",
+    "namePl": "Owoce jagodowe",
+    "nameEn": "Berries",
+    "generalEntry": null,
+    "entries": [
+      "en:blackberries",
+      "en:blackcurrants",
+      "en:blueberries",
+      "en:cranberries",
+      "en:raspberries",
+      "en:strawberries"
+    ]
+  },
+  {
     "node": "en:poultries",
     "namePl": "Mięso drobiowe",
     "nameEn": "Poultries",
@@ -814,6 +1101,34 @@
       "en:dried-tomatoes",
       "en:pickled-cucumbers",
       "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:tropical-fruits",
+    "namePl": null,
+    "nameEn": "Tropical fruits",
+    "generalEntry": null,
+    "entries": [
+      "en:avocados",
+      "en:bananas",
+      "en:canned-pineapples",
+      "en:grated-coconut",
+      "en:mangoes",
+      "en:pineapples"
+    ]
+  },
+  {
+    "node": "en:vegetable-rods",
+    "namePl": null,
+    "nameEn": "Vegetable rods",
+    "generalEntry": null,
+    "entries": [
+      "en:asparagus",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:fennel-bulbs",
+      "en:leeks",
+      "en:rhubarb"
     ]
   },
   {
@@ -869,6 +1184,19 @@
     ]
   },
   {
+    "node": "en:dried-fruits",
+    "namePl": "Suszone owoce",
+    "nameEn": "Dried fruits",
+    "generalEntry": null,
+    "entries": [
+      "en:dried-apricots",
+      "en:dried-cranberries",
+      "en:dried-prunes",
+      "en:grated-coconut",
+      "en:raisins"
+    ]
+  },
+  {
     "node": "en:mushrooms-and-their-products",
     "namePl": null,
     "nameEn": "Mushrooms and their products",
@@ -895,16 +1223,15 @@
     ]
   },
   {
-    "node": "en:vegetable-rods",
-    "namePl": null,
-    "nameEn": "Vegetable rods",
+    "node": "en:citrus",
+    "namePl": "Cytrusy",
+    "nameEn": "Citrus",
     "generalEntry": null,
     "entries": [
-      "en:asparagus",
-      "en:celeriac",
-      "en:celery-stalk",
-      "en:fennel-bulbs",
-      "en:leeks"
+      "en:lemons",
+      "en:limes",
+      "en:mandarins",
+      "en:oranges"
     ]
   },
   {
@@ -992,6 +1319,18 @@
     ]
   },
   {
+    "node": "en:spreads",
+    "namePl": "Smarowidła",
+    "nameEn": "Spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:butters",
+      "en:jams",
+      "en:margarines",
+      "en:peanut-butters"
+    ]
+  },
+  {
     "node": "en:vegetable-fats",
     "namePl": "Tłuszcze roślinne",
     "nameEn": "Vegetable fats",
@@ -1024,6 +1363,28 @@
       "en:butters",
       "en:clarified-butter",
       "en:lards"
+    ]
+  },
+  {
+    "node": "en:beverages",
+    "namePl": "Napoje",
+    "nameEn": "Beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:kefir",
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives"
+    ]
+  },
+  {
+    "node": "en:beverages-and-beverages-preparations",
+    "namePl": "Napoje i składniki do napojów",
+    "nameEn": "Beverages and beverages preparations",
+    "generalEntry": null,
+    "entries": [
+      "en:kefir",
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives"
     ]
   },
   {
@@ -1071,6 +1432,28 @@
     ]
   },
   {
+    "node": "en:coconuts-and-their-products",
+    "namePl": null,
+    "nameEn": "Coconuts and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:grated-coconut"
+    ]
+  },
+  {
+    "node": "en:frozen-foods",
+    "namePl": "Produkty mrożone",
+    "nameEn": "Frozen foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:frozen-berries",
+      "en:frozen-potato-fries"
+    ]
+  },
+  {
     "node": "en:meat-alternatives",
     "namePl": "Alternatywy mięsa",
     "nameEn": "Meat alternatives",
@@ -1115,17 +1498,6 @@
     ]
   },
   {
-    "node": "en:spreads",
-    "namePl": "Smarowidła",
-    "nameEn": "Spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:butters",
-      "en:margarines",
-      "en:peanut-butters"
-    ]
-  },
-  {
     "node": "en:turkey-and-its-products",
     "namePl": null,
     "nameEn": "Turkey and its products",
@@ -1165,26 +1537,6 @@
     "entries": [
       "en:beef",
       "en:chicken-liver"
-    ]
-  },
-  {
-    "node": "en:beverages",
-    "namePl": "Napoje",
-    "nameEn": "Beverages",
-    "generalEntry": null,
-    "entries": [
-      "en:kefir",
-      "en:plant-based-milk-alternatives"
-    ]
-  },
-  {
-    "node": "en:beverages-and-beverages-preparations",
-    "namePl": "Napoje i składniki do napojów",
-    "nameEn": "Beverages and beverages preparations",
-    "generalEntry": null,
-    "entries": [
-      "en:kefir",
-      "en:plant-based-milk-alternatives"
     ]
   },
   {
@@ -1238,13 +1590,13 @@
     ]
   },
   {
-    "node": "en:coconuts-and-their-products",
-    "namePl": null,
-    "nameEn": "Coconuts and their products",
-    "generalEntry": null,
+    "node": "en:cherries",
+    "namePl": "Czereśnie",
+    "nameEn": "Cherries",
+    "generalEntry": "en:cherries",
     "entries": [
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils"
+      "en:cherries",
+      "en:morello-cherries"
     ]
   },
   {
@@ -1298,26 +1650,6 @@
     ]
   },
   {
-    "node": "en:dried-plant-based-foods",
-    "namePl": "Suszone produkty pochodzenia roślinnego",
-    "nameEn": "Dried plant-based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:dried-mushrooms",
-      "en:dried-tomatoes"
-    ]
-  },
-  {
-    "node": "en:dried-products",
-    "namePl": "Produkty suszone",
-    "nameEn": "Dried products",
-    "generalEntry": null,
-    "entries": [
-      "en:dried-mushrooms",
-      "en:dried-tomatoes"
-    ]
-  },
-  {
     "node": "en:ducks",
     "namePl": null,
     "nameEn": "Ducks",
@@ -1338,33 +1670,13 @@
     ]
   },
   {
-    "node": "en:frozen-foods",
-    "namePl": "Produkty mrożone",
-    "nameEn": "Frozen foods",
+    "node": "en:frozen-plant-based-foods",
+    "namePl": "Mrożona żywność pochodzenia roślinnego",
+    "nameEn": "Frozen plant-based foods",
     "generalEntry": null,
     "entries": [
       "en:canned-corn",
-      "en:frozen-potato-fries"
-    ]
-  },
-  {
-    "node": "en:fruit-based-foods",
-    "namePl": null,
-    "nameEn": "Fruit-based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils"
-    ]
-  },
-  {
-    "node": "en:fruit-based-foods-and-beverages",
-    "namePl": "Żywność i napoje na bazie owoców",
-    "nameEn": "Fruit-based foods and beverages",
-    "generalEntry": null,
-    "entries": [
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils"
+      "en:frozen-berries"
     ]
   },
   {
@@ -1408,6 +1720,16 @@
     ]
   },
   {
+    "node": "en:melons",
+    "namePl": null,
+    "nameEn": "Melons",
+    "generalEntry": "en:melons",
+    "entries": [
+      "en:melons",
+      "en:watermelons"
+    ]
+  },
+  {
     "node": "en:mollusc",
     "namePl": null,
     "nameEn": "Mollusc",
@@ -1435,6 +1757,36 @@
     "entries": [
       "en:pickled-cucumbers",
       "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:pineapples",
+    "namePl": "Ananas",
+    "nameEn": "Pineapples",
+    "generalEntry": "en:pineapples",
+    "entries": [
+      "en:canned-pineapples",
+      "en:pineapples"
+    ]
+  },
+  {
+    "node": "en:plant-based-beverages",
+    "namePl": "Napoje na bazie roślin",
+    "nameEn": "Plant-based beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives"
+    ]
+  },
+  {
+    "node": "en:plant-based-spreads",
+    "namePl": "Roślinne smarowidła",
+    "nameEn": "Plant-based spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:jams",
+      "en:peanut-butters"
     ]
   },
   {

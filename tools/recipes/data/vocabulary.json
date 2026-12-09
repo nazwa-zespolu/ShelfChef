@@ -8001,5 +8001,1716 @@
       "glutenFree": true,
       "lactoseFree": true
     }
+  },
+  {
+    "id": "en:apples",
+    "namePl": "jabłko",
+    "synonymsPl": [
+      "jabłka",
+      "jabłka kwaśne",
+      "szara reneta"
+    ],
+    "formsPl": [
+      "jabłko",
+      "jablko",
+      "jabłka",
+      "jablka",
+      "jabłku",
+      "jablku",
+      "jabłkiem",
+      "jablkiem",
+      "jabłek",
+      "jablek",
+      "jabłkom",
+      "jablkom",
+      "jabłkami",
+      "jablkami",
+      "jabłkach",
+      "jablkach",
+      "jabłuszko",
+      "jabluszko",
+      "jabłuszka",
+      "jabluszka",
+      "reneta",
+      "szara reneta",
+      "antonówka",
+      "antonowka",
+      "antonówki",
+      "antonowki"
+    ],
+    "offTags": [
+      "en:apples"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "mus",
+      "musy",
+      "chipsy",
+      "suszone",
+      "prażone",
+      "ocet",
+      "szarlotka",
+      "przecier",
+      "cydr",
+      "dżem"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pears",
+    "namePl": "gruszka",
+    "synonymsPl": [],
+    "formsPl": [
+      "gruszka",
+      "gruszki",
+      "gruszce",
+      "gruszkę",
+      "gruszke",
+      "gruszką",
+      "gruszek",
+      "gruszkom",
+      "gruszkami",
+      "gruszkach",
+      "grusza",
+      "konferencja"
+    ],
+    "offTags": [
+      "en:pears"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "mus",
+      "suszone",
+      "nektar"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:plums",
+    "namePl": "śliwka",
+    "synonymsPl": [
+      "śliwki węgierki",
+      "węgierka"
+    ],
+    "formsPl": [
+      "śliwka",
+      "sliwka",
+      "śliwki",
+      "sliwki",
+      "śliwce",
+      "sliwce",
+      "śliwkę",
+      "sliwke",
+      "śliwką",
+      "śliwek",
+      "sliwek",
+      "śliwkom",
+      "sliwkom",
+      "śliwkami",
+      "sliwkami",
+      "śliwkach",
+      "sliwkach",
+      "węgierka",
+      "wegierka",
+      "węgierki",
+      "wegierki",
+      "węgierek",
+      "wegierek",
+      "renkloda",
+      "renklody",
+      "mirabelki"
+    ],
+    "offTags": [
+      "en:plums"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals",
+      "en:dried-prunes",
+      "en:plum-jams"
+    ],
+    "excludeWords": [
+      "suszone",
+      "suszona",
+      "powidła",
+      "dżem",
+      "w czekoladzie",
+      "kalifornijskie",
+      "nalewka"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cherries",
+    "namePl": "czereśnia",
+    "synonymsPl": [
+      "czereśnie"
+    ],
+    "formsPl": [
+      "czereśnia",
+      "czeresnia",
+      "czereśni",
+      "czeresni",
+      "czereśnię",
+      "czeresnie",
+      "czereśnią",
+      "czereśnie",
+      "czereśniom",
+      "czeresniom",
+      "czereśniami",
+      "czeresniami",
+      "czereśniach",
+      "czeresniach"
+    ],
+    "offTags": [
+      "en:cherries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals",
+      "en:morello-cherries"
+    ],
+    "excludeWords": [
+      "kandyzowane",
+      "koktajlowe",
+      "w syropie",
+      "dżem",
+      "sok"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:morello-cherries",
+    "namePl": "wiśnia",
+    "synonymsPl": [
+      "wiśnie",
+      "wiśnie bez pestek",
+      "wiśnie mrożone"
+    ],
+    "formsPl": [
+      "wiśnia",
+      "wisnia",
+      "wiśni",
+      "wisni",
+      "wiśnię",
+      "wisnie",
+      "wiśnią",
+      "wiśnie",
+      "wiśniom",
+      "wisniom",
+      "wiśniami",
+      "wisniami",
+      "wiśniach",
+      "wisniach",
+      "wiśnie bez pestek",
+      "wisnie bez pestek",
+      "wiśni bez pestek",
+      "wisni bez pestek",
+      "wiśnie mrożone",
+      "wisnie mrozone",
+      "łutówka",
+      "lutowka",
+      "łutówki",
+      "lutowki",
+      "amarena"
+    ],
+    "offTags": [
+      "en:morello-cherries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "nalewka",
+      "sok",
+      "dżem",
+      "konfitura",
+      "w czekoladzie",
+      "w syropie",
+      "drylowane w syropie"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:strawberries",
+    "namePl": "truskawka",
+    "synonymsPl": [
+      "truskawki"
+    ],
+    "formsPl": [
+      "truskawka",
+      "truskawki",
+      "truskawce",
+      "truskawkę",
+      "truskawke",
+      "truskawką",
+      "truskawek",
+      "truskawkom",
+      "truskawkami",
+      "truskawkach",
+      "poziomki",
+      "poziomek"
+    ],
+    "offTags": [
+      "en:strawberries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "dżem",
+      "konfitura",
+      "jogurt",
+      "liofilizowane",
+      "suszone",
+      "sok",
+      "syrop",
+      "smak",
+      "aromat",
+      "galaretka",
+      "kisiel",
+      "budyń"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:raspberries",
+    "namePl": "malina",
+    "synonymsPl": [
+      "maliny"
+    ],
+    "formsPl": [
+      "malina",
+      "maliny",
+      "malinie",
+      "malinę",
+      "maline",
+      "maliną",
+      "malin",
+      "malinom",
+      "malinami",
+      "malinach"
+    ],
+    "offTags": [
+      "en:raspberries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "dżem",
+      "sok",
+      "syrop",
+      "konfitura",
+      "liofilizowane",
+      "herbata",
+      "smak",
+      "galaretka"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:blueberries",
+    "namePl": "borówka",
+    "synonymsPl": [
+      "borówki amerykańskie",
+      "jagody",
+      "czarne jagody"
+    ],
+    "formsPl": [
+      "borówka",
+      "borowka",
+      "borówki",
+      "borowki",
+      "borówce",
+      "borowce",
+      "borówkę",
+      "borowke",
+      "borówką",
+      "borówek",
+      "borowek",
+      "borówkami",
+      "borowkami",
+      "borówkach",
+      "borowkach",
+      "borówki amerykańskie",
+      "borowki amerykanskie",
+      "borówek amerykańskich",
+      "borowek amerykanskich",
+      "jagoda",
+      "jagody",
+      "jagodzie",
+      "jagodę",
+      "jagode",
+      "jagodą",
+      "jagód",
+      "jagod",
+      "jagodami",
+      "jagodach",
+      "czarne jagody",
+      "czarnych jagód",
+      "czarnych jagod"
+    ],
+    "offTags": [
+      "en:blueberries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "goji",
+      "acai",
+      "dżem",
+      "sok",
+      "suszone",
+      "jagodzianka",
+      "pierogi",
+      "konfitura",
+      "brusznica"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:blackberries",
+    "namePl": "jeżyna",
+    "synonymsPl": [
+      "jeżyny"
+    ],
+    "formsPl": [
+      "jeżyna",
+      "jezyna",
+      "jeżyny",
+      "jezyny",
+      "jeżynie",
+      "jezynie",
+      "jeżynę",
+      "jezyne",
+      "jeżyną",
+      "jeżyn",
+      "jezyn",
+      "jeżynami",
+      "jezynami",
+      "jeżynach",
+      "jezynach"
+    ],
+    "offTags": [
+      "en:blackberries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "dżem",
+      "sok"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:blackcurrants",
+    "namePl": "porzeczka",
+    "synonymsPl": [
+      "czarna porzeczka",
+      "czerwona porzeczka"
+    ],
+    "formsPl": [
+      "porzeczka",
+      "porzeczki",
+      "porzeczce",
+      "porzeczkę",
+      "porzeczke",
+      "porzeczką",
+      "porzeczek",
+      "porzeczkami",
+      "porzeczkach",
+      "czarna porzeczka",
+      "czarnej porzeczki",
+      "czarne porzeczki",
+      "czerwona porzeczka",
+      "czerwonej porzeczki",
+      "czerwone porzeczki"
+    ],
+    "offTags": [
+      "en:blackcurrants",
+      "en:redcurrants"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "dżem",
+      "sok",
+      "syrop",
+      "nektar",
+      "konfitura",
+      "suszone"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cranberries",
+    "namePl": "żurawina",
+    "synonymsPl": [
+      "żurawina świeża",
+      "borówka brusznica"
+    ],
+    "formsPl": [
+      "żurawina",
+      "zurawina",
+      "żurawiny",
+      "zurawiny",
+      "żurawinie",
+      "zurawinie",
+      "żurawinę",
+      "zurawine",
+      "żurawiną",
+      "brusznica",
+      "brusznicy",
+      "borówka brusznica",
+      "borowka brusznica"
+    ],
+    "offTags": [
+      "en:cranberries",
+      "en:lingonberries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "suszona",
+      "sos",
+      "sok",
+      "konfitura",
+      "dżem",
+      "w syropie"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:lemons",
+    "namePl": "cytryna",
+    "synonymsPl": [
+      "cytryny"
+    ],
+    "formsPl": [
+      "cytryna",
+      "cytryny",
+      "cytrynie",
+      "cytrynę",
+      "cytryne",
+      "cytryną",
+      "cytryn",
+      "cytrynom",
+      "cytrynami",
+      "cytrynach"
+    ],
+    "offTags": [
+      "en:lemons"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals",
+      "en:lemon-juice"
+    ],
+    "excludeWords": [
+      "sok",
+      "skórka",
+      "olejek",
+      "aromat",
+      "kwasek",
+      "herbata",
+      "lemoniada",
+      "pieprz cytrynowy"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:limes",
+    "namePl": "limonka",
+    "synonymsPl": [
+      "limetka"
+    ],
+    "formsPl": [
+      "limonka",
+      "limonki",
+      "limonce",
+      "limonkę",
+      "limonke",
+      "limonką",
+      "limonek",
+      "limonkami",
+      "limetka",
+      "limetki",
+      "limetkę",
+      "limetke",
+      "limetek"
+    ],
+    "offTags": [
+      "en:limes"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "liście"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:oranges",
+    "namePl": "pomarańcza",
+    "synonymsPl": [
+      "pomarańcze"
+    ],
+    "formsPl": [
+      "pomarańcza",
+      "pomarancza",
+      "pomarańczy",
+      "pomaranczy",
+      "pomarańczę",
+      "pomarancze",
+      "pomarańczą",
+      "pomarańcze",
+      "pomarańcz",
+      "pomarancz",
+      "pomarańczom",
+      "pomaranczom",
+      "pomarańczami",
+      "pomaranczami",
+      "pomarańczach",
+      "pomaranczach"
+    ],
+    "offTags": [
+      "en:oranges"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "skórka",
+      "nektar",
+      "marmolada",
+      "kandyzowana",
+      "aromat",
+      "napój"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mandarins",
+    "namePl": "mandarynka",
+    "synonymsPl": [
+      "klementynka"
+    ],
+    "formsPl": [
+      "mandarynka",
+      "mandarynki",
+      "mandarynce",
+      "mandarynkę",
+      "mandarynke",
+      "mandarynką",
+      "mandarynek",
+      "mandarynkami",
+      "klementynka",
+      "klementynki",
+      "klementynek"
+    ],
+    "offTags": [
+      "en:mandarins"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "w syropie",
+      "puszka"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:bananas",
+    "namePl": "banan",
+    "synonymsPl": [
+      "banany"
+    ],
+    "formsPl": [
+      "banan",
+      "banana",
+      "bananowi",
+      "bananem",
+      "bananie",
+      "banany",
+      "bananów",
+      "bananow",
+      "bananom",
+      "bananami",
+      "bananach"
+    ],
+    "offTags": [
+      "en:bananas"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "chipsy",
+      "suszone",
+      "liofilizowane",
+      "smak",
+      "mąka"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pineapples",
+    "namePl": "ananas",
+    "synonymsPl": [
+      "ananas świeży"
+    ],
+    "formsPl": [
+      "ananas",
+      "ananasa",
+      "ananasowi",
+      "ananasem",
+      "ananasie",
+      "ananasy",
+      "ananasów",
+      "ananasow",
+      "ananasami"
+    ],
+    "offTags": [
+      "en:pineapples"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "w puszce",
+      "z puszki",
+      "plastry",
+      "kawałki w syropie",
+      "sok",
+      "suszony",
+      "kandyzowany"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:canned-pineapples",
+    "namePl": "ananas z puszki",
+    "synonymsPl": [
+      "ananas w puszce",
+      "ananas w plastrach",
+      "ananas w kawałkach"
+    ],
+    "formsPl": [
+      "ananas z puszki",
+      "ananasa z puszki",
+      "ananasem z puszki",
+      "ananasy z puszki",
+      "ananas w puszce",
+      "ananasa w puszce",
+      "ananas w plastrach",
+      "ananas w kawałkach",
+      "ananas w kawalkach",
+      "ananas w syropie"
+    ],
+    "offTags": [
+      "en:canned-pineapples"
+    ],
+    "excludeTags": [
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "owoce",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mangoes",
+    "namePl": "mango",
+    "synonymsPl": [],
+    "formsPl": [
+      "mango"
+    ],
+    "offTags": [
+      "en:mangoes"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "suszone",
+      "sok",
+      "nektar",
+      "chutney",
+      "pulpa",
+      "mus"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:kiwifruits",
+    "namePl": "kiwi",
+    "synonymsPl": [],
+    "formsPl": [
+      "kiwi",
+      "kiwi gold"
+    ],
+    "offTags": [
+      "en:kiwifruits"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "suszone"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:grapes",
+    "namePl": "winogrono",
+    "synonymsPl": [
+      "winogrona"
+    ],
+    "formsPl": [
+      "winogrono",
+      "winogrona",
+      "winogronu",
+      "winogronem",
+      "winogronie",
+      "winogron",
+      "winogronom",
+      "winogronami",
+      "winogronach",
+      "winogrona białe",
+      "winogrona biale",
+      "winogrona ciemne"
+    ],
+    "offTags": [
+      "en:grapes"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "rodzynki",
+      "ocet",
+      "pestek"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:peaches",
+    "namePl": "brzoskwinia",
+    "synonymsPl": [
+      "nektarynka"
+    ],
+    "formsPl": [
+      "brzoskwinia",
+      "brzoskwini",
+      "brzoskwinię",
+      "brzoskwinie",
+      "brzoskwinią",
+      "brzoskwiń",
+      "brzoskwin",
+      "brzoskwiniami",
+      "brzoskwiniach",
+      "nektarynka",
+      "nektarynki",
+      "nektarynek",
+      "nektarynkę",
+      "nektarynke"
+    ],
+    "offTags": [
+      "en:peaches"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "w syropie",
+      "w puszce",
+      "z puszki",
+      "połówki",
+      "sok",
+      "nektar",
+      "jogurt",
+      "dżem",
+      "suszone"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:apricots",
+    "namePl": "morela",
+    "synonymsPl": [
+      "morele"
+    ],
+    "formsPl": [
+      "morela",
+      "moreli",
+      "morelę",
+      "morele",
+      "morelą",
+      "morel",
+      "morelami",
+      "morelach"
+    ],
+    "offTags": [
+      "en:apricots"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals",
+      "en:dried-apricots"
+    ],
+    "excludeWords": [
+      "suszone",
+      "suszona",
+      "dżem",
+      "konfitura",
+      "nektar"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:watermelons",
+    "namePl": "arbuz",
+    "synonymsPl": [],
+    "formsPl": [
+      "arbuz",
+      "arbuza",
+      "arbuzem",
+      "arbuzie",
+      "arbuzy",
+      "arbuzów",
+      "arbuzow"
+    ],
+    "offTags": [
+      "en:watermelons"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:melons",
+    "namePl": "melon",
+    "synonymsPl": [],
+    "formsPl": [
+      "melon",
+      "melona",
+      "melonem",
+      "melonie",
+      "melony",
+      "melonów",
+      "melonow"
+    ],
+    "offTags": [
+      "en:melons"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals",
+      "en:watermelons"
+    ],
+    "excludeWords": [],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:avocados",
+    "namePl": "awokado",
+    "synonymsPl": [],
+    "formsPl": [
+      "awokado",
+      "avocado",
+      "awocado"
+    ],
+    "offTags": [
+      "en:avocados"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "olej",
+      "guacamole",
+      "pasta"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pomegranates",
+    "namePl": "granat",
+    "synonymsPl": [
+      "owoc granatu",
+      "pestki granatu"
+    ],
+    "formsPl": [
+      "granat",
+      "granatu",
+      "granatem",
+      "granaty",
+      "granatów",
+      "granatow",
+      "owoc granatu",
+      "pestki granatu"
+    ],
+    "offTags": [
+      "en:pomegranates"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "melasa"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:rhubarb",
+    "namePl": "rabarbar",
+    "synonymsPl": [],
+    "formsPl": [
+      "rabarbar",
+      "rabarbaru",
+      "rabarbarem",
+      "rabarbarze"
+    ],
+    "offTags": [
+      "en:rhubarb"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "kompot",
+      "dżem",
+      "konfitura"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:frozen-berries",
+    "namePl": "owoce leśne mrożone",
+    "synonymsPl": [
+      "mieszanka owoców leśnych",
+      "owoce leśne"
+    ],
+    "formsPl": [
+      "owoce leśne mrożone",
+      "owoce lesne mrozone",
+      "owoców leśnych mrożonych",
+      "owocow lesnych mrozonych",
+      "owoce leśne",
+      "owoce lesne",
+      "owoców leśnych",
+      "owocow lesnych",
+      "owocami leśnymi",
+      "owocami lesnymi",
+      "mieszanka owoców leśnych",
+      "mieszanka owocow lesnych",
+      "mieszanki owoców leśnych",
+      "mieszanki owocow lesnych",
+      "mrożone owoce leśne",
+      "mrozone owoce lesne"
+    ],
+    "offTags": [
+      "en:frozen-berries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "owoce",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:lemon-juice",
+    "namePl": "sok z cytryny",
+    "synonymsPl": [
+      "sok cytrynowy"
+    ],
+    "formsPl": [
+      "sok z cytryny",
+      "soku z cytryny",
+      "sokiem z cytryny",
+      "sok cytrynowy",
+      "soku cytrynowego",
+      "sokiem cytrynowym"
+    ],
+    "offTags": [
+      "en:lemon-juice"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:raisins",
+    "namePl": "rodzynki",
+    "synonymsPl": [
+      "rodzynka",
+      "sułtanki"
+    ],
+    "formsPl": [
+      "rodzynki",
+      "rodzynka",
+      "rodzynek",
+      "rodzynkom",
+      "rodzynkami",
+      "rodzynkach",
+      "sułtanki",
+      "sultanki",
+      "sułtanek",
+      "sultanek",
+      "rodzynki sułtańskie",
+      "rodzynki sultanskie"
+    ],
+    "offTags": [
+      "en:raisins"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "w czekoladzie",
+      "mieszanka studencka",
+      "bakalie"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dried-prunes",
+    "namePl": "śliwki suszone",
+    "synonymsPl": [
+      "suszone śliwki",
+      "śliwki kalifornijskie"
+    ],
+    "formsPl": [
+      "śliwki suszone",
+      "sliwki suszone",
+      "śliwek suszonych",
+      "sliwek suszonych",
+      "śliwkami suszonymi",
+      "sliwkami suszonymi",
+      "suszone śliwki",
+      "suszone sliwki",
+      "suszonych śliwek",
+      "suszonych sliwek",
+      "suszonymi śliwkami",
+      "suszonymi sliwkami",
+      "śliwki kalifornijskie",
+      "sliwki kalifornijskie",
+      "śliwek kalifornijskich",
+      "sliwek kalifornijskich",
+      "suszona śliwka",
+      "suszona sliwka",
+      "śliwka suszona",
+      "sliwka suszona"
+    ],
+    "offTags": [
+      "en:dried-prunes"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "w czekoladzie"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dried-apricots",
+    "namePl": "morele suszone",
+    "synonymsPl": [
+      "suszone morele"
+    ],
+    "formsPl": [
+      "morele suszone",
+      "moreli suszonych",
+      "morelami suszonymi",
+      "suszone morele",
+      "suszonych moreli",
+      "suszonymi morelami",
+      "morela suszona"
+    ],
+    "offTags": [
+      "en:dried-apricots"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dried-cranberries",
+    "namePl": "żurawina suszona",
+    "synonymsPl": [
+      "suszona żurawina"
+    ],
+    "formsPl": [
+      "żurawina suszona",
+      "zurawina suszona",
+      "żurawiny suszonej",
+      "zurawiny suszonej",
+      "żurawiną suszoną",
+      "suszona żurawina",
+      "suszona zurawina",
+      "suszonej żurawiny",
+      "suszonej zurawiny",
+      "suszoną żurawinę",
+      "suszona zurawine",
+      "suszoną żurawiną"
+    ],
+    "offTags": [
+      "en:dried-cranberries"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dates",
+    "namePl": "daktyle",
+    "synonymsPl": [
+      "daktyl",
+      "daktyle suszone"
+    ],
+    "formsPl": [
+      "daktyle",
+      "daktyl",
+      "daktyla",
+      "daktyli",
+      "daktylami",
+      "daktylach",
+      "daktyle suszone",
+      "daktyle bez pestek",
+      "daktyle medjool"
+    ],
+    "offTags": [
+      "en:dates"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "syrop",
+      "w czekoladzie"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:grated-coconut",
+    "namePl": "wiórki kokosowe",
+    "synonymsPl": [
+      "wiórki kokosa",
+      "kokos tarty"
+    ],
+    "formsPl": [
+      "wiórki kokosowe",
+      "wiorki kokosowe",
+      "wiórków kokosowych",
+      "wiorkow kokosowych",
+      "wiórkami kokosowymi",
+      "wiorkami kokosowymi",
+      "wiórki kokosa",
+      "wiorki kokosa",
+      "wiórek kokosowy",
+      "wiorek kokosowy",
+      "kokos tarty",
+      "kokosu tartego"
+    ],
+    "offTags": [
+      "en:grated-coconut"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:jams",
+    "namePl": "dżem",
+    "synonymsPl": [
+      "konfitura",
+      "dżem truskawkowy",
+      "powidła",
+      "marmolada"
+    ],
+    "formsPl": [
+      "dżem",
+      "dzem",
+      "dżemu",
+      "dzemu",
+      "dżemem",
+      "dzemem",
+      "dżemie",
+      "dzemie",
+      "dżemy",
+      "dzemy",
+      "dżemów",
+      "dzemow",
+      "konfitura",
+      "konfitury",
+      "konfiturę",
+      "konfiture",
+      "konfiturą",
+      "powidła",
+      "powidla",
+      "powideł",
+      "powidel",
+      "powidłami",
+      "powidlami",
+      "marmolada",
+      "marmolady",
+      "marmoladę",
+      "marmolade",
+      "marmoladą",
+      "dżem truskawkowy",
+      "dzem truskawkowy",
+      "dżem wiśniowy",
+      "dzem wisniowy",
+      "dżem morelowy",
+      "dzem morelowy",
+      "dżem brzoskwiniowy",
+      "dzem brzoskwiniowy"
+    ],
+    "offTags": [
+      "en:jams",
+      "en:fruit-preserves"
+    ],
+    "excludeTags": [
+      "en:onion-jams",
+      "en:tomato-jams",
+      "en:sweet-pepper-jams",
+      "en:fruit-chutneys"
+    ],
+    "excludeWords": [
+      "pączek",
+      "rogalik",
+      "ciastka",
+      "herbatniki",
+      "biszkopty",
+      "drożdżówka"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
   }
 ]
