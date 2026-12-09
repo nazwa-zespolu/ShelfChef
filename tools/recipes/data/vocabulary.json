@@ -1,5 +1,1016 @@
 [
   {
+    "id": "en:eggs",
+    "namePl": "jajko",
+    "synonymsPl": [
+      "jaja",
+      "jajka kurze",
+      "jaja kurze"
+    ],
+    "formsPl": [
+      "jajko",
+      "jajka",
+      "jajku",
+      "jajkiem",
+      "jajek",
+      "jajkom",
+      "jajkami",
+      "jajkach",
+      "jajo",
+      "jaja",
+      "jaju",
+      "jajem",
+      "jaj",
+      "jajom",
+      "jajami",
+      "jajach",
+      "jaja kurze",
+      "jajka kurze",
+      "jaj kurzych"
+    ],
+    "offTags": [
+      "en:eggs"
+    ],
+    "excludeTags": [
+      "en:egg-powder",
+      "en:egg-white-powder",
+      "en:egg-yolk-powder",
+      "en:scotch-eggs",
+      "en:century-egg"
+    ],
+    "excludeWords": [
+      "makaron",
+      "krajanka",
+      "nitki",
+      "wstążki",
+      "majonez",
+      "pasta jajeczna",
+      "sałatka"
+    ],
+    "offIngredient": "en:egg",
+    "group": "jaja",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:vegetable-oils",
+    "namePl": "olej",
+    "synonymsPl": [
+      "olej rzepakowy",
+      "olej słonecznikowy",
+      "olej roślinny"
+    ],
+    "formsPl": [
+      "olej",
+      "oleju",
+      "olejem",
+      "oleje",
+      "olejów",
+      "olejow",
+      "olejami",
+      "olej rzepakowy",
+      "oleju rzepakowego",
+      "olejem rzepakowym",
+      "olej słonecznikowy",
+      "olej slonecznikowy",
+      "oleju słonecznikowego",
+      "oleju slonecznikowego",
+      "olejem słonecznikowym",
+      "olejem slonecznikowym",
+      "olej roślinny",
+      "olej roslinny",
+      "oleju roślinnego",
+      "oleju roslinnego",
+      "olejem roślinnym",
+      "olejem roslinnym",
+      "olej kujawski"
+    ],
+    "offTags": [
+      "en:vegetable-oils"
+    ],
+    "excludeTags": [
+      "en:olive-oils",
+      "en:sesame-oils",
+      "en:coconut-oils",
+      "en:palm-oils",
+      "en:palm-oil-refined",
+      "en:hydrogenated-vegetable-oil"
+    ],
+    "excludeWords": [
+      "w oleju",
+      "oliwa",
+      "sezamowy",
+      "kokosowy"
+    ],
+    "offIngredient": "en:vegetable-oil",
+    "group": "tłuszcze",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:olive-oils",
+    "namePl": "oliwa z oliwek",
+    "synonymsPl": [
+      "oliwa",
+      "oliwa extra virgin"
+    ],
+    "formsPl": [
+      "oliwa z oliwek",
+      "oliwy z oliwek",
+      "oliwie z oliwek",
+      "oliwę z oliwek",
+      "oliwe z oliwek",
+      "oliwą z oliwek",
+      "oliwa",
+      "oliwy",
+      "oliwie",
+      "oliwę",
+      "oliwe",
+      "oliwą",
+      "olive oil",
+      "olio extra vergine"
+    ],
+    "offTags": [
+      "en:olive-oils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "w oliwie",
+      "oliwki"
+    ],
+    "offIngredient": "en:olive-oil",
+    "group": "tłuszcze",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sesame-oils",
+    "namePl": "olej sezamowy",
+    "synonymsPl": [],
+    "formsPl": [
+      "olej sezamowy",
+      "oleju sezamowego",
+      "olejem sezamowym",
+      "sesame oil"
+    ],
+    "offTags": [
+      "en:sesame-oils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:sesame-oil",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:coconut-oils",
+    "namePl": "olej kokosowy",
+    "synonymsPl": [
+      "tłuszcz kokosowy"
+    ],
+    "formsPl": [
+      "olej kokosowy",
+      "oleju kokosowego",
+      "olejem kokosowym",
+      "tłuszcz kokosowy",
+      "tluszcz kokosowy",
+      "tłuszczu kokosowego",
+      "tluszczu kokosowego"
+    ],
+    "offTags": [
+      "en:coconut-oils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:coconut-oil",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:lards",
+    "namePl": "smalec",
+    "synonymsPl": [],
+    "formsPl": [
+      "smalec",
+      "smalcu",
+      "smalcem",
+      "smalcowi"
+    ],
+    "offTags": [
+      "en:lards"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "ze skwarkami"
+    ],
+    "offIngredient": "en:lard",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:clarified-butter",
+    "namePl": "masło klarowane",
+    "synonymsPl": [
+      "ghee"
+    ],
+    "formsPl": [
+      "masło klarowane",
+      "maslo klarowane",
+      "masła klarowanego",
+      "masla klarowanego",
+      "masłem klarowanym",
+      "maslem klarowanym",
+      "ghee",
+      "ghi"
+    ],
+    "offTags": [
+      "en:clarified-butter"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:clarified-butter",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:margarines",
+    "namePl": "margaryna",
+    "synonymsPl": [
+      "masło roślinne",
+      "tłuszcz roślinny do smarowania"
+    ],
+    "formsPl": [
+      "margaryna",
+      "margaryny",
+      "margarynie",
+      "margarynę",
+      "margaryne",
+      "margaryną",
+      "margaryn",
+      "masło roślinne",
+      "maslo roslinne",
+      "masła roślinnego",
+      "masla roslinnego",
+      "masłem roślinnym",
+      "maslem roslinnym",
+      "miks tłuszczowy",
+      "miks tluszczowy"
+    ],
+    "offTags": [
+      "en:margarines"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:margarine",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "en:nuts",
+    "namePl": "orzechy",
+    "synonymsPl": [
+      "orzech",
+      "mieszanka orzechów",
+      "bakalie"
+    ],
+    "formsPl": [
+      "orzechy",
+      "orzech",
+      "orzecha",
+      "orzechem",
+      "orzechu",
+      "orzechów",
+      "orzechow",
+      "orzechom",
+      "orzechami",
+      "orzechach",
+      "mieszanka orzechów",
+      "mieszanka orzechow",
+      "mieszanki orzechów",
+      "mieszanki orzechow",
+      "bakalie",
+      "bakalii",
+      "bakaliami"
+    ],
+    "offTags": [
+      "en:nuts"
+    ],
+    "excludeTags": [
+      "en:chestnuts",
+      "en:coconuts"
+    ],
+    "excludeWords": [
+      "masło orzechowe",
+      "krem",
+      "czekolada",
+      "batonik",
+      "w czekoladzie",
+      "w polewie",
+      "solone",
+      "prażone w miodzie",
+      "chipsy",
+      "nutella",
+      "mleko",
+      "napój"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    },
+    "broaderThan": [
+      "en:walnuts",
+      "en:hazelnuts",
+      "en:almonds",
+      "en:cashew-nuts",
+      "en:pistachios",
+      "en:peanuts",
+      "en:pine-nuts"
+    ]
+  },
+  {
+    "id": "en:walnuts",
+    "namePl": "orzechy włoskie",
+    "synonymsPl": [
+      "orzech włoski"
+    ],
+    "formsPl": [
+      "orzechy włoskie",
+      "orzechy wloskie",
+      "orzech włoski",
+      "orzech wloski",
+      "orzecha włoskiego",
+      "orzecha wloskiego",
+      "orzechów włoskich",
+      "orzechow wloskich",
+      "orzechami włoskimi",
+      "orzechami wloskimi",
+      "orzechach włoskich",
+      "orzechach wloskich",
+      "włoskie orzechy",
+      "wloskie orzechy",
+      "włoskich orzechów",
+      "wloskich orzechow",
+      "walnuts",
+      "noci"
+    ],
+    "offTags": [
+      "en:walnuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "w czekoladzie",
+      "w miodzie"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:hazelnuts",
+    "namePl": "orzechy laskowe",
+    "synonymsPl": [
+      "orzech laskowy",
+      "laskowe"
+    ],
+    "formsPl": [
+      "orzechy laskowe",
+      "orzech laskowy",
+      "orzecha laskowego",
+      "orzechów laskowych",
+      "orzechow laskowych",
+      "orzechami laskowymi",
+      "laskowe orzechy",
+      "laskowych orzechów",
+      "laskowych orzechow",
+      "orzeszki laskowe",
+      "orzeszków laskowych",
+      "orzeszkow laskowych",
+      "hazelnuts",
+      "nocciole"
+    ],
+    "offTags": [
+      "en:hazelnuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "krem",
+      "czekolada",
+      "w czekoladzie",
+      "nutella",
+      "wafel",
+      "mleko"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:almonds",
+    "namePl": "migdały",
+    "synonymsPl": [
+      "migdał",
+      "płatki migdałowe",
+      "migdały mielone"
+    ],
+    "formsPl": [
+      "migdały",
+      "migdaly",
+      "migdał",
+      "migdal",
+      "migdała",
+      "migdala",
+      "migdałów",
+      "migdalow",
+      "migdałom",
+      "migdalom",
+      "migdałami",
+      "migdalami",
+      "migdałach",
+      "migdalach",
+      "płatki migdałowe",
+      "platki migdalowe",
+      "płatków migdałowych",
+      "platkow migdalowych",
+      "płatkami migdałowymi",
+      "platkami migdalowymi",
+      "migdały mielone",
+      "migdaly mielone",
+      "mielone migdały",
+      "mielone migdaly",
+      "mielonych migdałów",
+      "mielonych migdalow",
+      "słupki migdałowe",
+      "slupki migdalowe",
+      "almonds",
+      "mandorle"
+    ],
+    "offTags": [
+      "en:almonds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "mleko",
+      "napój",
+      "w czekoladzie",
+      "olejek",
+      "aromat",
+      "masło migdałowe",
+      "krem",
+      "mąka"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cashew-nuts",
+    "namePl": "nerkowce",
+    "synonymsPl": [
+      "orzechy nerkowca",
+      "nerkowiec"
+    ],
+    "formsPl": [
+      "nerkowce",
+      "nerkowiec",
+      "nerkowca",
+      "nerkowców",
+      "nerkowcow",
+      "nerkowcami",
+      "nerkowcach",
+      "orzechy nerkowca",
+      "orzechów nerkowca",
+      "orzechow nerkowca",
+      "orzechami nerkowca",
+      "cashew"
+    ],
+    "offTags": [
+      "en:cashew-nuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "napój",
+      "masło",
+      "krem"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pistachios",
+    "namePl": "pistacje",
+    "synonymsPl": [
+      "pistacja",
+      "orzeszki pistacjowe"
+    ],
+    "formsPl": [
+      "pistacje",
+      "pistacja",
+      "pistacji",
+      "pistacjami",
+      "pistacjach",
+      "pistacjom",
+      "orzeszki pistacjowe",
+      "orzeszków pistacjowych",
+      "orzeszkow pistacjowych",
+      "pistachios",
+      "pistacchio"
+    ],
+    "offTags": [
+      "en:pistachios"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "krem",
+      "lody",
+      "czekolada",
+      "pasta",
+      "aromat"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:peanuts",
+    "namePl": "orzeszki ziemne",
+    "synonymsPl": [
+      "fistaszki",
+      "arachidy"
+    ],
+    "formsPl": [
+      "orzeszki ziemne",
+      "orzeszków ziemnych",
+      "orzeszkow ziemnych",
+      "orzeszkami ziemnymi",
+      "orzeszkach ziemnych",
+      "orzeszek ziemny",
+      "orzech ziemny",
+      "orzechy ziemne",
+      "orzechów ziemnych",
+      "orzechow ziemnych",
+      "fistaszki",
+      "fistaszków",
+      "fistaszkow",
+      "fistaszkami",
+      "arachidy",
+      "arachidów",
+      "arachidow",
+      "peanuts"
+    ],
+    "offTags": [
+      "en:peanuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "masło",
+      "w panierce",
+      "w skorupce",
+      "chrupki",
+      "krem",
+      "w karmelu",
+      "solone w panierce"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pine-nuts",
+    "namePl": "orzeszki piniowe",
+    "synonymsPl": [
+      "piniole"
+    ],
+    "formsPl": [
+      "orzeszki piniowe",
+      "orzeszków piniowych",
+      "orzeszkow piniowych",
+      "orzeszkami piniowymi",
+      "orzeszki pinii",
+      "orzeszków pinii",
+      "orzeszkow pinii",
+      "piniole",
+      "pinoli",
+      "pinienkerne"
+    ],
+    "offTags": [
+      "en:pine-nuts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sunflower-seeds",
+    "namePl": "słonecznik",
+    "synonymsPl": [
+      "pestki słonecznika",
+      "ziarna słonecznika"
+    ],
+    "formsPl": [
+      "słonecznik",
+      "slonecznik",
+      "słonecznika",
+      "slonecznika",
+      "słonecznikiem",
+      "slonecznikiem",
+      "pestki słonecznika",
+      "pestki slonecznika",
+      "pestek słonecznika",
+      "pestek slonecznika",
+      "pestkami słonecznika",
+      "pestkami slonecznika",
+      "ziarna słonecznika",
+      "ziarna slonecznika",
+      "ziaren słonecznika",
+      "ziaren slonecznika",
+      "łuskany słonecznik",
+      "luskany slonecznik",
+      "słonecznik łuskany",
+      "slonecznik luskany"
+    ],
+    "offTags": [
+      "en:sunflower-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "chałwa",
+      "lecytyna",
+      "chleb",
+      "pieczywo",
+      "w czekoladzie"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pumpkin-seeds",
+    "namePl": "pestki dyni",
+    "synonymsPl": [
+      "pestka dyni",
+      "ziarna dyni"
+    ],
+    "formsPl": [
+      "pestki dyni",
+      "pestka dyni",
+      "pestek dyni",
+      "pestkami dyni",
+      "pestkach dyni",
+      "ziarna dyni",
+      "ziaren dyni",
+      "dynia łuskana",
+      "dynia luskana",
+      "pestki dyni łuskane",
+      "pestki dyni luskane"
+    ],
+    "offTags": [
+      "en:pumpkin-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "w czekoladzie",
+      "chleb"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sesame",
+    "namePl": "sezam",
+    "synonymsPl": [
+      "ziarno sezamu",
+      "sezam biały",
+      "sezam czarny"
+    ],
+    "formsPl": [
+      "sezam",
+      "sezamu",
+      "sezamem",
+      "sezamie",
+      "ziarna sezamu",
+      "ziaren sezamu",
+      "nasiona sezamu",
+      "sezam biały",
+      "sezam bialy",
+      "sezam czarny",
+      "sesame"
+    ],
+    "offTags": [
+      "en:sesame"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "chałwa",
+      "pasta",
+      "tahini",
+      "sezamki",
+      "batonik",
+      "w miodzie"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:flax-seeds",
+    "namePl": "siemię lniane",
+    "synonymsPl": [
+      "len",
+      "nasiona lnu",
+      "siemię lniane mielone"
+    ],
+    "formsPl": [
+      "siemię lniane",
+      "siemie lniane",
+      "siemienia lnianego",
+      "siemieniem lnianym",
+      "siemieniu lnianym",
+      "nasiona lnu",
+      "nasion lnu",
+      "ziarna lnu",
+      "siemię lniane złote",
+      "siemie lniane zlote",
+      "siemię lniane mielone",
+      "siemie lniane mielone",
+      "len mielony"
+    ],
+    "offTags": [
+      "en:flax-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "mąka",
+      "chleb"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chia",
+    "namePl": "nasiona chia",
+    "synonymsPl": [
+      "chia",
+      "szałwia hiszpańska"
+    ],
+    "formsPl": [
+      "nasiona chia",
+      "nasion chia",
+      "nasionami chia",
+      "nasionach chia",
+      "chia",
+      "szałwia hiszpańska",
+      "szalwia hiszpanska",
+      "szałwii hiszpańskiej",
+      "szalwii hiszpanskiej"
+    ],
+    "offTags": [
+      "en:chia"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "pudding",
+      "napój",
+      "baton"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pl:mak",
+    "namePl": "mak",
+    "synonymsPl": [
+      "mak niebieski",
+      "mak mielony",
+      "masa makowa"
+    ],
+    "formsPl": [
+      "mak",
+      "maku",
+      "makiem",
+      "mak niebieski",
+      "maku niebieskiego",
+      "mak mielony",
+      "maku mielonego",
+      "masa makowa",
+      "masy makowej",
+      "masą makową",
+      "nasiona maku"
+    ],
+    "offTags": [],
+    "excludeTags": [],
+    "excludeWords": [
+      "olej",
+      "makowiec",
+      "bułka",
+      "chleb",
+      "rogal"
+    ],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tahini",
+    "namePl": "tahini",
+    "synonymsPl": [
+      "pasta sezamowa",
+      "tahina"
+    ],
+    "formsPl": [
+      "tahini",
+      "tahina",
+      "tahiny",
+      "pasta sezamowa",
+      "pasty sezamowej",
+      "pastą sezamową",
+      "pastę sezamową",
+      "paste sezamowa"
+    ],
+    "offTags": [
+      "en:tahini"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
     "id": "en:chickens",
     "namePl": "kurczak",
     "synonymsPl": [
@@ -1566,31 +2577,34 @@
     }
   },
   {
-    "id": "en:fishes",
-    "namePl": "ryba",
+    "id": "en:gizzards",
+    "namePl": "żołądki drobiowe",
     "synonymsPl": [
-      "filet rybny",
-      "biała ryba"
+      "żołądki z kurczaka",
+      "żołądki indycze"
     ],
     "formsPl": [
-      "ryba",
-      "ryby",
-      "rybie",
-      "rybę",
-      "rybe",
-      "rybą",
-      "ryb",
-      "rybom",
-      "rybami",
-      "rybach",
-      "filet rybny",
-      "filety rybne",
-      "filetów rybnych",
-      "filetow rybnych",
-      "filetem rybnym"
+      "żołądki drobiowe",
+      "zoladki drobiowe",
+      "żołądków drobiowych",
+      "zoladkow drobiowych",
+      "żołądkami drobiowymi",
+      "zoladkami drobiowymi",
+      "żołądek drobiowy",
+      "zoladek drobiowy",
+      "żołądki z kurczaka",
+      "zoladki z kurczaka",
+      "żołądków z kurczaka",
+      "zoladkow z kurczaka",
+      "żołądki kurze",
+      "zoladki kurze",
+      "żołądki indycze",
+      "zoladki indycze",
+      "żołądków indyczych",
+      "zoladkow indyczych"
     ],
     "offTags": [
-      "en:fishes"
+      "en:gizzards"
     ],
     "excludeTags": [
       "en:prepared-meats",
@@ -1600,17 +2614,11 @@
       "en:smoked-fishes",
       "en:canned-foods",
       "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
+      "en:cooked-meats",
+      "en:marinated-meats",
+      "en:meats-in-sauce",
       "en:breaded-products",
-      "en:salted-fishes",
-      "en:prepared-fish",
-      "en:herring",
-      "en:anchovy",
-      "en:salmon-preparations",
-      "en:tuna-preparations",
-      "en:surimi",
-      "en:fish-preparations"
+      "en:preserved-duck-gizzards"
     ],
     "excludeWords": [
       "parówki",
@@ -1656,1592 +2664,15 @@
       "krokiety",
       "gyros",
       "kebab",
-      "paluszki rybne",
-      "ryba po grecku",
       "w galarecie",
-      "śledź",
-      "śledzie",
-      "tuńczyk"
+      "konfitowane"
     ],
-    "offIngredient": "en:fish",
-    "group": "ryby",
+    "group": "mięso",
     "staple": false,
     "perishable": true,
     "confirmOnScan": true,
     "diet": {
       "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    },
-    "broaderThan": [
-      "en:salmons",
-      "en:cods",
-      "en:pollocks",
-      "en:hake",
-      "en:trouts",
-      "en:mackerels",
-      "en:carp",
-      "en:tilapia",
-      "en:pike-perch"
-    ]
-  },
-  {
-    "id": "en:salmons",
-    "namePl": "łosoś",
-    "synonymsPl": [
-      "filet z łososia",
-      "stek z łososia"
-    ],
-    "formsPl": [
-      "łosoś",
-      "losos",
-      "łososia",
-      "lososia",
-      "łososiowi",
-      "lososiowi",
-      "łososiem",
-      "lososiem",
-      "łososiu",
-      "lososiu",
-      "łososie",
-      "lososie",
-      "łososi",
-      "lososi",
-      "łososiom",
-      "lososiom",
-      "łososiami",
-      "lososiami",
-      "łososiach",
-      "lososiach",
-      "filet z łososia",
-      "filet z lososia",
-      "filety z łososia",
-      "filety z lososia",
-      "filetem z łososia",
-      "filetem z lososia",
-      "stek z łososia",
-      "stek z lososia"
-    ],
-    "offTags": [
-      "en:salmons"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products",
-      "en:salted-fishes"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab",
-      "gravlax",
-      "carpaccio",
-      "pasta z łososia"
-    ],
-    "offIngredient": "en:salmon",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:cods",
-    "namePl": "dorsz",
-    "synonymsPl": [
-      "filet z dorsza",
-      "polędwica z dorsza"
-    ],
-    "formsPl": [
-      "dorsz",
-      "dorsza",
-      "dorszowi",
-      "dorszem",
-      "dorszu",
-      "dorsze",
-      "dorszy",
-      "dorszów",
-      "dorszow",
-      "dorszom",
-      "dorszami",
-      "dorszach",
-      "filet z dorsza",
-      "filety z dorsza",
-      "polędwica z dorsza",
-      "poledwica z dorsza",
-      "polędwicy z dorsza",
-      "poledwicy z dorsza",
-      "polędwicę z dorsza",
-      "poledwice z dorsza",
-      "polędwicą z dorsza"
-    ],
-    "offTags": [
-      "en:cods"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products",
-      "en:salted-fishes"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab",
-      "wątróbka",
-      "wątroba z dorsza"
-    ],
-    "offIngredient": "en:cod",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:pollocks",
-    "namePl": "mintaj",
-    "synonymsPl": [
-      "filet z mintaja"
-    ],
-    "formsPl": [
-      "mintaj",
-      "mintaja",
-      "mintajowi",
-      "mintajem",
-      "mintaju",
-      "mintaje",
-      "mintajów",
-      "mintajow",
-      "mintajami",
-      "mintajach",
-      "filet z mintaja",
-      "filety z mintaja"
-    ],
-    "offTags": [
-      "en:pollocks"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab",
-      "paluszki rybne"
-    ],
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:hake",
-    "namePl": "morszczuk",
-    "synonymsPl": [
-      "filet z morszczuka"
-    ],
-    "formsPl": [
-      "morszczuk",
-      "morszczuka",
-      "morszczukiem",
-      "morszczuku",
-      "morszczuki",
-      "morszczuków",
-      "morszczukow",
-      "morszczukami",
-      "filet z morszczuka",
-      "filety z morszczuka"
-    ],
-    "offTags": [
-      "en:hake"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:trouts",
-    "namePl": "pstrąg",
-    "synonymsPl": [
-      "filet z pstrąga"
-    ],
-    "formsPl": [
-      "pstrąg",
-      "pstrag",
-      "pstrąga",
-      "pstraga",
-      "pstrągowi",
-      "pstragowi",
-      "pstrągiem",
-      "pstragiem",
-      "pstrągu",
-      "pstragu",
-      "pstrągi",
-      "pstragi",
-      "pstrągów",
-      "pstragow",
-      "pstrągami",
-      "pstragami",
-      "pstrągach",
-      "pstragach",
-      "filet z pstrąga",
-      "filet z pstraga",
-      "filety z pstrąga",
-      "filety z pstraga"
-    ],
-    "offTags": [
-      "en:trouts"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "offIngredient": "en:trout",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:mackerels",
-    "namePl": "makrela",
-    "synonymsPl": [],
-    "formsPl": [
-      "makrela",
-      "makreli",
-      "makrelę",
-      "makrele",
-      "makrelą",
-      "makrel",
-      "makrelami",
-      "makrelach"
-    ],
-    "offTags": [
-      "en:mackerels"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products",
-      "en:smoked-mackerels"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "offIngredient": "en:mackerel",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:carp",
-    "namePl": "karp",
-    "synonymsPl": [
-      "filet z karpia"
-    ],
-    "formsPl": [
-      "karp",
-      "karpia",
-      "karpiowi",
-      "karpiem",
-      "karpiu",
-      "karpie",
-      "karpi",
-      "karpiami",
-      "karpiach",
-      "filet z karpia",
-      "dzwonko z karpia",
-      "dzwonka z karpia"
-    ],
-    "offTags": [
-      "en:carp"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "offIngredient": "en:carp",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:tilapia",
-    "namePl": "tilapia",
-    "synonymsPl": [
-      "filet z tilapii"
-    ],
-    "formsPl": [
-      "tilapia",
-      "tilapii",
-      "tilapię",
-      "tilapie",
-      "tilapią",
-      "filet z tilapii",
-      "filety z tilapii"
-    ],
-    "offTags": [
-      "en:tilapia"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:pike-perch",
-    "namePl": "sandacz",
-    "synonymsPl": [
-      "filet z sandacza"
-    ],
-    "formsPl": [
-      "sandacz",
-      "sandacza",
-      "sandaczem",
-      "sandaczu",
-      "sandacze",
-      "sandaczy",
-      "sandaczami",
-      "filet z sandacza"
-    ],
-    "offTags": [
-      "en:pike-perch"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:shrimps",
-    "namePl": "krewetka",
-    "synonymsPl": [
-      "krewetki",
-      "krewetki królewskie"
-    ],
-    "formsPl": [
-      "krewetka",
-      "krewetki",
-      "krewetce",
-      "krewetkę",
-      "krewetke",
-      "krewetką",
-      "krewetek",
-      "krewetkom",
-      "krewetkami",
-      "krewetkach",
-      "krewetki królewskie",
-      "krewetki krolewskie",
-      "krewetek królewskich",
-      "krewetek krolewskich"
-    ],
-    "offTags": [
-      "en:shrimps"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products",
-      "en:shrimp-preparations"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab",
-      "chipsy krewetkowe",
-      "pasta krewetkowa"
-    ],
-    "offIngredient": "en:shrimp",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:calamari",
-    "namePl": "kalmar",
-    "synonymsPl": [
-      "kałamarnica",
-      "krążki z kalmara"
-    ],
-    "formsPl": [
-      "kalmar",
-      "kalmara",
-      "kalmarem",
-      "kalmarze",
-      "kalmary",
-      "kalmarów",
-      "kalmarow",
-      "kalmarami",
-      "kalmarach",
-      "kałamarnica",
-      "kalamarnica",
-      "kałamarnicy",
-      "kalamarnicy",
-      "kałamarnicę",
-      "kalamarnice",
-      "kałamarnicą",
-      "kałamarnice",
-      "kałamarnic",
-      "kalamarnic",
-      "krążki z kalmara",
-      "krazki z kalmara"
-    ],
-    "offTags": [
-      "en:calamari"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:mussels",
-    "namePl": "małż",
-    "synonymsPl": [
-      "małże",
-      "mule"
-    ],
-    "formsPl": [
-      "małż",
-      "malz",
-      "małże",
-      "malze",
-      "małży",
-      "malzy",
-      "małżom",
-      "malzom",
-      "małżami",
-      "malzami",
-      "małżach",
-      "malzach",
-      "mula",
-      "mule",
-      "muli",
-      "mulami",
-      "omułek",
-      "omulek",
-      "omułki",
-      "omulki",
-      "omułków",
-      "omulkow"
-    ],
-    "offTags": [
-      "en:mussels"
-    ],
-    "excludeTags": [
-      "en:prepared-meats",
-      "en:meat-preparations",
-      "en:sausages",
-      "en:hams",
-      "en:smoked-fishes",
-      "en:canned-foods",
-      "en:meals",
-      "en:canned-fishes",
-      "en:canned-seafood",
-      "en:breaded-products"
-    ],
-    "excludeWords": [
-      "parówki",
-      "parówka",
-      "parowki",
-      "parowka",
-      "kiełbasa",
-      "kielbasa",
-      "kiełbaski",
-      "kielbaski",
-      "wędzony",
-      "wedzony",
-      "wędzona",
-      "wedzona",
-      "wędzone",
-      "wedzone",
-      "pieczony",
-      "pieczona",
-      "pieczone",
-      "grillowany",
-      "grillowana",
-      "panierowany",
-      "panierowana",
-      "panierowane",
-      "nuggetsy",
-      "nuggets",
-      "w sosie",
-      "pasztet",
-      "szynka",
-      "konserwa",
-      "w puszce",
-      "marynowany",
-      "marynowana",
-      "marynowane",
-      "gotowany",
-      "gotowana",
-      "plastry",
-      "wędlina",
-      "wedlina",
-      "kabanosy",
-      "salami",
-      "pierogi",
-      "krokiety",
-      "gyros",
-      "kebab"
-    ],
-    "offIngredient": "en:mussel",
-    "group": "ryby",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": true,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:canned-tunas",
-    "namePl": "tuńczyk",
-    "synonymsPl": [
-      "tuńczyk w puszce",
-      "tuńczyk w sosie własnym",
-      "tuńczyk w oleju"
-    ],
-    "formsPl": [
-      "tuńczyk",
-      "tunczyk",
-      "tuńczyka",
-      "tunczyka",
-      "tuńczykowi",
-      "tunczykowi",
-      "tuńczykiem",
-      "tunczykiem",
-      "tuńczyku",
-      "tunczyku",
-      "tuńczyki",
-      "tunczyki",
-      "tuńczyków",
-      "tunczykow",
-      "tuńczykami",
-      "tunczykami",
-      "tuńczykach",
-      "tunczykach"
-    ],
-    "offTags": [
-      "en:canned-tunas"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "offIngredient": "en:tuna",
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:herring",
-    "namePl": "śledź",
-    "synonymsPl": [
-      "matjas",
-      "płaty śledziowe",
-      "śledzie w oleju"
-    ],
-    "formsPl": [
-      "śledź",
-      "sledz",
-      "śledzia",
-      "sledzia",
-      "śledziowi",
-      "sledziowi",
-      "śledziem",
-      "sledziem",
-      "śledziu",
-      "sledziu",
-      "śledzie",
-      "sledzie",
-      "śledzi",
-      "sledzi",
-      "śledziom",
-      "sledziom",
-      "śledziami",
-      "sledziami",
-      "śledziach",
-      "sledziach",
-      "matjas",
-      "matjasa",
-      "matjasy",
-      "matjasów",
-      "matjasow",
-      "matjasami",
-      "płaty śledziowe",
-      "platy sledziowe",
-      "płatów śledziowych",
-      "platow sledziowych",
-      "płatami śledziowymi",
-      "platami sledziowymi"
-    ],
-    "offTags": [
-      "en:herring"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "offIngredient": "en:herring",
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:canned-sardines",
-    "namePl": "sardynka",
-    "synonymsPl": [
-      "sardynki w oleju",
-      "sardynki w puszce"
-    ],
-    "formsPl": [
-      "sardynka",
-      "sardynki",
-      "sardynce",
-      "sardynkę",
-      "sardynke",
-      "sardynką",
-      "sardynek",
-      "sardynkom",
-      "sardynkami",
-      "sardynkach"
-    ],
-    "offTags": [
-      "en:canned-sardines"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "offIngredient": "en:sardine",
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:smoked-salmons",
-    "namePl": "łosoś wędzony",
-    "synonymsPl": [
-      "wędzony łosoś"
-    ],
-    "formsPl": [
-      "łosoś wędzony",
-      "losos wedzony",
-      "łososia wędzonego",
-      "lososia wedzonego",
-      "łososiem wędzonym",
-      "lososiem wedzonym",
-      "łososiu wędzonym",
-      "lososiu wedzonym",
-      "wędzony łosoś",
-      "wedzony losos",
-      "wędzonego łososia",
-      "wedzonego lososia",
-      "wędzonym łososiem",
-      "wedzonym lososiem"
-    ],
-    "offTags": [
-      "en:smoked-salmons"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:smoked-mackerels",
-    "namePl": "makrela wędzona",
-    "synonymsPl": [
-      "wędzona makrela"
-    ],
-    "formsPl": [
-      "makrela wędzona",
-      "makrela wedzona",
-      "makreli wędzonej",
-      "makreli wedzonej",
-      "makrelę wędzoną",
-      "makrele wedzona",
-      "makrelą wędzoną",
-      "wędzona makrela",
-      "wedzona makrela",
-      "wędzonej makreli",
-      "wedzonej makreli",
-      "wędzoną makrelę",
-      "wedzona makrele",
-      "wędzoną makrelą"
-    ],
-    "offTags": [
-      "en:smoked-mackerels"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:anchovy",
-    "namePl": "anchois",
-    "synonymsPl": [
-      "sardela",
-      "filety anchois"
-    ],
-    "formsPl": [
-      "anchois",
-      "sardela",
-      "sardele",
-      "sardeli",
-      "sardelę",
-      "sardelami",
-      "filety anchois",
-      "filetów anchois",
-      "filetow anchois"
-    ],
-    "offTags": [
-      "en:anchovy"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:surimi",
-    "namePl": "surimi",
-    "synonymsPl": [
-      "paluszki krabowe",
-      "paluszki surimi"
-    ],
-    "formsPl": [
-      "surimi",
-      "paluszki krabowe",
-      "paluszków krabowych",
-      "paluszkow krabowych",
-      "paluszkami krabowymi",
-      "paluszki surimi",
-      "paluszków surimi",
-      "paluszkow surimi",
-      "paluszek krabowy"
-    ],
-    "offTags": [
-      "en:surimi"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "wędliny i przetwory",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": false,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:nori-seaweeds",
-    "namePl": "nori",
-    "synonymsPl": [
-      "algi nori",
-      "glony nori",
-      "arkusze nori"
-    ],
-    "formsPl": [
-      "nori",
-      "algi nori",
-      "alg nori",
-      "glony nori",
-      "glonów nori",
-      "glonow nori",
-      "arkusze nori",
-      "arkuszy nori"
-    ],
-    "offTags": [
-      "en:nori-seaweeds"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "inne",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:agar-agar",
-    "namePl": "agar",
-    "synonymsPl": [
-      "agar-agar"
-    ],
-    "formsPl": [
-      "agar",
-      "agar-agar",
-      "agaru",
-      "agarem"
-    ],
-    "offTags": [
-      "en:agar-agar"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "słodkie i do pieczenia",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:eggs",
-    "namePl": "jajko",
-    "synonymsPl": [
-      "jaja",
-      "jajka kurze",
-      "jaja kurze"
-    ],
-    "formsPl": [
-      "jajko",
-      "jajka",
-      "jajku",
-      "jajkiem",
-      "jajek",
-      "jajkom",
-      "jajkami",
-      "jajkach",
-      "jajo",
-      "jaja",
-      "jaju",
-      "jajem",
-      "jaj",
-      "jajom",
-      "jajami",
-      "jajach",
-      "jaja kurze",
-      "jajka kurze",
-      "jaj kurzych"
-    ],
-    "offTags": [
-      "en:eggs"
-    ],
-    "excludeTags": [
-      "en:egg-powder",
-      "en:egg-white-powder",
-      "en:egg-yolk-powder",
-      "en:scotch-eggs",
-      "en:century-egg"
-    ],
-    "excludeWords": [
-      "makaron",
-      "krajanka",
-      "nitki",
-      "wstążki",
-      "majonez",
-      "pasta jajeczna",
-      "sałatka"
-    ],
-    "offIngredient": "en:egg",
-    "group": "jaja",
-    "staple": false,
-    "perishable": true,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": true
@@ -4271,6 +3702,42 @@
     ]
   },
   {
+    "id": "en:skyrs",
+    "namePl": "skyr",
+    "synonymsPl": [
+      "skyr naturalny"
+    ],
+    "formsPl": [
+      "skyr",
+      "skyru",
+      "skyrem",
+      "skyry",
+      "skyr naturalny"
+    ],
+    "offTags": [
+      "en:skyrs"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "truskawkowy",
+      "waniliowy",
+      "owocowy",
+      "pitny",
+      "jagodowy"
+    ],
+    "offIngredient": "en:skyr",
+    "group": "nabiał",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
     "id": "xx:tofu",
     "namePl": "tofu",
     "synonymsPl": [
@@ -4468,127 +3935,44 @@
     }
   },
   {
-    "id": "en:vegetable-oils",
-    "namePl": "olej",
+    "id": "en:plant-based-creams-for-cooking",
+    "namePl": "śmietanka roślinna",
     "synonymsPl": [
-      "olej rzepakowy",
-      "olej słonecznikowy",
-      "olej roślinny"
+      "śmietanka sojowa",
+      "śmietanka owsiana",
+      "alternatywa śmietanki"
     ],
     "formsPl": [
-      "olej",
-      "oleju",
-      "olejem",
-      "oleje",
-      "olejów",
-      "olejow",
-      "olejami",
-      "olej rzepakowy",
-      "oleju rzepakowego",
-      "olejem rzepakowym",
-      "olej słonecznikowy",
-      "olej slonecznikowy",
-      "oleju słonecznikowego",
-      "oleju slonecznikowego",
-      "olejem słonecznikowym",
-      "olejem slonecznikowym",
-      "olej roślinny",
-      "olej roslinny",
-      "oleju roślinnego",
-      "oleju roslinnego",
-      "olejem roślinnym",
-      "olejem roslinnym",
-      "olej kujawski"
+      "śmietanka roślinna",
+      "smietanka roslinna",
+      "śmietanki roślinnej",
+      "smietanki roslinnej",
+      "śmietankę roślinną",
+      "smietanke roslinna",
+      "śmietanką roślinną",
+      "śmietanka sojowa",
+      "smietanka sojowa",
+      "śmietanki sojowej",
+      "smietanki sojowej",
+      "śmietanka owsiana",
+      "smietanka owsiana",
+      "śmietanki owsianej",
+      "smietanki owsianej",
+      "roślinna śmietanka",
+      "roslinna smietanka",
+      "roślinnej śmietanki",
+      "roslinnej smietanki",
+      "cuisine owsiane",
+      "cuisine sojowe"
     ],
     "offTags": [
-      "en:vegetable-oils"
+      "en:plant-based-creams-for-cooking"
     ],
     "excludeTags": [
-      "en:olive-oils",
-      "en:sesame-oils",
-      "en:coconut-oils",
-      "en:palm-oils",
-      "en:palm-oil-refined",
-      "en:hydrogenated-vegetable-oil"
+      "en:coconut-milks-and-creams"
     ],
-    "excludeWords": [
-      "w oleju",
-      "oliwa",
-      "sezamowy",
-      "kokosowy"
-    ],
-    "offIngredient": "en:vegetable-oil",
-    "group": "tłuszcze",
-    "staple": true,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:olive-oils",
-    "namePl": "oliwa z oliwek",
-    "synonymsPl": [
-      "oliwa",
-      "oliwa extra virgin"
-    ],
-    "formsPl": [
-      "oliwa z oliwek",
-      "oliwy z oliwek",
-      "oliwie z oliwek",
-      "oliwę z oliwek",
-      "oliwe z oliwek",
-      "oliwą z oliwek",
-      "oliwa",
-      "oliwy",
-      "oliwie",
-      "oliwę",
-      "oliwe",
-      "oliwą",
-      "olive oil",
-      "olio extra vergine"
-    ],
-    "offTags": [
-      "en:olive-oils"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "w oliwie",
-      "oliwki"
-    ],
-    "offIngredient": "en:olive-oil",
-    "group": "tłuszcze",
-    "staple": true,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:sesame-oils",
-    "namePl": "olej sezamowy",
-    "synonymsPl": [],
-    "formsPl": [
-      "olej sezamowy",
-      "oleju sezamowego",
-      "olejem sezamowym",
-      "sesame oil"
-    ],
-    "offTags": [
-      "en:sesame-oils"
-    ],
-    "excludeTags": [],
     "excludeWords": [],
-    "offIngredient": "en:sesame-oil",
-    "group": "tłuszcze",
+    "group": "zamienniki roślinne",
     "staple": false,
     "perishable": false,
     "confirmOnScan": false,
@@ -4597,141 +3981,6 @@
       "vegan": true,
       "glutenFree": true,
       "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:coconut-oils",
-    "namePl": "olej kokosowy",
-    "synonymsPl": [
-      "tłuszcz kokosowy"
-    ],
-    "formsPl": [
-      "olej kokosowy",
-      "oleju kokosowego",
-      "olejem kokosowym",
-      "tłuszcz kokosowy",
-      "tluszcz kokosowy",
-      "tłuszczu kokosowego",
-      "tluszczu kokosowego"
-    ],
-    "offTags": [
-      "en:coconut-oils"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "offIngredient": "en:coconut-oil",
-    "group": "tłuszcze",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:lards",
-    "namePl": "smalec",
-    "synonymsPl": [],
-    "formsPl": [
-      "smalec",
-      "smalcu",
-      "smalcem",
-      "smalcowi"
-    ],
-    "offTags": [
-      "en:lards"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "ze skwarkami"
-    ],
-    "offIngredient": "en:lard",
-    "group": "tłuszcze",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:clarified-butter",
-    "namePl": "masło klarowane",
-    "synonymsPl": [
-      "ghee"
-    ],
-    "formsPl": [
-      "masło klarowane",
-      "maslo klarowane",
-      "masła klarowanego",
-      "masla klarowanego",
-      "masłem klarowanym",
-      "maslem klarowanym",
-      "ghee",
-      "ghi"
-    ],
-    "offTags": [
-      "en:clarified-butter"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "offIngredient": "en:clarified-butter",
-    "group": "tłuszcze",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:margarines",
-    "namePl": "margaryna",
-    "synonymsPl": [
-      "masło roślinne",
-      "tłuszcz roślinny do smarowania"
-    ],
-    "formsPl": [
-      "margaryna",
-      "margaryny",
-      "margarynie",
-      "margarynę",
-      "margaryne",
-      "margaryną",
-      "margaryn",
-      "masło roślinne",
-      "maslo roslinne",
-      "masła roślinnego",
-      "masla roslinnego",
-      "masłem roślinnym",
-      "maslem roslinnym",
-      "miks tłuszczowy",
-      "miks tluszczowy"
-    ],
-    "offTags": [
-      "en:margarines"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "offIngredient": "en:margarine",
-    "group": "tłuszcze",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": false,
-      "glutenFree": true,
-      "lactoseFree": false
     }
   },
   {
@@ -5305,6 +4554,79 @@
       "vegetarian": true,
       "vegan": true,
       "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:snow-peas",
+    "namePl": "groszek cukrowy",
+    "synonymsPl": [
+      "mangetout",
+      "strąki groszku cukrowego"
+    ],
+    "formsPl": [
+      "groszek cukrowy",
+      "groszku cukrowego",
+      "groszkiem cukrowym",
+      "mangetout",
+      "strąki groszku",
+      "straki groszku",
+      "strąków groszku",
+      "strakow groszku",
+      "groszek strączkowy",
+      "groszek straczkowy"
+    ],
+    "offTags": [
+      "en:snow-peas"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:misos",
+    "namePl": "miso",
+    "synonymsPl": [
+      "pasta miso"
+    ],
+    "formsPl": [
+      "miso",
+      "pasta miso",
+      "pasty miso",
+      "pastą miso",
+      "pastę miso",
+      "paste miso",
+      "shiro miso"
+    ],
+    "offTags": [
+      "en:misos"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": false,
       "lactoseFree": true
     }
   },
@@ -7737,6 +7059,253 @@
     }
   },
   {
+    "id": "en:mixed-vegetables",
+    "namePl": "mieszanka warzyw",
+    "synonymsPl": [
+      "warzywa na patelnię",
+      "mieszanka warzyw mrożonych",
+      "warzywa mrożone"
+    ],
+    "formsPl": [
+      "mieszanka warzyw",
+      "mieszanki warzyw",
+      "mieszankę warzyw",
+      "mieszanke warzyw",
+      "mieszanką warzyw",
+      "warzywa na patelnię",
+      "warzywa na patelnie",
+      "warzyw na patelnię",
+      "warzyw na patelnie",
+      "mieszanka warzyw mrożonych",
+      "mieszanka warzyw mrozonych",
+      "warzywa mrożone",
+      "warzywa mrozone",
+      "mrożone warzywa",
+      "mrozone warzywa",
+      "bukiet warzyw",
+      "mieszanka chińska",
+      "mieszanka chinska",
+      "mieszanka meksykańska",
+      "mieszanka meksykanska",
+      "warzywa po grecku",
+      "warzywa na patelnię po grecku",
+      "warzywa na patelnie po grecku",
+      "jarzyny",
+      "jarzyn"
+    ],
+    "offTags": [
+      "en:mixed-vegetables"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mixed-vegetables-for-soups"
+    ],
+    "excludeWords": [
+      "zupa",
+      "sałatka",
+      "pierogi",
+      "krokiety"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:wild-garlic",
+    "namePl": "czosnek niedźwiedzi",
+    "synonymsPl": [
+      "liście czosnku niedźwiedziego"
+    ],
+    "formsPl": [
+      "czosnek niedźwiedzi",
+      "czosnek niedzwiedzi",
+      "czosnku niedźwiedziego",
+      "czosnku niedzwiedziego",
+      "czosnkiem niedźwiedzim",
+      "czosnkiem niedzwiedzim",
+      "liście czosnku niedźwiedziego",
+      "liscie czosnku niedzwiedziego",
+      "bärlauch",
+      "ramsons"
+    ],
+    "offTags": [
+      "en:wild-garlic"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pesto",
+      "pasta",
+      "suszony",
+      "sól"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:artichokes",
+    "namePl": "karczoch",
+    "synonymsPl": [
+      "karczochy",
+      "serca karczochów"
+    ],
+    "formsPl": [
+      "karczoch",
+      "karczocha",
+      "karczochem",
+      "karczochu",
+      "karczochy",
+      "karczochów",
+      "karczochow",
+      "karczochami",
+      "serca karczochów",
+      "serca karczochow",
+      "sercami karczochów",
+      "sercami karczochow",
+      "carciofi"
+    ],
+    "offTags": [
+      "en:artichokes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pasta",
+      "krem"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:endives",
+    "namePl": "cykoria",
+    "synonymsPl": [
+      "endywia"
+    ],
+    "formsPl": [
+      "cykoria",
+      "cykorii",
+      "cykorię",
+      "cykorie",
+      "cykorią",
+      "endywia",
+      "endywii",
+      "endywię",
+      "endywie",
+      "escarole"
+    ],
+    "offTags": [
+      "en:endives"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "kawa zbożowa",
+      "inulina"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:garden-cress",
+    "namePl": "rzeżucha",
+    "synonymsPl": [],
+    "formsPl": [
+      "rzeżucha",
+      "rzezucha",
+      "rzeżuchy",
+      "rzezuchy",
+      "rzeżusze",
+      "rzezusze",
+      "rzeżuchę",
+      "rzezuche",
+      "rzeżuchą",
+      "rzeżuszka",
+      "rzezuszka",
+      "rzeżuszki",
+      "rzezuszki"
+    ],
+    "offTags": [
+      "en:garden-cress"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "nasiona do kiełkowania"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
     "id": "en:mushrooms",
     "namePl": "grzyby",
     "synonymsPl": [
@@ -9714,110 +9283,120 @@
     }
   },
   {
-    "id": "en:nuts",
-    "namePl": "orzechy",
+    "id": "en:figs",
+    "namePl": "figa",
     "synonymsPl": [
-      "orzech",
-      "mieszanka orzechów",
-      "bakalie"
+      "figi",
+      "figi suszone"
     ],
     "formsPl": [
-      "orzechy",
-      "orzech",
-      "orzecha",
-      "orzechem",
-      "orzechu",
-      "orzechów",
-      "orzechow",
-      "orzechom",
-      "orzechami",
-      "orzechach",
-      "mieszanka orzechów",
-      "mieszanka orzechow",
-      "mieszanki orzechów",
-      "mieszanki orzechow",
-      "bakalie",
-      "bakalii",
-      "bakaliami"
+      "figa",
+      "figi",
+      "fidze",
+      "figę",
+      "fige",
+      "figą",
+      "fig",
+      "figami",
+      "figach",
+      "figi suszone",
+      "suszone figi",
+      "suszonych fig"
     ],
     "offTags": [
-      "en:nuts"
+      "en:figs"
     ],
     "excludeTags": [
-      "en:chestnuts",
-      "en:coconuts"
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
     ],
     "excludeWords": [
-      "masło orzechowe",
-      "krem",
-      "czekolada",
-      "batonik",
-      "w czekoladzie",
-      "w polewie",
-      "solone",
-      "prażone w miodzie",
-      "chipsy",
-      "nutella",
-      "mleko",
+      "dżem",
+      "konfitura",
+      "chutney"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:gooseberries",
+    "namePl": "agrest",
+    "synonymsPl": [],
+    "formsPl": [
+      "agrest",
+      "agrestu",
+      "agrestem",
+      "agreście",
+      "agrescie"
+    ],
+    "offTags": [
+      "en:gooseberries"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "dżem",
+      "sok"
+    ],
+    "group": "owoce",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:grapefruits",
+    "namePl": "grejpfrut",
+    "synonymsPl": [
+      "grapefruit"
+    ],
+    "formsPl": [
+      "grejpfrut",
+      "grejpfruta",
+      "grejpfrutem",
+      "grejpfrucie",
+      "grejpfruty",
+      "grejpfrutów",
+      "grejpfrutow",
+      "grapefruit",
+      "pomelo"
+    ],
+    "offTags": [
+      "en:grapefruits"
+    ],
+    "excludeTags": [
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "nektar",
       "napój"
     ],
-    "group": "orzechy i nasiona",
+    "group": "owoce",
     "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    },
-    "broaderThan": [
-      "en:walnuts",
-      "en:hazelnuts",
-      "en:almonds",
-      "en:cashew-nuts",
-      "en:pistachios",
-      "en:peanuts",
-      "en:pine-nuts"
-    ]
-  },
-  {
-    "id": "en:walnuts",
-    "namePl": "orzechy włoskie",
-    "synonymsPl": [
-      "orzech włoski"
-    ],
-    "formsPl": [
-      "orzechy włoskie",
-      "orzechy wloskie",
-      "orzech włoski",
-      "orzech wloski",
-      "orzecha włoskiego",
-      "orzecha wloskiego",
-      "orzechów włoskich",
-      "orzechow wloskich",
-      "orzechami włoskimi",
-      "orzechami wloskimi",
-      "orzechach włoskich",
-      "orzechach wloskich",
-      "włoskie orzechy",
-      "wloskie orzechy",
-      "włoskich orzechów",
-      "wloskich orzechow",
-      "walnuts",
-      "noci"
-    ],
-    "offTags": [
-      "en:walnuts"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "w czekoladzie",
-      "w miodzie"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
+    "perishable": true,
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
@@ -9827,566 +9406,48 @@
     }
   },
   {
-    "id": "en:hazelnuts",
-    "namePl": "orzechy laskowe",
+    "id": "en:candied-fruits",
+    "namePl": "owoce kandyzowane",
     "synonymsPl": [
-      "orzech laskowy",
-      "laskowe"
+      "skórka pomarańczowa kandyzowana",
+      "kandyzowana skórka",
+      "bakalie kandyzowane"
     ],
     "formsPl": [
-      "orzechy laskowe",
-      "orzech laskowy",
-      "orzecha laskowego",
-      "orzechów laskowych",
-      "orzechow laskowych",
-      "orzechami laskowymi",
-      "laskowe orzechy",
-      "laskowych orzechów",
-      "laskowych orzechow",
-      "orzeszki laskowe",
-      "orzeszków laskowych",
-      "orzeszkow laskowych",
-      "hazelnuts",
-      "nocciole"
+      "owoce kandyzowane",
+      "owoców kandyzowanych",
+      "owocow kandyzowanych",
+      "owocami kandyzowanymi",
+      "skórka pomarańczowa kandyzowana",
+      "skorka pomaranczowa kandyzowana",
+      "skórki pomarańczowej kandyzowanej",
+      "skorki pomaranczowej kandyzowanej",
+      "kandyzowana skórka pomarańczowa",
+      "kandyzowana skorka pomaranczowa",
+      "kandyzowanej skórki pomarańczowej",
+      "kandyzowanej skorki pomaranczowej",
+      "skórka cytrynowa kandyzowana",
+      "skorka cytrynowa kandyzowana",
+      "kandyzowana skórka cytrynowa",
+      "kandyzowana skorka cytrynowa",
+      "skórka kandyzowana",
+      "skorka kandyzowana",
+      "skórki kandyzowanej",
+      "skorki kandyzowanej",
+      "cykata",
+      "cykaty",
+      "cykatę",
+      "cykate",
+      "kandyzowane owoce",
+      "kandyzowanych owoców",
+      "kandyzowanych owocow"
     ],
     "offTags": [
-      "en:hazelnuts"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "krem",
-      "czekolada",
-      "w czekoladzie",
-      "nutella",
-      "wafel",
-      "mleko"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:almonds",
-    "namePl": "migdały",
-    "synonymsPl": [
-      "migdał",
-      "płatki migdałowe",
-      "migdały mielone"
-    ],
-    "formsPl": [
-      "migdały",
-      "migdaly",
-      "migdał",
-      "migdal",
-      "migdała",
-      "migdala",
-      "migdałów",
-      "migdalow",
-      "migdałom",
-      "migdalom",
-      "migdałami",
-      "migdalami",
-      "migdałach",
-      "migdalach",
-      "płatki migdałowe",
-      "platki migdalowe",
-      "płatków migdałowych",
-      "platkow migdalowych",
-      "płatkami migdałowymi",
-      "platkami migdalowymi",
-      "migdały mielone",
-      "migdaly mielone",
-      "mielone migdały",
-      "mielone migdaly",
-      "mielonych migdałów",
-      "mielonych migdalow",
-      "słupki migdałowe",
-      "slupki migdalowe",
-      "almonds",
-      "mandorle"
-    ],
-    "offTags": [
-      "en:almonds"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "mleko",
-      "napój",
-      "w czekoladzie",
-      "olejek",
-      "aromat",
-      "masło migdałowe",
-      "krem",
-      "mąka"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:cashew-nuts",
-    "namePl": "nerkowce",
-    "synonymsPl": [
-      "orzechy nerkowca",
-      "nerkowiec"
-    ],
-    "formsPl": [
-      "nerkowce",
-      "nerkowiec",
-      "nerkowca",
-      "nerkowców",
-      "nerkowcow",
-      "nerkowcami",
-      "nerkowcach",
-      "orzechy nerkowca",
-      "orzechów nerkowca",
-      "orzechow nerkowca",
-      "orzechami nerkowca",
-      "cashew"
-    ],
-    "offTags": [
-      "en:cashew-nuts"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "napój",
-      "masło",
-      "krem"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:pistachios",
-    "namePl": "pistacje",
-    "synonymsPl": [
-      "pistacja",
-      "orzeszki pistacjowe"
-    ],
-    "formsPl": [
-      "pistacje",
-      "pistacja",
-      "pistacji",
-      "pistacjami",
-      "pistacjach",
-      "pistacjom",
-      "orzeszki pistacjowe",
-      "orzeszków pistacjowych",
-      "orzeszkow pistacjowych",
-      "pistachios",
-      "pistacchio"
-    ],
-    "offTags": [
-      "en:pistachios"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "krem",
-      "lody",
-      "czekolada",
-      "pasta",
-      "aromat"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:peanuts",
-    "namePl": "orzeszki ziemne",
-    "synonymsPl": [
-      "fistaszki",
-      "arachidy"
-    ],
-    "formsPl": [
-      "orzeszki ziemne",
-      "orzeszków ziemnych",
-      "orzeszkow ziemnych",
-      "orzeszkami ziemnymi",
-      "orzeszkach ziemnych",
-      "orzeszek ziemny",
-      "orzech ziemny",
-      "orzechy ziemne",
-      "orzechów ziemnych",
-      "orzechow ziemnych",
-      "fistaszki",
-      "fistaszków",
-      "fistaszkow",
-      "fistaszkami",
-      "arachidy",
-      "arachidów",
-      "arachidow",
-      "peanuts"
-    ],
-    "offTags": [
-      "en:peanuts"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "masło",
-      "w panierce",
-      "w skorupce",
-      "chrupki",
-      "krem",
-      "w karmelu",
-      "solone w panierce"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:pine-nuts",
-    "namePl": "orzeszki piniowe",
-    "synonymsPl": [
-      "piniole"
-    ],
-    "formsPl": [
-      "orzeszki piniowe",
-      "orzeszków piniowych",
-      "orzeszkow piniowych",
-      "orzeszkami piniowymi",
-      "orzeszki pinii",
-      "orzeszków pinii",
-      "orzeszkow pinii",
-      "piniole",
-      "pinoli",
-      "pinienkerne"
-    ],
-    "offTags": [
-      "en:pine-nuts"
+      "en:candied-fruits"
     ],
     "excludeTags": [],
     "excludeWords": [],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:sunflower-seeds",
-    "namePl": "słonecznik",
-    "synonymsPl": [
-      "pestki słonecznika",
-      "ziarna słonecznika"
-    ],
-    "formsPl": [
-      "słonecznik",
-      "slonecznik",
-      "słonecznika",
-      "slonecznika",
-      "słonecznikiem",
-      "slonecznikiem",
-      "pestki słonecznika",
-      "pestki slonecznika",
-      "pestek słonecznika",
-      "pestek slonecznika",
-      "pestkami słonecznika",
-      "pestkami slonecznika",
-      "ziarna słonecznika",
-      "ziarna slonecznika",
-      "ziaren słonecznika",
-      "ziaren slonecznika",
-      "łuskany słonecznik",
-      "luskany slonecznik",
-      "słonecznik łuskany",
-      "slonecznik luskany"
-    ],
-    "offTags": [
-      "en:sunflower-seeds"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "olej",
-      "chałwa",
-      "lecytyna",
-      "chleb",
-      "pieczywo",
-      "w czekoladzie"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:pumpkin-seeds",
-    "namePl": "pestki dyni",
-    "synonymsPl": [
-      "pestka dyni",
-      "ziarna dyni"
-    ],
-    "formsPl": [
-      "pestki dyni",
-      "pestka dyni",
-      "pestek dyni",
-      "pestkami dyni",
-      "pestkach dyni",
-      "ziarna dyni",
-      "ziaren dyni",
-      "dynia łuskana",
-      "dynia luskana",
-      "pestki dyni łuskane",
-      "pestki dyni luskane"
-    ],
-    "offTags": [
-      "en:pumpkin-seeds"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "olej",
-      "w czekoladzie",
-      "chleb"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:sesame",
-    "namePl": "sezam",
-    "synonymsPl": [
-      "ziarno sezamu",
-      "sezam biały",
-      "sezam czarny"
-    ],
-    "formsPl": [
-      "sezam",
-      "sezamu",
-      "sezamem",
-      "sezamie",
-      "ziarna sezamu",
-      "ziaren sezamu",
-      "nasiona sezamu",
-      "sezam biały",
-      "sezam bialy",
-      "sezam czarny",
-      "sesame"
-    ],
-    "offTags": [
-      "en:sesame"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "olej",
-      "chałwa",
-      "pasta",
-      "tahini",
-      "sezamki",
-      "batonik",
-      "w miodzie"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:flax-seeds",
-    "namePl": "siemię lniane",
-    "synonymsPl": [
-      "len",
-      "nasiona lnu",
-      "siemię lniane mielone"
-    ],
-    "formsPl": [
-      "siemię lniane",
-      "siemie lniane",
-      "siemienia lnianego",
-      "siemieniem lnianym",
-      "siemieniu lnianym",
-      "nasiona lnu",
-      "nasion lnu",
-      "ziarna lnu",
-      "siemię lniane złote",
-      "siemie lniane zlote",
-      "siemię lniane mielone",
-      "siemie lniane mielone",
-      "len mielony"
-    ],
-    "offTags": [
-      "en:flax-seeds"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "olej",
-      "mąka",
-      "chleb"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:chia",
-    "namePl": "nasiona chia",
-    "synonymsPl": [
-      "chia",
-      "szałwia hiszpańska"
-    ],
-    "formsPl": [
-      "nasiona chia",
-      "nasion chia",
-      "nasionami chia",
-      "nasionach chia",
-      "chia",
-      "szałwia hiszpańska",
-      "szalwia hiszpanska",
-      "szałwii hiszpańskiej",
-      "szalwii hiszpanskiej"
-    ],
-    "offTags": [
-      "en:chia"
-    ],
-    "excludeTags": [],
-    "excludeWords": [
-      "pudding",
-      "napój",
-      "baton"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "pl:mak",
-    "namePl": "mak",
-    "synonymsPl": [
-      "mak niebieski",
-      "mak mielony",
-      "masa makowa"
-    ],
-    "formsPl": [
-      "mak",
-      "maku",
-      "makiem",
-      "mak niebieski",
-      "maku niebieskiego",
-      "mak mielony",
-      "maku mielonego",
-      "masa makowa",
-      "masy makowej",
-      "masą makową",
-      "nasiona maku"
-    ],
-    "offTags": [],
-    "excludeTags": [],
-    "excludeWords": [
-      "olej",
-      "makowiec",
-      "bułka",
-      "chleb",
-      "rogal"
-    ],
-    "group": "orzechy i nasiona",
-    "staple": false,
-    "perishable": false,
-    "confirmOnScan": false,
-    "diet": {
-      "vegetarian": true,
-      "vegan": true,
-      "glutenFree": true,
-      "lactoseFree": true
-    }
-  },
-  {
-    "id": "en:tahini",
-    "namePl": "tahini",
-    "synonymsPl": [
-      "pasta sezamowa",
-      "tahina"
-    ],
-    "formsPl": [
-      "tahini",
-      "tahina",
-      "tahiny",
-      "pasta sezamowa",
-      "pasty sezamowej",
-      "pastą sezamową",
-      "pastę sezamową",
-      "paste sezamowa"
-    ],
-    "offTags": [
-      "en:tahini"
-    ],
-    "excludeTags": [],
-    "excludeWords": [],
-    "group": "orzechy i nasiona",
+    "group": "słodkie i do pieczenia",
     "staple": false,
     "perishable": false,
     "confirmOnScan": false,
@@ -11285,6 +10346,36 @@
     }
   },
   {
+    "id": "en:rice-flours",
+    "namePl": "mąka ryżowa",
+    "synonymsPl": [],
+    "formsPl": [
+      "mąka ryżowa",
+      "maka ryzowa",
+      "mąki ryżowej",
+      "maki ryzowej",
+      "mąkę ryżową",
+      "make ryzowa",
+      "mąką ryżową",
+      "rice flour"
+    ],
+    "offTags": [
+      "en:rice-flours"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "zboża",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
     "id": "en:pastas",
     "namePl": "makaron",
     "synonymsPl": [
@@ -11984,6 +11075,116 @@
     }
   },
   {
+    "id": "en:pitas",
+    "namePl": "pita",
+    "synonymsPl": [
+      "chlebek pita",
+      "pity"
+    ],
+    "formsPl": [
+      "pita",
+      "pity",
+      "picie",
+      "pitę",
+      "pite",
+      "pitą",
+      "pit",
+      "chlebek pita",
+      "chlebki pita",
+      "chlebków pita",
+      "chlebkow pita",
+      "pitta"
+    ],
+    "offTags": [
+      "en:pitas"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "sos do pity"
+    ],
+    "group": "pieczywo",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:phyllo-dough",
+    "namePl": "ciasto filo",
+    "synonymsPl": [
+      "ciasto yufka",
+      "ciasto fillo"
+    ],
+    "formsPl": [
+      "ciasto filo",
+      "ciasta filo",
+      "ciastem filo",
+      "cieście filo",
+      "ciescie filo",
+      "ciasto fillo",
+      "ciasto yufka",
+      "yufka",
+      "filo",
+      "fillo",
+      "phyllo"
+    ],
+    "offTags": [
+      "en:phyllo-dough"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "pieczywo",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:rice-paper",
+    "namePl": "papier ryżowy",
+    "synonymsPl": [
+      "placki ryżowe do sajgonek"
+    ],
+    "formsPl": [
+      "papier ryżowy",
+      "papier ryzowy",
+      "papieru ryżowego",
+      "papieru ryzowego",
+      "papierem ryżowym",
+      "papierem ryzowym",
+      "placki ryżowe",
+      "placki ryzowe",
+      "placków ryżowych",
+      "plackow ryzowych",
+      "rice paper"
+    ],
+    "offTags": [
+      "en:rice-paper"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "pieczywo",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
     "id": "en:parsley",
     "namePl": "natka pietruszki",
     "synonymsPl": [
@@ -12441,6 +11642,102 @@
     "group": "przyprawy",
     "staple": false,
     "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tarragon",
+    "namePl": "estragon",
+    "synonymsPl": [],
+    "formsPl": [
+      "estragon",
+      "estragonu",
+      "estragonem",
+      "estragon suszony"
+    ],
+    "offTags": [
+      "en:tarragon"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sage",
+    "namePl": "szałwia",
+    "synonymsPl": [],
+    "formsPl": [
+      "szałwia",
+      "szalwia",
+      "szałwii",
+      "szalwii",
+      "szałwię",
+      "szalwie",
+      "szałwią",
+      "liście szałwii",
+      "liscie szalwii",
+      "szałwia świeża",
+      "szalwia swieza",
+      "szałwia suszona",
+      "szalwia suszona"
+    ],
+    "offTags": [
+      "en:sage"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "herbata",
+      "napar",
+      "tabletki",
+      "pastylki"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:lemon-grass",
+    "namePl": "trawa cytrynowa",
+    "synonymsPl": [],
+    "formsPl": [
+      "trawa cytrynowa",
+      "trawy cytrynowej",
+      "trawę cytrynową",
+      "trawe cytrynowa",
+      "trawą cytrynową",
+      "lemongrass"
+    ],
+    "offTags": [
+      "en:lemon-grass"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "herbata"
+    ],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
@@ -13126,6 +12423,81 @@
     ],
     "excludeTags": [],
     "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:star-anise",
+    "namePl": "anyż",
+    "synonymsPl": [
+      "anyż gwiazdkowaty",
+      "gwiazdki anyżu"
+    ],
+    "formsPl": [
+      "anyż",
+      "anyz",
+      "anyżu",
+      "anyzu",
+      "anyżem",
+      "anyzem",
+      "anyż gwiazdkowaty",
+      "anyz gwiazdkowaty",
+      "gwiazdki anyżu",
+      "gwiazdki anyzu",
+      "gwiazdka anyżu",
+      "gwiazdka anyzu",
+      "badian",
+      "badianu"
+    ],
+    "offTags": [
+      "en:star-anise"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:masalas",
+    "namePl": "garam masala",
+    "synonymsPl": [
+      "masala"
+    ],
+    "formsPl": [
+      "garam masala",
+      "garam masali",
+      "garam masalę",
+      "garam masale",
+      "garam masalą",
+      "masala",
+      "masali"
+    ],
+    "offTags": [
+      "en:masalas"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "pasta",
+      "sos",
+      "herbata",
+      "chai"
+    ],
     "group": "przyprawy",
     "staple": false,
     "perishable": false,
@@ -13852,6 +13224,146 @@
     }
   },
   {
+    "id": "en:wasabi-pastes",
+    "namePl": "wasabi",
+    "synonymsPl": [
+      "pasta wasabi"
+    ],
+    "formsPl": [
+      "wasabi",
+      "pasta wasabi",
+      "pasty wasabi",
+      "pastą wasabi"
+    ],
+    "offTags": [
+      "en:wasabi-pastes"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "orzeszki",
+      "groszek"
+    ],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mirin",
+    "namePl": "mirin",
+    "synonymsPl": [],
+    "formsPl": [
+      "mirin",
+      "mirinu",
+      "mirinem"
+    ],
+    "offTags": [
+      "en:mirin"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:teriyaki-sauces",
+    "namePl": "sos teriyaki",
+    "synonymsPl": [],
+    "formsPl": [
+      "sos teriyaki",
+      "sosu teriyaki",
+      "sosem teriyaki",
+      "teriyaki"
+    ],
+    "offTags": [
+      "en:teriyaki-sauces"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:hoisin-sauces",
+    "namePl": "sos hoisin",
+    "synonymsPl": [],
+    "formsPl": [
+      "sos hoisin",
+      "sosu hoisin",
+      "sosem hoisin",
+      "hoisin"
+    ],
+    "offTags": [
+      "en:hoisin-sauces"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:ajvar",
+    "namePl": "ajwar",
+    "synonymsPl": [
+      "ajvar",
+      "pasta paprykowa"
+    ],
+    "formsPl": [
+      "ajwar",
+      "ajwaru",
+      "ajwarem",
+      "ajvar",
+      "ajvaru",
+      "pasta paprykowa",
+      "pasty paprykowej"
+    ],
+    "offTags": [
+      "en:ajvar"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "sosy i dodatki",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
     "id": "en:sugars",
     "namePl": "cukier",
     "synonymsPl": [
@@ -13928,7 +13440,6 @@
       "cukier puder",
       "cukru pudru",
       "cukrem pudrem",
-      "cukier pudrem",
       "puder",
       "pudru",
       "icing sugar",
@@ -14447,6 +13958,2154 @@
     ],
     "offTags": [
       "en:citric-acids"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:agave-syrups",
+    "namePl": "syrop z agawy",
+    "synonymsPl": [
+      "syrop agawowy"
+    ],
+    "formsPl": [
+      "syrop z agawy",
+      "syropu z agawy",
+      "syropem z agawy",
+      "syrop agawowy",
+      "syropu agawowego",
+      "agave"
+    ],
+    "offTags": [
+      "en:agave-syrups"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:erythritol",
+    "namePl": "erytrytol",
+    "synonymsPl": [
+      "erytrol"
+    ],
+    "formsPl": [
+      "erytrytol",
+      "erytrytolu",
+      "erytrytolem",
+      "erytrol",
+      "erytrolu"
+    ],
+    "offTags": [
+      "en:erythritol"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:xylitol",
+    "namePl": "ksylitol",
+    "synonymsPl": [
+      "cukier brzozowy"
+    ],
+    "formsPl": [
+      "ksylitol",
+      "ksylitolu",
+      "ksylitolem",
+      "cukier brzozowy",
+      "cukru brzozowego"
+    ],
+    "offTags": [
+      "en:xylitol"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:milk-chocolates",
+    "namePl": "czekolada mleczna",
+    "synonymsPl": [],
+    "formsPl": [
+      "czekolada mleczna",
+      "czekolady mlecznej",
+      "czekoladę mleczną",
+      "czekolade mleczna",
+      "czekoladą mleczną",
+      "mleczna czekolada",
+      "mlecznej czekolady",
+      "mleczną czekoladę",
+      "mleczna czekolade",
+      "milk chocolate"
+    ],
+    "offTags": [
+      "en:milk-chocolates"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "z nadzieniem",
+      "nadziewana",
+      "z orzechami",
+      "z bakaliami",
+      "z karmelem",
+      "batonik",
+      "jajko"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "en:white-chocolates",
+    "namePl": "czekolada biała",
+    "synonymsPl": [
+      "biała czekolada"
+    ],
+    "formsPl": [
+      "czekolada biała",
+      "czekolada biala",
+      "czekolady białej",
+      "czekolady bialej",
+      "czekoladę białą",
+      "czekolade biala",
+      "czekoladą białą",
+      "biała czekolada",
+      "biala czekolada",
+      "białej czekolady",
+      "bialej czekolady",
+      "białą czekoladę",
+      "biala czekolade",
+      "białą czekoladą",
+      "white chocolate"
+    ],
+    "offTags": [
+      "en:white-chocolates"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "z nadzieniem",
+      "z orzechami",
+      "batonik"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "en:gelling-agent-for-jam",
+    "namePl": "żelfix",
+    "synonymsPl": [
+      "pektyna",
+      "środek żelujący"
+    ],
+    "formsPl": [
+      "żelfix",
+      "zelfix",
+      "żelfixu",
+      "zelfixu",
+      "żelfiksu",
+      "zelfiksu",
+      "żelfiks",
+      "zelfiks",
+      "pektyna",
+      "pektyny",
+      "pektynę",
+      "pektyne",
+      "cukier żelujący",
+      "cukier zelujacy",
+      "cukru żelującego",
+      "cukru zelujacego",
+      "środek żelujący",
+      "srodek zelujacy",
+      "środka żelującego",
+      "srodka zelujacego"
+    ],
+    "offTags": [
+      "en:gelling-agent-for-jam"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mixes-for-kissel",
+    "namePl": "kisiel",
+    "synonymsPl": [
+      "kisiel w proszku"
+    ],
+    "formsPl": [
+      "kisiel",
+      "kisielu",
+      "kisielem",
+      "kisiele",
+      "kisieli",
+      "kisiel w proszku",
+      "kisielu w proszku",
+      "kisiel truskawkowy",
+      "kisiel wiśniowy",
+      "kisiel wisniowy"
+    ],
+    "offTags": [
+      "en:mixes-for-kissel"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "kubek",
+      "gotowy",
+      "w kubku"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:broths",
+    "namePl": "bulion",
+    "synonymsPl": [
+      "kostka rosołowa",
+      "bulion w kostce",
+      "rosół z kostki",
+      "bulion warzywny",
+      "przyprawa warzywna"
+    ],
+    "formsPl": [
+      "bulion",
+      "bulionu",
+      "bulionem",
+      "bulionie",
+      "buliony",
+      "kostka rosołowa",
+      "kostka rosolowa",
+      "kostki rosołowej",
+      "kostki rosolowej",
+      "kostkę rosołową",
+      "kostke rosolowa",
+      "kostki rosołowe",
+      "kostki rosolowe",
+      "kostek rosołowych",
+      "kostek rosolowych",
+      "kostka bulionowa",
+      "kostki bulionowe",
+      "bulion w kostce",
+      "bulion warzywny",
+      "bulionu warzywnego",
+      "bulion drobiowy",
+      "bulion wołowy",
+      "bulion wolowy",
+      "bulion w proszku",
+      "rosół z kostki",
+      "rosol z kostki",
+      "rosół w kostce",
+      "rosol w kostce",
+      "przyprawa warzywna",
+      "przyprawy warzywnej",
+      "vegeta",
+      "wywar",
+      "wywaru",
+      "bouillon",
+      "brühe",
+      "rinder bulion",
+      "rinderbrühe",
+      "fond",
+      "fondu"
+    ],
+    "offTags": [
+      "en:broths",
+      "en:bouillon-cubes",
+      "en:bouillon-powders"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "zupa",
+      "danie",
+      "kubek",
+      "gorący kubek",
+      "rosołowy makaron"
+    ],
+    "group": "inne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": false,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "en:waters",
+    "namePl": "woda",
+    "synonymsPl": [
+      "woda z kranu",
+      "woda mineralna",
+      "woda gazowana"
+    ],
+    "formsPl": [
+      "woda",
+      "wody",
+      "wodzie",
+      "wodę",
+      "wode",
+      "wodą",
+      "wód",
+      "wod",
+      "woda mineralna",
+      "wody mineralnej",
+      "woda źródlana",
+      "woda zrodlana",
+      "woda gazowana",
+      "wody gazowanej",
+      "woda niegazowana"
+    ],
+    "offTags": [
+      "en:waters"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "kokosowa",
+      "smakowa",
+      "toaletowa",
+      "różana",
+      "utleniona",
+      "micelarna",
+      "z sokiem",
+      "o smaku",
+      "witaminowa"
+    ],
+    "group": "inne",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:coffees",
+    "namePl": "kawa",
+    "synonymsPl": [
+      "kawa mielona",
+      "kawa rozpuszczalna",
+      "espresso"
+    ],
+    "formsPl": [
+      "kawa",
+      "kawy",
+      "kawie",
+      "kawę",
+      "kawe",
+      "kawą",
+      "kaw",
+      "kawa mielona",
+      "kawy mielonej",
+      "kawa rozpuszczalna",
+      "kawy rozpuszczalnej",
+      "kawa ziarnista",
+      "kawy ziarnistej",
+      "espresso",
+      "caffè",
+      "coffee",
+      "kaffee"
+    ],
+    "offTags": [
+      "en:coffees"
+    ],
+    "excludeTags": [
+      "en:chocolate-covered-coffee-beans"
+    ],
+    "excludeWords": [
+      "zbożowa",
+      "kawowy",
+      "kawowe",
+      "ciastka",
+      "cukierki",
+      "śmietanka do kawy",
+      "mleko do kawy",
+      "3w1",
+      "latte w puszce",
+      "frappe"
+    ],
+    "group": "inne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:fishes",
+    "namePl": "ryba",
+    "synonymsPl": [
+      "filet rybny",
+      "biała ryba"
+    ],
+    "formsPl": [
+      "ryba",
+      "ryby",
+      "rybie",
+      "rybę",
+      "rybe",
+      "rybą",
+      "ryb",
+      "rybom",
+      "rybami",
+      "rybach",
+      "filet rybny",
+      "filety rybne",
+      "filetów rybnych",
+      "filetow rybnych",
+      "filetem rybnym"
+    ],
+    "offTags": [
+      "en:fishes"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products",
+      "en:salted-fishes",
+      "en:prepared-fish",
+      "en:herring",
+      "en:anchovy",
+      "en:salmon-preparations",
+      "en:tuna-preparations",
+      "en:surimi",
+      "en:fish-preparations"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab",
+      "paluszki rybne",
+      "ryba po grecku",
+      "w galarecie",
+      "śledź",
+      "śledzie",
+      "tuńczyk"
+    ],
+    "offIngredient": "en:fish",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    },
+    "broaderThan": [
+      "en:salmons",
+      "en:cods",
+      "en:pollocks",
+      "en:hake",
+      "en:trouts",
+      "en:mackerels",
+      "en:carp",
+      "en:tilapia",
+      "en:pike-perch",
+      "en:gilthead-seabream"
+    ]
+  },
+  {
+    "id": "en:salmons",
+    "namePl": "łosoś",
+    "synonymsPl": [
+      "filet z łososia",
+      "stek z łososia"
+    ],
+    "formsPl": [
+      "łosoś",
+      "losos",
+      "łososia",
+      "lososia",
+      "łososiowi",
+      "lososiowi",
+      "łososiem",
+      "lososiem",
+      "łososiu",
+      "lososiu",
+      "łososie",
+      "lososie",
+      "łososi",
+      "lososi",
+      "łososiom",
+      "lososiom",
+      "łososiami",
+      "lososiami",
+      "łososiach",
+      "lososiach",
+      "filet z łososia",
+      "filet z lososia",
+      "filety z łososia",
+      "filety z lososia",
+      "filetem z łososia",
+      "filetem z lososia",
+      "stek z łososia",
+      "stek z lososia"
+    ],
+    "offTags": [
+      "en:salmons"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products",
+      "en:salted-fishes"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab",
+      "gravlax",
+      "carpaccio",
+      "pasta z łososia"
+    ],
+    "offIngredient": "en:salmon",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cods",
+    "namePl": "dorsz",
+    "synonymsPl": [
+      "filet z dorsza",
+      "polędwica z dorsza"
+    ],
+    "formsPl": [
+      "dorsz",
+      "dorsza",
+      "dorszowi",
+      "dorszem",
+      "dorszu",
+      "dorsze",
+      "dorszy",
+      "dorszów",
+      "dorszow",
+      "dorszom",
+      "dorszami",
+      "dorszach",
+      "filet z dorsza",
+      "filety z dorsza",
+      "polędwica z dorsza",
+      "poledwica z dorsza",
+      "polędwicy z dorsza",
+      "poledwicy z dorsza",
+      "polędwicę z dorsza",
+      "poledwice z dorsza",
+      "polędwicą z dorsza"
+    ],
+    "offTags": [
+      "en:cods"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products",
+      "en:salted-fishes"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab",
+      "wątróbka",
+      "wątroba z dorsza"
+    ],
+    "offIngredient": "en:cod",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pollocks",
+    "namePl": "mintaj",
+    "synonymsPl": [
+      "filet z mintaja"
+    ],
+    "formsPl": [
+      "mintaj",
+      "mintaja",
+      "mintajowi",
+      "mintajem",
+      "mintaju",
+      "mintaje",
+      "mintajów",
+      "mintajow",
+      "mintajami",
+      "mintajach",
+      "filet z mintaja",
+      "filety z mintaja"
+    ],
+    "offTags": [
+      "en:pollocks"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab",
+      "paluszki rybne"
+    ],
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:hake",
+    "namePl": "morszczuk",
+    "synonymsPl": [
+      "filet z morszczuka"
+    ],
+    "formsPl": [
+      "morszczuk",
+      "morszczuka",
+      "morszczukiem",
+      "morszczuku",
+      "morszczuki",
+      "morszczuków",
+      "morszczukow",
+      "morszczukami",
+      "filet z morszczuka",
+      "filety z morszczuka"
+    ],
+    "offTags": [
+      "en:hake"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:trouts",
+    "namePl": "pstrąg",
+    "synonymsPl": [
+      "filet z pstrąga"
+    ],
+    "formsPl": [
+      "pstrąg",
+      "pstrag",
+      "pstrąga",
+      "pstraga",
+      "pstrągowi",
+      "pstragowi",
+      "pstrągiem",
+      "pstragiem",
+      "pstrągu",
+      "pstragu",
+      "pstrągi",
+      "pstragi",
+      "pstrągów",
+      "pstragow",
+      "pstrągami",
+      "pstragami",
+      "pstrągach",
+      "pstragach",
+      "filet z pstrąga",
+      "filet z pstraga",
+      "filety z pstrąga",
+      "filety z pstraga"
+    ],
+    "offTags": [
+      "en:trouts"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "offIngredient": "en:trout",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mackerels",
+    "namePl": "makrela",
+    "synonymsPl": [],
+    "formsPl": [
+      "makrela",
+      "makreli",
+      "makrelę",
+      "makrele",
+      "makrelą",
+      "makrel",
+      "makrelami",
+      "makrelach"
+    ],
+    "offTags": [
+      "en:mackerels"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products",
+      "en:smoked-mackerels"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "offIngredient": "en:mackerel",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:carp",
+    "namePl": "karp",
+    "synonymsPl": [
+      "filet z karpia"
+    ],
+    "formsPl": [
+      "karp",
+      "karpia",
+      "karpiowi",
+      "karpiem",
+      "karpiu",
+      "karpie",
+      "karpi",
+      "karpiami",
+      "karpiach",
+      "filet z karpia",
+      "dzwonko z karpia",
+      "dzwonka z karpia"
+    ],
+    "offTags": [
+      "en:carp"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "offIngredient": "en:carp",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tilapia",
+    "namePl": "tilapia",
+    "synonymsPl": [
+      "filet z tilapii"
+    ],
+    "formsPl": [
+      "tilapia",
+      "tilapii",
+      "tilapię",
+      "tilapie",
+      "tilapią",
+      "filet z tilapii",
+      "filety z tilapii"
+    ],
+    "offTags": [
+      "en:tilapia"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pike-perch",
+    "namePl": "sandacz",
+    "synonymsPl": [
+      "filet z sandacza"
+    ],
+    "formsPl": [
+      "sandacz",
+      "sandacza",
+      "sandaczem",
+      "sandaczu",
+      "sandacze",
+      "sandaczy",
+      "sandaczami",
+      "filet z sandacza"
+    ],
+    "offTags": [
+      "en:pike-perch"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:shrimps",
+    "namePl": "krewetka",
+    "synonymsPl": [
+      "krewetki",
+      "krewetki królewskie"
+    ],
+    "formsPl": [
+      "krewetka",
+      "krewetki",
+      "krewetce",
+      "krewetkę",
+      "krewetke",
+      "krewetką",
+      "krewetek",
+      "krewetkom",
+      "krewetkami",
+      "krewetkach",
+      "krewetki królewskie",
+      "krewetki krolewskie",
+      "krewetek królewskich",
+      "krewetek krolewskich"
+    ],
+    "offTags": [
+      "en:shrimps"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products",
+      "en:shrimp-preparations"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab",
+      "chipsy krewetkowe",
+      "pasta krewetkowa"
+    ],
+    "offIngredient": "en:shrimp",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:calamari",
+    "namePl": "kalmar",
+    "synonymsPl": [
+      "kałamarnica",
+      "krążki z kalmara"
+    ],
+    "formsPl": [
+      "kalmar",
+      "kalmara",
+      "kalmarem",
+      "kalmarze",
+      "kalmary",
+      "kalmarów",
+      "kalmarow",
+      "kalmarami",
+      "kalmarach",
+      "kałamarnica",
+      "kalamarnica",
+      "kałamarnicy",
+      "kalamarnicy",
+      "kałamarnicę",
+      "kalamarnice",
+      "kałamarnicą",
+      "kałamarnice",
+      "kałamarnic",
+      "kalamarnic",
+      "krążki z kalmara",
+      "krazki z kalmara"
+    ],
+    "offTags": [
+      "en:calamari"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mussels",
+    "namePl": "małż",
+    "synonymsPl": [
+      "małże",
+      "mule"
+    ],
+    "formsPl": [
+      "małż",
+      "malz",
+      "małże",
+      "malze",
+      "małży",
+      "malzy",
+      "małżom",
+      "malzom",
+      "małżami",
+      "malzami",
+      "małżach",
+      "malzach",
+      "mula",
+      "mule",
+      "muli",
+      "mulami",
+      "omułek",
+      "omulek",
+      "omułki",
+      "omulki",
+      "omułków",
+      "omulkow"
+    ],
+    "offTags": [
+      "en:mussels"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "offIngredient": "en:mussel",
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:gilthead-seabream",
+    "namePl": "dorada",
+    "synonymsPl": [
+      "dorada królewska"
+    ],
+    "formsPl": [
+      "dorada",
+      "dorady",
+      "doradzie",
+      "doradę",
+      "dorade",
+      "doradą",
+      "dorad",
+      "doradami",
+      "dorada królewska",
+      "dorada krolewska"
+    ],
+    "offTags": [
+      "en:gilthead-seabream"
+    ],
+    "excludeTags": [
+      "en:prepared-meats",
+      "en:meat-preparations",
+      "en:sausages",
+      "en:hams",
+      "en:smoked-fishes",
+      "en:canned-foods",
+      "en:meals",
+      "en:canned-fishes",
+      "en:canned-seafood",
+      "en:breaded-products"
+    ],
+    "excludeWords": [
+      "parówki",
+      "parówka",
+      "parowki",
+      "parowka",
+      "kiełbasa",
+      "kielbasa",
+      "kiełbaski",
+      "kielbaski",
+      "wędzony",
+      "wedzony",
+      "wędzona",
+      "wedzona",
+      "wędzone",
+      "wedzone",
+      "pieczony",
+      "pieczona",
+      "pieczone",
+      "grillowany",
+      "grillowana",
+      "panierowany",
+      "panierowana",
+      "panierowane",
+      "nuggetsy",
+      "nuggets",
+      "w sosie",
+      "pasztet",
+      "szynka",
+      "konserwa",
+      "w puszce",
+      "marynowany",
+      "marynowana",
+      "marynowane",
+      "gotowany",
+      "gotowana",
+      "plastry",
+      "wędlina",
+      "wedlina",
+      "kabanosy",
+      "salami",
+      "pierogi",
+      "krokiety",
+      "gyros",
+      "kebab"
+    ],
+    "group": "ryby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": true,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:canned-tunas",
+    "namePl": "tuńczyk",
+    "synonymsPl": [
+      "tuńczyk w puszce",
+      "tuńczyk w sosie własnym",
+      "tuńczyk w oleju"
+    ],
+    "formsPl": [
+      "tuńczyk",
+      "tunczyk",
+      "tuńczyka",
+      "tunczyka",
+      "tuńczykowi",
+      "tunczykowi",
+      "tuńczykiem",
+      "tunczykiem",
+      "tuńczyku",
+      "tunczyku",
+      "tuńczyki",
+      "tunczyki",
+      "tuńczyków",
+      "tunczykow",
+      "tuńczykami",
+      "tunczykami",
+      "tuńczykach",
+      "tunczykach"
+    ],
+    "offTags": [
+      "en:canned-tunas"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:tuna",
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:herring",
+    "namePl": "śledź",
+    "synonymsPl": [
+      "matjas",
+      "płaty śledziowe",
+      "śledzie w oleju"
+    ],
+    "formsPl": [
+      "śledź",
+      "sledz",
+      "śledzia",
+      "sledzia",
+      "śledziowi",
+      "sledziowi",
+      "śledziem",
+      "sledziem",
+      "śledziu",
+      "sledziu",
+      "śledzie",
+      "sledzie",
+      "śledzi",
+      "sledzi",
+      "śledziom",
+      "sledziom",
+      "śledziami",
+      "sledziami",
+      "śledziach",
+      "sledziach",
+      "matjas",
+      "matjasa",
+      "matjasy",
+      "matjasów",
+      "matjasow",
+      "matjasami",
+      "płaty śledziowe",
+      "platy sledziowe",
+      "płatów śledziowych",
+      "platow sledziowych",
+      "płatami śledziowymi",
+      "platami sledziowymi"
+    ],
+    "offTags": [
+      "en:herring"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:herring",
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:canned-sardines",
+    "namePl": "sardynka",
+    "synonymsPl": [
+      "sardynki w oleju",
+      "sardynki w puszce"
+    ],
+    "formsPl": [
+      "sardynka",
+      "sardynki",
+      "sardynce",
+      "sardynkę",
+      "sardynke",
+      "sardynką",
+      "sardynek",
+      "sardynkom",
+      "sardynkami",
+      "sardynkach"
+    ],
+    "offTags": [
+      "en:canned-sardines"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:sardine",
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:smoked-salmons",
+    "namePl": "łosoś wędzony",
+    "synonymsPl": [
+      "wędzony łosoś"
+    ],
+    "formsPl": [
+      "łosoś wędzony",
+      "losos wedzony",
+      "łososia wędzonego",
+      "lososia wedzonego",
+      "łososiem wędzonym",
+      "lososiem wedzonym",
+      "łososiu wędzonym",
+      "lososiu wedzonym",
+      "wędzony łosoś",
+      "wedzony losos",
+      "wędzonego łososia",
+      "wedzonego lososia",
+      "wędzonym łososiem",
+      "wedzonym lososiem"
+    ],
+    "offTags": [
+      "en:smoked-salmons"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:smoked-mackerels",
+    "namePl": "makrela wędzona",
+    "synonymsPl": [
+      "wędzona makrela"
+    ],
+    "formsPl": [
+      "makrela wędzona",
+      "makrela wedzona",
+      "makreli wędzonej",
+      "makreli wedzonej",
+      "makrelę wędzoną",
+      "makrele wedzona",
+      "makrelą wędzoną",
+      "wędzona makrela",
+      "wedzona makrela",
+      "wędzonej makreli",
+      "wedzonej makreli",
+      "wędzoną makrelę",
+      "wedzona makrele",
+      "wędzoną makrelą"
+    ],
+    "offTags": [
+      "en:smoked-mackerels"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:anchovy",
+    "namePl": "anchois",
+    "synonymsPl": [
+      "sardela",
+      "filety anchois"
+    ],
+    "formsPl": [
+      "anchois",
+      "sardela",
+      "sardele",
+      "sardeli",
+      "sardelę",
+      "sardelami",
+      "filety anchois",
+      "filetów anchois",
+      "filetow anchois"
+    ],
+    "offTags": [
+      "en:anchovy"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:surimi",
+    "namePl": "surimi",
+    "synonymsPl": [
+      "paluszki krabowe",
+      "paluszki surimi"
+    ],
+    "formsPl": [
+      "surimi",
+      "paluszki krabowe",
+      "paluszków krabowych",
+      "paluszkow krabowych",
+      "paluszkami krabowymi",
+      "paluszki surimi",
+      "paluszków surimi",
+      "paluszkow surimi",
+      "paluszek krabowy"
+    ],
+    "offTags": [
+      "en:surimi"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "wędliny i przetwory",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:nori-seaweeds",
+    "namePl": "nori",
+    "synonymsPl": [
+      "algi nori",
+      "glony nori",
+      "arkusze nori"
+    ],
+    "formsPl": [
+      "nori",
+      "algi nori",
+      "alg nori",
+      "glony nori",
+      "glonów nori",
+      "glonow nori",
+      "arkusze nori",
+      "arkuszy nori"
+    ],
+    "offTags": [
+      "en:nori-seaweeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "inne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:agar-agar",
+    "namePl": "agar",
+    "synonymsPl": [
+      "agar-agar"
+    ],
+    "formsPl": [
+      "agar",
+      "agar-agar",
+      "agaru",
+      "agarem"
+    ],
+    "offTags": [
+      "en:agar-agar"
     ],
     "excludeTags": [],
     "excludeWords": [],
