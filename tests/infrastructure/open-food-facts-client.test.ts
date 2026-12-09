@@ -40,7 +40,7 @@ describe("HttpOpenFoodFactsClient", () => {
     expect(fetchFn).toHaveBeenCalledTimes(1);
     expect(fetchFn).toHaveBeenCalledWith(
       expect.stringContaining(
-        "/product/5901234567890.json?fields=product_name%2Cbrands%2Ccategories%2Cimage_url",
+        "/product/5901234567890.json?fields=product_name%2Cbrands%2Ccategories%2Cimage_url%2C",
       ),
       expect.anything(),
     );
@@ -50,6 +50,15 @@ describe("HttpOpenFoodFactsClient", () => {
       brand: "Mlekovita",
       category: "Nabial",
       imageUrl: "https://img/jogurt.png",
+      off: {
+        categoriesTags: [],
+        ingredientsAnalysisTags: [],
+        allergensTags: [],
+        ingredientsTags: [],
+        additivesTags: [],
+        productNamePl: undefined,
+        lang: undefined,
+      },
     });
   });
 

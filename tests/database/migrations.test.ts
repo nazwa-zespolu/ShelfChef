@@ -10,6 +10,7 @@ import {
   runMigrations,
 } from '../../src/infrastructure/db/migrations';
 import {migration001InitialSchema} from '../../src/infrastructure/db/migrations/001_initial_schema';
+import {migration002ProductRecognitionColumns} from '../../src/infrastructure/db/migrations/002_product_recognition_columns';
 import {ProductRepository} from '../../src/infrastructure/ProductRepository';
 import {ShoppingListRepository} from '../../src/infrastructure/ShoppingListRepository';
 
@@ -55,6 +56,7 @@ describe('database migrations', () => {
       migrations.map((_, index) => index + 1),
     );
     expect(migrations[0]).toBe(migration001InitialSchema);
+    expect(migrations[1]).toBe(migration002ProductRecognitionColumns);
   });
 
   it('brings an empty database to the latest version with all tables and indexes', () => {
@@ -183,6 +185,11 @@ describe('database migrations', () => {
   });
 
   it('stamps a database created before migrations as version 1 and keeps its records and links', async () => {
+    // The schema a fresh install ends with; the stamped database must reach the same one.
+    runMigrations();
+    const latestSchema = schema();
+    sqlite.reset();
+    openDatabase();
     // A database from before migrations: the version 1 tables exist, user_version is 0.
     // Migration 001 was checked once to create the same sqlite_master entries as the
     // removed createSchema code, and merged migrations are never edited.
@@ -224,7 +231,6 @@ describe('database migrations', () => {
        VALUES ('shopping-2', 'catalog-specific-5901234123457', ?)`,
       [now],
     );
-    const schemaBefore = schema();
     const productRepository = new ProductRepository();
     const shoppingListRepository = new ShoppingListRepository();
 
@@ -235,8 +241,8 @@ describe('database migrations', () => {
     sqlite.reopen();
     setupDatabase();
 
-    expect(getSchemaVersion()).toBe(1);
-    expect(schema()).toEqual(schemaBefore);
+    expect(getSchemaVersion()).toBe(migrations.length);
+    expect(schema()).toEqual(latestSchema);
     expect(count('inventory')).toBe(1);
     expect(count('shopping_list_items')).toBe(2);
     expect(count('shopping_list_item_catalog_products')).toBe(1);
@@ -259,5 +265,41 @@ describe('database migrations', () => {
       .toEqual([{catalog_product_id: 'catalog-specific-5901234123457'}]);
     expect(sqlite.execute('SELECT * FROM shopping_list_item_catalog_products'))
       .toEqual([expect.objectContaining({item_id: 'shopping-2', catalog_product_id: 'catalog-specific-5901234123457'})]);
+  });
+
+  it('adds recognition columns to product definitions from version 1 and keeps their data', () => {
+    runMigrations([migration001InitialSchema]);
+    sqlite.execute(
+      `INSERT INTO product_definitions (ean, name, brand, image_url, category, normalized_name, is_vegan)
+       VALUES ('5901234123457', 'Mleko 2%', 'Łaciate', 'file:///mleko.jpg', 'Nabiał', 'mleko 2%', 0)`,
+    );
+
+    runMigrations();
+
+    expect(getSchemaVersion()).toBe(2);
+    const columns = sqlite.execute('PRAGMA table_info(product_definitions)');
+    expect(columns.filter(column => column.cid >= 10).map(({name, type, notnull, dflt_value}) => ({name, type, notnull, dflt_value})))
+      .toEqual([
+        {name: 'categories_tags', type: 'TEXT', notnull: 1, dflt_value: "'[]'"},
+        {name: 'vocabulary_ids', type: 'TEXT', notnull: 0, dflt_value: null},
+        {name: 'vocabulary_source', type: 'TEXT', notnull: 0, dflt_value: null},
+      ]);
+    expect(sqlite.execute('SELECT * FROM product_definitions')).toEqual([
+      {
+        ean: '5901234123457',
+        name: 'Mleko 2%',
+        brand: 'Łaciate',
+        image_url: 'file:///mleko.jpg',
+        category: 'Nabiał',
+        normalized_name: 'mleko 2%',
+        is_vegetarian: null,
+        is_vegan: 0,
+        is_gluten_free: null,
+        is_lactose_free: null,
+        categories_tags: '[]',
+        vocabulary_ids: null,
+        vocabulary_source: null,
+      },
+    ]);
   });
 });

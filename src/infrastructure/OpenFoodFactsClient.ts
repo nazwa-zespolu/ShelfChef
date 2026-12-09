@@ -1,4 +1,4 @@
-import { ProductDefinition } from "../domain/types";
+import { OffProductData, ScannedProductDefinition } from "../domain/types";
 import {
   OpenFoodFactsRateLimiter,
   SlidingWindowRateLimiter,
@@ -10,7 +10,20 @@ const ONE_MINUTE_IN_MS = 60_000;
 const DEFAULT_USER_AGENT = "MDstudy/1.0 (kubakar2005@gmail.com)";
 const OFF_PRODUCTION_BASE_URL = "https://world.openfoodfacts.org/api/v2";
 const OFF_STAGING_BASE_URL = "https://world.openfoodfacts.net/api/v2";
-const OFF_MINIMUM_FIELDS = "product_name,brands,categories,image_url";
+const OFF_MINIMUM_FIELDS = [
+  "product_name",
+  "brands",
+  "categories",
+  "image_url",
+  // Recognition signals (recipe-dataset.md, sections 9 and 15).
+  "categories_tags",
+  "ingredients_analysis_tags",
+  "allergens_tags",
+  "ingredients_tags",
+  "additives_tags",
+  "product_name_pl",
+  "lang",
+].join(",");
 type FetchLike = (input: string, init?: { method?: string; signal?: unknown; headers?: Record<string, string> }) => Promise<{
   status: number;
   ok: boolean;
@@ -72,11 +85,11 @@ export class ServiceUnavailableError extends OpenFoodFactsClientError {
 
 /**
  * Contract for product lookup by EAN in Open Food Facts.
- * Success: returns normalized ProductDefinition.
+ * Success: returns normalized ProductDefinition with unfiltered OFF tag lists.
  * Failure: rejects with one of OpenFoodFactsClientError subclasses.
  */
 export interface OpenFoodFactsClient {
-  fetchProductByEAN(ean: SupportedEan): Promise<ProductDefinition>;
+  fetchProductByEAN(ean: SupportedEan): Promise<ScannedProductDefinition>;
 }
 
 interface OpenFoodFactsProductDto {
@@ -85,6 +98,13 @@ interface OpenFoodFactsProductDto {
   brands?: string;
   image_url?: string;
   categories?: string;
+  categories_tags?: unknown;
+  ingredients_analysis_tags?: unknown;
+  allergens_tags?: unknown;
+  ingredients_tags?: unknown;
+  additives_tags?: unknown;
+  product_name_pl?: unknown;
+  lang?: unknown;
 }
 
 interface OpenFoodFactsLookupResponse {
@@ -149,7 +169,7 @@ export class HttpOpenFoodFactsClient implements OpenFoodFactsClient {
       });
   }
 
-  async fetchProductByEAN(ean: SupportedEan): Promise<ProductDefinition> {
+  async fetchProductByEAN(ean: SupportedEan): Promise<ScannedProductDefinition> {
     assertValidEan(ean);
     const isAllowed = this.rateLimiter.tryConsume();
     if (!isAllowed) {
@@ -241,7 +261,7 @@ export class HttpOpenFoodFactsClient implements OpenFoodFactsClient {
     throw new NetworkError("Cannot encode Basic Auth credentials in this environment");
   }
 
-  private mapProduct(ean: string, product: OpenFoodFactsProductDto): ProductDefinition {
+  private mapProduct(ean: string, product: OpenFoodFactsProductDto): ScannedProductDefinition {
     const name = product.product_name?.trim();
 
     if (!name) {
@@ -263,9 +283,33 @@ export class HttpOpenFoodFactsClient implements OpenFoodFactsClient {
       brand,
       imageUrl: product.image_url?.trim(),
       category,
+      off: mapOffProductData(product),
     };
   }
 }
+
+const readTagList = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value
+        .filter((tag): tag is string => typeof tag === "string")
+        .map(tag => tag.trim())
+        .filter(Boolean)
+    : [];
+
+const readText = (value: unknown): string | undefined =>
+  typeof value === "string" && value.trim() ? value.trim() : undefined;
+
+// Tags are kept as OFF returns them; taxonomy filtering needs the allowed set
+// from the data bundle (domain/offTags.ts).
+const mapOffProductData = (product: OpenFoodFactsProductDto): OffProductData => ({
+  categoriesTags: readTagList(product.categories_tags),
+  ingredientsAnalysisTags: readTagList(product.ingredients_analysis_tags),
+  allergensTags: readTagList(product.allergens_tags),
+  ingredientsTags: readTagList(product.ingredients_tags),
+  additivesTags: readTagList(product.additives_tags),
+  productNamePl: readText(product.product_name_pl),
+  lang: readText(product.lang),
+});
 
 /**
  * Validates EAN accepted by OFF.
