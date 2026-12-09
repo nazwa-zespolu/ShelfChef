@@ -12,15 +12,23 @@
       "en:asparagus",
       "en:aubergines",
       "en:avocados",
+      "en:baguettes",
       "en:bananas",
+      "en:basmati-rices",
       "en:beetroot",
       "en:black-beans",
       "en:blackberries",
       "en:blackcurrants",
       "en:blueberries",
+      "en:bran",
+      "en:bread-crumbs",
+      "en:bread-rolls",
+      "en:breads",
       "en:broad-beans",
       "en:broccoli",
       "en:brussels-sprouts",
+      "en:buckwheat-groats",
+      "en:bulgur",
       "en:canned-corn",
       "en:canned-peas",
       "en:canned-pineapples",
@@ -41,6 +49,8 @@
       "en:coconut-oils",
       "en:common-beans",
       "en:corn-salad",
+      "en:corn-semolinas",
+      "en:cornmeal",
       "en:cranberries",
       "en:cucumbers",
       "en:curly-kale",
@@ -51,10 +61,13 @@
       "en:dried-peas",
       "en:dried-prunes",
       "en:dried-tomatoes",
+      "en:durum-wheat-semolinas-for-couscous",
+      "en:egg-pastas",
       "en:fennel-bulbs",
       "en:flax-seeds",
       "en:frozen-berries",
       "en:frozen-potato-fries",
+      "en:fusilli",
       "en:garlics",
       "en:grapes",
       "en:grated-coconut",
@@ -64,6 +77,7 @@
       "en:jams",
       "en:kiwifruits",
       "en:kohlrabi",
+      "en:lasagna-sheets",
       "en:leeks",
       "en:lemon-juice",
       "en:lemons",
@@ -73,6 +87,7 @@
       "en:mandarins",
       "en:mangoes",
       "en:melons",
+      "en:millet-groats",
       "en:mixtures-of-vegetables-for-broth",
       "en:morello-cherries",
       "en:mushrooms",
@@ -84,46 +99,65 @@
       "en:oranges",
       "en:oyster-mushrooms",
       "en:parsnip",
+      "en:pastas",
       "en:peaches",
       "en:peanut-butters",
       "en:peanuts",
+      "en:pearled-barley",
       "en:pears",
+      "en:penne",
       "en:pickled-cucumbers",
       "en:pine-nuts",
       "en:pineapples",
       "en:pistachios",
+      "en:pizza-doughs",
       "en:plant-based-milk-alternatives",
       "en:plums",
       "en:pomegranates",
+      "en:potato-starches",
       "en:potatoes",
       "en:pumpkin-seeds",
       "en:pumpkins",
+      "en:quinoa",
       "en:radishes",
       "en:raisins",
       "en:raspberries",
+      "en:raw-puff-pastry",
       "en:red-beans",
       "en:red-cabbage",
       "en:red-lentils",
       "en:rhubarb",
+      "en:rice-vermicelli",
+      "en:rices",
+      "en:rices-for-risotto",
       "en:rocket",
+      "en:rolled-oats",
+      "en:rye-flours",
       "en:sauerkrauts",
       "en:scallions",
       "en:sesame",
       "en:sesame-oils",
+      "en:spaghetti",
       "en:spinachs",
       "en:sprouts",
       "en:strawberries",
       "en:sunflower-seeds",
+      "en:sushi-rice",
       "en:sweet-peppers",
       "en:sweet-potatoes",
+      "en:tagliatelle",
       "en:tahini",
       "en:textured-vegetable-protein",
       "en:tomato-pastes",
       "en:tomato-purees",
       "en:tomatoes",
+      "en:tortillas",
       "en:vegetable-oils",
       "en:walnuts",
       "en:watermelons",
+      "en:wheat-flours",
+      "en:wheat-noodles",
+      "en:wheat-semolinas",
       "en:white-beans",
       "en:white-cabbage",
       "en:zucchini",
@@ -143,15 +177,23 @@
       "en:asparagus",
       "en:aubergines",
       "en:avocados",
+      "en:baguettes",
       "en:bananas",
+      "en:basmati-rices",
       "en:beetroot",
       "en:black-beans",
       "en:blackberries",
       "en:blackcurrants",
       "en:blueberries",
+      "en:bran",
+      "en:bread-crumbs",
+      "en:bread-rolls",
+      "en:breads",
       "en:broad-beans",
       "en:broccoli",
       "en:brussels-sprouts",
+      "en:buckwheat-groats",
+      "en:bulgur",
       "en:canned-corn",
       "en:canned-peas",
       "en:canned-pineapples",
@@ -172,6 +214,8 @@
       "en:coconut-oils",
       "en:common-beans",
       "en:corn-salad",
+      "en:corn-semolinas",
+      "en:cornmeal",
       "en:cranberries",
       "en:cucumbers",
       "en:curly-kale",
@@ -182,10 +226,13 @@
       "en:dried-peas",
       "en:dried-prunes",
       "en:dried-tomatoes",
+      "en:durum-wheat-semolinas-for-couscous",
+      "en:egg-pastas",
       "en:fennel-bulbs",
       "en:flax-seeds",
       "en:frozen-berries",
       "en:frozen-potato-fries",
+      "en:fusilli",
       "en:garlics",
       "en:grapes",
       "en:grated-coconut",
@@ -195,6 +242,7 @@
       "en:jams",
       "en:kiwifruits",
       "en:kohlrabi",
+      "en:lasagna-sheets",
       "en:leeks",
       "en:lemons",
       "en:lentils",
@@ -203,6 +251,7 @@
       "en:mandarins",
       "en:mangoes",
       "en:melons",
+      "en:millet-groats",
       "en:mixtures-of-vegetables-for-broth",
       "en:morello-cherries",
       "en:mushrooms",
@@ -214,45 +263,64 @@
       "en:oranges",
       "en:oyster-mushrooms",
       "en:parsnip",
+      "en:pastas",
       "en:peaches",
       "en:peanut-butters",
       "en:peanuts",
+      "en:pearled-barley",
       "en:pears",
+      "en:penne",
       "en:pickled-cucumbers",
       "en:pine-nuts",
       "en:pineapples",
       "en:pistachios",
+      "en:pizza-doughs",
       "en:plums",
       "en:pomegranates",
+      "en:potato-starches",
       "en:potatoes",
       "en:pumpkin-seeds",
       "en:pumpkins",
+      "en:quinoa",
       "en:radishes",
       "en:raisins",
       "en:raspberries",
+      "en:raw-puff-pastry",
       "en:red-beans",
       "en:red-cabbage",
       "en:red-lentils",
       "en:rhubarb",
+      "en:rice-vermicelli",
+      "en:rices",
+      "en:rices-for-risotto",
       "en:rocket",
+      "en:rolled-oats",
+      "en:rye-flours",
       "en:sauerkrauts",
       "en:scallions",
       "en:sesame",
       "en:sesame-oils",
+      "en:spaghetti",
       "en:spinachs",
       "en:sprouts",
       "en:strawberries",
       "en:sunflower-seeds",
+      "en:sushi-rice",
       "en:sweet-peppers",
       "en:sweet-potatoes",
+      "en:tagliatelle",
       "en:tahini",
       "en:textured-vegetable-protein",
       "en:tomato-pastes",
       "en:tomato-purees",
       "en:tomatoes",
+      "en:tortillas",
       "en:vegetable-oils",
       "en:walnuts",
       "en:watermelons",
+      "en:wheat-flours",
+      "en:wheat-noodles",
+      "en:wheat-semolinas",
       "en:white-beans",
       "en:white-cabbage",
       "en:zucchini",
@@ -603,6 +671,44 @@
     ]
   },
   {
+    "node": "en:cereals-and-potatoes",
+    "namePl": "Zboża i ziemniaki",
+    "nameEn": "Cereals and potatoes",
+    "generalEntry": null,
+    "entries": [
+      "en:baguettes",
+      "en:basmati-rices",
+      "en:bread-crumbs",
+      "en:bread-rolls",
+      "en:breads",
+      "en:buckwheat-groats",
+      "en:bulgur",
+      "en:canned-corn",
+      "en:corn-semolinas",
+      "en:cornmeal",
+      "en:durum-wheat-semolinas-for-couscous",
+      "en:frozen-potato-fries",
+      "en:millet-groats",
+      "en:pearled-barley",
+      "en:pizza-doughs",
+      "en:potato-starches",
+      "en:potatoes",
+      "en:quinoa",
+      "en:raw-puff-pastry",
+      "en:rices",
+      "en:rices-for-risotto",
+      "en:rolled-oats",
+      "en:rye-flours",
+      "en:sesame-oils",
+      "en:sushi-rice",
+      "en:sweet-potatoes",
+      "en:tortillas",
+      "en:wheat-flours",
+      "en:wheat-noodles",
+      "en:wheat-semolinas"
+    ]
+  },
+  {
     "node": "en:fruits",
     "namePl": "Owoce",
     "nameEn": "Fruits",
@@ -638,6 +744,39 @@
       "en:raspberries",
       "en:strawberries",
       "en:watermelons"
+    ]
+  },
+  {
+    "node": "en:cereals-and-their-products",
+    "namePl": "Zboża i produkty zbożowe",
+    "nameEn": "Cereals and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:baguettes",
+      "en:basmati-rices",
+      "en:bread-crumbs",
+      "en:bread-rolls",
+      "en:breads",
+      "en:buckwheat-groats",
+      "en:bulgur",
+      "en:canned-corn",
+      "en:corn-semolinas",
+      "en:cornmeal",
+      "en:durum-wheat-semolinas-for-couscous",
+      "en:millet-groats",
+      "en:pearled-barley",
+      "en:quinoa",
+      "en:raw-puff-pastry",
+      "en:rices",
+      "en:rices-for-risotto",
+      "en:rolled-oats",
+      "en:rye-flours",
+      "en:sesame-oils",
+      "en:sushi-rice",
+      "en:tortillas",
+      "en:wheat-flours",
+      "en:wheat-noodles",
+      "en:wheat-semolinas"
     ]
   },
   {
@@ -699,6 +838,36 @@
       "en:surimi",
       "en:tilapia",
       "en:trouts"
+    ]
+  },
+  {
+    "node": "en:seeds",
+    "namePl": "Nasiona",
+    "nameEn": "Seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:basmati-rices",
+      "en:black-beans",
+      "en:buckwheat-groats",
+      "en:canned-corn",
+      "en:chia",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:flax-seeds",
+      "en:lentils",
+      "en:millet-groats",
+      "en:pearled-barley",
+      "en:pumpkin-seeds",
+      "en:quinoa",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:rices",
+      "en:rices-for-risotto",
+      "en:sesame",
+      "en:sunflower-seeds",
+      "en:sushi-rice",
+      "en:white-beans"
     ]
   },
   {
@@ -853,28 +1022,6 @@
     ]
   },
   {
-    "node": "en:seeds",
-    "namePl": "Nasiona",
-    "nameEn": "Seeds",
-    "generalEntry": null,
-    "entries": [
-      "en:black-beans",
-      "en:canned-corn",
-      "en:chia",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:flax-seeds",
-      "en:lentils",
-      "en:pumpkin-seeds",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:sesame",
-      "en:sunflower-seeds",
-      "en:white-beans"
-    ]
-  },
-  {
     "node": "en:meats",
     "namePl": "Mięsa",
     "nameEn": "Meats",
@@ -970,6 +1117,24 @@
     ]
   },
   {
+    "node": "en:pastas-and-dumplings",
+    "namePl": null,
+    "nameEn": "Pastas and dumplings",
+    "generalEntry": null,
+    "entries": [
+      "en:egg-pastas",
+      "en:fusilli",
+      "en:gnocchi",
+      "en:lasagna-sheets",
+      "en:pastas",
+      "en:penne",
+      "en:rice-vermicelli",
+      "en:spaghetti",
+      "en:tagliatelle",
+      "en:wheat-noodles"
+    ]
+  },
+  {
     "node": "en:canned-plant-based-foods",
     "namePl": "Konserwy roślinne w puszkach i słoikach",
     "nameEn": "Canned plant-based foods",
@@ -984,6 +1149,40 @@
       "en:red-beans",
       "en:tomato-pastes",
       "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:cereal-grains",
+    "namePl": "Ziarna zbóż",
+    "nameEn": "Cereal grains",
+    "generalEntry": null,
+    "entries": [
+      "en:basmati-rices",
+      "en:buckwheat-groats",
+      "en:canned-corn",
+      "en:millet-groats",
+      "en:pearled-barley",
+      "en:quinoa",
+      "en:rices",
+      "en:rices-for-risotto",
+      "en:sushi-rice"
+    ]
+  },
+  {
+    "node": "en:pastas",
+    "namePl": "Makarony",
+    "nameEn": "Pastas",
+    "generalEntry": "en:pastas",
+    "entries": [
+      "en:egg-pastas",
+      "en:fusilli",
+      "en:lasagna-sheets",
+      "en:pastas",
+      "en:penne",
+      "en:rice-vermicelli",
+      "en:spaghetti",
+      "en:tagliatelle",
+      "en:wheat-noodles"
     ]
   },
   {
@@ -1197,6 +1396,19 @@
     ]
   },
   {
+    "node": "en:breads",
+    "namePl": "Chleb",
+    "nameEn": "Breads",
+    "generalEntry": "en:breads",
+    "entries": [
+      "en:baguettes",
+      "en:bread-crumbs",
+      "en:bread-rolls",
+      "en:breads",
+      "en:tortillas"
+    ]
+  },
+  {
     "node": "en:cabbages",
     "namePl": "Kapusta",
     "nameEn": "Cabbages",
@@ -1220,19 +1432,6 @@
       "en:lentils",
       "en:red-beans",
       "en:white-beans"
-    ]
-  },
-  {
-    "node": "en:cereals-and-potatoes",
-    "namePl": "Zboża i ziemniaki",
-    "nameEn": "Cereals and potatoes",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-corn",
-      "en:frozen-potato-fries",
-      "en:potatoes",
-      "en:sesame-oils",
-      "en:sweet-potatoes"
     ]
   },
   {
@@ -1397,6 +1596,18 @@
     ]
   },
   {
+    "node": "en:rices",
+    "namePl": "Ryże",
+    "nameEn": "Rices",
+    "generalEntry": "en:rices",
+    "entries": [
+      "en:basmati-rices",
+      "en:rices",
+      "en:rices-for-risotto",
+      "en:sushi-rice"
+    ]
+  },
+  {
     "node": "en:vegetable-fats",
     "namePl": "Tłuszcze roślinne",
     "nameEn": "Vegetable fats",
@@ -1476,6 +1687,28 @@
     ]
   },
   {
+    "node": "en:cereal-flours",
+    "namePl": "Mąki zbożowe",
+    "nameEn": "Cereal flours",
+    "generalEntry": null,
+    "entries": [
+      "en:cornmeal",
+      "en:rye-flours",
+      "en:wheat-flours"
+    ]
+  },
+  {
+    "node": "en:cereal-semolinas",
+    "namePl": null,
+    "nameEn": "Cereal semolinas",
+    "generalEntry": null,
+    "entries": [
+      "en:corn-semolinas",
+      "en:durum-wheat-semolinas-for-couscous",
+      "en:wheat-semolinas"
+    ]
+  },
+  {
     "node": "en:chicken-and-its-products",
     "namePl": null,
     "nameEn": "Chicken and its products",
@@ -1509,6 +1742,28 @@
     ]
   },
   {
+    "node": "en:corns-and-their-products",
+    "namePl": null,
+    "nameEn": "Corns and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:corn-semolinas",
+      "en:cornmeal"
+    ]
+  },
+  {
+    "node": "en:flours",
+    "namePl": "Mąki",
+    "nameEn": "Flours",
+    "generalEntry": null,
+    "entries": [
+      "en:cornmeal",
+      "en:rye-flours",
+      "en:wheat-flours"
+    ]
+  },
+  {
     "node": "en:frozen-foods",
     "namePl": "Produkty mrożone",
     "nameEn": "Frozen foods",
@@ -1517,6 +1772,17 @@
       "en:canned-corn",
       "en:frozen-berries",
       "en:frozen-potato-fries"
+    ]
+  },
+  {
+    "node": "en:groats",
+    "namePl": "Kasza",
+    "nameEn": "Groats",
+    "generalEntry": null,
+    "entries": [
+      "en:buckwheat-groats",
+      "en:bulgur",
+      "en:millet-groats"
     ]
   },
   {
@@ -1561,6 +1827,17 @@
       "en:jams",
       "en:peanut-butters",
       "en:tahini"
+    ]
+  },
+  {
+    "node": "en:potatoes-and-their-products",
+    "namePl": null,
+    "nameEn": "Potatoes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:frozen-potato-fries",
+      "en:potato-starches",
+      "en:potatoes"
     ]
   },
   {
@@ -1617,6 +1894,16 @@
     ]
   },
   {
+    "node": "en:breakfasts",
+    "namePl": "Produkty śniadaniowe",
+    "nameEn": "Breakfasts",
+    "generalEntry": null,
+    "entries": [
+      "en:jams",
+      "en:rolled-oats"
+    ]
+  },
+  {
     "node": "en:canned-fishes",
     "namePl": "Konserwy rybne",
     "nameEn": "Canned fishes",
@@ -1654,16 +1941,6 @@
     "entries": [
       "en:celeriac",
       "en:celery-stalk"
-    ]
-  },
-  {
-    "node": "en:cereals-and-their-products",
-    "namePl": "Zboża i produkty zbożowe",
-    "nameEn": "Cereals and their products",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-corn",
-      "en:sesame-oils"
     ]
   },
   {
@@ -1817,6 +2094,16 @@
     ]
   },
   {
+    "node": "en:noodles",
+    "namePl": "Kluski",
+    "nameEn": "Noodles",
+    "generalEntry": null,
+    "entries": [
+      "en:rice-vermicelli",
+      "en:wheat-noodles"
+    ]
+  },
+  {
     "node": "en:oilseed-purees",
     "namePl": null,
     "nameEn": "Oilseed purees",
@@ -1864,16 +2151,6 @@
     "entries": [
       "en:lemon-juice",
       "en:plant-based-milk-alternatives"
-    ]
-  },
-  {
-    "node": "en:potatoes-and-their-products",
-    "namePl": null,
-    "nameEn": "Potatoes and their products",
-    "generalEntry": null,
-    "entries": [
-      "en:frozen-potato-fries",
-      "en:potatoes"
     ]
   },
   {
@@ -1964,6 +2241,16 @@
     "entries": [
       "en:chicken-liver",
       "en:veal-meat"
+    ]
+  },
+  {
+    "node": "en:wheat-semolinas",
+    "namePl": null,
+    "nameEn": "Wheat semolinas",
+    "generalEntry": "en:wheat-semolinas",
+    "entries": [
+      "en:durum-wheat-semolinas-for-couscous",
+      "en:wheat-semolinas"
     ]
   },
   {
