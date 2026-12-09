@@ -11,9 +11,6 @@ const DEFAULT_USER_AGENT = "MDstudy/1.0 (kubakar2005@gmail.com)";
 const OFF_PRODUCTION_BASE_URL = "https://world.openfoodfacts.org/api/v2";
 const OFF_STAGING_BASE_URL = "https://world.openfoodfacts.net/api/v2";
 const OFF_MINIMUM_FIELDS = "product_name,brands,categories,image_url";
-// TEMPORARY (recipe_module, step 0): fields used only to inspect category coverage.
-const OFF_CATEGORY_DEBUG_FIELDS =
-  "product_name,categories,categories_tags,ingredients_analysis_tags,allergens_tags";
 type FetchLike = (input: string, init?: { method?: string; signal?: unknown; headers?: Record<string, string> }) => Promise<{
   status: number;
   ok: boolean;
@@ -88,22 +85,6 @@ interface OpenFoodFactsProductDto {
   brands?: string;
   image_url?: string;
   categories?: string;
-  categories_tags?: string[];
-  ingredients_analysis_tags?: string[];
-  allergens_tags?: string[];
-}
-
-/**
- * TEMPORARY (recipe_module, step 0): raw OFF category data of one product,
- * shown in the scanner to check how well scanned products are categorized.
- */
-export interface OpenFoodFactsCategoryDebugInfo {
-  productName?: string;
-  categoriesText?: string;
-  /** Canonical tags with their ancestors, ordered from general to specific. */
-  categoriesTags: string[];
-  ingredientsAnalysisTags: string[];
-  allergensTags: string[];
 }
 
 interface OpenFoodFactsLookupResponse {
@@ -169,24 +150,6 @@ export class HttpOpenFoodFactsClient implements OpenFoodFactsClient {
   }
 
   async fetchProductByEAN(ean: SupportedEan): Promise<ProductDefinition> {
-    const normalizedEan = ean.trim();
-    const product = await this.requestProduct(ean, OFF_MINIMUM_FIELDS);
-    return this.mapProduct(normalizedEan, product);
-  }
-
-  /** TEMPORARY (recipe_module, step 0): shares the rate limit with product lookups. */
-  async fetchCategoryDebugInfo(ean: SupportedEan): Promise<OpenFoodFactsCategoryDebugInfo> {
-    const product = await this.requestProduct(ean, OFF_CATEGORY_DEBUG_FIELDS);
-    return {
-      productName: product.product_name?.trim() || undefined,
-      categoriesText: product.categories?.trim() || undefined,
-      categoriesTags: product.categories_tags ?? [],
-      ingredientsAnalysisTags: product.ingredients_analysis_tags ?? [],
-      allergensTags: product.allergens_tags ?? [],
-    };
-  }
-
-  private async requestProduct(ean: SupportedEan, fields: string): Promise<OpenFoodFactsProductDto> {
     assertValidEan(ean);
     const isAllowed = this.rateLimiter.tryConsume();
     if (!isAllowed) {
@@ -194,7 +157,9 @@ export class HttpOpenFoodFactsClient implements OpenFoodFactsClient {
     }
 
     const normalizedEan = ean.trim();
-    const url = `${this.baseUrl}/product/${normalizedEan}.json?fields=${encodeURIComponent(fields)}`;
+    const url = `${this.baseUrl}/product/${normalizedEan}.json?fields=${encodeURIComponent(
+      OFF_MINIMUM_FIELDS,
+    )}`;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     try {
@@ -239,7 +204,7 @@ export class HttpOpenFoodFactsClient implements OpenFoodFactsClient {
         throw new NotFoundError(normalizedEan);
       }
 
-      return product;
+      return this.mapProduct(normalizedEan, product);
     } catch (error: unknown) {
       if (error instanceof OpenFoodFactsClientError) {
         throw error;

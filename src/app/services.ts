@@ -14,8 +14,3 @@ export function getScanToAdd(): ScanToAdd {
 export function getProductRepository(): ProductRepository {
   return repo;
 }
-
-/** TEMPORARY (recipe_module, step 0): used by the scanner's OFF category preview. */
-export function getOpenFoodFactsClient(): HttpOpenFoodFactsClient {
-  return openFoodFactsClient;
-}

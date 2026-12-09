@@ -9,7 +9,6 @@ import {Camera, useCodeScanner} from 'react-native-vision-camera';
 import ProductScannerView from '../ProductScannerView';
 import {ProductRepository} from '../infrastructure/ProductRepository';
 import {ScanToAdd} from '../app/ScanToAdd';
-import {HttpOpenFoodFactsClient} from '../infrastructure/OpenFoodFactsClient';
 import {CatalogProduct, ProductDefinition} from '../domain/types';
 import {DraggableBottomSheet} from '../shopping-lists/modals/DraggableBottomSheet';
 import {openDatabase} from '../infrastructure/db/client';
@@ -76,8 +75,6 @@ describe('UI: ProductScannerView product adding', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    // The temporary OFF category preview must not reach the network in tests.
-    jest.spyOn(HttpOpenFoodFactsClient.prototype, 'fetchCategoryDebugInfo').mockReturnValue(new Promise(() => {}));
     checkCameraPermission.mockReset().mockResolvedValue(cameraPermission(true));
     requestCameraPermission.mockReset().mockResolvedValue(cameraPermission(false));
     appState.mockReset().mockReturnValue({remove: jest.fn()});
