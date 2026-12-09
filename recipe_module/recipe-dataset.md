@@ -1,6 +1,6 @@
 # Moduł przepisów bez LLM na urządzeniu — poradnik budowy zbioru
 
-Stan na 2026-11-16. Poradnik opisuje, jak zbudować zbiór kilku tysięcy przepisów powiązanych z tagami Open Food Facts, jak zautomatyzować generowanie dużymi modelami w chmurze i jak dołożyć zdjęcia. Zastępuje moduł `features/recipe-generator`, który usuwa PR 1 z [expo-migration.md](expo-migration.md).
+Stan na 2026-11-16, uzupełniony 2026-12-09 o wyniki kroku 0 ([sekcja 3](#3-krok-0--pomiar-pokrycia-zanim-cokolwiek-zbudujesz)), mechanizm rozpoznawania produktu po kategorii, nazwie i składzie ([sekcja 15](#15-rozpoznawanie-produktu-kategoria-i-nazwa)), własną bazę definicji produktów z crawlerem ([sekcja 16](#16-własna-baza-definicji-produktów)) i objaśnienie licencji ODbL ([sekcja 12](#12-licencje)). Poradnik opisuje, jak zbudować zbiór kilku tysięcy przepisów powiązanych z tagami Open Food Facts, jak zautomatyzować generowanie dużymi modelami w chmurze i jak dołożyć zdjęcia. Zastępuje moduł `features/recipe-generator`, który usuwa PR 1 z [expo-migration.md](expo-migration.md).
 
 Fragmenty kodu to szkice do przepisania, nie były uruchamiane. Fakty o OFF w [sekcji 2](#2-co-zostało-sprawdzone-w-off) sprawdziłem na żywych danych.
 
@@ -45,7 +45,7 @@ Dane pobrane 2026-11-16.
 - Zawiera tagi kanoniczne **razem z przodkami**, od ogólnych do szczegółowych. Mleko UHT zwróciło: `en:dairies`, `en:milks-liquid-and-powder`, `en:milks`, …, `en:uht-milks`, `en:whole-milk-uht`.
 - Zdarzają się śmieci spoza taksonomii (`pt:bebidas cafeína`). Trzeba filtrować do tagów istniejących w `categories.json`.
 - `ingredients_analysis_tags` (`en:vegan`, `en:non-vegan`, `en:maybe-vegan`, `en:vegetarian`) i `allergens_tags` (`en:milk`, `en:gluten`) przychodzą w tej samej odpowiedzi.
-- Na 6 próbnych EAN-ów: 4 miały dobre tagi, 1 nie miał żadnej kategorii (produkt o nazwie „maslo”), 1 nie istniał w bazie. To anegdota, nie pomiar — właściwy pomiar to krok 0.
+- Na 6 próbnych EAN-ów: 4 miały dobre tagi, 1 nie miał żadnej kategorii (produkt o nazwie „maslo”), 1 nie istniał w bazie. To anegdota, nie pomiar — właściwy pomiar to krok 0 (wyniki w [sekcji 3](#wyniki-2026-12-09)).
 
 **Wniosek dla projektu:** tag kategorii OFF nadaje się na identyfikator, ale nazwy polskie i flagi dietetyczne słownika trzeba uzupełnić samodzielnie. Taksonomia składników jest do tego dobrym źródłem pomocniczym.
 
@@ -68,6 +68,50 @@ Cały pomysł stoi na tym, że zeskanowane produkty mają sensowne `categories_t
 
 Progi są moją propozycją, nie normą. Przy większej skali zamiast API można użyć zrzutu bazy z `openfoodfacts.org/data` przefiltrowanego do Polski.
 
+### Wyniki (2026-12-09)
+
+Dwie próbki:
+
+- **36 produktów zeskanowanych w kuchni** — głównie produkty suche, sosy, nabiał i mrożonki. Pełna lista w [dodatku](#17-dodatek-dane-z-kroku-0).
+- **Ok. 40 polskich produktów mięsnych i rybnych wyszukanych w OFF po nazwie** (filet z kurczaka, mięso mielone, schab, łosoś, dorsz, karkówka, kiełbasy). Surowego mięsa nie było pod ręką. To wyniki wyszukiwarki, nie skany, więc proporcje są orientacyjne, ale mechanizmy się powtarzają.
+
+**Trzy liczby (36 skanów, bez Coca-Coli jako nie-składnika):**
+
+| Wskaźnik | Wynik |
+| --- | --- |
+| Znalezione w OFF | 36/36 |
+| Co najmniej jeden tag z taksonomii | 32/36 (89%) |
+| Trafia w słownik samymi tagami (ocena ręczna) | ok. 26/35 (74%) |
+| Trafia w słownik tagami i nazwą | ok. 31/35 (89%) |
+
+Przy tej liczebności błąd szacunku to kilkanaście punktów procentowych. Wynik mieści się w przedziale 50–80% samymi tagami i przekracza 80% z nazwą.
+
+**Według grup:**
+
+| Grupa | Same tagi | Tagi + nazwa |
+| --- | --- | --- |
+| Produkty suche, sosy, przetwory | dobrze | bardzo dobrze |
+| Nabiał | dobrze; sery zwykle tylko `en:cheeses` | dobrze |
+| Mrożonki warzywne | słabo — tagi kończą się na `en:frozen-vegetables` | dobrze |
+| Mięso, ryby | gatunek tak; surowe/przetworzone i kawałek nie | gatunek + zapora na przetwory; reszta pytaniem |
+
+**Wnioski:**
+
+1. **Problemem jest precyzja, nie pokrycie.** Część produktów kończy się na ogólnym węźle: Prosciutto Cotto ma tylko `en:meats` i `en:pork`, ser sałatkowy i „Salami cheese” tylko `en:cheeses`, fasolka szparagowa tylko `en:frozen-vegetables`, sriracha i gochujang ten sam `en:hot-sauces`.
+2. **Przetwory mięsne dziedziczą tag gatunku.** Parówki z kurczaka mają `en:chickens`, czyli pozycja „kurczak” bez dodatkowych reguł przyjęłaby parówki. Zwykle mają też tag zdradzający przetworzenie (`en:prepared-meats`, `en:sausages`, `en:hams`, `en:smoked-fishes`, `en:canned-fishes`), ale nie zawsze: „Schab wędzony na wiśniowo” ma tylko `en:pork` i `en:pork-loin`, łosoś marynowany samo `en:salmons`.
+3. **Kawałka mięsa nie ma w tagach.** Surowe filety z piersi kurczaka mają `en:chickens`, nie `en:chicken-breasts`. Mniej więcej połowa surowego mięsa i ryb nie ma żadnych tagów.
+4. **Przetwory pomidorowe są rozróżnione:** `en:tomato-pastes` (koncentrat), `en:tomato-purees`, `en:ketchup`, `en:dried-tomatoes`. Ketchup i przecier mają jednak oba `en:tomato-sauces`, a wszystkie przetwory wspólne `en:tomatoes-and-their-products` — żadnego z tych węzłów nie wolno użyć jako „pomidora” ani „sosu pomidorowego”.
+5. **Prefiks `en:` nie gwarantuje tagu z taksonomii:** `en:Dagligvarer`, `en:Groceries`. Filtrowanie musi iść po `categories.json`. Śmieci są też w alergenach (`pl:Żółtko jaja kurzego`) i zdarzają się tagi w innych językach (`ko:고추장`, `pl:Mrozonki warzywa`).
+6. **Bez laktozy da się odczytać z kategorii:** `en:lactose-free-milk`, `en:lactose-free-yogurts`.
+7. **`ingredients_analysis_tags` są słabe:** mleko `vegan-status-unknown`, majonez `maybe-vegetarian`, cukier `maybe-vegan`. Flagi diety produktu lepiej brać z pozycji słownika.
+8. **Pudła na tagach łata nazwa:** ryż do sushi (tylko `pl:` tag), dwa makarony bez tagów, wiśnie bez tagów, fasolka z płytkim tagiem.
+
+**Decyzja:** budować według planu z trzema zmianami:
+
+- dopasowanie po nazwie to stała część rozpoznawania produktu, nie awaryjny fallback ([sekcja 15](#15-rozpoznawanie-produktu-kategoria-i-nazwa));
+- słownik dostaje pola wykluczające (`excludeTags`, `excludeWords`), a mięso i ryby są w nim na poziomie gatunku ([sekcja 4](#4-krok-1--słownik-składników));
+- dla mięsa i ryb aplikacja raz potwierdza rozpoznanie przy pierwszym skanie EAN-u i zapamiętuje odpowiedź.
+
 ## 4. Krok 1 — słownik składników
 
 Docelowo 300–500 pozycji w `tools/recipes/data/vocabulary.json`:
@@ -77,17 +121,44 @@ Docelowo 300–500 pozycji w `tools/recipes/data/vocabulary.json`:
   "id": "en:mozzarella",
   "namePl": "mozzarella",
   "synonymsPl": ["ser mozzarella"],
+  "formsPl": ["mozzarella", "mozzarelli", "mozzarellę", "mozzarellą"],
   "offTags": ["en:mozzarella"],
+  "excludeTags": [],
+  "excludeWords": [],
   "offIngredient": "en:mozzarella",
   "group": "nabiał",
   "staple": false,
   "perishable": true,
+  "confirmOnScan": false,
   "diet": { "vegetarian": true, "vegan": false, "glutenFree": true, "lactoseFree": false }
 }
 ```
 
+Pozycja mięsna, po zmianach z kroku 0:
+
+```json
+{
+  "id": "en:chickens",
+  "namePl": "kurczak",
+  "synonymsPl": ["filet z kurczaka", "pierś z kurczaka", "udko z kurczaka", "podudzie"],
+  "formsPl": ["kurczak", "kurczaka", "kurczakiem", "kurczaku", "filet", "filety", "pierś", "piersi", "udka", "udko", "podudzia"],
+  "offTags": ["en:chickens"],
+  "excludeTags": ["en:prepared-meats", "en:meat-preparations", "en:sausages", "en:hams", "en:canned-foods", "en:meals"],
+  "excludeWords": ["parówki", "parówka", "kiełbasa", "wędzony", "wędzona", "pieczony", "pieczona", "grillowany", "panierowany", "nuggetsy", "w sosie", "pasztet"],
+  "group": "mięso",
+  "staple": false,
+  "perishable": true,
+  "confirmOnScan": true,
+  "diet": { "vegetarian": false, "vegan": false, "glutenFree": true, "lactoseFree": true }
+}
+```
+
 - `id` — tag kategorii OFF, główny klucz.
+- `formsPl` — odmienione formy nazwy i synonimów (rzeczowniki, bez przymiotników). Generowane w potoku, nie w aplikacji (sekcja 15.2).
 - `offTags` — tagi kategorii, które spełniają ten składnik. Zwykle jeden, równy `id`. Kilka, gdy taksonomia rozbija składnik na rozłączne gałęzie.
+- `excludeTags` — jeśli produkt ma którykolwiek z tych tagów, pozycja nie jest spełniona, nawet gdy pasuje `offTags`. Odcina przetwory, które dziedziczą tag gatunku (parówki z kurczaka mają `en:chickens`).
+- `excludeWords` — to samo dla nazwy produktu. Druga zapora, bo przetwory nie zawsze mają tag przetworzenia („Schab wędzony na wiśniowo” ma tylko `en:pork` i `en:pork-loin`).
+- `confirmOnScan` — przy pierwszym skanie EAN-u aplikacja pyta, czy rozpoznanie jest dobre, i zapamiętuje odpowiedź. Dla mięsa i ryb, bo tam tagi nie odróżniają surowego od przetworzonego.
 - `staple` — sól, pieprz, olej, woda, cukier, mąka. Nie liczą się jako braki.
 - `perishable` — szybko się psuje; ranking premiuje przepisy zużywające takie produkty.
 - `diet` — flagi, z których wylicza się dietę całego przepisu.
@@ -97,14 +168,23 @@ Docelowo 300–500 pozycji w `tools/recipes/data/vocabulary.json`:
 1. **Kandydaci automatycznie.** Skrypt bierze węzły `en:` z `categories.json` i odrzuca oczywiste nie-składniki: dania gotowe, słodycze, napoje, węzły geograficzne (`en:milks-from-austria`) i marketingowe.
 2. **Selekcja modelem.** Jedno lub kilka zapytań do dużego modelu z listą kandydatów pogrupowaną po gałęziach: „wybierz węzły na poziomie składnika kulinarnego używanego w kuchni domowej w Polsce, podaj `namePl` w liczbie pojedynczej, synonimy, grupę, flagi”. To mały koszt, a wymaga osądu, więc bierz najmocniejszy model.
 3. **Uzupełnienie flag z OFF.** Gdzie da się połączyć z `ingredients.json` (Wikidata albo nazwa), weź `vegan`/`vegetarian`/`allergens` stamtąd i porównaj z odpowiedzią modelu. Rozbieżności idą do ręcznego przeglądu.
-4. **Przegląd ręczny całości.** 400 pozycji to godzina czytania. Słownik jest fundamentem; błąd tutaj powiela się w tysiącach przepisów.
+4. **Formy i wykluczenia.** Osobne zapytanie do modelu na grupę: odmiany `formsPl` oraz propozycje `excludeTags` i `excludeWords`. Formy można też wygenerować analizatorem morfologicznym (np. Morfeusz 2 — licencję słownika sprawdź przed użyciem) i porównać z odpowiedzią modelu.
+5. **Przegląd ręczny całości.** 400 pozycji to godzina czytania. Słownik jest fundamentem; błąd tutaj powiela się w tysiącach przepisów.
+
+**Mięso i ryby na poziomie gatunku.** Pozycje to kurczak, indyk, wieprzowina, wołowina, łosoś, dorsz itd. — tyle odczytuje się z tagów. Kawałek (pierś, udko, schab, karkówka) nie jest osobną pozycją: przepis na „pierś z kurczaka” wymaga „kurczaka”, a pierś trafia do `note`. Wyjątki tylko tam, gdzie kawałek zmienia danie i da się go wiarygodnie odczytać z nazwy (np. mięso mielone).
+
+**Sery.** Większość serów ma w OFF tylko `en:cheeses`. Pozycja ogólna „ser” jest bezpieczna; pozycje szczegółowe (mozzarella, feta, twaróg, serek kremowy) trzymaj tam, gdzie tag szczegółowy istnieje albo nazwa jednoznacznie go wskazuje.
 
 **Walidator słownika** (uruchamiany przy każdej zmianie):
 
 - każdy tag z `offTags` istnieje w `categories.json`;
 - brak duplikatów `namePl`;
 - dla każdej pozycji wypisz liczbę potomków w taksonomii — bardzo szerokie węzły (setki potomków) to sygnał, że pozycja jest zbyt ogólna;
-- żadna pozycja nie jest przodkiem innej bez świadomej decyzji (patrz niżej).
+- żadna pozycja nie jest przodkiem innej bez świadomej decyzji (patrz niżej);
+- każdy tag z `excludeTags` istnieje w `categories.json`;
+- dla grup mięso, ryby, warzywa i owoce: jeśli wśród potomków węzła z `offTags` są gałęzie przetworów (`en:prepared-meats`, `en:smoked-fishes`, `en:canned-…`, `en:tomatoes-and-their-products` itp.), pozycja musi je mieć w `excludeTags`;
+- żadne `formsPl` nie powtarza się w dwóch pozycjach (inaczej dopasowanie po nazwie jest niejednoznaczne);
+- wypisz listę **węzłów niejednoznacznych** — węzłów taksonomii, pod którymi leży więcej niż jedna pozycja słownika (`en:cheeses`, `en:meats`, `en:frozen-vegetables`, `en:hot-sauces`…). Używa jej kaskada z sekcji 15.
 
 **Granulacja.** Produkt „mozzarella” ma w tagach i `en:mozzarella`, i `en:cheeses`, więc spełnia obie pozycje. Działa to w jedną stronę: przepis wymagający mozzarelli nie zostanie spełniony przez dowolny ser. Trzymaj w słowniku pozycję ogólną („ser żółty”) i szczegółową („mozzarella”) tylko tam, gdzie rozróżnienie zmienia danie.
 
@@ -269,11 +349,12 @@ Robić po PR 3 i PR 4 migracji (expo-sqlite i wersjonowany schemat).
 
 **Skan produktu:**
 
-- `OFF_MINIMUM_FIELDS` w [OpenFoodFactsClient.ts](../infrastructure/OpenFoodFactsClient.ts) rozszerzyć o `categories_tags,ingredients_analysis_tags,allergens_tags`.
-- Dziś `mapProduct` bierze pierwszy element tekstowego `categories`. Zapisuj zamiast tego pełną listę `categories_tags` (kolumna z JSON-em w `product_definitions`), przefiltrowaną do tagów `en:`.
-- Flagi `is_vegan` i `is_vegetarian` da się wypełnić z `ingredients_analysis_tags`, `is_gluten_free` z braku `en:gluten` w `allergens_tags`. `is_lactose_free` nie wynika z alergenu mleka (mleko bez laktozy nadal go ma) — tu potrzebny tag kategorii lub etykiety.
+- `OFF_MINIMUM_FIELDS` w [OpenFoodFactsClient.ts](../infrastructure/OpenFoodFactsClient.ts) rozszerzyć o `categories_tags,ingredients_analysis_tags,allergens_tags,ingredients_tags,additives_tags,product_name_pl,lang`. Skład i dodatki służą do odróżniania surowego od przetworzonego (15.8), a nazwa polska i język do dopasowania po nazwie (15.9).
+- Dziś `mapProduct` bierze pierwszy element tekstowego `categories`. Zapisuj zamiast tego pełną listę `categories_tags` (kolumna z JSON-em w `product_definitions`), przefiltrowaną do tagów istniejących w `categories.json`. Sam prefiks `en:` nie wystarczy — krok 0 znalazł `en:Dagligvarer` i `en:Groceries`. Zbiór dozwolonych tagów (identyfikatory z taksonomii) idzie do aplikacji razem z paczką przepisów.
+- Wynik rozpoznania zapisuj jako `vocabulary_ids` (JSON) i `vocabulary_source` (`user` / `ean-table` / `tags` / `name`) w `product_definitions`. Kaskadę opisuje [sekcja 15](#15-rozpoznawanie-produktu-kategoria-i-nazwa). Poprawka użytkownika nadpisuje wynik na stałe dla tego EAN-u.
+- Flagi diety produktu bierz z rozpoznanych pozycji słownika (`diet`), a `ingredients_analysis_tags` tylko jako uzupełnienie: w kroku 0 mleko miało `vegan-status-unknown`, a majonez `maybe-vegetarian`. `is_gluten_free` z braku `en:gluten` w `allergens_tags` (po odfiltrowaniu tagów spoza taksonomii alergenów). `is_lactose_free` z tagów kategorii `en:lactose-free-…` — alergen mleka tego nie rozstrzyga, bo mleko bez laktozy nadal go ma.
 
-**Produkty generyczne** (bez EAN): przy dodawaniu użytkownik wybiera pozycję ze słownika. `namePl` daje jednocześnie podpowiedzi nazw i nazwę kanoniczną.
+**Produkty generyczne** (bez EAN): przy dodawaniu użytkownik wybiera pozycję ze słownika. `namePl` daje jednocześnie podpowiedzi nazw i nazwę kanoniczną. Ta sama ścieżka obsługuje mięso i ryby z lady.
 
 **Dane przepisów:** osobny plik tylko do odczytu, podmieniany w całości przy nowej wersji zbioru. Dane użytkownika zostają w głównej bazie, więc aktualizacja przepisów nie wymaga migracji. Sposób dołączenia gotowej bazy w `expo-sqlite` sprawdź w dokumentacji po PR 3; prostszą alternatywą jest JSON w zasobach ładowany do pamięci (kilka MB).
 
@@ -288,7 +369,7 @@ CREATE INDEX idx_recipe_ingredients_ingredient ON recipe_ingredients(ingredient_
 
 **Dopasowanie** jako czysta funkcja w `domain/`, testowana w `tests/` bez bazy:
 
-1. Dla każdego produktu w spiżarni: zbiór pozycji słownika, których `offTags` przecinają się z tagami produktu.
+1. Dla każdego produktu w spiżarni: zapisane przy skanie `vocabulary_ids` (sekcja 15). Dopasowanie nie liczy rozpoznania od nowa — dzięki temu poprawki użytkownika działają, a funkcja dopasowania zostaje prosta.
 2. Suma tych zbiorów plus wszystkie `staple` to „mam w domu”.
 3. Dla każdego przepisu: wymagany składnik jest spełniony, gdy on sam lub któryś z `substitutes` jest w „mam w domu”.
 4. Wynik:
@@ -312,12 +393,21 @@ tools/recipes/
     00-coverage.ts        krok 0
     01-fetch-taxonomy.ts
     02-vocabulary.ts      kandydaci + walidator słownika
+    02b-name-index.ts     tabela słów z produktów OFF (sekcja 15.3)
+    02c-ean-table.ts      opcjonalnie: tabela EAN → słownik (sekcja 15.4)
+    02d-classifier.ts     opcjonalnie: klasyfikator n-gramowy (sekcja 15.10)
+    products/             własna baza definicji (sekcja 16)
+      import-off.ts       zrzut OFF → off_raw
+      queue.ts            kolejka priorytetów
+      crawl.ts            agent: submit / collect batcha
+      review.ts           próbka i konflikty do przeglądu
     03-dishes.ts
     04-recipes.ts         submit / collect batcha
     05-validate.ts
     06-images.ts
     07-build.ts           → src/assets/recipes/
-  data/                   commitowane: vocabulary.json, dishes.jsonl, recipes.jsonl, images.jsonl
+  data/                   commitowane: vocabulary.json, dishes.jsonl, recipes.jsonl, images.jsonl,
+                          name-index.json, products.jsonl
   .cache/                 w .gitignore: taksonomie, surowe wyniki batchy
 ```
 
@@ -476,7 +566,37 @@ Jakość zbioru zależy głównie od słownika, listy dań i walidacji. Samo pis
 ## 12. Licencje
 
 - **Własne przepisy:** wygenerowany zbiór możecie licencjonować sami. Dla spójności z GPL-3 aplikacji i danymi OFF sensowny wybór to CC BY-SA 4.0 albo ODbL; decyzja należy do wszystkich współautorów.
-- **Taksonomia OFF:** baza Open Food Facts jest na licencji ODbL, która wymaga atrybucji i dzielenia się pochodnymi bazami na tych samych warunkach. Słownik zbudowany z taksonomii jest taką pochodną — dopisz atrybucję do [third-party-notices.md](../../docs/third-party-notices.md) i sprawdź warunki przed publikacją.
+- **Taksonomia i dane OFF:** licencja ODbL (objaśnienie niżej). Słownik, tabela słów, tabela EAN i własna baza definicji (sekcja 16) są bazami pochodnymi — dopisz atrybucję do [third-party-notices.md](../../docs/third-party-notices.md), udostępnij je na ODbL i sprawdź warunki przed publikacją.
+
+### Co to jest ODbL
+
+**Open Database License** (ODbL 1.0) to licencja dla baz danych od Open Data Commons — odpowiednik CC BY-SA, tylko dla baz zamiast utworów. Używa jej m.in. Open Food Facts i OpenStreetMap. Poniżej zarys, nie porada prawna.
+
+**Co wolno:** kopiować, rozprowadzać i używać bazy, tworzyć z niej nowe bazy i produkty, także komercyjnie.
+
+**Trzy warunki:**
+
+1. **Atrybucja.** Przy publicznym użyciu bazy albo czegoś z niej zrobionego trzeba podać, skąd dane pochodzą i że są na ODbL.
+2. **Udostępnianie na tych samych zasadach (share-alike).** Jeśli publicznie używasz zmienionej wersji bazy albo rzeczy z niej wytworzonych, musisz tę zmienioną bazę zaoferować na ODbL.
+3. **Otwartość.** Jeśli rozprowadzasz bazę w formie technicznie zablokowanej (np. zaszyfrowanej), musisz udostępnić też wersję bez blokady.
+
+**Kluczowe rozróżnienie: baza pochodna a „utwór wytworzony” (Produced Work):**
+
+| Pojęcie | Co to jest | Przykład w projekcie | Wymagania |
+| --- | --- | --- | --- |
+| Baza pochodna (Derivative Database) | zmieniona, przefiltrowana albo rozszerzona wersja danych | słownik z `offTags`, `name-index.json`, tabela EAN, `products.jsonl` | ODbL dla tej bazy + atrybucja |
+| Utwór wytworzony (Produced Work) | coś zrobionego z danych, co samo nie jest bazą: obraz, tekst, ekran | ekran z nazwą i kategorią produktu | atrybucja; utwór może mieć własną licencję, ale bazę pochodną, z której powstał, i tak trzeba zaoferować |
+| Baza zbiorcza (Collective Database) | baza OFF obok innych, niezależnych danych | przepisy w jednej paczce ze słownikiem | share-alike nie obejmuje niezależnych części |
+
+**Co to znaczy dla projektu:**
+
+- **Kod aplikacji nie podlega ODbL.** Licencja dotyczy bazy, nie programu, który jej używa. Aplikacja zostaje na GPL-3.
+- **Paczka danych w aplikacji to publiczne rozprowadzanie bazy pochodnej.** Słownik, tabele i własną bazę definicji trzeba udostępnić na ODbL. W otwartym repozytorium wystarczy, że pliki w `tools/recipes/data/` są publiczne i mają informację o licencji.
+- **Przepisy to osobna sprawa.** Treść przepisów pisze model, nie pochodzi z OFF, więc to raczej baza zbiorcza niż pochodna. Odwołania do identyfikatorów słownika mogą to zacierać, dlatego najprościej licencjonować przepisy też na ODbL albo CC BY-SA i nie mieć wątpliwości.
+- **Atrybucja w aplikacji:** ekran „Źródła danych” z informacją o Open Food Facts i licencji ODbL, plus wpis w [third-party-notices.md](../../docs/third-party-notices.md).
+- **Zawartość i zdjęcia mają osobne licencje.** Same wpisy w bazie OFF są na Database Contents License, a zdjęcia produktów na CC BY-SA. Zdjęć OFF nie dołączaj bez atrybucji (zob. sekcja 8).
+
+Tekst licencji i oficjalne podsumowanie: [opendatacommons.org/licenses/odbl](https://opendatacommons.org/licenses/odbl/). Przy wątpliwościach co do konkretnego zastosowania — sprawdź strony OFF o ponownym wykorzystaniu danych albo skonsultuj z prawnikiem.
 - **Gotowe zbiory przepisów** (RecipeNLG, zrzuty z serwisów): licencje niekomercyjne lub niejasne, treść po angielsku, brak powiązania z tagami. Nie używać jako podstawy.
 - **Zdjęcia:** patrz sekcja 8. Każde zdjęcie ma zapisane źródło, autora i licencję.
 
@@ -484,9 +604,13 @@ Jakość zbioru zależy głównie od słownika, listy dań i walidacji. Samo pis
 
 | # | Zadanie | Wynik | Zależy od |
 | --- | --- | --- | --- |
-| 1 | Pomiar pokrycia (krok 0) | trzy liczby, decyzja o fallbacku | — |
-| 2 | Słownik składników + walidator | `vocabulary.json` po przeglądzie | 1 |
-| 3 | Skan zapisuje `categories_tags`; wybór ze słownika dla generycznych | zmiana w aplikacji | 2, PR 3–4 migracji |
+| 1 | Pomiar pokrycia (krok 0) | trzy liczby, decyzja o fallbacku — **zrobione 2026-12-09** | — |
+| 2 | Słownik składników + walidator (z `formsPl`, `excludeTags`, `excludeWords`) | `vocabulary.json` po przeglądzie | 1 |
+| 2a | Tabela słów z OFF (wielojęzyczna), formy z taksonomii, reguły składu, zestaw testowy rozpoznawania | `name-index.json`, test z dodatku | 2 |
+| 2b | Sprawdzenie hipotezy o składzie (`en:e250`) na mięsie z dodatku | decyzja o regule 15.8 | 2a |
+| 2c | Własna baza definicji: import, kolejka, crawler dla najpopularniejszych produktów | `products.jsonl` (`derived` + `verified`) | 2a |
+| 2d | Klasyfikator n-gramowy — tylko jeśli test pokaże dziurę | wagi w paczce | 2a, 2c |
+| 3 | Skan: `categories_tags`, kaskada rozpoznawania, potwierdzenie mięsa, wybór ze słownika dla generycznych | zmiana w aplikacji | 2, 2a, PR 3–4 migracji |
 | 4 | Lista dań | `dishes.jsonl` | 2 |
 | 5 | Pilot 50 przepisów, poprawki promptu | zatwierdzony prompt | 4 |
 | 6 | Pełne generowanie + walidacja | `recipes.jsonl` | 5 |
@@ -501,5 +625,284 @@ Punkty 3 i 4–6 mogą iść równolegle. Punkt 9 nie blokuje wydania modułu.
 - Czy `expo-sqlite` wygodnie otwiera gotową bazę z zasobów, czy lepiej trzymać przepisy w JSON-ie — do sprawdzenia po PR 3.
 - Czy schemat z enumem kilkuset identyfikatorów przechodzi w structured output — wyjdzie na pilocie.
 - Jak traktować produkty złożone (pesto, gotowy sos): jako osobne pozycje słownika czy pomijać.
-- Skąd brać `is_lactose_free` dla produktów — tag kategorii, etykiety (`labels_tags`) czy ręcznie.
+- ~~Skąd brać `is_lactose_free` dla produktów~~ — rozstrzygnięte w kroku 0: tagi kategorii `en:lactose-free-…`. Dla produktów spoza nabiału warto jeszcze sprawdzić `labels_tags`.
 - Licencja zbioru przepisów i hosting zdjęć — decyzja zespołu.
+- Ile polskich produktów ma zrzut OFF i jak duża wyjdzie tabela EAN (sekcja 15.4) — do zmierzenia na zrzucie.
+- Czy pytanie przy skanie mięsa nie męczy użytkowników — do sprawdzenia na prawdziwym używaniu; alternatywą jest pytanie tylko przy konflikcie dowodów.
+- Czy poprawki użytkowników warto zgłaszać do OFF (dopisanie kategorii do produktu) — dobre dla bazy, ale wymaga zgody użytkownika i konta OFF.
+- Czy skład (`ingredients_tags`, `additives_tags`) odróżnia surowe mięso od przetworów tak dobrze, jak zakłada 15.8 — do sprawdzenia na produktach z dodatku.
+- Czy predykcje kategorii z Robotoff są dostępne w formie użytecznej dla potoku.
+- Jakie są aktualne zasady OFF dla automatycznych edycji (bot, crawler) — przed zgłaszaniem poprawek z własnej bazy.
+- Gdzie publikować bazę pochodną na ODbL (repozytorium wystarczy czy osobne wydanie z opisem) — decyzja zespołu.
+
+## 15. Rozpoznawanie produktu: kategoria i nazwa
+
+Produkt z EAN-em ma dwa źródła informacji o tym, czym jest: tagi kategorii OFF i nazwę. Krok 0 pokazał, że zawodzą w różnych miejscach, więc najwięcej daje ich połączenie.
+
+| Sytuacja | Tagi | Nazwa |
+| --- | --- | --- |
+| Brak kategorii w OFF (makarony, wiśnie, połowa surowego mięsa) | nic | zwykle wystarcza |
+| Tag na ogólnym węźle (`en:cheeses`, `en:frozen-vegetables`) | grupa | doprecyzowuje |
+| Przetwór z tagiem gatunku (parówki z kurczaka → `en:chickens`) | myli | słowo „parówki” to wyklucza |
+| Nazwa obca lub marketingowa („Flocons d'avoine”, „Salami cheese”, „Tomatpuré”) | wystarcza | myli albo milczy |
+| Literówki, skróty („Mięso Mielone Wołoww”, „Filet Kurczaka Kawalki”) | — | wymaga tolerancji błędów |
+
+Wszystko poniżej jest deterministyczne: ten sam produkt i ta sama wersja danych dają zawsze ten sam wynik, a każdą decyzję da się wytłumaczyć („rozpoznano po tagu `en:butters`”). Ciężka praca — odmiana słów, tabele, ewentualnie klasyfikacja modelem — dzieje się w potoku. Aplikacja robi tylko wyszukiwanie w tabelach i porównywanie napisów.
+
+### 15.1 Kaskada
+
+Kolejne warstwy, pierwsza pewna odpowiedź kończy:
+
+1. **Poprawka użytkownika dla tego EAN-u** — zapisana w `product_definitions`, zawsze wygrywa.
+2. **Własna baza definicji** ([sekcja 16](#16-własna-baza-definicji-produktów)) — warstwa `verified`, potem `derived`. Na start wystarczy prosta tabela EAN (15.4).
+3. **Reguły: tagi + skład + nazwa** — 15.5 i 15.8.
+4. **Sama nazwa** — gdy tagów brak (15.2, 15.3), w języku produktu (15.9).
+5. **Klasyfikator n-gramowy** (opcjonalny, 15.10) — tylko powyżej progu pewności.
+6. **Wybór użytkownika** — lista pozycji słownika z 3 podpowiedziami z warstw 3–5 na górze.
+
+Kolejność wdrażania: najpierw warstwy 1, 3, 4 i 6. Potem własna baza dla najpopularniejszych produktów. Klasyfikator dopiero wtedy, gdy zestaw testowy (15.7) pokaże, ile zostaje dla niego do zrobienia.
+
+Gdy pozycja ma `confirmOnScan`, aplikacja po warstwach 2–5 i tak pyta raz („Rozpoznano: kurczak (surowy). Zgadza się?”), a odpowiedź trafia do warstwy 1.
+
+### 15.2 Dopasowanie słownikowe nazwy
+
+Podstawowa i najtańsza metoda. Działa na polach `formsPl` i `excludeWords` ze słownika.
+
+**Normalizacja nazwy:**
+
+1. małe litery, Unicode NFC;
+2. usunięcie liczb z jednostkami i procentów (`500 g`, `1,5%`, `82%`), nazw marek (pole `brands` z OFF, jeśli jest w odpowiedzi) i słów z listy szumu (`premium`, `extra`, `bio`, `keto`, `pgi`, `świeży`…);
+3. podział na słowa; myślniki i ukośniki jako separatory.
+
+Polskich znaków nie usuwaj przy dopasowaniu — „masło” i „maslo” odróżnia się łatwiej, gdy w `formsPl` są obie wersje. Wersje bez znaków diakrytycznych generuj w potoku.
+
+**Dopasowanie:**
+
+1. Najpierw frazy wielowyrazowe, potem pojedyncze słowa (najdłuższe dopasowanie wygrywa: „fasola szparagowa” przed „fasola”).
+2. Jeśli w nazwie jest którekolwiek `excludeWords` danej pozycji, ta pozycja odpada.
+3. **Rzeczownik główny decyduje.** W polskich nazwach produktów pierwszy rzeczownik zwykle mówi, czym produkt jest, a dalsze określają skład: „**Parówki** z piersi kurczaka”, „**Kiełbasa** z indyka”, „**Sos** pomidorowy”. Jeśli pierwsze rozpoznane słowo należy do innej pozycji niż dalsze (albo do listy przetworów bez pozycji w słowniku), wygrywa pierwsze.
+4. `formsPl` zawiera tylko rzeczowniki. Przymiotniki („pomidorowy”, „kurczakowy”) celowo nie pasują — „sos pomidorowy” nie jest pomidorem.
+
+**Tolerancja literówek:** dla słów, które nie trafiły dokładnie, podobieństwo trygramów znakowych do `formsPl` (np. próg 0,7). Łapie „Wołoww”, „Kawalki”, „Makron”. To kilkadziesiąt linii kodu, bez zależności.
+
+**Skąd formy:** w potoku, nie w aplikacji. Analizator morfologiczny (np. Morfeusz 2) albo model językowy generuje odmianę każdego `namePl` i synonimu; walidator słownika sprawdza, że żadna forma nie należy do dwóch pozycji. Aplikacja dostaje gotową listę form, więc nie potrzebuje lematyzacji na telefonie.
+
+### 15.3 Tabela słów uczona z OFF
+
+Dopasowanie słownikowe zna tylko słowa, które ktoś wpisał. Resztę można wyliczyć z samego OFF: produkty, które mają dobre tagi, uczą, jakie słowa w nazwie wskazują na którą pozycję słownika. Potem ta wiedza działa dla produktów bez tagów.
+
+1. Ze zrzutu OFF weź produkty sprzedawane w Polsce, z nazwą i tagami z taksonomii.
+2. Rozpoznaj każdy samymi tagami (z `offTags` i `excludeTags` słownika); produkty z niejednoznacznym wynikiem pomiń.
+3. Dla każdego słowa i pary sąsiednich słów z nazwy policz, przy ilu produktach wystąpiło i jak często wskazywało na tę samą pozycję.
+4. Zostaw wpisy o wysokiej precyzji i wsparciu, np. co najmniej 5 produktów i co najmniej 90% wskazań na jedną pozycję.
+5. Zapisz `name-index.json`: `słowo → pozycja, precyzja, wsparcie`. Przejrzyj wpisy, których nie ma w `formsPl` — to dobre kandydatury na synonimy.
+
+To w praktyce prosty klasyfikator naiwny Bayesa zamrożony w tabeli. Sam odsiewa marki i słowa marketingowe, bo wskazują na różne pozycje i nie przechodzą progu precyzji. Łapie za to słowa obce i branżowe, których nikt by nie wpisał ręcznie („fusilli”, „flocons”, „passata”, „mozzarella di bufala”).
+
+Kolejność użycia w warstwie 4: najpierw `formsPl` (15.2), potem `name-index.json`, potem trygramy.
+
+### 15.4 Tabela EAN wyliczona w potoku (opcjonalnie)
+
+Najmocniejszy wariant, bo przenosi trudne przypadki do potoku, gdzie można użyć modelu językowego:
+
+1. Dla każdego polskiego produktu ze zrzutu OFF model dostaje nazwę, tagi, listę składników (`ingredients_text`) i słownik, a zwraca `vocabulary_ids` albo „żaden”. To ten sam batch co przy przepisach: structured output z enumem identyfikatorów.
+2. Wynik przechodzi przez te same reguły co w aplikacji; rozbieżności z kaskadą (15.5) trafiają do przeglądu.
+3. Aplikacja dostaje tabelę `EAN → vocabulary_ids` razem z paczką przepisów.
+
+Na telefonie to nadal czysty lookup — żadnego modelu. Lista składników rozwiązuje to, czego nie widać w nazwie i tagach („mięso z kurczaka 87%, sól, przyprawy, dym wędzarniczy”).
+
+Ograniczenia: rozmiar tabeli zależy od liczby polskich produktów w zrzucie (do zmierzenia), a nowe produkty pojawiają się w OFF szybciej niż aktualizacje paczki — dla nich działa reszta kaskady. Zacznij od warstw 15.2–15.3; tabelę EAN dodaj, jeśli zestaw testowy pokaże, że warto.
+
+### 15.5 Łączenie tagów i nazwy
+
+Najpierw z tagów produktu weź **najbardziej szczegółowe** (te, które nie są przodkami innych jego tagów). Potem:
+
+| Tagi | Nazwa | Wynik |
+| --- | --- | --- |
+| trafiają w konkretną pozycję, bez `excludeTags` | zgodna albo milczy | pozycja z tagów |
+| trafiają w pozycję | zawiera `excludeWords` tej pozycji | odrzuć; jeśli nazwa wskazuje inną pozycję, weź ją, inaczej zapytaj |
+| kończą się na węźle niejednoznacznym (lista z walidatora słownika) | wskazuje pozycję **pod tym węzłem** | pozycja z nazwy |
+| węzeł niejednoznaczny | milczy | pozycja ogólna, jeśli jest (np. „ser”), inaczej zapytaj |
+| brak tagów | wskazuje pozycję | pozycja z nazwy, oznaczona jako mniej pewna |
+| wskazują pozycję z jednej grupy | wskazuje pozycję z innej grupy | konflikt: zapytaj, z obiema podpowiedziami |
+| brak | brak | wybór ze słownika |
+
+Warunek „pod tym węzłem” jest ważny: nazwa może doprecyzować tag, ale nie może go zastąpić czymś z innej gałęzi. Produkt z `en:frozen-vegetables` i słowem „fasola szparagowa” jest fasolką; produkt z `en:sausages` i słowem „kurczak” nie jest kurczakiem.
+
+W interfejsie rozpoznanie pokazuj jako edytowalną etykietę pod produktem („kurczak · zmień”). Każda poprawka trafia do warstwy 1.
+
+### 15.6 Czy baza wektorowa?
+
+Da się: mały wielojęzyczny model embeddingów zamienia nazwę produktu na wektor, a najbliższy wektor pozycji słownika jest odpowiedzią. Wynik jest powtarzalny przy tej samej wersji modelu. Nie polecam go jako głównego mechanizmu:
+
+- **Myli dokładnie to, co trzeba odróżnić.** „Filet z kurczaka” i „parówki z kurczaka” są w przestrzeni embeddingów blisko siebie, bo różni je jedno słowo. Reguła `excludeWords` rozróżnia je bezbłędnie.
+- **Nie tłumaczy się.** Przy błędzie nie wiadomo, co poprawić; w tabeli słów poprawia się jeden wpis.
+- **Kosztuje na telefonie:** model to dziesiątki do setek MB i osobne środowisko uruchomieniowe, a nazwy produktów są krótkie i pełne marek, gdzie embeddingi działają gorzej niż na zdaniach.
+
+Gdzie embeddingi mają sens: **w potoku**, do podsuwania kandydatów na synonimy i do grupowania nazw, których nie rozpoznała żadna warstwa. Na urządzenie dopiero wtedy, gdy zestaw testowy pokaże, że warstwy 15.2–15.4 zostawiają istotną dziurę.
+
+### 15.7 Zestaw testowy
+
+Produkty z [dodatku](#17-dodatek-dane-z-kroku-0) z ręcznie wpisaną oczekiwaną pozycją słownika to gotowy zestaw testowy. Trzymaj go w `tests/` razem z odpowiedziami OFF (bez sieci) i licz dla każdej warstwy osobno: ile trafień, ile pomyłek, ile pytań do użytkownika. Pomyłka jest gorsza niż pytanie — próg sukcesu ustaw na liczbie pomyłek, nie na pokryciu. Każdy zgłoszony błąd rozpoznania dopisuj do zestawu.
+
+### 15.8 Skład jako sygnał niezależny od języka
+
+OFF rozbiera `ingredients_text` na kanoniczne `ingredients_tags` (`en:chicken-meat`, `en:salt`) i `additives_tags` (`en:e250`). Identyfikatory są takie same niezależnie od języka etykiety, więc działają dla produktów polskich, włoskich i niemieckich.
+
+Hipoteza do sprawdzenia na produktach z dodatku (17.2):
+
+- **Surowe mięso i ryby** zwykle nie mają listy składników albo mają jeden składnik.
+- **Wędliny i przetwory** mają sól, przyprawy, często azotyn sodu (`en:e250`) lub azotan (`en:e252`), dym wędzarniczy, fosforany.
+
+Reguła dla grup mięso i ryby: pozycja surowa odpada, jeśli produkt ma wśród dodatków konserwanty peklujące albo więcej niż 1–2 składniki poza mięsem i solą. To prawdopodobnie złapie przypadki, w których zawodzą tagi i nazwa — Prosciutto Cotto z samym `en:pork` i „Schab wędzony na wiśniowo” z samym `en:pork-loin`.
+
+Pole `fields` w zapytaniu skanu trzeba rozszerzyć o `ingredients_tags,additives_tags`. Lista składników bywa pusta tak samo jak kategorie, więc to dodatkowy sygnał, nie zastępstwo.
+
+### 15.9 Różne języki w tagach i nazwach
+
+**Tagi z taksonomii nie mają języka.** `en:rolled-oats` to identyfikator, nie angielskie słowo: OFF zamienia na niego „flocons d'avoine”, „płatki owsiane” i „Haferflocken”. Problem dotyczy tylko tagów spoza taksonomii (`pl:Ryż do sushi`, `ko:고추장`):
+
+1. **Ponowna kanonizacja.** Porównaj tekst tagu z nazwami i synonimami w aktualnym `categories.json` w tym samym języku — taksonomia mogła dostać ten synonim po zapisaniu produktu. Robi to potok przy budowie tabel; aplikacja dostaje gotową mapę `tag spoza taksonomii → tag kanoniczny` dla tych, które się udało przypisać.
+2. **Tekst tagu jako nazwa.** Jeśli nadal nie pasuje, przepuść jego tekst przez dopasowanie po nazwie (15.2).
+
+**Taksonomia to gotowy słownik wielojęzyczny.** Każdy węzeł ma nazwy i synonimy w wielu językach. W potoku dopisz do pozycji słownika pole `formsOther` — formy z `categories.json` (i z `ingredients.json` przez `offIngredient`) w językach, które realnie pojawiają się w polskich sklepach: angielski, niemiecki, włoski, francuski, hiszpański. Bez ręcznej pracy rozpozna to „Flocons d'avoine”, „Rinder Bulion”, „Concentrado de tomate”.
+
+**Nazwę dopasowuj w jej języku.** Produkt ma pole `lang` i osobne pola `product_name_pl`, `product_name_en` itd. Kolejność: `product_name_pl`, potem `product_name` w języku `lang`, potem pozostałe. Formy z innego języka dopuszczaj:
+
+- zawsze dla fraz wielowyrazowych;
+- dla pojedynczych słów tylko w języku produktu albo gdy słowo nie koliduje z formą innej pozycji w żadnym języku. Krótkie słowa kolidują: włoskie „pasta” to makaron, polskie to pasta do kanapek; „chips” to inne rzeczy po angielsku i po brytyjsku.
+
+Walidator słownika wypisuje kolizje form między językami; rozstrzyga człowiek.
+
+**Tabela słów (15.3) jest wielojęzyczna z natury**, bo uczy się na produktach sprzedawanych w Polsce, a wśród nich są importowane z nazwami włoskimi czy niemieckimi.
+
+### 15.10 Własny model ML — kiedy ma sens
+
+Ma sens jedna forma: **liniowy klasyfikator na n-gramach znakowych** (w stylu fastText albo regresja logistyczna). Wejście: nazwa, tagi, `ingredients_tags`. Wyjście: pozycja słownika z prawdopodobieństwem.
+
+- **Dlaczego taki:** n-gramy znakowe same radzą sobie z odmianą, literówkami i wieloma językami („kurczak/kurczaka”, „Wołoww”, „pollo”). Model to tabela wag rzędu kilku MB. Wnioskowanie to suma wag i wybór maksimum, kilkadziesiąt linii TypeScriptu, bez środowiska ML na telefonie. Wynik deterministyczny.
+- **Skąd etykiety:** z OFF, z produktów, które reguły (15.5, 15.8) rozpoznają pewnie, oraz z warstwy `verified` własnej bazy (sekcja 16). To uogólnienie tabeli słów z 15.3: tabela pamięta pojedyncze słowa, model łączy wiele słabych sygnałów naraz.
+- **Główne ryzyko:** model uczy się błędów OFF. Prosciutto oznaczone jako `en:pork` nauczyłoby go, że szynka to wieprzowina. Etykiety generuj już z regułami wykluczeń, a oceniaj na ręcznie oznaczonym zestawie testowym, nigdy na danych OFF.
+- **Próg:** poniżej np. 0,9 prawdopodobieństwa model nie decyduje, tylko podsuwa podpowiedzi przy pytaniu.
+- **Trening w potoku** (`02d-classifier.ts` albo skrypt w Pythonie), wagi w paczce razem z przepisami, wersjonowane.
+
+Bez sensu na tym etapie: dostrajanie transformera albo małego LLM-a na telefon i rozpoznawanie zdjęć na urządzeniu — duży koszt, mały zysk względem warstw powyżej.
+
+**Robotoff.** OFF ma własny system ML, który m.in. proponuje kategorie produktów. Sprawdź, czy jego predykcje są dostępne przez API albo w zrzucie — mogą być dodatkowym sygnałem w potoku za darmo. Nie weryfikowałem, w jakiej formie są dziś udostępniane.
+
+## 16. Własna baza definicji produktów
+
+Baza, która korzysta z OFF, ale trzyma tylko sprawdzone, poprawione definicje produktów: kategorie, `vocabulary_ids`, flagi diety, informację surowe/przetworzone, znormalizowaną nazwę. Powstaje w potoku, aplikacja dostaje ją w paczce jako warstwę 2 kaskady (15.1). Rozszerza tabelę EAN z 15.4: zamiast samych identyfikatorów słownika trzyma pełną definicję ze źródłem każdego pola.
+
+Sens: cała niepewność zostaje w potoku, gdzie są duże modele, czas i człowiek do przeglądu. Telefon dostaje pewne dane i dalej działa offline.
+
+### 16.1 Warstwy danych zamiast nadpisywania
+
+Dla każdego produktu i każdego pola trzy warstwy:
+
+| Warstwa | Zawartość | Kto pisze |
+| --- | --- | --- |
+| `off_raw` | kopia z OFF z datą pobrania | skrypt importu |
+| `derived` | wynik reguł, modeli i agenta, z polami `source`, `confidence`, `model`, `promptVersion` | crawler |
+| `verified` | wartość zatwierdzona przez człowieka | przegląd |
+
+Aplikacja bierze najwyższą dostępną warstwę. Gdy OFF zmieni produkt, wiadomo, które pola `derived` przeliczyć, a ręczne poprawki z `verified` nie giną. Jeśli nowa wersja OFF zaprzecza `verified`, produkt wraca do kolejki przeglądu.
+
+Format jak reszta potoku: JSONL z kluczem EAN w `tools/recipes/data/products.jsonl`, commitowany, z diffem w PR.
+
+### 16.2 Crawler jako kolejka priorytetów
+
+Nie przebieg po całej bazie, tylko kolejka. Kolejność obsługi:
+
+1. produkty popularne (OFF ma liczniki skanów) i produkty z próbek zespołu;
+2. produkty bez kategorii albo z węzłem niejednoznacznym (lista z walidatora słownika);
+3. produkty z konfliktem między tagami, nazwą i składem (reguły z 15.5 i 15.8 dają różne odpowiedzi);
+4. produkty, których `off_raw` zmieniło się od ostatniego przebiegu.
+
+**Wejście agenta:** nazwy we wszystkich językach, `generic_name`, tagi, skład, `ingredients_tags`, `additives_tags`, marka, gramatura, etykiety (`labels_tags`) i zdjęcie frontu. Zdjęcie przydaje się głównie tam, gdzie nazwa jest pusta albo marketingowa — model wizyjny odczytuje z opakowania, czym produkt jest.
+
+**Wyjście:** structured output ze schematem definicji (`vocabulary_ids` jako enum słownika, `processed: boolean`, flagi diety, kanoniczne tagi OFF, uzasadnienie w jednym zdaniu). To ten sam mechanizm batcha co przy przepisach (sekcja 6) albo wariant bez API z sekcji 11.
+
+**Zdjęcia:** pobieraj ze zrzutów OFF albo z rozsądnym limitem i `User-Agent` z kontaktem, nie masowo z API. Zdjęcia produktów w OFF są na CC BY-SA; analiza modelem jest w porządku, ale samych zdjęć nie dołączaj do aplikacji bez atrybucji.
+
+### 16.3 Bramki jakości
+
+Najważniejsza część: bez nich baza zamienia się w zbiór wiarygodnie wyglądających błędów.
+
+- **Zgodność z regułami.** Jeśli wynik agenta zaprzecza regułom deterministycznym (np. agent mówi „surowy kurczak”, a skład ma `en:e250`), rekord idzie do przeglądu zamiast do `derived`.
+- **Dwa modele dla przypadków granicznych.** Dla mięsa, ryb i produktów z konfliktem drugi model innego dostawcy rozpoznaje produkt niezależnie; zapis tylko przy zgodzie (jak recenzent z kroku 4).
+- **Zestaw testowy.** Ten sam co w 15.7, rozszerzony o produkty z warstwy `verified`. Każda zmiana promptu albo modelu crawlera przechodzi przez niego przed pełnym przebiegiem.
+- **Próbka do przeglądu.** Losowe rekordy z każdego przebiegu plus wszystkie z niską pewnością.
+
+### 16.4 Licencja i oddawanie poprawek do OFF
+
+Baza zbudowana z danych OFF jest bazą pochodną na licencji ODbL (szczegóły w [sekcji 12](#12-licencje)). Dołączając ją do aplikacji, rozprowadzacie ją publicznie, więc trzeba ją udostępnić na tych samych warunkach — np. jako plik w repozytorium albo w wydaniu na GitHubie.
+
+To prowadzi do najlepszej wersji pomysłu: **zgłaszać poprawki z powrotem do OFF**. Poprawiacie wtedy źródło dla wszystkich, a własna baza z czasem się kurczy, zamiast rozjeżdżać się z OFF. OFF ma zasady dla botów i automatycznych edycji (osobne konto, uzgodnienie z zespołem projektu). Na początek bezpieczniej zgłaszać ręcznie i tylko poprawki z warstwy `verified`.
+
+### 16.5 Prywatność
+
+Crawler działa wyłącznie na publicznych danych OFF, więc NFR-02 zostaje nienaruszone. Kolejkę priorytetów ustalaj z liczników popularności OFF i próbek zespołu, nie z EAN-ów skanowanych przez użytkowników aplikacji — wysyłanie ich na serwer byłoby wyjątkiem od NFR-02. Ewentualne zgłaszanie nierozpoznanych produktów przez użytkowników tylko jako jawna, dobrowolna akcja („Zgłoś ten produkt”).
+
+## 17. Dodatek: dane z kroku 0
+
+### 17.1 Produkty zeskanowane w kuchni (2026-12-09)
+
+Kolumna „Tagi” pokazuje tylko najbardziej szczegółowe tagi z taksonomii. „Ocena” to ręczna ocena przy słowniku, którego jeszcze nie ma.
+
+| EAN | Nazwa | Tagi | Ocena |
+| --- | --- | --- | --- |
+| 5904378647599 | Dried tomatoes | `en:dried-tomatoes` | tagi |
+| 5905118044975 | Ryż Do Sushi | — (tylko `pl:Ryż do sushi`) | nazwa |
+| 8008912421038 | Pasta Di Gragnato Pgi Fusilli Corti Bucati | — | nazwa |
+| 5905118085961 | Makaron chow mein | — | nazwa |
+| 5905279893269 | makaron Penne | `en:pastas` | tagi |
+| 5900617016492 | Nasiona Chia | `en:chia` | tagi |
+| 5905279893153 | Makaron Spaghetti | `en:spaghetti` | tagi |
+| 5900049816608 | 5-jajeczna Krajanka | `en:egg-noodles` | tagi |
+| 4056489789284 | Flocons d'avoine complète | `en:rolled-oats` | tagi |
+| 5907069000017 | Cukier Biały | `en:granulated-sugars` | tagi (`staple`) |
+| 5904142000018 | Mąka pszenna tortowa | `en:wheat-flours` | tagi (`staple`) |
+| 5900617002945 | Otręby owsiane | `en:bran` | zależy od słownika |
+| 8008912770464 | Pasta di Gragnano P.G.I. Rigatoni | `en:dry-pastas` | tagi |
+| 5901044020434 | Sos tysiąca wysp | `en:thousand-island-dressings` | poza słownikiem (produkt złożony) |
+| 5901044027549 | Ketchup premium sycylijski KETO do pizzy | `en:tomato-ketchup` | tagi; ma też `en:tomato-sauces` |
+| 5900783009960 | Pudliszki Tomatpuré | `en:tomato-purees`, śmieć `en:Dagligvarer` | tagi; sprawdzić: przecier czy koncentrat |
+| 5900120010277 | Mleko 1,5% bez laktozy | `en:lactose-free-milk`, `en:uht-milks` | tagi |
+| 5000112678208 | Coca Cola Zero | `en:diet-cola-soft-drink` | nie-składnik |
+| 5905118086296 | Sriracha | `en:hot-sauces` | tagi (węzeł niejednoznaczny) |
+| 5902495002260 | Jogurt Śmietankowy bez laktozy | `en:lactose-free-yogurts` | tagi |
+| 7613036216241 | Majonez lekki | `en:light-mayonnaises` | tagi |
+| 5900512985923 | Masło extra 82% tłuszczu | `en:butters` | tagi |
+| 5900084229395 | Musztarda Sarepska | `en:mustards` | tagi |
+| 5900512700090 | Ser sałatkowo-kanapkowy półtłusty | `en:cheeses` | tagi, tylko „ser” |
+| 5907544130789 | Pomodori Secchi Sottolio | `en:dried-tomatoes-in-oil` | tagi |
+| 7613036507028 | Rinder Bulion | `en:beef-broth` | tagi |
+| 80042532 | Concentrado de tomate | `en:tomato-pastes`, śmieć `en:Groceries` | tagi |
+| 20980610 | Salami cheese | `en:cheeses` | tagi, tylko „ser” |
+| 5902802760647 | Jaja moja kurka | `en:chicken-eggs` | tagi |
+| 8007660012871 | Prosciutto Cotto | `en:pork` | **fałszywe trafienie** (wędlina jako wieprzowina); nazwa to wyklucza |
+| 5900531000508 | Twój Smak Serek śmietankowy | `en:cream-cheeses` | tagi |
+| 8801005171472 | Gochujang | `en:hot-sauces`, `ko:고추장` | tagi (węzeł niejednoznaczny) |
+| 5903154542653 | Warzywa na patelnię po grecku | `en:frozen-vegetables` | poza słownikiem (mieszanka) |
+| 8710449944286 | Super long fries | `en:frozen-potato-fries` | tagi (o ile frytki są w słowniku) |
+| 5903154549751 | Wiśnie Bez Pestek | — | nazwa |
+| 5903154549829 | Fasola szparagowa cięta Mroźna Kraina | `en:frozen-vegetables`, `pl:Mrozonki warzywa` | nazwa (tag płytki) |
+
+Podsumowanie: 26 trafień tagami, 5 dodatkowych nazwą, 4 poza słownikiem lub błędne, 1 nie-składnik.
+
+### 17.2 Mięso i ryby wyszukane w OFF (2026-12-09)
+
+Wyszukiwarka OFF po nazwie, produkty z Polski, do 8 wyników na zapytanie. Tagi bez ogólnych węzłów (`en:meats`, `en:poultries` itp.).
+
+| Zapytanie | Wyników | Obserwacje |
+| --- | --- | --- |
+| filet z kurczaka | 8 | 4 bez tagów; reszta `en:chickens`, bez `en:chicken-breasts`; jeden plaster wędliny z `en:prepared-meats`; jedno danie gotowe z `en:meals` |
+| mięso mielone | 8 | 4 bez tagów; wieprzowo-wołowe ma `en:pork` + `en:beef`; z kurczaka `en:chickens`; z indyka błędnie `en:minced-turkey-ham` |
+| schab | 7 | wędzone zwykle `en:hams` + `en:prepared-meats`; „Schab wędzony na wiśniowo” tylko `en:pork-loin`; część bez tagów |
+| łosoś | 7 | wędzone `en:smoked-salmons`; marynowany tylko `en:salmons`; z puszki `en:canned-salmons`; surowego brak w wynikach |
+| dorsz filet | 2 | oba bez tagów |
+| karkówka | 2 | obie bez tagów |
+| kiełbasa | 7 | `en:prepared-meats`, `en:sausages`; parówki z kurczaka mają też `en:chickens`; jedna bez tagów |
+
+Wniosek: tagi odczytują gatunek, a przetworzenie zwykle, ale nie zawsze. Kawałka mięsa nie odczytują wcale.
