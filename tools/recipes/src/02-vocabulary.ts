@@ -64,6 +64,17 @@ const HARD_EXCLUDE_ROOTS = [
   "en:nut-confectioneries", "en:caviar-substitutes",
 ].filter(Boolean);
 
+/**
+ * Węzły, które filtr odrzuca niesłusznie (leżą pod deserami/napojami albo mają tylko nazwę
+ * chronioną bez polskiej), a są składnikami kuchni domowej. Omijają filtry wraz z poddrzewem.
+ */
+const RESCUE_ROOTS = [
+  "en:yogurts", "en:plain-yogurts", "en:greek-style-yogurts", "en:kefir", "en:grana-padano", "en:halloumi",
+  "en:camemberts", "en:bries", "en:gorgonzolas", "en:emmentaler", "en:cheddar-cheese", "en:coconut-milks",
+  "en:plant-based-milk-alternatives", "en:lemon-juice", "en:dark-chocolates", "en:cooking-chocolates",
+  "en:wines-for-cooking", "en:jams", "en:fruit-preserves", "en:breadcrumbs", "en:breads",
+];
+
 const GEO_ADJECTIVES = [
   "andorran", "austrian", "belgian", "british", "bulgarian", "chinese", "croatian", "cypriot", "czech", "danish",
   "dutch", "english", "finnish", "french", "german", "greek", "hungarian", "irish", "italian", "japanese", "korean",
@@ -111,16 +122,17 @@ function cmdCandidates() {
   for (const [id, node] of Object.entries(tax)) {
     if (!id.startsWith("en:")) continue;
     const up = new Set([id, ...ancestors(tax, id, memoA)]);
-    if ([...up].some((a) => hard.has(a))) {
+    const rescued = RESCUE_ROOTS.some((r) => up.has(r));
+    if (!rescued && [...up].some((a) => hard.has(a))) {
       bump("hard-excluded-subtree");
       continue;
     }
-    const reason = rejectReason(id, node);
+    const reason = rescued && RESCUE_ROOTS.includes(id) ? null : rejectReason(id, node);
     if (reason) {
       bump(reason);
       continue;
     }
-    const branch = BRANCHES.find((b) => b.roots.some((r) => up.has(r)));
+    const branch = BRANCHES.find((b) => b.roots.some((r) => up.has(r))) ?? (rescued ? BRANCHES.at(-1) : undefined);
     if (!branch) {
       bump("no-branch");
       continue;

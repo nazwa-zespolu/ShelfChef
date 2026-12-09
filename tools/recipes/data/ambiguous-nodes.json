@@ -1,5 +1,36 @@
 [
   {
+    "node": "en:dairies",
+    "namePl": "Nabiał",
+    "nameEn": "Dairies",
+    "generalEntry": null,
+    "entries": [
+      "en:blue-veined-cheeses",
+      "en:buttermilks",
+      "en:butters",
+      "en:camemberts",
+      "en:cheeses",
+      "en:condensed-milks",
+      "en:cottage-cheeses",
+      "en:cream-cheeses",
+      "en:creams",
+      "en:fermented-creams",
+      "en:feta",
+      "en:goat-cheeses",
+      "en:greek-style-yogurts",
+      "en:halloumi",
+      "en:kefir",
+      "en:mascarpone",
+      "en:milks",
+      "en:mozzarella",
+      "en:parmigiano-reggiano",
+      "en:plain-yogurts",
+      "en:processed-cheeses",
+      "en:quarks",
+      "en:ricotta"
+    ]
+  },
+  {
     "node": "en:seafood",
     "namePl": "Owoce morza",
     "nameEn": "Seafood",
@@ -27,6 +58,60 @@
       "en:surimi",
       "en:tilapia",
       "en:trouts"
+    ]
+  },
+  {
+    "node": "en:fermented-foods",
+    "namePl": "Żywność fermentowana",
+    "nameEn": "Fermented foods",
+    "generalEntry": null,
+    "entries": [
+      "en:blue-veined-cheeses",
+      "en:buttermilks",
+      "en:camemberts",
+      "en:cheeses",
+      "en:cottage-cheeses",
+      "en:cream-cheeses",
+      "en:fermented-creams",
+      "en:feta",
+      "en:goat-cheeses",
+      "en:greek-style-yogurts",
+      "en:halloumi",
+      "en:kefir",
+      "en:mascarpone",
+      "en:mozzarella",
+      "en:parmigiano-reggiano",
+      "en:plain-yogurts",
+      "en:processed-cheeses",
+      "en:quarks",
+      "en:ricotta"
+    ]
+  },
+  {
+    "node": "en:fermented-milk-products",
+    "namePl": "Fermentowane produkty mleczne",
+    "nameEn": "Fermented milk products",
+    "generalEntry": null,
+    "entries": [
+      "en:blue-veined-cheeses",
+      "en:buttermilks",
+      "en:camemberts",
+      "en:cheeses",
+      "en:cottage-cheeses",
+      "en:cream-cheeses",
+      "en:fermented-creams",
+      "en:feta",
+      "en:goat-cheeses",
+      "en:greek-style-yogurts",
+      "en:halloumi",
+      "en:kefir",
+      "en:mascarpone",
+      "en:mozzarella",
+      "en:parmigiano-reggiano",
+      "en:plain-yogurts",
+      "en:processed-cheeses",
+      "en:quarks",
+      "en:ricotta"
     ]
   },
   {
@@ -125,6 +210,25 @@
     ]
   },
   {
+    "node": "en:cheeses",
+    "namePl": "Sery",
+    "nameEn": "Cheeses",
+    "generalEntry": "en:cheeses",
+    "entries": [
+      "en:blue-veined-cheeses",
+      "en:camemberts",
+      "en:cheeses",
+      "en:cream-cheeses",
+      "en:feta",
+      "en:goat-cheeses",
+      "en:halloumi",
+      "en:mascarpone",
+      "en:mozzarella",
+      "en:parmigiano-reggiano",
+      "en:ricotta"
+    ]
+  },
+  {
     "node": "en:fatty-fishes",
     "namePl": "Tłuste ryby",
     "nameEn": "Fatty fishes",
@@ -167,6 +271,18 @@
       "en:geese",
       "en:ground-meats",
       "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:italian-cheeses",
+    "namePl": "Sery włoskie",
+    "nameEn": "Italian cheeses",
+    "generalEntry": null,
+    "entries": [
+      "en:mascarpone",
+      "en:mozzarella",
+      "en:parmigiano-reggiano",
+      "en:ricotta"
     ]
   },
   {
@@ -311,6 +427,26 @@
     ]
   },
   {
+    "node": "en:cream-cheeses",
+    "namePl": "Serki kremowe",
+    "nameEn": "Cream cheeses",
+    "generalEntry": "en:cream-cheeses",
+    "entries": [
+      "en:cream-cheeses",
+      "en:mascarpone"
+    ]
+  },
+  {
+    "node": "en:creams",
+    "namePl": "Śmietanki",
+    "nameEn": "Creams",
+    "generalEntry": "en:creams",
+    "entries": [
+      "en:creams",
+      "en:fermented-creams"
+    ]
+  },
+  {
     "node": "en:cured-sausages",
     "namePl": null,
     "nameEn": "Cured sausages",
@@ -321,6 +457,26 @@
     ]
   },
   {
+    "node": "en:dairy-desserts",
+    "namePl": "Desery mleczne",
+    "nameEn": "Dairy desserts",
+    "generalEntry": null,
+    "entries": [
+      "en:greek-style-yogurts",
+      "en:plain-yogurts"
+    ]
+  },
+  {
+    "node": "en:desserts",
+    "namePl": "Desery",
+    "nameEn": "Desserts",
+    "generalEntry": null,
+    "entries": [
+      "en:greek-style-yogurts",
+      "en:plain-yogurts"
+    ]
+  },
+  {
     "node": "en:ducks",
     "namePl": null,
     "nameEn": "Ducks",
@@ -328,6 +484,16 @@
     "entries": [
       "en:chicken-liver",
       "en:ducks"
+    ]
+  },
+  {
+    "node": "en:fermented-dairy-desserts",
+    "namePl": "Fermentowane desery mleczne",
+    "nameEn": "Fermented dairy desserts",
+    "generalEntry": null,
+    "entries": [
+      "en:greek-style-yogurts",
+      "en:plain-yogurts"
     ]
   },
   {
@@ -421,6 +587,16 @@
     ]
   },
   {
+    "node": "en:soured-milks",
+    "namePl": null,
+    "nameEn": "Soured milks",
+    "generalEntry": null,
+    "entries": [
+      "en:buttermilks",
+      "en:kefir"
+    ]
+  },
+  {
     "node": "en:veal-meat",
     "namePl": "Cielęcina",
     "nameEn": "Veal meat",
@@ -428,6 +604,16 @@
     "entries": [
       "en:chicken-liver",
       "en:veal-meat"
+    ]
+  },
+  {
+    "node": "en:yogurts",
+    "namePl": "jogurty",
+    "nameEn": "Yogurts",
+    "generalEntry": null,
+    "entries": [
+      "en:greek-style-yogurts",
+      "en:plain-yogurts"
     ]
   }
 ]
