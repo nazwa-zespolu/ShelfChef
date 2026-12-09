@@ -11982,5 +11982,1159 @@
       "glutenFree": false,
       "lactoseFree": true
     }
+  },
+  {
+    "id": "en:parsley",
+    "namePl": "natka pietruszki",
+    "synonymsPl": [
+      "pietruszka natka",
+      "nać pietruszki",
+      "pietruszka suszona"
+    ],
+    "formsPl": [
+      "natka pietruszki",
+      "natki pietruszki",
+      "natkę pietruszki",
+      "natke pietruszki",
+      "natką pietruszki",
+      "natce pietruszki",
+      "nać pietruszki",
+      "nac pietruszki",
+      "natka",
+      "natki",
+      "natkę",
+      "natke",
+      "natką",
+      "pietruszka natka",
+      "pietruszka suszona",
+      "pietruszki suszonej",
+      "pietruszka liofilizowana",
+      "pietruszka mrożona",
+      "pietruszka mrozona",
+      "pietruszka zielona",
+      "zielona pietruszka",
+      "zielonej pietruszki",
+      "parsley",
+      "petersilie",
+      "prezzemolo"
+    ],
+    "offTags": [
+      "en:parsley"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dill",
+    "namePl": "koperek",
+    "synonymsPl": [
+      "koper",
+      "koper ogrodowy"
+    ],
+    "formsPl": [
+      "koperek",
+      "koperku",
+      "koperkiem",
+      "koper",
+      "kopru",
+      "koprem",
+      "koper ogrodowy",
+      "kopru ogrodowego",
+      "koperek suszony",
+      "koper suszony",
+      "dill"
+    ],
+    "offTags": [
+      "en:dill"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "włoski",
+      "włoskiego",
+      "nasiona",
+      "ogórki z koperkiem"
+    ],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chives",
+    "namePl": "szczypiorek",
+    "synonymsPl": [
+      "szczypior"
+    ],
+    "formsPl": [
+      "szczypiorek",
+      "szczypiorku",
+      "szczypiorkiem",
+      "szczypior",
+      "szczypioru",
+      "szczypiorem",
+      "schnittlauch",
+      "chives"
+    ],
+    "offTags": [
+      "en:chives"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "serek",
+      "twarożek",
+      "z szczypiorkiem",
+      "ze szczypiorkiem"
+    ],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:coriander-leaves",
+    "namePl": "kolendra",
+    "synonymsPl": [
+      "liście kolendry",
+      "kolendra świeża"
+    ],
+    "formsPl": [
+      "kolendra",
+      "kolendry",
+      "kolendrze",
+      "kolendrę",
+      "kolendre",
+      "kolendrą",
+      "liście kolendry",
+      "liscie kolendry",
+      "kolendra świeża",
+      "kolendra swieza",
+      "świeża kolendra",
+      "swieza kolendra",
+      "świeżej kolendry",
+      "swiezej kolendry",
+      "cilantro"
+    ],
+    "offTags": [
+      "en:coriander-leaves"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "nasiona",
+      "mielona",
+      "ziarna"
+    ],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:basils",
+    "namePl": "bazylia",
+    "synonymsPl": [
+      "bazylia świeża",
+      "bazylia suszona"
+    ],
+    "formsPl": [
+      "bazylia",
+      "bazylii",
+      "bazylię",
+      "bazylie",
+      "bazylią",
+      "bazylia świeża",
+      "bazylia swieza",
+      "świeża bazylia",
+      "swieza bazylia",
+      "świeżej bazylii",
+      "swiezej bazylii",
+      "bazylia suszona",
+      "suszona bazylia",
+      "suszonej bazylii",
+      "basilico",
+      "basilikum",
+      "basil"
+    ],
+    "offTags": [
+      "en:basils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "pesto",
+      "sos",
+      "olej",
+      "oliwa"
+    ],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mint",
+    "namePl": "mięta",
+    "synonymsPl": [
+      "mięta świeża",
+      "liście mięty"
+    ],
+    "formsPl": [
+      "mięta",
+      "mieta",
+      "mięty",
+      "miety",
+      "mięcie",
+      "miecie",
+      "miętę",
+      "miete",
+      "miętą",
+      "mięta świeża",
+      "mieta swieza",
+      "świeża mięta",
+      "swieza mieta",
+      "liście mięty",
+      "liscie miety",
+      "liści mięty",
+      "lisci miety"
+    ],
+    "offTags": [
+      "en:mint"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "herbata",
+      "herbatka",
+      "gumy",
+      "cukierki",
+      "czekolada",
+      "napar",
+      "syrop"
+    ],
+    "group": "zioła",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:oregano",
+    "namePl": "oregano",
+    "synonymsPl": [
+      "lebiodka"
+    ],
+    "formsPl": [
+      "oregano",
+      "lebiodka",
+      "lebiodki",
+      "oregano suszone",
+      "origano"
+    ],
+    "offTags": [
+      "en:oregano"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:marjoram",
+    "namePl": "majeranek",
+    "synonymsPl": [
+      "majeranek suszony"
+    ],
+    "formsPl": [
+      "majeranek",
+      "majeranku",
+      "majerankiem",
+      "majeranek suszony"
+    ],
+    "offTags": [
+      "en:marjoram",
+      "en:dried-marjoram"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:thyme",
+    "namePl": "tymianek",
+    "synonymsPl": [],
+    "formsPl": [
+      "tymianek",
+      "tymianku",
+      "tymiankiem",
+      "tymianek suszony",
+      "tymianek świeży",
+      "tymianek swiezy",
+      "thymian",
+      "thyme"
+    ],
+    "offTags": [
+      "en:thyme"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:rosemary",
+    "namePl": "rozmaryn",
+    "synonymsPl": [],
+    "formsPl": [
+      "rozmaryn",
+      "rozmarynu",
+      "rozmarynem",
+      "rozmaryn suszony",
+      "rozmaryn świeży",
+      "rozmaryn swiezy",
+      "gałązka rozmarynu",
+      "galazka rozmarynu",
+      "rosmarin",
+      "rosemary"
+    ],
+    "offTags": [
+      "en:rosemary"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:bay-laurel",
+    "namePl": "liść laurowy",
+    "synonymsPl": [
+      "liście laurowe",
+      "listek laurowy",
+      "bobkowy"
+    ],
+    "formsPl": [
+      "liść laurowy",
+      "lisc laurowy",
+      "liścia laurowego",
+      "liscia laurowego",
+      "liściem laurowym",
+      "lisciem laurowym",
+      "liście laurowe",
+      "liscie laurowe",
+      "liści laurowych",
+      "lisci laurowych",
+      "liśćmi laurowymi",
+      "liscmi laurowymi",
+      "listek laurowy",
+      "listki laurowe",
+      "listków laurowych",
+      "listkow laurowych",
+      "liść bobkowy",
+      "lisc bobkowy",
+      "liście bobkowe",
+      "liscie bobkowe",
+      "wawrzyn"
+    ],
+    "offTags": [
+      "en:bay-laurel"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:herbes-de-provence",
+    "namePl": "zioła prowansalskie",
+    "synonymsPl": [],
+    "formsPl": [
+      "zioła prowansalskie",
+      "ziola prowansalskie",
+      "ziół prowansalskich",
+      "ziol prowansalskich",
+      "ziołami prowansalskimi",
+      "ziolami prowansalskimi",
+      "herbes de provence"
+    ],
+    "offTags": [
+      "en:herbes-de-provence"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:salts",
+    "namePl": "sól",
+    "synonymsPl": [
+      "sól kuchenna",
+      "sól morska",
+      "sól himalajska",
+      "sól jodowana"
+    ],
+    "formsPl": [
+      "sól",
+      "sol",
+      "soli",
+      "solą",
+      "sola",
+      "sole",
+      "sól kuchenna",
+      "sol kuchenna",
+      "soli kuchennej",
+      "sól morska",
+      "sol morska",
+      "soli morskiej",
+      "sól himalajska",
+      "sol himalajska",
+      "sól jodowana",
+      "sol jodowana",
+      "sól kamienna",
+      "sol kamienna",
+      "sól kłodawska",
+      "sol klodawska",
+      "sól warzona",
+      "sol warzona"
+    ],
+    "offTags": [
+      "en:salts"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "selerowa",
+      "ziołowa",
+      "czosnkowa",
+      "do kąpieli",
+      "peklowa",
+      "peklująca"
+    ],
+    "group": "przyprawy",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:peppers",
+    "namePl": "pieprz",
+    "synonymsPl": [
+      "pieprz czarny",
+      "pieprz mielony",
+      "pieprz ziarnisty",
+      "pieprz biały"
+    ],
+    "formsPl": [
+      "pieprz",
+      "pieprzu",
+      "pieprzem",
+      "pieprz czarny",
+      "pieprzu czarnego",
+      "czarny pieprz",
+      "czarnego pieprzu",
+      "pieprz mielony",
+      "pieprzu mielonego",
+      "pieprz ziarnisty",
+      "pieprz biały",
+      "pieprz bialy",
+      "pieprz kolorowy",
+      "pieprz zielony",
+      "pieprz w ziarnach"
+    ],
+    "offTags": [
+      "en:peppers"
+    ],
+    "excludeTags": [
+      "en:jalapenos",
+      "en:friggitelli",
+      "en:red-peppers",
+      "en:sichuan-pepper"
+    ],
+    "excludeWords": [
+      "cytrynowy",
+      "cayenne",
+      "ziołowy",
+      "syczuański"
+    ],
+    "group": "przyprawy",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:paprika",
+    "namePl": "papryka mielona",
+    "synonymsPl": [
+      "papryka słodka",
+      "papryka wędzona",
+      "papryka ostra mielona"
+    ],
+    "formsPl": [
+      "papryka mielona",
+      "papryki mielonej",
+      "papryką mieloną",
+      "paprykę mieloną",
+      "papryke mielona",
+      "papryka słodka",
+      "papryka slodka",
+      "papryki słodkiej",
+      "papryki slodkiej",
+      "papryka słodka mielona",
+      "papryka slodka mielona",
+      "papryka wędzona",
+      "papryka wedzona",
+      "papryki wędzonej",
+      "papryki wedzonej",
+      "papryka ostra mielona",
+      "papryka ostra",
+      "papryki ostrej",
+      "słodka papryka",
+      "slodka papryka",
+      "wędzona papryka",
+      "wedzona papryka",
+      "pimentón",
+      "pimenton",
+      "paprika"
+    ],
+    "offTags": [
+      "en:paprika"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chili-peppers",
+    "namePl": "chili",
+    "synonymsPl": [
+      "papryczka chili",
+      "płatki chili",
+      "chili w proszku",
+      "pieprz cayenne"
+    ],
+    "formsPl": [
+      "chili",
+      "papryczka chili",
+      "papryczki chili",
+      "papryczek chili",
+      "papryczkę chili",
+      "papryczke chili",
+      "płatki chili",
+      "platki chili",
+      "płatków chili",
+      "platkow chili",
+      "chili w proszku",
+      "pieprz cayenne",
+      "pieprzu cayenne",
+      "cayenne",
+      "chilli",
+      "papryczka",
+      "papryczki",
+      "papryczek",
+      "jalapeño",
+      "jalapeno",
+      "peperoncino"
+    ],
+    "offTags": [
+      "en:chili-peppers"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "sos",
+      "ketchup",
+      "czekolada",
+      "chipsy",
+      "pasta",
+      "olej"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cinnamon",
+    "namePl": "cynamon",
+    "synonymsPl": [
+      "laska cynamonu",
+      "cynamon mielony"
+    ],
+    "formsPl": [
+      "cynamon",
+      "cynamonu",
+      "cynamonem",
+      "laska cynamonu",
+      "laski cynamonu",
+      "lasek cynamonu",
+      "cynamon mielony",
+      "cynamonu mielonego"
+    ],
+    "offTags": [
+      "en:cinnamon"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "bułka",
+      "ciastka",
+      "płatki",
+      "herbata"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:nutmeg",
+    "namePl": "gałka muszkatołowa",
+    "synonymsPl": [
+      "muszkat"
+    ],
+    "formsPl": [
+      "gałka muszkatołowa",
+      "galka muszkatolowa",
+      "gałki muszkatołowej",
+      "galki muszkatolowej",
+      "gałkę muszkatołową",
+      "galke muszkatolowa",
+      "gałką muszkatołową",
+      "gałka muszkatołowa mielona",
+      "galka muszkatolowa mielona"
+    ],
+    "offTags": [
+      "en:nutmeg"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cloves",
+    "namePl": "goździki",
+    "synonymsPl": [
+      "goździk"
+    ],
+    "formsPl": [
+      "goździki",
+      "gozdziki",
+      "goździk",
+      "gozdzik",
+      "goździka",
+      "gozdzika",
+      "goździków",
+      "gozdzikow",
+      "goździkami",
+      "gozdzikami",
+      "goździkach",
+      "gozdzikach",
+      "goździki mielone",
+      "gozdziki mielone"
+    ],
+    "offTags": [
+      "en:cloves"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "kwiaty",
+      "bukiet"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cumin",
+    "namePl": "kmin rzymski",
+    "synonymsPl": [
+      "kumin"
+    ],
+    "formsPl": [
+      "kmin rzymski",
+      "kminu rzymskiego",
+      "kminem rzymskim",
+      "kumin",
+      "kuminu",
+      "kuminem",
+      "kmin rzymski mielony",
+      "cumin",
+      "comino"
+    ],
+    "offTags": [
+      "en:cumin"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:caraway-seeds",
+    "namePl": "kminek",
+    "synonymsPl": [],
+    "formsPl": [
+      "kminek",
+      "kminku",
+      "kminkiem",
+      "kminek mielony",
+      "kminek cały",
+      "kminek caly"
+    ],
+    "offTags": [
+      "en:caraway-seeds"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cardamom",
+    "namePl": "kardamon",
+    "synonymsPl": [],
+    "formsPl": [
+      "kardamon",
+      "kardamonu",
+      "kardamonem"
+    ],
+    "offTags": [
+      "en:cardamom"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:curry-powders",
+    "namePl": "curry",
+    "synonymsPl": [
+      "przyprawa curry",
+      "curry w proszku"
+    ],
+    "formsPl": [
+      "curry",
+      "przyprawa curry",
+      "przyprawy curry",
+      "curry w proszku",
+      "curry madras"
+    ],
+    "offTags": [
+      "en:curry-powders"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "sos",
+      "pasta",
+      "danie",
+      "ketchup"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:turmeric",
+    "namePl": "kurkuma",
+    "synonymsPl": [],
+    "formsPl": [
+      "kurkuma",
+      "kurkumy",
+      "kurkumę",
+      "kurkume",
+      "kurkumą",
+      "kurkumie",
+      "kurkuma mielona"
+    ],
+    "offTags": [
+      "en:turmeric"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "shot",
+      "napój",
+      "kapsułki"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:ginger",
+    "namePl": "imbir",
+    "synonymsPl": [
+      "korzeń imbiru",
+      "imbir mielony",
+      "imbir świeży"
+    ],
+    "formsPl": [
+      "imbir",
+      "imbiru",
+      "imbirem",
+      "imbirze",
+      "korzeń imbiru",
+      "korzen imbiru",
+      "korzenia imbiru",
+      "imbir mielony",
+      "imbiru mielonego",
+      "imbir świeży",
+      "imbir swiezy",
+      "świeży imbir",
+      "swiezy imbir",
+      "świeżego imbiru",
+      "swiezego imbiru"
+    ],
+    "offTags": [
+      "en:ginger"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "shot",
+      "marynowany",
+      "kandyzowany",
+      "piernik",
+      "pierniki",
+      "sok",
+      "herbata",
+      "konfitura",
+      "napój",
+      "w czekoladzie"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:allspices",
+    "namePl": "ziele angielskie",
+    "synonymsPl": [
+      "ziarna ziela angielskiego",
+      "pimento"
+    ],
+    "formsPl": [
+      "ziele angielskie",
+      "ziela angielskiego",
+      "zielem angielskim",
+      "ziarna ziela angielskiego",
+      "ziarnka ziela angielskiego",
+      "kulki ziela angielskiego"
+    ],
+    "offTags": [
+      "en:allspices"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:juniper-berries",
+    "namePl": "jałowiec",
+    "synonymsPl": [
+      "owoce jałowca",
+      "ziarna jałowca"
+    ],
+    "formsPl": [
+      "jałowiec",
+      "jalowiec",
+      "jałowca",
+      "jalowca",
+      "jałowcem",
+      "jalowcem",
+      "owoce jałowca",
+      "owoce jalowca",
+      "owoców jałowca",
+      "owocow jalowca",
+      "ziarna jałowca",
+      "ziarna jalowca",
+      "jagody jałowca",
+      "jagody jalowca"
+    ],
+    "offTags": [
+      "en:juniper-berries"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "gin",
+      "wódka"
+    ],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:vanilla",
+    "namePl": "wanilia",
+    "synonymsPl": [
+      "laska wanilii",
+      "ekstrakt waniliowy",
+      "pasta waniliowa"
+    ],
+    "formsPl": [
+      "wanilia",
+      "wanilii",
+      "wanilię",
+      "wanilie",
+      "wanilią",
+      "laska wanilii",
+      "laski wanilii",
+      "lasek wanilii",
+      "ekstrakt waniliowy",
+      "ekstraktu waniliowego",
+      "ekstrakt z wanilii",
+      "pasta waniliowa",
+      "pasty waniliowej"
+    ],
+    "offTags": [
+      "en:vanilla"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "cukier",
+      "budyń",
+      "lody",
+      "jogurt",
+      "aromat",
+      "serek",
+      "smak",
+      "herbata"
+    ],
+    "group": "słodkie i do pieczenia",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:garlic-powders",
+    "namePl": "czosnek granulowany",
+    "synonymsPl": [
+      "czosnek suszony",
+      "czosnek w proszku"
+    ],
+    "formsPl": [
+      "czosnek granulowany",
+      "czosnku granulowanego",
+      "czosnkiem granulowanym",
+      "czosnek suszony",
+      "czosnku suszonego",
+      "czosnek w proszku",
+      "czosnek mielony",
+      "czosnku mielonego",
+      "granulowany czosnek",
+      "garlic powder"
+    ],
+    "offTags": [
+      "en:garlic-powders"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "przyprawy",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
   }
 ]
