@@ -29,6 +29,7 @@ import ProductCatalogView from './ProductCatalogView';
 import {ProductPhotoDraft, type ProductPhotoSource} from './infrastructure/productPhotos';
 import {resolveProductPhotoUri} from './infrastructure/productPhotoPaths';
 import {useScannerCameraPermission} from './hooks/useScannerCameraPermission';
+import {OffCategoryDebugPanel, SHOW_OFF_CATEGORY_DEBUG} from './components/OffCategoryDebugPanel';
 
 const MANUAL_HEADER_LINE_HEIGHT = 22;
 const MANUAL_HEADER_LINES = 2;
@@ -958,6 +959,7 @@ function ProductScannerVisionContent({
         ) : null}
         {sheetMode === 'details' && scannedProduct ? (
           <View style={styles.sheetContent}>
+            {SHOW_OFF_CATEGORY_DEBUG ? <OffCategoryDebugPanel ean={scannedProduct.ean} name={scannedProduct.name} /> : null}
             <View style={styles.expirationSection}>
               <Text style={styles.inputLabel}>
                 Data ważności: {expirationDate

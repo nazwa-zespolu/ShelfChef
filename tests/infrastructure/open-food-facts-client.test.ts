@@ -53,6 +53,37 @@ describe("HttpOpenFoodFactsClient", () => {
     });
   });
 
+  it("returns raw category tags for the category debug preview", async () => {
+    const fetchFn = jest.fn<Promise<FetchResponse>, [string, FetchInit?]>(async () => ({
+      status: 200,
+      ok: true,
+      json: async () => ({
+        status: 1,
+        product: {
+          product_name: "Mleko UHT",
+          categories: "Nabiał, Mleko",
+          categories_tags: ["en:dairies", "en:milks", "en:uht-milks"],
+          allergens_tags: ["en:milk"],
+        },
+      }),
+    }));
+    const client = new HttpOpenFoodFactsClient({ fetchFn });
+
+    const result = await client.fetchCategoryDebugInfo("5901234567890");
+
+    expect(fetchFn).toHaveBeenCalledWith(
+      expect.stringContaining("categories_tags%2Cingredients_analysis_tags%2Callergens_tags"),
+      expect.anything(),
+    );
+    expect(result).toEqual({
+      productName: "Mleko UHT",
+      categoriesText: "Nabiał, Mleko",
+      categoriesTags: ["en:dairies", "en:milks", "en:uht-milks"],
+      ingredientsAnalysisTags: [],
+      allergensTags: ["en:milk"],
+    });
+  });
+
   it("throws TimeoutError when fetch is aborted by timeout", async () => {
     const fetchFn = jest.fn().mockImplementation((_url, init: FetchInit | undefined) => {
       const signal = init?.signal as AbortSignal | undefined;
