@@ -36,6 +36,7 @@
       "en:canned-peas",
       "en:canned-pineapples",
       "en:canned-tomatoes",
+      "en:capers",
       "en:caraway-seeds",
       "en:cardamom",
       "en:carrots",
@@ -86,12 +87,14 @@
       "en:ginger",
       "en:grapes",
       "en:grated-coconut",
+      "en:grated-horseradish",
       "en:green-beans",
       "en:green-peas",
       "en:hazelnuts",
       "en:herbes-de-provence",
       "en:jams",
       "en:juniper-berries",
+      "en:ketchup",
       "en:kiwifruits",
       "en:kohlrabi",
       "en:lasagna-sheets",
@@ -229,6 +232,7 @@
       "en:canned-peas",
       "en:canned-pineapples",
       "en:canned-tomatoes",
+      "en:capers",
       "en:caraway-seeds",
       "en:cardamom",
       "en:carrots",
@@ -279,12 +283,14 @@
       "en:ginger",
       "en:grapes",
       "en:grated-coconut",
+      "en:grated-horseradish",
       "en:green-beans",
       "en:green-peas",
       "en:hazelnuts",
       "en:herbes-de-provence",
       "en:jams",
       "en:juniper-berries",
+      "en:ketchup",
       "en:kiwifruits",
       "en:kohlrabi",
       "en:lasagna-sheets",
@@ -436,6 +442,7 @@
       "en:green-beans",
       "en:green-peas",
       "en:jams",
+      "en:ketchup",
       "en:kiwifruits",
       "en:kohlrabi",
       "en:leeks",
@@ -479,6 +486,67 @@
     ]
   },
   {
+    "node": "en:condiments",
+    "namePl": "Przyprawy",
+    "nameEn": "Condiments",
+    "generalEntry": null,
+    "entries": [
+      "en:allspices",
+      "en:balsamic-vinegars",
+      "en:barbecue-sauces",
+      "en:basils",
+      "en:bay-laurel",
+      "en:capers",
+      "en:caraway-seeds",
+      "en:cardamom",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:chili-peppers",
+      "en:chives",
+      "en:cider-vinegars",
+      "en:cinnamon",
+      "en:cloves",
+      "en:coriander-leaves",
+      "en:cumin",
+      "en:curry-pastes",
+      "en:curry-powders",
+      "en:dill",
+      "en:garlic-powders",
+      "en:garlics",
+      "en:ginger",
+      "en:grated-horseradish",
+      "en:herbes-de-provence",
+      "en:hot-sauces",
+      "en:juniper-berries",
+      "en:ketchup",
+      "en:marjoram",
+      "en:mayonnaises",
+      "en:mint",
+      "en:mustards",
+      "en:nuoc-mam-sauce",
+      "en:nutmeg",
+      "en:onions",
+      "en:oregano",
+      "en:oyster-sauces",
+      "en:paprika",
+      "en:parsley",
+      "en:peppers",
+      "en:pestos",
+      "en:rice-vinegars",
+      "en:rosemary",
+      "en:salts",
+      "en:soy-sauces",
+      "en:sriracha-sauces",
+      "en:sweet-chili-sauces",
+      "en:thyme",
+      "en:tomato-purees",
+      "en:turmeric",
+      "en:vanilla",
+      "en:vinegars",
+      "en:worcestershire-sauces"
+    ]
+  },
+  {
     "node": "en:vegetable-based-foods-and-beverages",
     "namePl": "Żywność i napoje na bazie warzyw",
     "nameEn": "Vegetable-based foods and beverages",
@@ -511,6 +579,7 @@
       "en:garlics",
       "en:green-beans",
       "en:green-peas",
+      "en:ketchup",
       "en:kohlrabi",
       "en:leeks",
       "en:lettuces",
@@ -569,6 +638,7 @@
       "en:garlics",
       "en:green-beans",
       "en:green-peas",
+      "en:ketchup",
       "en:kohlrabi",
       "en:leeks",
       "en:lettuces",
@@ -727,48 +797,6 @@
       "en:tomatoes",
       "en:white-cabbage",
       "en:zucchini"
-    ]
-  },
-  {
-    "node": "en:condiments",
-    "namePl": "Przyprawy",
-    "nameEn": "Condiments",
-    "generalEntry": null,
-    "entries": [
-      "en:allspices",
-      "en:basils",
-      "en:bay-laurel",
-      "en:caraway-seeds",
-      "en:cardamom",
-      "en:celeriac",
-      "en:celery-stalk",
-      "en:chili-peppers",
-      "en:chives",
-      "en:cinnamon",
-      "en:cloves",
-      "en:coriander-leaves",
-      "en:cumin",
-      "en:curry-powders",
-      "en:dill",
-      "en:garlic-powders",
-      "en:garlics",
-      "en:ginger",
-      "en:herbes-de-provence",
-      "en:juniper-berries",
-      "en:marjoram",
-      "en:mint",
-      "en:nutmeg",
-      "en:onions",
-      "en:oregano",
-      "en:paprika",
-      "en:parsley",
-      "en:peppers",
-      "en:rosemary",
-      "en:salts",
-      "en:thyme",
-      "en:tomato-purees",
-      "en:turmeric",
-      "en:vanilla"
     ]
   },
   {
@@ -1019,6 +1047,7 @@
       "en:dill",
       "en:garlic-powders",
       "en:garlics",
+      "en:grated-horseradish",
       "en:herbes-de-provence",
       "en:juniper-berries",
       "en:marjoram",
@@ -1223,6 +1252,27 @@
       "en:peppers",
       "en:turmeric",
       "en:vanilla"
+    ]
+  },
+  {
+    "node": "en:sauces",
+    "namePl": "Sosy",
+    "nameEn": "Sauces",
+    "generalEntry": null,
+    "entries": [
+      "en:barbecue-sauces",
+      "en:hot-sauces",
+      "en:ketchup",
+      "en:mayonnaises",
+      "en:mustards",
+      "en:nuoc-mam-sauce",
+      "en:oyster-sauces",
+      "en:pestos",
+      "en:soy-sauces",
+      "en:sriracha-sauces",
+      "en:sweet-chili-sauces",
+      "en:tomato-purees",
+      "en:worcestershire-sauces"
     ]
   },
   {
@@ -1597,6 +1647,34 @@
     ]
   },
   {
+    "node": "en:spreads",
+    "namePl": "Smarowidła",
+    "nameEn": "Spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:butters",
+      "en:grated-horseradish",
+      "en:jams",
+      "en:margarines",
+      "en:peanut-butters",
+      "en:tahini"
+    ]
+  },
+  {
+    "node": "en:tomatoes-and-their-products",
+    "namePl": "Pomidory i produkty z pomidorów",
+    "nameEn": "Tomatoes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-tomatoes",
+      "en:dried-tomatoes",
+      "en:ketchup",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes"
+    ]
+  },
+  {
     "node": "en:tropical-fruits",
     "namePl": null,
     "nameEn": "Tropical fruits",
@@ -1690,32 +1768,6 @@
     ]
   },
   {
-    "node": "en:spreads",
-    "namePl": "Smarowidła",
-    "nameEn": "Spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:butters",
-      "en:jams",
-      "en:margarines",
-      "en:peanut-butters",
-      "en:tahini"
-    ]
-  },
-  {
-    "node": "en:tomatoes-and-their-products",
-    "namePl": "Pomidory i produkty z pomidorów",
-    "nameEn": "Tomatoes and their products",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-tomatoes",
-      "en:dried-tomatoes",
-      "en:tomato-pastes",
-      "en:tomato-purees",
-      "en:tomatoes"
-    ]
-  },
-  {
     "node": "en:citrus",
     "namePl": "Cytrusy",
     "nameEn": "Citrus",
@@ -1776,6 +1828,42 @@
     ]
   },
   {
+    "node": "en:pickles",
+    "namePl": "Produkty marynowane",
+    "nameEn": "Pickles",
+    "generalEntry": null,
+    "entries": [
+      "en:capers",
+      "en:olives",
+      "en:pickled-cucumbers",
+      "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:plant-based-pickles",
+    "namePl": "Marynowane produkty roślinne",
+    "nameEn": "Plant-based pickles",
+    "generalEntry": null,
+    "entries": [
+      "en:capers",
+      "en:olives",
+      "en:pickled-cucumbers",
+      "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:plant-based-spreads",
+    "namePl": "Roślinne smarowidła",
+    "nameEn": "Plant-based spreads",
+    "generalEntry": null,
+    "entries": [
+      "en:grated-horseradish",
+      "en:jams",
+      "en:peanut-butters",
+      "en:tahini"
+    ]
+  },
+  {
     "node": "en:pork",
     "namePl": "Wieprzowina",
     "nameEn": "Pork",
@@ -1833,6 +1921,18 @@
       "en:olive-oils",
       "en:sesame-oils",
       "en:vegetable-oils"
+    ]
+  },
+  {
+    "node": "en:vinegars",
+    "namePl": "Ocet",
+    "nameEn": "Vinegars",
+    "generalEntry": "en:vinegars",
+    "entries": [
+      "en:balsamic-vinegars",
+      "en:cider-vinegars",
+      "en:rice-vinegars",
+      "en:vinegars"
     ]
   },
   {
@@ -1990,6 +2090,17 @@
     ]
   },
   {
+    "node": "en:hot-sauces",
+    "namePl": "Pikantne sosy",
+    "nameEn": "Hot sauces",
+    "generalEntry": "en:hot-sauces",
+    "entries": [
+      "en:hot-sauces",
+      "en:sriracha-sauces",
+      "en:sweet-chili-sauces"
+    ]
+  },
+  {
     "node": "en:meat-alternatives",
     "namePl": "Alternatywy mięsa",
     "nameEn": "Meat alternatives",
@@ -1998,39 +2109,6 @@
       "en:halloumi",
       "en:textured-vegetable-protein",
       "xx:tofu"
-    ]
-  },
-  {
-    "node": "en:pickles",
-    "namePl": "Produkty marynowane",
-    "nameEn": "Pickles",
-    "generalEntry": null,
-    "entries": [
-      "en:olives",
-      "en:pickled-cucumbers",
-      "en:sauerkrauts"
-    ]
-  },
-  {
-    "node": "en:plant-based-pickles",
-    "namePl": "Marynowane produkty roślinne",
-    "nameEn": "Plant-based pickles",
-    "generalEntry": null,
-    "entries": [
-      "en:olives",
-      "en:pickled-cucumbers",
-      "en:sauerkrauts"
-    ]
-  },
-  {
-    "node": "en:plant-based-spreads",
-    "namePl": "Roślinne smarowidła",
-    "nameEn": "Plant-based spreads",
-    "generalEntry": null,
-    "entries": [
-      "en:jams",
-      "en:peanut-butters",
-      "en:tahini"
     ]
   },
   {
@@ -2435,6 +2513,16 @@
     "entries": [
       "en:butters",
       "en:margarines"
+    ]
+  },
+  {
+    "node": "en:tomato-sauces",
+    "namePl": "Sosy pomidorowe",
+    "nameEn": "Tomato sauces",
+    "generalEntry": null,
+    "entries": [
+      "en:ketchup",
+      "en:tomato-purees"
     ]
   },
   {
