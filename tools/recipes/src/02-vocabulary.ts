@@ -1,0 +1,524 @@
+/**
+ * Słownik składników (sekcja 4 poradnika recipe-dataset.md).
+ *
+ *   tsx src/02-vocabulary.ts candidates   → .cache/candidates/<gałąź>.jsonl
+ *   tsx src/02-vocabulary.ts status       → które gałęzie mają już decyzje w drafcie
+ *   tsx src/02-vocabulary.ts validate     → reguły z sekcji 4, data/ambiguous-nodes.json,
+ *                                           przy braku błędów data/vocabulary.json
+ *   tsx src/02-vocabulary.ts coverage     → notes/vocabulary-coverage.md (dodatek 17.1, bez sieci)
+ */
+import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+import {
+  CACHE_DIR,
+  DATA_DIR,
+  NOTES_DIR,
+  ancestors,
+  descendants,
+  loadTaxonomy,
+  type Taxonomy,
+} from "./common.js";
+
+const DRAFT = path.join(DATA_DIR, "vocabulary.draft.jsonl");
+const FINAL = path.join(DATA_DIR, "vocabulary.json");
+const AMBIGUOUS = path.join(DATA_DIR, "ambiguous-nodes.json");
+const CANDIDATES_DIR = path.join(CACHE_DIR, "candidates");
+
+// ---------------------------------------------------------------------------
+// Gałęzie kandydatów. Kolejność ma znaczenie: węzeł z wieloma rodzicami trafia
+// do pierwszej gałęzi, pod którą leży.
+// ---------------------------------------------------------------------------
+export const BRANCHES: { name: string; roots: string[] }[] = [
+  { name: "meat", roots: ["en:meats-and-their-products", "en:meats"] },
+  { name: "fish", roots: ["en:seafood", "en:fishes-and-their-products"] },
+  { name: "eggs", roots: ["en:eggs-and-their-products", "en:eggs"] },
+  { name: "dairy", roots: ["en:dairies", "en:fromages-blancs-petit-suisses-and-skyr", "en:cheeses"] },
+  { name: "plant-alternatives", roots: ["en:dairy-substitutes", "en:meat-alternatives", "en:plant-based-milk-alternatives"] },
+  { name: "fats", roots: ["en:fats", "en:vegetable-fats"] },
+  { name: "legumes", roots: ["en:legumes-and-their-products"] },
+  { name: "vegetables", roots: ["en:vegetables-based-foods", "en:potatoes-and-their-products", "en:pumpkin-and-squash-plant-products", "en:sweet-potatoes-and-their-products", "en:seaweeds-and-their-products", "en:sprouts", "en:olive-tree-products", "en:pickles", "en:plant-based-pickles"] },
+  { name: "fruits", roots: ["en:fruit-based-foods-and-beverages", "en:fruits-based-foods", "en:fruit-based-foods"] },
+  { name: "nuts-seeds", roots: ["en:nuts-and-their-products", "en:seeds", "en:sunflower-seeds-and-their-products"] },
+  { name: "cereals-pasta", roots: ["en:cereals-and-potatoes", "en:pastas-and-dumplings", "en:pastas", "en:flours", "en:flakes", "en:starches", "en:bran", "en:puffed-grains"] },
+  { name: "herbs-spices", roots: ["en:herbs-and-spices", "en:spices", "en:culinary-plants", "en:salts", "en:mixtures-of-herbs-and-spices"] },
+  { name: "sauces-condiments", roots: ["en:condiments", "en:sauces", "en:vinegars", "en:spreads", "en:plant-based-spreads"] },
+  { name: "sweet-baking", roots: ["en:sweeteners", "en:bee-products", "en:syrups", "en:cocoa-and-its-products", "en:food-additives", "en:cooking-helpers"] },
+  { name: "other", roots: ["en:plant-based-foods", "en:broths", "en:canned-foods", "en:frozen-foods", "en:dried-products", "en:fermented-foods", "en:coffees"] },
+];
+
+/** Poddrzewa w całości odrzucane jako nie-składniki. */
+const HARD_EXCLUDE_ROOTS = [
+  "en:meals", "en:desserts", "en:dairy-desserts", "en:confectioneries", "en:sweet-snacks", "en:biscuits-and-crackers",
+  "en:biscuits-and-cakes", "en:cakes", "en:pastries", "en:viennoiseries", "en:breakfast-cereals", "en:sandwiches",
+  "en:pizzas-pies-and-quiches", "en:pizzas", "en:pies", "en:sweet-pies", "en:baby-foods", "en:dietary-supplements",
+  "en:alcoholic-beverages", "en:wines", "en:beers", "en:spirits", "en:liqueurs", "en:ciders", "en:sodas",
+  "en:carbonated-drinks", "en:soft-drinks", "en:energy-drinks", "en:juices-and-nectars", "en:fruit-juices",
+  "en:nectars", "en:teas", "en:tea-bags", "en:herbal-teas", "en:iced-teas", "en:dairy-drinks", "en:sweetened-beverages",
+  "en:salty-snacks", "en:appetizers", "en:crisps", "en:chips-and-fries-snacks", "en:chocolates", "en:candies",
+  "en:ice-creams-and-sorbets", "en:frozen-desserts", "en:variety-packs", "en:festive-foods", "en:terrines",
+  "en:pates", "en:soups", "en:salads", "en:prepared-salads", "en:verrines", "en:skewers", "en:food-decorations",
+  "en:meal-kits", "en:incorrect-product-type", "en:specific-products", "en:potted-plants", "en:bars",
+  "en:cereal-bars", "en:breakfast-biscuits", "en:pet-food", "en:non-food-products", "en:dessert-sauces",
+  "en:crepes-and-pancakes", "en:waffles", "en:puffed-cereal-cakes", "en:dried-fruit-and-seed-mixes",
+  "en:nut-confectioneries", "en:caviar-substitutes",
+].filter(Boolean);
+
+const GEO_ADJECTIVES = [
+  "andorran", "austrian", "belgian", "british", "bulgarian", "chinese", "croatian", "cypriot", "czech", "danish",
+  "dutch", "english", "finnish", "french", "german", "greek", "hungarian", "irish", "italian", "japanese", "korean",
+  "lithuanian", "norwegian", "polish", "portuguese", "romanian", "scottish", "slovenian", "spanish", "swedish",
+  "swiss", "turkish", "welsh", "american", "brazilian", "armenian", "canadian", "mexican", "thai", "indian",
+];
+
+/** Wzorce identyfikatorów: geografia, marketing, sposób przygotowania, zbyt ogólne. Zwraca powód odrzucenia. */
+function rejectReason(id: string, node: Taxonomy[string]): string | null {
+  const slug = id.slice(3);
+  if (/-and-(their|its)-products$/.test(slug)) return "general-products-node";
+  if (/(^|-)from-/.test(slug)) return "geo";
+  if (GEO_ADJECTIVES.some((g) => slug.startsWith(g + "-") || slug.includes("-" + g + "-"))) return "geo";
+  if (node.origins && !node.name?.pl) return "geo-origin"; // chronione nazwy pochodzenia bez polskiej nazwy
+  if (node.protected_name_type && !node.name?.pl) return "geo-protected";
+  if (/(^|-)(organic|fair-trade|bio|premium|light|lights|low|reduced|reduced-fat|without|sugar-free|no-added|added|extra|superior|traditional|artisanal|homemade|gourmet|high|enriched|fortified|flavoured|flavored|for-babies|for-children|kids|diet|slimming|instant|ready-to|xxl)(-|$)/.test(slug))
+    return "marketing";
+  if (/(^|-)(raw|boiled|steamed|cooked|fried|roasted|grilled|baked|braised|stewed|microwaved|drained|reheated|sauteed|stuffed|in-sauce|with)(-|$)/.test(slug))
+    return "preparation-state";
+  if (/\d/.test(slug)) return "numeric-variant";
+  if (/(^|-)(variety-packs?|assortments?|mixes-for|gift|boxes|kits?)(-|$)/.test(slug)) return "packaging";
+  return null;
+}
+
+interface Candidate {
+  id: string;
+  en: string | null;
+  pl: string | null;
+  descendants: number;
+  parents: string[];
+}
+
+function cmdCandidates() {
+  const tax = loadTaxonomy("categories.json");
+  const memoA = new Map<string, Set<string>>();
+  const memoD = new Map<string, Set<string>>();
+  const hard = new Set(HARD_EXCLUDE_ROOTS.filter((r) => tax[r]));
+  const missingRoots = BRANCHES.flatMap((b) => b.roots).filter((r) => !tax[r]);
+  if (missingRoots.length) console.warn("branch roots not in taxonomy (ignored):", missingRoots.join(", "));
+
+  const byBranch = new Map<string, Candidate[]>();
+  const rejected = new Map<string, number>();
+  const bump = (k: string) => rejected.set(k, (rejected.get(k) ?? 0) + 1);
+
+  for (const [id, node] of Object.entries(tax)) {
+    if (!id.startsWith("en:")) continue;
+    const up = new Set([id, ...ancestors(tax, id, memoA)]);
+    if ([...up].some((a) => hard.has(a))) {
+      bump("hard-excluded-subtree");
+      continue;
+    }
+    const reason = rejectReason(id, node);
+    if (reason) {
+      bump(reason);
+      continue;
+    }
+    const branch = BRANCHES.find((b) => b.roots.some((r) => up.has(r)));
+    if (!branch) {
+      bump("no-branch");
+      continue;
+    }
+    const list = byBranch.get(branch.name) ?? [];
+    list.push({
+      id,
+      en: node.name?.en ?? null,
+      pl: node.name?.pl ?? null,
+      descendants: descendants(tax, id, memoD).size,
+      parents: (node.parents ?? []).filter((p) => tax[p]),
+    });
+    byBranch.set(branch.name, list);
+  }
+
+  mkdirSync(CANDIDATES_DIR, { recursive: true });
+  for (const f of readdirSync(CANDIDATES_DIR)) if (f.endsWith(".jsonl")) writeFileSync(path.join(CANDIDATES_DIR, f), "");
+  let total = 0;
+  for (const b of BRANCHES) {
+    const list = (byBranch.get(b.name) ?? []).sort((x, y) => x.id.localeCompare(y.id));
+    total += list.length;
+    writeFileSync(path.join(CANDIDATES_DIR, `${b.name}.jsonl`), list.map((c) => JSON.stringify(c)).join("\n") + "\n");
+    console.log(`${b.name.padEnd(20)} ${String(list.length).padStart(5)}`);
+  }
+  console.log(`total candidates ${total}`);
+  console.log("rejected:", Object.fromEntries([...rejected].sort((a, b) => b[1] - a[1])));
+}
+
+// ---------------------------------------------------------------------------
+// Schemat pozycji (sekcja 4) + pola pomocnicze potoku.
+// ---------------------------------------------------------------------------
+export const GROUPS = [
+  "mięso", "ryby", "wędliny i przetwory", "jaja", "nabiał", "zamienniki roślinne", "tłuszcze", "strączkowe", "warzywa", "grzyby", "owoce",
+  "orzechy i nasiona", "zboża", "makarony", "pieczywo", "przyprawy", "zioła", "sosy i dodatki", "słodkie i do pieczenia",
+  "inne",
+] as const;
+/** Grupy, dla których walidator wymaga wykluczeń gałęzi przetworów. */
+const PROCESSED_CHECK_GROUPS = new Set(["mięso", "ryby", "warzywa", "owoce", "grzyby"]);
+
+const tag = z.string().regex(/^[a-z]{2}:[a-z0-9-]+$/, "tag w postaci en:slug");
+export const VocabEntry = z
+  .object({
+    id: tag,
+    namePl: z.string().min(1),
+    synonymsPl: z.array(z.string().min(1)),
+    formsPl: z.array(z.string().min(1)).min(1),
+    offTags: z.array(tag).min(1),
+    excludeTags: z.array(tag),
+    excludeWords: z.array(z.string().min(1)),
+    offIngredient: tag.optional(),
+    group: z.enum(GROUPS),
+    staple: z.boolean(),
+    perishable: z.boolean(),
+    confirmOnScan: z.boolean(),
+    diet: z.object({ vegetarian: z.boolean(), vegan: z.boolean(), glutenFree: z.boolean(), lactoseFree: z.boolean() }),
+    /** Świadoma decyzja: ta pozycja jest ogólniejsza niż wymienione (np. ser → mozzarella). */
+    broaderThan: z.array(tag).optional(),
+    /** Gałąź kandydatów, z której pochodzi decyzja (wznawianie pracy). Nie trafia do vocabulary.json. */
+    branch: z.string(),
+  })
+  .strict();
+export type VocabEntry = z.infer<typeof VocabEntry>;
+
+function readDraft(): VocabEntry[] {
+  if (!existsSync(DRAFT)) return [];
+  const out: VocabEntry[] = [];
+  readFileSync(DRAFT, "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      if (!line.trim()) return;
+      let raw: unknown;
+      try {
+        raw = JSON.parse(line);
+      } catch (e) {
+        throw new Error(`${DRAFT}:${i + 1}: invalid JSON (${(e as Error).message})`);
+      }
+      const parsed = VocabEntry.safeParse(raw);
+      if (!parsed.success) {
+        throw new Error(`${DRAFT}:${i + 1}: ${parsed.error.issues.map((x) => `${x.path.join(".")}: ${x.message}`).join("; ")}`);
+      }
+      out.push(parsed.data);
+    });
+  return out;
+}
+
+function cmdStatus() {
+  const entries = readDraft();
+  const done = new Map<string, number>();
+  for (const e of entries) done.set(e.branch, (done.get(e.branch) ?? 0) + 1);
+  for (const b of BRANCHES) console.log(`${b.name.padEnd(20)} ${done.has(b.name) ? `done (${done.get(b.name)})` : "TODO"}`);
+  console.log(`entries: ${entries.length}`);
+}
+
+// ---------------------------------------------------------------------------
+// Walidator
+// ---------------------------------------------------------------------------
+
+/** Gałęzie przetworów: produkty pod nimi nie spełniają pozycji „surowych” (sekcja 3, wnioski 2 i 4). */
+const PROCESSED_ROOTS = [
+  "en:prepared-meats", "en:meat-preparations", "en:sausages", "en:hams", "en:smoked-meats", "en:cooked-meats",
+  "en:marinated-meats", "en:meats-in-sauce", "en:breaded-products", "en:smoked-fishes", "en:canned-fishes",
+  "en:canned-seafood", "en:salted-fishes", "en:marinated-fishes", "en:fish-preparations", "en:surimi", "en:canned-foods",
+  "en:canned-vegetables", "en:canned-fruits", "en:meals", "en:tomatoes-and-their-products", "en:tomato-sauces",
+  "en:sauces", "en:pickles", "en:plant-based-pickles", "en:dried-vegetables", "en:dried-fruits", "en:candied-fruits",
+  "en:compotes", "en:jams", "en:fruit-preserves", "en:juices-and-nectars", "en:soups", "en:purees",
+  "en:vegetable-purees", "en:fruit-purees", "en:frozen-potato-fries", "en:fries", "en:chips-and-fries", "en:crisps",
+  "en:fried-onions", "en:prepared-vegetables", "en:vegetable-preserves", "en:dried-products",
+];
+
+interface Report {
+  errors: string[];
+  warnings: string[];
+  info: string[];
+}
+
+function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
+  const r: Report = { errors: [], warnings: [], info: [] };
+  const memoA = new Map<string, Set<string>>();
+  const memoD = new Map<string, Set<string>>();
+  const anc = (id: string) => ancestors(tax, id, memoA);
+  const desc = (id: string) => descendants(tax, id, memoD);
+  const processed = PROCESSED_ROOTS.filter((p) => tax[p]);
+
+  // 1. Unikalne id.
+  const ids = new Map<string, number>();
+  for (const e of entries) ids.set(e.id, (ids.get(e.id) ?? 0) + 1);
+  for (const [id, n] of ids) if (n > 1) r.errors.push(`duplicate id ${id} (${n}x)`);
+
+  for (const e of entries) {
+    // 2. Tagi istnieją w taksonomii.
+    for (const t of e.offTags) if (!tax[t]) r.errors.push(`${e.id}: offTag ${t} not in categories.json`);
+    for (const t of e.excludeTags) if (!tax[t]) r.errors.push(`${e.id}: excludeTag ${t} not in categories.json`);
+    if (!tax[e.id] && !e.offTags.includes(e.id)) r.warnings.push(`${e.id}: id is not a taxonomy tag nor in offTags`);
+    if (e.offIngredient && !ing[e.offIngredient]) r.errors.push(`${e.id}: offIngredient ${e.offIngredient} not in ingredients.json`);
+    // Zakazane offTags (sekcja 3, wniosek 4).
+    for (const bad of ["en:tomato-sauces", "en:tomatoes-and-their-products"])
+      if (e.offTags.includes(bad)) r.errors.push(`${e.id}: ${bad} must never be an offTag`);
+    // excludeTags nie może wycinać samego offTag ani jego przodka (pozycja byłaby martwa).
+    for (const x of e.excludeTags)
+      for (const t of e.offTags)
+        if (x === t || anc(t).has(x)) r.errors.push(`${e.id}: excludeTag ${x} is ${x === t ? "equal to" : "an ancestor of"} offTag ${t} — entry can never match`);
+    // Wymóg dla mięsa i ryb z instrukcji.
+    if (e.group === "mięso" || e.group === "ryby") {
+      const required = ["en:prepared-meats", "en:meat-preparations", "en:sausages", "en:hams", "en:smoked-fishes", "en:canned-foods", "en:meals"].filter((t) => tax[t]);
+      for (const q of required) if (!e.excludeTags.includes(q)) r.errors.push(`${e.id}: meat/fish entry must exclude ${q}`);
+      if (!e.confirmOnScan) r.errors.push(`${e.id}: meat/fish entry must have confirmOnScan`);
+    }
+    // 3. Gałęzie przetworów wśród potomków muszą być wykluczone.
+    if (PROCESSED_CHECK_GROUPS.has(e.group)) {
+      for (const t of e.offTags) {
+        if (!tax[t]) continue;
+        const tUp = new Set([t, ...anc(t)]);
+        for (const d of desc(t)) {
+          const dUp = new Set([d, ...anc(d)]);
+          const procHere = processed.filter((p) => dUp.has(p) && !tUp.has(p));
+          if (!procHere.length) continue;
+          const covered = e.excludeTags.some((x) => dUp.has(x));
+          if (!covered) r.errors.push(`${e.id}: descendant ${d} of ${t} lies under processed branch ${procHere.join(", ")} — add it (or the branch) to excludeTags`);
+        }
+      }
+    }
+    // Formy: same małe litery, namePl wśród form.
+    for (const f of e.formsPl) if (f !== f.toLowerCase().normalize("NFC")) r.errors.push(`${e.id}: form "${f}" must be lowercase NFC`);
+    if (!e.formsPl.includes(e.namePl.toLowerCase())) r.warnings.push(`${e.id}: namePl "${e.namePl}" missing from formsPl`);
+    // Wersje bez polskich znaków.
+    const formSet = new Set(e.formsPl);
+    for (const f of e.formsPl) {
+      const ascii = stripPl(f);
+      if (ascii !== f && !formSet.has(ascii)) r.errors.push(`${e.id}: form "${f}" lacks diacritic-free variant "${ascii}"`);
+    }
+    if (e.diet.vegan && !e.diet.vegetarian) r.errors.push(`${e.id}: vegan implies vegetarian`);
+    if (e.staple && e.perishable) r.warnings.push(`${e.id}: staple and perishable at once`);
+  }
+
+  // 4. Duplikaty namePl i formsPl.
+  const names = new Map<string, string[]>();
+  for (const e of entries) names.set(e.namePl.toLowerCase(), [...(names.get(e.namePl.toLowerCase()) ?? []), e.id]);
+  for (const [n, list] of names) if (list.length > 1) r.errors.push(`duplicate namePl "${n}": ${list.join(", ")}`);
+  const forms = new Map<string, string[]>();
+  for (const e of entries) for (const f of new Set(e.formsPl)) forms.set(f, [...(forms.get(f) ?? []), e.id]);
+  for (const [f, list] of forms) if (list.length > 1) r.errors.push(`form "${f}" in several entries: ${list.join(", ")}`);
+  // Tag offTags w dwóch pozycjach.
+  const tagOwner = new Map<string, string[]>();
+  for (const e of entries) for (const t of e.offTags) tagOwner.set(t, [...(tagOwner.get(t) ?? []), e.id]);
+  for (const [t, list] of tagOwner) if (list.length > 1) r.errors.push(`offTag ${t} used by several entries: ${list.join(", ")}`);
+
+  // 5. Liczba potomków.
+  for (const e of entries) {
+    const n = new Set(e.offTags.flatMap((t) => (tax[t] ? [...desc(t)] : []))).size;
+    const line = `${e.id.padEnd(40)} ${String(n).padStart(4)} descendants  (${e.namePl})`;
+    if (n >= 100) r.warnings.push(`very broad: ${line}`);
+    r.info.push(line);
+  }
+
+  // 6. Pozycje będące przodkami innych.
+  const owner = new Map<string, VocabEntry>();
+  for (const e of entries) for (const t of e.offTags) owner.set(t, e);
+  for (const a of entries) {
+    for (const b of entries) {
+      if (a === b) continue;
+      const isAncestor = b.offTags.some((tb) => a.offTags.some((ta) => tax[tb] && anc(tb).has(ta)));
+      if (!isAncestor) continue;
+      if (a.broaderThan?.includes(b.id)) r.info.push(`ancestor (accepted): ${a.id} ⊃ ${b.id}`);
+      else r.errors.push(`${a.id} (${a.namePl}) is an ancestor of ${b.id} (${b.namePl}) without broaderThan decision`);
+    }
+    for (const x of a.broaderThan ?? []) if (!ids.has(x)) r.errors.push(`${a.id}: broaderThan ${x} is not an entry`);
+  }
+
+  // 7. Węzły niejednoznaczne: węzeł taksonomii, pod którym (włącznie) leży >1 pozycja.
+  r.info.push("");
+  return r;
+}
+
+export function ambiguousNodes(entries: VocabEntry[], tax: Taxonomy) {
+  const memoA = new Map<string, Set<string>>();
+  const under = new Map<string, Set<string>>();
+  for (const e of entries) {
+    for (const t of e.offTags) {
+      if (!tax[t]) continue;
+      for (const a of [t, ...ancestors(tax, t, memoA)]) {
+        const s = under.get(a) ?? new Set<string>();
+        s.add(e.id);
+        under.set(a, s);
+      }
+    }
+  }
+  const byTag = new Map(entries.flatMap((e) => e.offTags.map((t) => [t, e.id] as const)));
+  return [...under]
+    .filter(([, s]) => s.size > 1)
+    .map(([node, s]) => ({
+      node,
+      namePl: tax[node]?.name?.pl ?? null,
+      nameEn: tax[node]?.name?.en ?? null,
+      /** Pozycja słownika, której offTag to dokładnie ten węzeł (pozycja ogólna), jeśli jest. */
+      generalEntry: byTag.get(node) ?? null,
+      entries: [...s].sort(),
+    }))
+    .sort((a, b) => b.entries.length - a.entries.length || a.node.localeCompare(b.node));
+}
+
+export function stripPl(s: string) {
+  return s
+    .replace(/ą/g, "a").replace(/ć/g, "c").replace(/ę/g, "e").replace(/ł/g, "l").replace(/ń/g, "n")
+    .replace(/ó/g, "o").replace(/ś/g, "s").replace(/ź/g, "z").replace(/ż/g, "z");
+}
+
+function cmdValidate() {
+  const tax = loadTaxonomy("categories.json");
+  const ing = loadTaxonomy("ingredients.json");
+  const entries = readDraft();
+  const rep = validate(entries, tax, ing);
+  const amb = ambiguousNodes(entries, tax);
+  writeFileSync(AMBIGUOUS, JSON.stringify(amb, null, 2) + "\n");
+
+  const verbose = process.argv.includes("--verbose");
+  if (verbose) for (const l of rep.info) console.log(l);
+  for (const w of rep.warnings) console.log(`WARN  ${w}`);
+  for (const e of rep.errors) console.log(`ERROR ${e}`);
+  console.log(`\n${entries.length} entries, ${rep.errors.length} errors, ${rep.warnings.length} warnings, ${amb.length} ambiguous nodes → ${path.relative(process.cwd(), AMBIGUOUS)}`);
+  if (rep.errors.length) {
+    process.exitCode = 1;
+    return;
+  }
+  const out = entries.map(({ branch: _b, ...rest }) => rest);
+  writeFileSync(FINAL, JSON.stringify(out, null, 2) + "\n");
+  console.log(`wrote ${path.relative(process.cwd(), FINAL)}`);
+}
+
+// ---------------------------------------------------------------------------
+// add: dopisuje decyzje dla jednej gałęzi z pliku w formie skróconej.
+// Uzupełnia wartości domyślne grup i wersje form bez polskich znaków.
+// ---------------------------------------------------------------------------
+
+/** Wymagane wykluczenia dla mięsa i ryb (instrukcja + sekcja 3). */
+export const MEAT_FISH_EXCLUDES = [
+  "en:prepared-meats", "en:meat-preparations", "en:sausages", "en:hams", "en:smoked-fishes", "en:canned-foods", "en:meals",
+];
+const MEAT_FISH_EXCLUDE_WORDS = [
+  "parówki", "parówka", "parowki", "parowka", "kiełbasa", "kielbasa", "kiełbaski", "kielbaski", "wędzony", "wedzony",
+  "wędzona", "wedzona", "wędzone", "wedzone", "pieczony", "pieczona", "pieczone", "grillowany", "grillowana", "panierowany",
+  "panierowana", "panierowane", "nuggetsy", "nuggets", "w sosie", "pasztet", "szynka", "konserwa", "w puszce",
+  "marynowany", "marynowana", "marynowane", "gotowany", "gotowana", "plastry", "wędlina", "wedlina", "kabanosy",
+  "salami", "pierogi", "krokiety", "gyros", "kebab",
+];
+
+type DietFlags = { vegetarian: boolean; vegan: boolean; glutenFree: boolean; lactoseFree: boolean };
+const ALL_TRUE: DietFlags = { vegetarian: true, vegan: true, glutenFree: true, lactoseFree: true };
+const GROUP_DEFAULTS: Record<(typeof GROUPS)[number], { diet: DietFlags; perishable: boolean }> = {
+  "mięso": { diet: { vegetarian: false, vegan: false, glutenFree: true, lactoseFree: true }, perishable: true },
+  "ryby": { diet: { vegetarian: false, vegan: false, glutenFree: true, lactoseFree: true }, perishable: true },
+  "wędliny i przetwory": { diet: { vegetarian: false, vegan: false, glutenFree: true, lactoseFree: true }, perishable: true },
+  "jaja": { diet: { vegetarian: true, vegan: false, glutenFree: true, lactoseFree: true }, perishable: true },
+  "nabiał": { diet: { vegetarian: true, vegan: false, glutenFree: true, lactoseFree: false }, perishable: true },
+  "zamienniki roślinne": { diet: ALL_TRUE, perishable: true },
+  "tłuszcze": { diet: ALL_TRUE, perishable: false },
+  "strączkowe": { diet: ALL_TRUE, perishable: false },
+  "warzywa": { diet: ALL_TRUE, perishable: true },
+  "grzyby": { diet: ALL_TRUE, perishable: true },
+  "owoce": { diet: ALL_TRUE, perishable: true },
+  "orzechy i nasiona": { diet: ALL_TRUE, perishable: false },
+  "zboża": { diet: { ...ALL_TRUE, glutenFree: false }, perishable: false },
+  "makarony": { diet: { ...ALL_TRUE, glutenFree: false }, perishable: false },
+  "pieczywo": { diet: { ...ALL_TRUE, glutenFree: false }, perishable: true },
+  "przyprawy": { diet: ALL_TRUE, perishable: false },
+  "zioła": { diet: ALL_TRUE, perishable: true },
+  "sosy i dodatki": { diet: ALL_TRUE, perishable: false },
+  "słodkie i do pieczenia": { diet: ALL_TRUE, perishable: false },
+  "inne": { diet: ALL_TRUE, perishable: false },
+};
+
+const ShortEntry = z
+  .object({
+    id: tag,
+    namePl: z.string(),
+    syn: z.array(z.string()).optional(),
+    forms: z.array(z.string()),
+    offTags: z.array(tag).optional(),
+    ex: z.array(tag).optional(),
+    exw: z.array(z.string()).optional(),
+    ing: tag.optional(),
+    group: z.enum(GROUPS),
+    staple: z.boolean().optional(),
+    perishable: z.boolean().optional(),
+    confirm: z.boolean().optional(),
+    diet: z.object({ vegetarian: z.boolean(), vegan: z.boolean(), glutenFree: z.boolean(), lactoseFree: z.boolean() }).partial().optional(),
+    broader: z.array(tag).optional(),
+  })
+  .strict();
+
+function withAscii(forms: string[]) {
+  const out: string[] = [];
+  for (const f of forms.map((x) => x.toLowerCase().normalize("NFC").trim()).filter(Boolean)) {
+    if (!out.includes(f)) out.push(f);
+    const a = stripPl(f);
+    if (!out.includes(a)) out.push(a);
+  }
+  return out;
+}
+
+export function expandShort(raw: unknown, branch: string): VocabEntry {
+  const s = ShortEntry.parse(raw);
+  const meatFish = s.group === "mięso" || s.group === "ryby";
+  const g = GROUP_DEFAULTS[s.group];
+  const uniq = (xs: string[]) => [...new Set(xs)];
+  const entry: VocabEntry = {
+    id: s.id,
+    namePl: s.namePl,
+    synonymsPl: s.syn ?? [],
+    formsPl: withAscii([s.namePl, ...s.forms]),
+    offTags: s.offTags ?? [s.id],
+    excludeTags: uniq([...(meatFish ? MEAT_FISH_EXCLUDES : []), ...(s.ex ?? [])]),
+    excludeWords: uniq([...(meatFish ? MEAT_FISH_EXCLUDE_WORDS : []), ...(s.exw ?? [])]),
+    ...(s.ing ? { offIngredient: s.ing } : {}),
+    group: s.group,
+    staple: s.staple ?? false,
+    perishable: s.perishable ?? (s.staple ? false : g.perishable),
+    confirmOnScan: s.confirm ?? meatFish,
+    diet: { ...g.diet, ...(s.diet ?? {}) },
+    ...(s.broader ? { broaderThan: s.broader } : {}),
+    branch,
+  };
+  return VocabEntry.parse(entry);
+}
+
+function cmdAdd() {
+  const [branch, file] = process.argv.slice(3);
+  if (!branch || !file) throw new Error("usage: add <branch> <short-entries.json> [--replace]");
+  if (!BRANCHES.some((b) => b.name === branch)) throw new Error(`unknown branch ${branch}`);
+  const replace = process.argv.includes("--replace");
+  const existing = readDraft();
+  if (existing.some((e) => e.branch === branch) && !replace)
+    throw new Error(`branch ${branch} already in draft — use --replace to redo it`);
+  const kept = existing.filter((e) => e.branch !== branch);
+  const added = (JSON.parse(readFileSync(file, "utf8")) as unknown[]).map((r) => expandShort(r, branch));
+  const clash = added.filter((a) => kept.some((k) => k.id === a.id));
+  if (clash.length) throw new Error(`ids already decided in other branches: ${clash.map((c) => c.id).join(", ")}`);
+  writeFileSync(DRAFT, [...kept, ...added].map((e) => JSON.stringify(e)).join("\n") + "\n");
+  console.log(`${branch}: ${added.length} entries written (draft total ${kept.length + added.length})`);
+}
+
+// ---------------------------------------------------------------------------
+const cmd = process.argv[2];
+const commands: Record<string, () => void | Promise<void>> = {
+  candidates: cmdCandidates,
+  status: cmdStatus,
+  validate: cmdValidate,
+  add: cmdAdd,
+  coverage: () => cmdCoverage(),
+};
+if (!cmd || !commands[cmd]) {
+  console.error(`usage: tsx src/02-vocabulary.ts <${Object.keys(commands).join("|")}>`);
+  process.exit(2);
+}
+Promise.resolve(commands[cmd]!()).catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});
+
+function cmdCoverage() {
+  throw new Error("TODO");
+}

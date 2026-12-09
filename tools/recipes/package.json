@@ -1,0 +1,22 @@
+{
+  "name": "shelfchef-recipes-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline pipeline building the recipe module data (vocabulary, dishes, recipes). Separate from the app.",
+  "type": "module",
+  "scripts": {
+    "fetch:taxonomy": "tsx src/01-fetch-taxonomy.ts",
+    "vocab:candidates": "tsx src/02-vocabulary.ts candidates",
+    "validate:vocab": "tsx src/02-vocabulary.ts validate",
+    "vocab:coverage": "tsx src/02-vocabulary.ts coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  }
+}
