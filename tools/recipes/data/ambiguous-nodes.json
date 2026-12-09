@@ -1,5 +1,377 @@
 [
   {
+    "node": "en:plant-based-foods-and-beverages",
+    "namePl": "Żywność i napoje na bazie roślin",
+    "nameEn": "Plant-based foods and beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:asparagus",
+      "en:aubergines",
+      "en:beetroot",
+      "en:black-beans",
+      "en:broad-beans",
+      "en:broccoli",
+      "en:brussels-sprouts",
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:carrots",
+      "en:cauliflowers",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:chards",
+      "en:chickpeas",
+      "en:chinese-cabbage",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:common-beans",
+      "en:corn-salad",
+      "en:cucumbers",
+      "en:curly-kale",
+      "en:dried-mushrooms",
+      "en:dried-peas",
+      "en:dried-tomatoes",
+      "en:fennel-bulbs",
+      "en:frozen-potato-fries",
+      "en:garlics",
+      "en:green-beans",
+      "en:green-peas",
+      "en:kohlrabi",
+      "en:leeks",
+      "en:lentils",
+      "en:lettuces",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mushrooms",
+      "en:nori-seaweeds",
+      "en:olive-oils",
+      "en:olives",
+      "en:onions",
+      "en:oyster-mushrooms",
+      "en:parsnip",
+      "en:peanut-butters",
+      "en:pickled-cucumbers",
+      "en:plant-based-milk-alternatives",
+      "en:potatoes",
+      "en:pumpkins",
+      "en:radishes",
+      "en:red-beans",
+      "en:red-cabbage",
+      "en:red-lentils",
+      "en:rocket",
+      "en:sauerkrauts",
+      "en:scallions",
+      "en:sesame-oils",
+      "en:spinachs",
+      "en:sprouts",
+      "en:sweet-peppers",
+      "en:sweet-potatoes",
+      "en:textured-vegetable-protein",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes",
+      "en:vegetable-oils",
+      "en:white-beans",
+      "en:white-cabbage",
+      "en:zucchini",
+      "xx:tofu"
+    ]
+  },
+  {
+    "node": "en:plant-based-foods",
+    "namePl": "Żywność na bazie roślin",
+    "nameEn": "Plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:agar-agar",
+      "en:asparagus",
+      "en:aubergines",
+      "en:beetroot",
+      "en:black-beans",
+      "en:broad-beans",
+      "en:broccoli",
+      "en:brussels-sprouts",
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:carrots",
+      "en:cauliflowers",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:chards",
+      "en:chickpeas",
+      "en:chinese-cabbage",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:common-beans",
+      "en:corn-salad",
+      "en:cucumbers",
+      "en:curly-kale",
+      "en:dried-mushrooms",
+      "en:dried-peas",
+      "en:dried-tomatoes",
+      "en:fennel-bulbs",
+      "en:frozen-potato-fries",
+      "en:garlics",
+      "en:green-beans",
+      "en:green-peas",
+      "en:kohlrabi",
+      "en:leeks",
+      "en:lentils",
+      "en:lettuces",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mushrooms",
+      "en:nori-seaweeds",
+      "en:olive-oils",
+      "en:olives",
+      "en:onions",
+      "en:oyster-mushrooms",
+      "en:parsnip",
+      "en:peanut-butters",
+      "en:pickled-cucumbers",
+      "en:potatoes",
+      "en:pumpkins",
+      "en:radishes",
+      "en:red-beans",
+      "en:red-cabbage",
+      "en:red-lentils",
+      "en:rocket",
+      "en:sauerkrauts",
+      "en:scallions",
+      "en:sesame-oils",
+      "en:spinachs",
+      "en:sprouts",
+      "en:sweet-peppers",
+      "en:sweet-potatoes",
+      "en:textured-vegetable-protein",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes",
+      "en:vegetable-oils",
+      "en:white-beans",
+      "en:white-cabbage",
+      "en:zucchini",
+      "xx:tofu"
+    ]
+  },
+  {
+    "node": "en:fruits-and-vegetables-based-foods",
+    "namePl": "Produkty na bazie warzyw i owoców",
+    "nameEn": "Fruits and vegetables based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:asparagus",
+      "en:aubergines",
+      "en:beetroot",
+      "en:broad-beans",
+      "en:broccoli",
+      "en:brussels-sprouts",
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:carrots",
+      "en:cauliflowers",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:chards",
+      "en:chinese-cabbage",
+      "en:coconut-milks-and-creams",
+      "en:coconut-oils",
+      "en:corn-salad",
+      "en:cucumbers",
+      "en:curly-kale",
+      "en:dried-mushrooms",
+      "en:dried-tomatoes",
+      "en:fennel-bulbs",
+      "en:garlics",
+      "en:green-beans",
+      "en:green-peas",
+      "en:kohlrabi",
+      "en:leeks",
+      "en:lettuces",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mushrooms",
+      "en:onions",
+      "en:oyster-mushrooms",
+      "en:parsnip",
+      "en:pickled-cucumbers",
+      "en:radishes",
+      "en:red-cabbage",
+      "en:rocket",
+      "en:sauerkrauts",
+      "en:scallions",
+      "en:spinachs",
+      "en:sweet-peppers",
+      "en:sweet-potatoes",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes",
+      "en:white-cabbage",
+      "en:zucchini"
+    ]
+  },
+  {
+    "node": "en:vegetable-based-foods-and-beverages",
+    "namePl": "Żywność i napoje na bazie warzyw",
+    "nameEn": "Vegetable-based foods and beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:asparagus",
+      "en:aubergines",
+      "en:beetroot",
+      "en:broad-beans",
+      "en:broccoli",
+      "en:brussels-sprouts",
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:carrots",
+      "en:cauliflowers",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:chards",
+      "en:chinese-cabbage",
+      "en:corn-salad",
+      "en:cucumbers",
+      "en:curly-kale",
+      "en:dried-mushrooms",
+      "en:dried-tomatoes",
+      "en:fennel-bulbs",
+      "en:garlics",
+      "en:green-beans",
+      "en:green-peas",
+      "en:kohlrabi",
+      "en:leeks",
+      "en:lettuces",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mushrooms",
+      "en:onions",
+      "en:oyster-mushrooms",
+      "en:parsnip",
+      "en:pickled-cucumbers",
+      "en:radishes",
+      "en:red-cabbage",
+      "en:rocket",
+      "en:sauerkrauts",
+      "en:scallions",
+      "en:spinachs",
+      "en:sweet-peppers",
+      "en:sweet-potatoes",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes",
+      "en:white-cabbage",
+      "en:zucchini"
+    ]
+  },
+  {
+    "node": "en:vegetables-based-foods",
+    "namePl": "Produkty na bazie warzyw",
+    "nameEn": "Vegetables based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:asparagus",
+      "en:aubergines",
+      "en:beetroot",
+      "en:broad-beans",
+      "en:broccoli",
+      "en:brussels-sprouts",
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:carrots",
+      "en:cauliflowers",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:chards",
+      "en:chinese-cabbage",
+      "en:corn-salad",
+      "en:cucumbers",
+      "en:curly-kale",
+      "en:dried-mushrooms",
+      "en:dried-tomatoes",
+      "en:fennel-bulbs",
+      "en:garlics",
+      "en:green-beans",
+      "en:green-peas",
+      "en:kohlrabi",
+      "en:leeks",
+      "en:lettuces",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mushrooms",
+      "en:onions",
+      "en:oyster-mushrooms",
+      "en:parsnip",
+      "en:pickled-cucumbers",
+      "en:radishes",
+      "en:red-cabbage",
+      "en:rocket",
+      "en:sauerkrauts",
+      "en:scallions",
+      "en:spinachs",
+      "en:sweet-peppers",
+      "en:sweet-potatoes",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes",
+      "en:white-cabbage",
+      "en:zucchini"
+    ]
+  },
+  {
+    "node": "en:vegetables",
+    "namePl": "warzywa",
+    "nameEn": "Vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:asparagus",
+      "en:aubergines",
+      "en:beetroot",
+      "en:broad-beans",
+      "en:broccoli",
+      "en:brussels-sprouts",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:carrots",
+      "en:cauliflowers",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:chards",
+      "en:chinese-cabbage",
+      "en:corn-salad",
+      "en:cucumbers",
+      "en:curly-kale",
+      "en:fennel-bulbs",
+      "en:green-beans",
+      "en:green-peas",
+      "en:kohlrabi",
+      "en:leeks",
+      "en:lettuces",
+      "en:mixtures-of-vegetables-for-broth",
+      "en:parsnip",
+      "en:radishes",
+      "en:red-cabbage",
+      "en:rocket",
+      "en:scallions",
+      "en:spinachs",
+      "en:sweet-peppers",
+      "en:sweet-potatoes",
+      "en:tomatoes",
+      "en:white-cabbage",
+      "en:zucchini"
+    ]
+  },
+  {
     "node": "en:dairies",
     "namePl": "Nabiał",
     "nameEn": "Dairies",
@@ -28,67 +400,6 @@
       "en:processed-cheeses",
       "en:quarks",
       "en:ricotta"
-    ]
-  },
-  {
-    "node": "en:plant-based-foods-and-beverages",
-    "namePl": "Żywność i napoje na bazie roślin",
-    "nameEn": "Plant-based foods and beverages",
-    "generalEntry": null,
-    "entries": [
-      "en:agar-agar",
-      "en:black-beans",
-      "en:broad-beans",
-      "en:canned-peas",
-      "en:chickpeas",
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:green-beans",
-      "en:green-peas",
-      "en:lentils",
-      "en:nori-seaweeds",
-      "en:olive-oils",
-      "en:peanut-butters",
-      "en:plant-based-milk-alternatives",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:sesame-oils",
-      "en:textured-vegetable-protein",
-      "en:vegetable-oils",
-      "en:white-beans",
-      "xx:tofu"
-    ]
-  },
-  {
-    "node": "en:plant-based-foods",
-    "namePl": "Żywność na bazie roślin",
-    "nameEn": "Plant-based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:agar-agar",
-      "en:black-beans",
-      "en:broad-beans",
-      "en:canned-peas",
-      "en:chickpeas",
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:green-beans",
-      "en:green-peas",
-      "en:lentils",
-      "en:nori-seaweeds",
-      "en:olive-oils",
-      "en:peanut-butters",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:sesame-oils",
-      "en:textured-vegetable-protein",
-      "en:vegetable-oils",
-      "en:white-beans",
-      "xx:tofu"
     ]
   },
   {
@@ -331,6 +642,75 @@
     ]
   },
   {
+    "node": "en:canned-foods",
+    "namePl": "Konserwy",
+    "nameEn": "Canned foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-sardines",
+      "en:canned-tomatoes",
+      "en:canned-tunas",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:tomato-pastes",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:leaf-vegetables",
+    "namePl": "Warzywa liściaste",
+    "nameEn": "Leaf vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:cauliflowers",
+      "en:chinese-cabbage",
+      "en:corn-salad",
+      "en:curly-kale",
+      "en:kohlrabi",
+      "en:lettuces",
+      "en:red-cabbage",
+      "en:rocket",
+      "en:spinachs",
+      "en:white-cabbage"
+    ]
+  },
+  {
+    "node": "en:seeds",
+    "namePl": "Nasiona",
+    "nameEn": "Seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:black-beans",
+      "en:canned-corn",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:lentils",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:canned-plant-based-foods",
+    "namePl": "Konserwy roślinne w puszkach i słoikach",
+    "nameEn": "Canned plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:common-beans",
+      "en:lentils",
+      "en:red-beans",
+      "en:tomato-pastes",
+      "en:white-beans"
+    ]
+  },
+  {
     "node": "en:fatty-fishes",
     "namePl": "Tłuste ryby",
     "nameEn": "Fatty fishes",
@@ -379,37 +759,6 @@
     ]
   },
   {
-    "node": "en:seeds",
-    "namePl": "Nasiona",
-    "nameEn": "Seeds",
-    "generalEntry": null,
-    "entries": [
-      "en:black-beans",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:lentils",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:white-beans"
-    ]
-  },
-  {
-    "node": "en:canned-foods",
-    "namePl": "Konserwy",
-    "nameEn": "Canned foods",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-peas",
-      "en:canned-sardines",
-      "en:canned-tunas",
-      "en:common-beans",
-      "en:lentils",
-      "en:red-beans",
-      "en:white-beans"
-    ]
-  },
-  {
     "node": "en:fats",
     "namePl": "Tłuszcze",
     "nameEn": "Fats",
@@ -440,20 +789,6 @@
     ]
   },
   {
-    "node": "en:fruits-and-vegetables-based-foods",
-    "namePl": "Produkty na bazie warzyw i owoców",
-    "nameEn": "Fruits and vegetables based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:broad-beans",
-      "en:canned-peas",
-      "en:coconut-milks-and-creams",
-      "en:coconut-oils",
-      "en:green-beans",
-      "en:green-peas"
-    ]
-  },
-  {
     "node": "en:poultries",
     "namePl": "Mięso drobiowe",
     "nameEn": "Poultries",
@@ -465,6 +800,33 @@
       "en:geese",
       "en:ground-meats",
       "en:turkeys"
+    ]
+  },
+  {
+    "node": "en:processed-vegetables",
+    "namePl": null,
+    "nameEn": "Processed vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:dried-tomatoes",
+      "en:pickled-cucumbers",
+      "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:cabbages",
+    "namePl": "Kapusta",
+    "nameEn": "Cabbages",
+    "generalEntry": null,
+    "entries": [
+      "en:chinese-cabbage",
+      "en:curly-kale",
+      "en:kohlrabi",
+      "en:red-cabbage",
+      "en:white-cabbage"
     ]
   },
   {
@@ -481,16 +843,68 @@
     ]
   },
   {
-    "node": "en:canned-plant-based-foods",
-    "namePl": "Konserwy roślinne w puszkach i słoikach",
-    "nameEn": "Canned plant-based foods",
+    "node": "en:cereals-and-potatoes",
+    "namePl": "Zboża i ziemniaki",
+    "nameEn": "Cereals and potatoes",
     "generalEntry": null,
     "entries": [
-      "en:canned-peas",
-      "en:common-beans",
-      "en:lentils",
-      "en:red-beans",
-      "en:white-beans"
+      "en:canned-corn",
+      "en:frozen-potato-fries",
+      "en:potatoes",
+      "en:sesame-oils",
+      "en:sweet-potatoes"
+    ]
+  },
+  {
+    "node": "en:condiments",
+    "namePl": "Przyprawy",
+    "nameEn": "Condiments",
+    "generalEntry": null,
+    "entries": [
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:garlics",
+      "en:onions",
+      "en:tomato-purees"
+    ]
+  },
+  {
+    "node": "en:mushrooms-and-their-products",
+    "namePl": null,
+    "nameEn": "Mushrooms and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:dried-mushrooms",
+      "en:mushrooms",
+      "en:oyster-mushrooms"
+    ]
+  },
+  {
+    "node": "en:tomatoes-and-their-products",
+    "namePl": "Pomidory i produkty z pomidorów",
+    "nameEn": "Tomatoes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-tomatoes",
+      "en:dried-tomatoes",
+      "en:tomato-pastes",
+      "en:tomato-purees",
+      "en:tomatoes"
+    ]
+  },
+  {
+    "node": "en:vegetable-rods",
+    "namePl": null,
+    "nameEn": "Vegetable rods",
+    "generalEntry": null,
+    "entries": [
+      "en:asparagus",
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:fennel-bulbs",
+      "en:leeks"
     ]
   },
   {
@@ -503,6 +917,18 @@
       "en:common-beans",
       "en:red-beans",
       "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:culinary-plants",
+    "namePl": null,
+    "nameEn": "Culinary plants",
+    "generalEntry": null,
+    "entries": [
+      "en:celeriac",
+      "en:celery-stalk",
+      "en:garlics",
+      "en:onions"
     ]
   },
   {
@@ -530,6 +956,18 @@
     ]
   },
   {
+    "node": "en:mushrooms",
+    "namePl": "Grzyby",
+    "nameEn": "Mushrooms",
+    "generalEntry": "en:mushrooms",
+    "entries": [
+      "en:champignon-mushrooms",
+      "en:chanterelles",
+      "en:mushrooms",
+      "en:oyster-mushrooms"
+    ]
+  },
+  {
     "node": "en:pork",
     "namePl": "Wieprzowina",
     "nameEn": "Pork",
@@ -551,18 +989,6 @@
       "en:chicken-liver",
       "en:ground-meats",
       "en:pork"
-    ]
-  },
-  {
-    "node": "en:vegetable-based-foods-and-beverages",
-    "namePl": "Żywność i napoje na bazie warzyw",
-    "nameEn": "Vegetable-based foods and beverages",
-    "generalEntry": null,
-    "entries": [
-      "en:broad-beans",
-      "en:canned-peas",
-      "en:green-beans",
-      "en:green-peas"
     ]
   },
   {
@@ -590,30 +1016,6 @@
     ]
   },
   {
-    "node": "en:vegetables",
-    "namePl": "warzywa",
-    "nameEn": "Vegetables",
-    "generalEntry": null,
-    "entries": [
-      "en:broad-beans",
-      "en:canned-peas",
-      "en:green-beans",
-      "en:green-peas"
-    ]
-  },
-  {
-    "node": "en:vegetables-based-foods",
-    "namePl": "Produkty na bazie warzyw",
-    "nameEn": "Vegetables based foods",
-    "generalEntry": null,
-    "entries": [
-      "en:broad-beans",
-      "en:canned-peas",
-      "en:green-beans",
-      "en:green-peas"
-    ]
-  },
-  {
     "node": "en:animal-fats",
     "namePl": "Tłuszcze zwierzęce",
     "nameEn": "Animal fats",
@@ -633,6 +1035,17 @@
       "en:common-beans",
       "en:red-beans",
       "en:white-beans"
+    ]
+  },
+  {
+    "node": "en:canned-vegetables",
+    "namePl": "Warzywa w puszcze",
+    "nameEn": "Canned vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes"
     ]
   },
   {
@@ -666,6 +1079,28 @@
       "en:halloumi",
       "en:textured-vegetable-protein",
       "xx:tofu"
+    ]
+  },
+  {
+    "node": "en:pickles",
+    "namePl": "Produkty marynowane",
+    "nameEn": "Pickles",
+    "generalEntry": null,
+    "entries": [
+      "en:olives",
+      "en:pickled-cucumbers",
+      "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:plant-based-pickles",
+    "namePl": "Marynowane produkty roślinne",
+    "nameEn": "Plant-based pickles",
+    "generalEntry": null,
+    "entries": [
+      "en:olives",
+      "en:pickled-cucumbers",
+      "en:sauerkrauts"
     ]
   },
   {
@@ -773,6 +1208,36 @@
     ]
   },
   {
+    "node": "en:canned-tomato-products",
+    "namePl": null,
+    "nameEn": "Canned tomato products",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-tomatoes",
+      "en:tomato-pastes"
+    ]
+  },
+  {
+    "node": "en:celery",
+    "namePl": "Seler",
+    "nameEn": "Celery",
+    "generalEntry": null,
+    "entries": [
+      "en:celeriac",
+      "en:celery-stalk"
+    ]
+  },
+  {
+    "node": "en:cereals-and-their-products",
+    "namePl": "Zboża i produkty zbożowe",
+    "nameEn": "Cereals and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:sesame-oils"
+    ]
+  },
+  {
     "node": "en:coconuts-and-their-products",
     "namePl": null,
     "nameEn": "Coconuts and their products",
@@ -833,6 +1298,26 @@
     ]
   },
   {
+    "node": "en:dried-plant-based-foods",
+    "namePl": "Suszone produkty pochodzenia roślinnego",
+    "nameEn": "Dried plant-based foods",
+    "generalEntry": null,
+    "entries": [
+      "en:dried-mushrooms",
+      "en:dried-tomatoes"
+    ]
+  },
+  {
+    "node": "en:dried-products",
+    "namePl": "Produkty suszone",
+    "nameEn": "Dried products",
+    "generalEntry": null,
+    "entries": [
+      "en:dried-mushrooms",
+      "en:dried-tomatoes"
+    ]
+  },
+  {
     "node": "en:ducks",
     "namePl": null,
     "nameEn": "Ducks",
@@ -850,6 +1335,16 @@
     "entries": [
       "en:greek-style-yogurts",
       "en:plain-yogurts"
+    ]
+  },
+  {
+    "node": "en:frozen-foods",
+    "namePl": "Produkty mrożone",
+    "nameEn": "Frozen foods",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:frozen-potato-fries"
     ]
   },
   {
@@ -923,6 +1418,36 @@
     ]
   },
   {
+    "node": "en:olive-tree-products",
+    "namePl": "Produkty drzewa oliwnego",
+    "nameEn": "Olive tree products",
+    "generalEntry": null,
+    "entries": [
+      "en:olive-oils",
+      "en:olives"
+    ]
+  },
+  {
+    "node": "en:pickled-vegetables",
+    "namePl": null,
+    "nameEn": "Pickled vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:pickled-cucumbers",
+      "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:potatoes-and-their-products",
+    "namePl": null,
+    "nameEn": "Potatoes and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:frozen-potato-fries",
+      "en:potatoes"
+    ]
+  },
+  {
     "node": "en:rabbit-meat",
     "namePl": null,
     "nameEn": "Rabbit meat",
@@ -980,6 +1505,16 @@
     "entries": [
       "en:butters",
       "en:margarines"
+    ]
+  },
+  {
+    "node": "en:tomatoes",
+    "namePl": "Pomidory",
+    "nameEn": "Tomatoes",
+    "generalEntry": "en:tomatoes",
+    "entries": [
+      "en:canned-tomatoes",
+      "en:tomatoes"
     ]
   },
   {

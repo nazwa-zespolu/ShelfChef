@@ -5110,6 +5110,10 @@
     ],
     "excludeTags": [
       "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
       "en:meals",
       "en:canned-peas"
     ],
@@ -5152,6 +5156,9 @@
     ],
     "excludeTags": [
       "en:prepared-vegetables",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
       "en:meals"
     ],
     "excludeWords": [],
@@ -5201,6 +5208,10 @@
     ],
     "excludeTags": [
       "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
       "en:meals",
       "en:canned-green-beans"
     ],
@@ -5234,6 +5245,10 @@
     ],
     "excludeTags": [
       "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
       "en:meals",
       "en:canned-broad-beans"
     ],
@@ -5283,6 +5298,2700 @@
     ],
     "offIngredient": "en:peanut-butter",
     "group": "orzechy i nasiona",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:potatoes",
+    "namePl": "ziemniak",
+    "synonymsPl": [
+      "ziemniaki",
+      "kartofle",
+      "młode ziemniaki"
+    ],
+    "formsPl": [
+      "ziemniak",
+      "ziemniaka",
+      "ziemniakowi",
+      "ziemniakiem",
+      "ziemniaku",
+      "ziemniaki",
+      "ziemniaków",
+      "ziemniakow",
+      "ziemniakom",
+      "ziemniakami",
+      "ziemniakach",
+      "kartofel",
+      "kartofla",
+      "kartofle",
+      "kartofli",
+      "kartoflami",
+      "młode ziemniaki",
+      "mlode ziemniaki",
+      "młodych ziemniaków",
+      "mlodych ziemniakow"
+    ],
+    "offTags": [
+      "en:potatoes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "frytki",
+      "chipsy",
+      "puree",
+      "purée",
+      "placki",
+      "kopytka",
+      "kluski",
+      "pyzy",
+      "krokiety",
+      "talarki",
+      "łódeczki",
+      "skrobia",
+      "mąka"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:onions",
+    "namePl": "cebula",
+    "synonymsPl": [
+      "cebula czerwona",
+      "cebula biała",
+      "szalotka",
+      "cebula cukrowa"
+    ],
+    "formsPl": [
+      "cebula",
+      "cebuli",
+      "cebulę",
+      "cebule",
+      "cebulą",
+      "cebul",
+      "cebulom",
+      "cebulami",
+      "cebulach",
+      "cebulka",
+      "cebulki",
+      "cebulkę",
+      "cebulke",
+      "cebulką",
+      "cebulek",
+      "szalotka",
+      "szalotki",
+      "szalotkę",
+      "szalotke",
+      "szalotką",
+      "szalotek",
+      "cebula czerwona",
+      "czerwona cebula",
+      "czerwonej cebuli",
+      "czerwoną cebulę",
+      "czerwona cebule",
+      "cebula cukrowa"
+    ],
+    "offTags": [
+      "en:onions"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "granulowana",
+      "suszona",
+      "prażona",
+      "smażona",
+      "dymka",
+      "zielona cebulka",
+      "szczypiorek",
+      "konfitura",
+      "marynowana"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:scallions",
+    "namePl": "dymka",
+    "synonymsPl": [
+      "zielona cebulka",
+      "cebulka dymka"
+    ],
+    "formsPl": [
+      "dymka",
+      "dymki",
+      "dymkę",
+      "dymke",
+      "dymką",
+      "dymek",
+      "zielona cebulka",
+      "zielonej cebulki",
+      "zieloną cebulkę",
+      "zielona cebulke",
+      "zieloną cebulką",
+      "cebulka dymka",
+      "cebulki dymki",
+      "szczypiorek dymki"
+    ],
+    "offTags": [
+      "en:scallions"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:garlics",
+    "namePl": "czosnek",
+    "synonymsPl": [
+      "ząbek czosnku",
+      "główka czosnku",
+      "czosnek młody"
+    ],
+    "formsPl": [
+      "czosnek",
+      "czosnku",
+      "czosnkowi",
+      "czosnkiem",
+      "czosnki",
+      "czosnków",
+      "czosnkow",
+      "ząbek czosnku",
+      "zabek czosnku",
+      "ząbki czosnku",
+      "zabki czosnku",
+      "ząbków czosnku",
+      "zabkow czosnku",
+      "główka czosnku",
+      "glowka czosnku",
+      "główki czosnku",
+      "glowki czosnku",
+      "czosnek młody",
+      "czosnek mlody",
+      "młody czosnek",
+      "mlody czosnek"
+    ],
+    "offTags": [
+      "en:garlics"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "granulowany",
+      "suszony",
+      "mielony",
+      "w proszku",
+      "niedźwiedzi",
+      "pasta czosnkowa",
+      "sos czosnkowy",
+      "marynowany",
+      "czarny"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:carrots",
+    "namePl": "marchew",
+    "synonymsPl": [
+      "marchewka"
+    ],
+    "formsPl": [
+      "marchew",
+      "marchwi",
+      "marchwią",
+      "marchwia",
+      "marchwie",
+      "marchewka",
+      "marchewki",
+      "marchewce",
+      "marchewkę",
+      "marchewke",
+      "marchewką",
+      "marchewek",
+      "marchewkami",
+      "marchewkach"
+    ],
+    "offTags": [
+      "en:carrots"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok",
+      "przecier",
+      "z groszkiem",
+      "po koreańsku",
+      "tarta marchewka z"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pl:korzen-pietruszki",
+    "namePl": "pietruszka",
+    "synonymsPl": [
+      "korzeń pietruszki",
+      "pietruszka korzeń"
+    ],
+    "formsPl": [
+      "pietruszka",
+      "pietruszki",
+      "pietruszce",
+      "pietruszkę",
+      "pietruszke",
+      "pietruszką",
+      "pietruszek",
+      "korzeń pietruszki",
+      "korzen pietruszki",
+      "korzenie pietruszki",
+      "korzenia pietruszki",
+      "pietruszka korzeń",
+      "pietruszka korzen"
+    ],
+    "offTags": [],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "natka",
+      "nać",
+      "suszona",
+      "liofilizowana",
+      "mrożona natka"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:celeriac",
+    "namePl": "seler",
+    "synonymsPl": [
+      "seler korzeniowy",
+      "seler korzeń"
+    ],
+    "formsPl": [
+      "seler",
+      "selera",
+      "selerowi",
+      "selerem",
+      "selerze",
+      "selery",
+      "selerów",
+      "selerow",
+      "seler korzeniowy",
+      "selera korzeniowego",
+      "selerem korzeniowym",
+      "seler korzeń",
+      "seler korzen"
+    ],
+    "offTags": [
+      "en:celeriac"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "naciowy",
+      "naciowego",
+      "sól selerowa",
+      "suszony"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:celery-stalk",
+    "namePl": "seler naciowy",
+    "synonymsPl": [
+      "naciowiec",
+      "łodygi selera"
+    ],
+    "formsPl": [
+      "seler naciowy",
+      "selera naciowego",
+      "selerem naciowym",
+      "selerze naciowym",
+      "selery naciowe",
+      "naciowiec",
+      "naciowca",
+      "łodygi selera",
+      "lodygi selera",
+      "łodyg selera",
+      "lodyg selera"
+    ],
+    "offTags": [
+      "en:celery-stalk"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:leeks",
+    "namePl": "por",
+    "synonymsPl": [],
+    "formsPl": [
+      "por",
+      "pora",
+      "porowi",
+      "porem",
+      "porze",
+      "pory",
+      "porów",
+      "porow",
+      "porami",
+      "porach"
+    ],
+    "offTags": [
+      "en:leeks"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "fondue"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:beetroot",
+    "namePl": "burak",
+    "synonymsPl": [
+      "buraki",
+      "burak czerwony",
+      "buraczki"
+    ],
+    "formsPl": [
+      "burak",
+      "buraka",
+      "burakowi",
+      "burakiem",
+      "buraku",
+      "buraki",
+      "buraków",
+      "burakow",
+      "burakom",
+      "burakami",
+      "burakach",
+      "buraczek",
+      "buraczki",
+      "buraczków",
+      "buraczkow",
+      "burak czerwony",
+      "buraki czerwone",
+      "buraki gotowane",
+      "buraków gotowanych",
+      "burakow gotowanych"
+    ],
+    "offTags": [
+      "en:beetroot"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "ćwikła",
+      "sok",
+      "barszcz",
+      "zakwas",
+      "marynowane",
+      "konserwowe",
+      "chipsy",
+      "cukrowy"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:white-cabbage",
+    "namePl": "kapusta biała",
+    "synonymsPl": [
+      "biała kapusta",
+      "kapusta",
+      "główka kapusty",
+      "kapusta włoska"
+    ],
+    "formsPl": [
+      "kapusta biała",
+      "kapusta biala",
+      "kapusty białej",
+      "kapusty bialej",
+      "kapuście białej",
+      "kapuscie bialej",
+      "kapustę białą",
+      "kapuste biala",
+      "kapustą białą",
+      "biała kapusta",
+      "biala kapusta",
+      "białej kapusty",
+      "bialej kapusty",
+      "białą kapustę",
+      "biala kapuste",
+      "białą kapustą",
+      "kapusta",
+      "kapusty",
+      "kapuście",
+      "kapuscie",
+      "kapustę",
+      "kapuste",
+      "kapustą",
+      "główka kapusty",
+      "glowka kapusty",
+      "kapusta włoska",
+      "kapusta wloska",
+      "kapusty włoskiej",
+      "kapusty wloskiej",
+      "kapustę włoską",
+      "kapuste wloska",
+      "kapusta młoda",
+      "kapusta mloda",
+      "młoda kapusta",
+      "mloda kapusta",
+      "młodej kapusty",
+      "mlodej kapusty"
+    ],
+    "offTags": [
+      "en:white-cabbage"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "kiszona",
+      "kiszonej",
+      "czerwona",
+      "pekińska",
+      "surówka",
+      "gołąbki",
+      "bigos"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:red-cabbage",
+    "namePl": "kapusta czerwona",
+    "synonymsPl": [
+      "czerwona kapusta",
+      "modra kapusta"
+    ],
+    "formsPl": [
+      "kapusta czerwona",
+      "kapusty czerwonej",
+      "kapuście czerwonej",
+      "kapuscie czerwonej",
+      "kapustę czerwoną",
+      "kapuste czerwona",
+      "kapustą czerwoną",
+      "czerwona kapusta",
+      "czerwonej kapusty",
+      "czerwoną kapustę",
+      "czerwona kapuste",
+      "czerwoną kapustą",
+      "modra kapusta"
+    ],
+    "offTags": [
+      "en:red-cabbage"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "surówka",
+      "zasmażana",
+      "z jabłkiem"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chinese-cabbage",
+    "namePl": "kapusta pekińska",
+    "synonymsPl": [
+      "pekinka",
+      "bok choy",
+      "pak choi"
+    ],
+    "formsPl": [
+      "kapusta pekińska",
+      "kapusta pekinska",
+      "kapusty pekińskiej",
+      "kapusty pekinskiej",
+      "kapuście pekińskiej",
+      "kapuscie pekinskiej",
+      "kapustę pekińską",
+      "kapuste pekinska",
+      "kapustą pekińską",
+      "pekinka",
+      "pekinki",
+      "pekinkę",
+      "pekinke",
+      "bok choy",
+      "pak choi",
+      "pak choy"
+    ],
+    "offTags": [
+      "en:chinese-cabbage",
+      "en:bok-choy"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sauerkrauts",
+    "namePl": "kapusta kiszona",
+    "synonymsPl": [
+      "kiszona kapusta"
+    ],
+    "formsPl": [
+      "kapusta kiszona",
+      "kapusty kiszonej",
+      "kapuście kiszonej",
+      "kapuscie kiszonej",
+      "kapustę kiszoną",
+      "kapuste kiszona",
+      "kapustą kiszoną",
+      "kiszona kapusta",
+      "kiszonej kapusty",
+      "kiszoną kapustę",
+      "kiszona kapuste",
+      "kiszoną kapustą",
+      "sauerkraut"
+    ],
+    "offTags": [
+      "en:sauerkrauts",
+      "en:pickled-white-cabbage"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals",
+      "en:sauerkraut-with-garnish"
+    ],
+    "excludeWords": [
+      "bigos",
+      "pierogi",
+      "łazanki",
+      "sok"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cauliflowers",
+    "namePl": "kalafior",
+    "synonymsPl": [
+      "różyczki kalafiora"
+    ],
+    "formsPl": [
+      "kalafior",
+      "kalafiora",
+      "kalafiorowi",
+      "kalafiorem",
+      "kalafiorze",
+      "kalafiory",
+      "kalafiorów",
+      "kalafiorow",
+      "kalafiorami",
+      "różyczki kalafiora",
+      "rozyczki kalafiora"
+    ],
+    "offTags": [
+      "en:cauliflowers"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "zupa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:broccoli",
+    "namePl": "brokuł",
+    "synonymsPl": [
+      "brokuły",
+      "różyczki brokuła"
+    ],
+    "formsPl": [
+      "brokuł",
+      "brokul",
+      "brokuła",
+      "brokula",
+      "brokułu",
+      "brokulu",
+      "brokułowi",
+      "brokulowi",
+      "brokułem",
+      "brokulem",
+      "brokule",
+      "brokuły",
+      "brokuly",
+      "brokułów",
+      "brokulow",
+      "brokułami",
+      "brokulami",
+      "brokułach",
+      "brokulach",
+      "różyczki brokuła",
+      "rozyczki brokula",
+      "różyczki brokułu",
+      "rozyczki brokulu"
+    ],
+    "offTags": [
+      "en:broccoli"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "zupa",
+      "kiełki"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:brussels-sprouts",
+    "namePl": "brukselka",
+    "synonymsPl": [],
+    "formsPl": [
+      "brukselka",
+      "brukselki",
+      "brukselce",
+      "brukselkę",
+      "brukselke",
+      "brukselką",
+      "brukselek",
+      "brukselkami"
+    ],
+    "offTags": [
+      "en:brussels-sprouts"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:kohlrabi",
+    "namePl": "kalarepa",
+    "synonymsPl": [],
+    "formsPl": [
+      "kalarepa",
+      "kalarepy",
+      "kalarepie",
+      "kalarepę",
+      "kalarepe",
+      "kalarepą",
+      "kalarep",
+      "kalarepami"
+    ],
+    "offTags": [
+      "en:kohlrabi"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:curly-kale",
+    "namePl": "jarmuż",
+    "synonymsPl": [],
+    "formsPl": [
+      "jarmuż",
+      "jarmuz",
+      "jarmużu",
+      "jarmuzu",
+      "jarmużem",
+      "jarmuzem",
+      "jarmużowi",
+      "jarmuzowi"
+    ],
+    "offTags": [
+      "en:curly-kale"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "chipsy"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chards",
+    "namePl": "botwina",
+    "synonymsPl": [
+      "botwinka",
+      "boćwina",
+      "burak liściowy"
+    ],
+    "formsPl": [
+      "botwina",
+      "botwiny",
+      "botwinie",
+      "botwinę",
+      "botwine",
+      "botwiną",
+      "botwinka",
+      "botwinki",
+      "botwinkę",
+      "botwinke",
+      "botwinką",
+      "boćwina",
+      "bocwina",
+      "boćwiny",
+      "bocwiny",
+      "burak liściowy",
+      "burak lisciowy"
+    ],
+    "offTags": [
+      "en:chards"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "zupa",
+      "botwinkowa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:zucchini",
+    "namePl": "cukinia",
+    "synonymsPl": [],
+    "formsPl": [
+      "cukinia",
+      "cukinii",
+      "cukinię",
+      "cukinie",
+      "cukinią",
+      "cukiniami",
+      "cukiniach",
+      "kabaczek",
+      "kabaczka",
+      "kabaczki",
+      "kabaczków",
+      "kabaczkow"
+    ],
+    "offTags": [
+      "en:zucchini"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "makaron z cukinii",
+      "spaghetti z cukinii",
+      "placki"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:aubergines",
+    "namePl": "bakłażan",
+    "synonymsPl": [
+      "oberżyna"
+    ],
+    "formsPl": [
+      "bakłażan",
+      "baklazan",
+      "bakłażana",
+      "baklazana",
+      "bakłażanowi",
+      "baklazanowi",
+      "bakłażanem",
+      "baklazanem",
+      "bakłażanie",
+      "baklazanie",
+      "bakłażany",
+      "baklazany",
+      "bakłażanów",
+      "baklazanow",
+      "bakłażanami",
+      "baklazanami",
+      "oberżyna",
+      "oberzyna",
+      "oberżyny",
+      "oberzyny",
+      "oberżynę",
+      "oberzyne",
+      "oberżyną"
+    ],
+    "offTags": [
+      "en:aubergines"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pasta",
+      "kawior"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:cucumbers",
+    "namePl": "ogórek",
+    "synonymsPl": [
+      "ogórek zielony",
+      "ogórek szklarniowy",
+      "ogórek gruntowy"
+    ],
+    "formsPl": [
+      "ogórek",
+      "ogorek",
+      "ogórka",
+      "ogorka",
+      "ogórkowi",
+      "ogorkowi",
+      "ogórkiem",
+      "ogorkiem",
+      "ogórku",
+      "ogorku",
+      "ogórki",
+      "ogorki",
+      "ogórków",
+      "ogorkow",
+      "ogórkom",
+      "ogorkom",
+      "ogórkami",
+      "ogorkami",
+      "ogórkach",
+      "ogorkach",
+      "ogórek zielony",
+      "ogorek zielony",
+      "ogórki zielone",
+      "ogorki zielone",
+      "ogórek szklarniowy",
+      "ogorek szklarniowy",
+      "ogórek gruntowy",
+      "ogorek gruntowy",
+      "ogórki gruntowe",
+      "ogorki gruntowe",
+      "ogórek długi",
+      "ogorek dlugi",
+      "ogórki szklarniowe",
+      "ogorki szklarniowe"
+    ],
+    "offTags": [
+      "en:cucumbers"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "kiszony",
+      "kiszone",
+      "kiszonych",
+      "konserwowy",
+      "konserwowe",
+      "małosolny",
+      "małosolne",
+      "korniszony",
+      "korniszon",
+      "marynowane"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pickled-cucumbers",
+    "namePl": "ogórek kiszony",
+    "synonymsPl": [
+      "ogórki kiszone",
+      "ogórki konserwowe",
+      "ogórki małosolne",
+      "korniszony"
+    ],
+    "formsPl": [
+      "ogórek kiszony",
+      "ogorek kiszony",
+      "ogórka kiszonego",
+      "ogorka kiszonego",
+      "ogórkiem kiszonym",
+      "ogorkiem kiszonym",
+      "ogórki kiszone",
+      "ogorki kiszone",
+      "ogórków kiszonych",
+      "ogorkow kiszonych",
+      "ogórkami kiszonymi",
+      "ogorkami kiszonymi",
+      "ogórek konserwowy",
+      "ogorek konserwowy",
+      "ogórka konserwowego",
+      "ogorka konserwowego",
+      "ogórki konserwowe",
+      "ogorki konserwowe",
+      "ogórków konserwowych",
+      "ogorkow konserwowych",
+      "ogórkami konserwowymi",
+      "ogorkami konserwowymi",
+      "ogórek małosolny",
+      "ogorek malosolny",
+      "ogórki małosolne",
+      "ogorki malosolne",
+      "ogórków małosolnych",
+      "ogorkow malosolnych",
+      "korniszon",
+      "korniszony",
+      "korniszonów",
+      "korniszonow",
+      "kiszony ogórek",
+      "kiszony ogorek",
+      "kiszone ogórki",
+      "kiszone ogorki",
+      "kiszonych ogórków",
+      "kiszonych ogorkow",
+      "konserwowe ogórki",
+      "konserwowe ogorki"
+    ],
+    "offTags": [
+      "en:pickled-cucumbers"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "sok z ogórków",
+      "zupa ogórkowa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tomatoes",
+    "namePl": "pomidor",
+    "synonymsPl": [
+      "pomidory",
+      "pomidorki koktajlowe",
+      "pomidory malinowe"
+    ],
+    "formsPl": [
+      "pomidor",
+      "pomidora",
+      "pomidorowi",
+      "pomidorem",
+      "pomidorze",
+      "pomidory",
+      "pomidorów",
+      "pomidorow",
+      "pomidorom",
+      "pomidorami",
+      "pomidorach",
+      "pomidorek",
+      "pomidorki",
+      "pomidorków",
+      "pomidorkow",
+      "pomidorkami",
+      "pomidorki koktajlowe",
+      "pomidorków koktajlowych",
+      "pomidorkow koktajlowych",
+      "pomidory koktajlowe",
+      "pomidor malinowy",
+      "pomidory malinowe",
+      "cherry",
+      "pomidory cherry"
+    ],
+    "offTags": [
+      "en:tomatoes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals",
+      "en:canned-tomatoes",
+      "en:dried-tomatoes",
+      "en:tomato-pastes",
+      "en:tomato-sauces",
+      "en:tomato-juices",
+      "en:pickled-tomatoes",
+      "en:tomato-jams",
+      "en:tomato-powders"
+    ],
+    "excludeWords": [
+      "suszone",
+      "suszony",
+      "w puszce",
+      "krojone",
+      "koncentrat",
+      "przecier",
+      "passata",
+      "sos",
+      "ketchup",
+      "sok",
+      "w zalewie",
+      "pelati",
+      "pulpa",
+      "w oleju",
+      "zupa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:canned-tomatoes",
+    "namePl": "pomidory z puszki",
+    "synonymsPl": [
+      "pomidory krojone",
+      "pomidory w puszce",
+      "pomidory pelati",
+      "pulpa pomidorowa"
+    ],
+    "formsPl": [
+      "pomidory z puszki",
+      "pomidorów z puszki",
+      "pomidorow z puszki",
+      "pomidorami z puszki",
+      "pomidory krojone",
+      "pomidorów krojonych",
+      "pomidorow krojonych",
+      "pomidorami krojonymi",
+      "pomidory w puszce",
+      "pomidorów w puszce",
+      "pomidorow w puszce",
+      "pomidory pelati",
+      "pomidorów pelati",
+      "pomidorow pelati",
+      "pelati",
+      "pulpa pomidorowa",
+      "pulpy pomidorowej",
+      "pulpę pomidorową",
+      "pulpe pomidorowa",
+      "pomidory całe w puszce",
+      "pomidory cale w puszce",
+      "pomidory w kawałkach",
+      "pomidory w kawalkach",
+      "pomidorów w kawałkach",
+      "pomidorow w kawalkach"
+    ],
+    "offTags": [
+      "en:canned-tomatoes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tomato-pastes",
+    "namePl": "koncentrat pomidorowy",
+    "synonymsPl": [
+      "przecier pomidorowy 30%",
+      "koncentrat"
+    ],
+    "formsPl": [
+      "koncentrat pomidorowy",
+      "koncentratu pomidorowego",
+      "koncentratem pomidorowym",
+      "koncentrat",
+      "koncentratu",
+      "koncentratem",
+      "tomato paste",
+      "concentrado de tomate",
+      "concentrato di pomodoro",
+      "doppio concentrato"
+    ],
+    "offTags": [
+      "en:tomato-pastes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "barszczu",
+      "rosołowy"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:tomato-purees",
+    "namePl": "passata",
+    "synonymsPl": [
+      "przecier pomidorowy",
+      "passata pomidorowa",
+      "tomatpuré"
+    ],
+    "formsPl": [
+      "passata",
+      "passaty",
+      "passatę",
+      "passate",
+      "passatą",
+      "passata pomidorowa",
+      "passaty pomidorowej",
+      "passatę pomidorową",
+      "passate pomidorowa",
+      "przecier pomidorowy",
+      "przecieru pomidorowego",
+      "przecierem pomidorowym",
+      "przecier",
+      "przecieru",
+      "przecierem",
+      "tomatpuré",
+      "tomatpure",
+      "passata di pomodoro"
+    ],
+    "offTags": [
+      "en:tomato-purees"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "owocowy",
+      "jabłkowy",
+      "dla dzieci",
+      "z marchwi",
+      "z dyni"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dried-tomatoes",
+    "namePl": "pomidory suszone",
+    "synonymsPl": [
+      "suszone pomidory",
+      "pomidory suszone w oleju",
+      "pomodori secchi"
+    ],
+    "formsPl": [
+      "pomidory suszone",
+      "pomidorów suszonych",
+      "pomidorow suszonych",
+      "pomidorami suszonymi",
+      "suszone pomidory",
+      "suszonych pomidorów",
+      "suszonych pomidorow",
+      "suszonymi pomidorami",
+      "pomidory suszone w oleju",
+      "pomodori secchi",
+      "dried tomatoes"
+    ],
+    "offTags": [
+      "en:dried-tomatoes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pasta",
+      "pesto"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sweet-peppers",
+    "namePl": "papryka",
+    "synonymsPl": [
+      "papryka czerwona",
+      "papryka zielona",
+      "papryka żółta",
+      "papryka słodka świeża"
+    ],
+    "formsPl": [
+      "papryka",
+      "papryki",
+      "paprykę",
+      "papryke",
+      "papryką",
+      "papryce",
+      "papryk",
+      "paprykami",
+      "paprykach",
+      "papryka czerwona",
+      "papryki czerwonej",
+      "czerwona papryka",
+      "czerwonej papryki",
+      "czerwoną paprykę",
+      "czerwona papryke",
+      "papryka zielona",
+      "papryka żółta",
+      "papryka zolta",
+      "papryka świeża",
+      "papryka swieza"
+    ],
+    "offTags": [
+      "en:sweet-peppers"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals",
+      "en:piquillo-pepper"
+    ],
+    "excludeWords": [
+      "mielona",
+      "słodka mielona",
+      "wędzona",
+      "ostra mielona",
+      "konserwowa",
+      "marynowana",
+      "pieczona",
+      "grillowana",
+      "chipsy",
+      "pasta",
+      "ajvar",
+      "w zalewie",
+      "sproszkowana"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:spinachs",
+    "namePl": "szpinak",
+    "synonymsPl": [
+      "szpinak baby",
+      "szpinak mrożony",
+      "liście szpinaku"
+    ],
+    "formsPl": [
+      "szpinak",
+      "szpinaku",
+      "szpinakiem",
+      "szpinakowi",
+      "szpinak baby",
+      "baby szpinak",
+      "szpinak mrożony",
+      "szpinak mrozony",
+      "szpinaku mrożonego",
+      "szpinaku mrozonego",
+      "liście szpinaku",
+      "liscie szpinaku",
+      "liści szpinaku",
+      "lisci szpinaku"
+    ],
+    "offTags": [
+      "en:spinachs"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pierogi",
+      "naleśniki",
+      "tortellini",
+      "z czosnkiem i śmietaną"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:lettuces",
+    "namePl": "sałata",
+    "synonymsPl": [
+      "sałata lodowa",
+      "sałata masłowa",
+      "sałata rzymska",
+      "mix sałat"
+    ],
+    "formsPl": [
+      "sałata",
+      "salata",
+      "sałaty",
+      "salaty",
+      "sałacie",
+      "salacie",
+      "sałatę",
+      "salate",
+      "sałatą",
+      "sałat",
+      "salat",
+      "sałatami",
+      "salatami",
+      "sałata lodowa",
+      "salata lodowa",
+      "sałaty lodowej",
+      "salaty lodowej",
+      "sałatę lodową",
+      "salate lodowa",
+      "sałata masłowa",
+      "salata maslowa",
+      "sałaty masłowej",
+      "salaty maslowej",
+      "sałata rzymska",
+      "salata rzymska",
+      "sałaty rzymskiej",
+      "salaty rzymskiej",
+      "mix sałat",
+      "mix salat",
+      "mieszanka sałat",
+      "mieszanka salat",
+      "mieszanki sałat",
+      "mieszanki salat"
+    ],
+    "offTags": [
+      "en:lettuces",
+      "en:leaf-salads",
+      "en:mix-of-salad-leaves"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals",
+      "en:rocket",
+      "en:corn-salad"
+    ],
+    "excludeWords": [
+      "sałatka",
+      "sos do sałat",
+      "dressing",
+      "śledziowa",
+      "jarzynowa",
+      "gyros"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:rocket",
+    "namePl": "rukola",
+    "synonymsPl": [
+      "rokietta"
+    ],
+    "formsPl": [
+      "rukola",
+      "rukoli",
+      "rukolę",
+      "rukole",
+      "rukolą",
+      "rokietta",
+      "rokiety",
+      "rucola",
+      "rucoli"
+    ],
+    "offTags": [
+      "en:rocket"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:corn-salad",
+    "namePl": "roszponka",
+    "synonymsPl": [],
+    "formsPl": [
+      "roszponka",
+      "roszponki",
+      "roszponce",
+      "roszponkę",
+      "roszponke",
+      "roszponką"
+    ],
+    "offTags": [
+      "en:corn-salad"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:radishes",
+    "namePl": "rzodkiewka",
+    "synonymsPl": [
+      "rzodkiew",
+      "rzodkiewki",
+      "rzodkiew biała",
+      "daikon"
+    ],
+    "formsPl": [
+      "rzodkiewka",
+      "rzodkiewki",
+      "rzodkiewce",
+      "rzodkiewkę",
+      "rzodkiewke",
+      "rzodkiewką",
+      "rzodkiewek",
+      "rzodkiewkami",
+      "rzodkiew",
+      "rzodkwi",
+      "rzodkwią",
+      "rzodkwia",
+      "rzodkiew biała",
+      "rzodkiew biala",
+      "daikon",
+      "pęczek rzodkiewek",
+      "peczek rzodkiewek"
+    ],
+    "offTags": [
+      "en:radishes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "kiełki",
+      "kimchi"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:parsnip",
+    "namePl": "pasternak",
+    "synonymsPl": [],
+    "formsPl": [
+      "pasternak",
+      "pasternaku",
+      "pasternakiem",
+      "pasternaki",
+      "pasternaków",
+      "pasternakow"
+    ],
+    "offTags": [
+      "en:parsnip"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:pumpkins",
+    "namePl": "dynia",
+    "synonymsPl": [
+      "dynia hokkaido",
+      "dynia piżmowa",
+      "dynia butternut"
+    ],
+    "formsPl": [
+      "dynia",
+      "dyni",
+      "dynię",
+      "dynie",
+      "dynią",
+      "dyń",
+      "dyn",
+      "dyniami",
+      "dynia hokkaido",
+      "dyni hokkaido",
+      "dynia piżmowa",
+      "dynia pizmowa",
+      "dyni piżmowej",
+      "dyni pizmowej",
+      "dynia butternut",
+      "butternut"
+    ],
+    "offTags": [
+      "en:pumpkins"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pestki",
+      "nasiona",
+      "olej",
+      "pestek",
+      "dżem",
+      "pestkami"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sweet-potatoes",
+    "namePl": "batat",
+    "synonymsPl": [
+      "słodki ziemniak",
+      "bataty"
+    ],
+    "formsPl": [
+      "batat",
+      "batata",
+      "batatem",
+      "batacie",
+      "bataty",
+      "batatów",
+      "batatow",
+      "batatami",
+      "słodki ziemniak",
+      "slodki ziemniak",
+      "słodkie ziemniaki",
+      "slodkie ziemniaki",
+      "słodkich ziemniaków",
+      "slodkich ziemniakow"
+    ],
+    "offTags": [
+      "en:sweet-potatoes"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "frytki",
+      "chipsy"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:asparagus",
+    "namePl": "szparagi",
+    "synonymsPl": [
+      "szparag",
+      "szparagi zielone",
+      "szparagi białe"
+    ],
+    "formsPl": [
+      "szparagi",
+      "szparag",
+      "szparaga",
+      "szparagów",
+      "szparagow",
+      "szparagom",
+      "szparagami",
+      "szparagach",
+      "szparagi zielone",
+      "szparagi białe",
+      "szparagi biale",
+      "szparagów zielonych",
+      "szparagow zielonych",
+      "szparagów białych",
+      "szparagow bialych"
+    ],
+    "offTags": [
+      "en:asparagus"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "fasola szparagowa",
+      "fasolka szparagowa",
+      "fasoli szparagowej",
+      "fasolki szparagowej",
+      "zupa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:fennel-bulbs",
+    "namePl": "fenkuł",
+    "synonymsPl": [
+      "koper włoski",
+      "bulwa kopru włoskiego"
+    ],
+    "formsPl": [
+      "fenkuł",
+      "fenkul",
+      "fenkuła",
+      "fenkula",
+      "fenkułem",
+      "fenkulem",
+      "fenkule",
+      "fenkuły",
+      "fenkuly",
+      "koper włoski",
+      "koper wloski",
+      "kopru włoskiego",
+      "kopru wloskiego",
+      "koprem włoskim",
+      "koprem wloskim",
+      "bulwa kopru włoskiego",
+      "bulwa kopru wloskiego"
+    ],
+    "offTags": [
+      "en:fennel-bulbs"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "nasiona",
+      "herbata"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:canned-corn",
+    "namePl": "kukurydza",
+    "synonymsPl": [
+      "kukurydza konserwowa",
+      "kukurydza z puszki",
+      "kolby kukurydzy"
+    ],
+    "formsPl": [
+      "kukurydza",
+      "kukurydzy",
+      "kukurydzę",
+      "kukurydze",
+      "kukurydzą",
+      "kukurydza konserwowa",
+      "kukurydzy konserwowej",
+      "kukurydzę konserwową",
+      "kukurydze konserwowa",
+      "kukurydza z puszki",
+      "kukurydzy z puszki",
+      "kolba kukurydzy",
+      "kolby kukurydzy",
+      "kolb kukurydzy",
+      "kukurydza cukrowa",
+      "kukurydzy cukrowej"
+    ],
+    "offTags": [
+      "en:canned-corn",
+      "en:sweet-corn",
+      "en:frozen-corn-kernels"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "mąka",
+      "kasza",
+      "płatki",
+      "chrupki",
+      "popcorn",
+      "grys",
+      "skrobia",
+      "polenta",
+      "tortilla",
+      "olej",
+      "syrop",
+      "chipsy",
+      "wafle"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mixtures-of-vegetables-for-broth",
+    "namePl": "włoszczyzna",
+    "synonymsPl": [
+      "warzywa na rosół",
+      "mieszanka warzyw na zupę"
+    ],
+    "formsPl": [
+      "włoszczyzna",
+      "wloszczyzna",
+      "włoszczyzny",
+      "wloszczyzny",
+      "włoszczyźnie",
+      "wloszczyznie",
+      "włoszczyznę",
+      "wloszczyzne",
+      "włoszczyzną",
+      "warzywa na rosół",
+      "warzywa na rosol",
+      "warzyw na rosół",
+      "warzyw na rosol",
+      "warzywa do zupy",
+      "warzyw do zupy",
+      "mieszanka warzyw na zupę",
+      "mieszanka warzyw na zupe"
+    ],
+    "offTags": [
+      "en:mixtures-of-vegetables-for-broth",
+      "en:mixed-vegetables-for-soups"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "suszona",
+      "przyprawa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:olives",
+    "namePl": "oliwki",
+    "synonymsPl": [
+      "oliwka",
+      "oliwki czarne",
+      "oliwki zielone"
+    ],
+    "formsPl": [
+      "oliwki",
+      "oliwka",
+      "oliwkę",
+      "oliwke",
+      "oliwką",
+      "oliwek",
+      "oliwkom",
+      "oliwkami",
+      "oliwkach",
+      "oliwki czarne",
+      "czarne oliwki",
+      "czarnych oliwek",
+      "oliwki zielone",
+      "zielone oliwki",
+      "zielonych oliwek",
+      "kalamata",
+      "oliwki kalamata"
+    ],
+    "offTags": [
+      "en:olives"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "oliwa",
+      "olej",
+      "pasta",
+      "tapenada"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sprouts",
+    "namePl": "kiełki",
+    "synonymsPl": [
+      "kiełki fasoli mung",
+      "kiełki rzodkiewki",
+      "kiełki brokuła"
+    ],
+    "formsPl": [
+      "kiełki",
+      "kielki",
+      "kiełek",
+      "kielek",
+      "kiełków",
+      "kielkow",
+      "kiełkami",
+      "kielkami",
+      "kiełkach",
+      "kielkach",
+      "kiełki fasoli mung",
+      "kielki fasoli mung",
+      "kiełków fasoli mung",
+      "kielkow fasoli mung",
+      "kiełki rzodkiewki",
+      "kielki rzodkiewki",
+      "kiełki brokuła",
+      "kielki brokula",
+      "kiełki lucerny",
+      "kielki lucerny"
+    ],
+    "offTags": [
+      "en:sprouts"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:chips-and-fries",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "pszenne",
+      "zarodki"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:frozen-potato-fries",
+    "namePl": "frytki",
+    "synonymsPl": [
+      "frytki mrożone"
+    ],
+    "formsPl": [
+      "frytki",
+      "frytka",
+      "frytek",
+      "frytkami",
+      "frytkach",
+      "frytki mrożone",
+      "frytki mrozone",
+      "frytek mrożonych",
+      "frytek mrozonych",
+      "fries",
+      "french fries",
+      "pommes frites"
+    ],
+    "offTags": [
+      "en:frozen-potato-fries"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "chipsy",
+      "przyprawa"
+    ],
+    "group": "warzywa",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:mushrooms",
+    "namePl": "grzyby",
+    "synonymsPl": [
+      "grzyby leśne",
+      "grzyby mrożone",
+      "grzyb"
+    ],
+    "formsPl": [
+      "grzyby",
+      "grzyb",
+      "grzyba",
+      "grzybem",
+      "grzybie",
+      "grzybów",
+      "grzybow",
+      "grzybom",
+      "grzybami",
+      "grzybach",
+      "grzyby leśne",
+      "grzyby lesne",
+      "grzybów leśnych",
+      "grzybow lesnych",
+      "grzybami leśnymi",
+      "grzybami lesnymi",
+      "grzyby mrożone",
+      "grzyby mrozone",
+      "borowik",
+      "borowiki",
+      "borowików",
+      "borowikow",
+      "prawdziwki",
+      "prawdziwków",
+      "prawdziwkow",
+      "podgrzybek",
+      "podgrzybki",
+      "podgrzybków",
+      "podgrzybkow",
+      "shiitake",
+      "grzyby shiitake",
+      "maślaki",
+      "maslaki",
+      "maślaków",
+      "maslakow"
+    ],
+    "offTags": [
+      "en:mushrooms"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals",
+      "en:truffles"
+    ],
+    "excludeWords": [
+      "sos grzybowy",
+      "zupa",
+      "pierogi",
+      "krokiety",
+      "suszone",
+      "marynowane",
+      "pasztet"
+    ],
+    "group": "grzyby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    },
+    "broaderThan": [
+      "en:champignon-mushrooms",
+      "en:oyster-mushrooms",
+      "en:chanterelles"
+    ]
+  },
+  {
+    "id": "en:champignon-mushrooms",
+    "namePl": "pieczarka",
+    "synonymsPl": [
+      "pieczarki",
+      "pieczarki brązowe"
+    ],
+    "formsPl": [
+      "pieczarka",
+      "pieczarki",
+      "pieczarce",
+      "pieczarkę",
+      "pieczarke",
+      "pieczarką",
+      "pieczarek",
+      "pieczarkom",
+      "pieczarkami",
+      "pieczarkach",
+      "pieczarki brązowe",
+      "pieczarki brazowe",
+      "pieczarek brązowych",
+      "pieczarek brazowych",
+      "champignon",
+      "champignons"
+    ],
+    "offTags": [
+      "en:champignon-mushrooms"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "marynowane",
+      "konserwowe",
+      "w zalewie",
+      "pasta",
+      "pierogi",
+      "krokiety",
+      "sos",
+      "zupa"
+    ],
+    "group": "grzyby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:oyster-mushrooms",
+    "namePl": "boczniak",
+    "synonymsPl": [
+      "boczniaki"
+    ],
+    "formsPl": [
+      "boczniak",
+      "boczniaka",
+      "boczniakiem",
+      "boczniaku",
+      "boczniaki",
+      "boczniaków",
+      "boczniakow",
+      "boczniakami",
+      "boczniakach"
+    ],
+    "offTags": [
+      "en:oyster-mushrooms"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "marynowane"
+    ],
+    "group": "grzyby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:chanterelles",
+    "namePl": "kurki",
+    "synonymsPl": [
+      "kurka",
+      "pieprznik jadalny"
+    ],
+    "formsPl": [
+      "kurki",
+      "kurka",
+      "kurek",
+      "kurkom",
+      "kurkami",
+      "kurkach",
+      "pieprznik",
+      "pieprzniki"
+    ],
+    "offTags": [
+      "en:chanterelles"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:dried-products",
+      "en:meals"
+    ],
+    "excludeWords": [
+      "marynowane",
+      "w zalewie"
+    ],
+    "group": "grzyby",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:dried-mushrooms",
+    "namePl": "grzyby suszone",
+    "synonymsPl": [
+      "suszone grzyby",
+      "suszone borowiki",
+      "suszone prawdziwki"
+    ],
+    "formsPl": [
+      "grzyby suszone",
+      "grzybów suszonych",
+      "grzybow suszonych",
+      "grzybami suszonymi",
+      "suszone grzyby",
+      "suszonych grzybów",
+      "suszonych grzybow",
+      "suszonymi grzybami",
+      "suszone borowiki",
+      "suszonych borowików",
+      "suszonych borowikow",
+      "borowiki suszone",
+      "suszone prawdziwki",
+      "prawdziwki suszone",
+      "podgrzybki suszone"
+    ],
+    "offTags": [
+      "en:dried-mushrooms"
+    ],
+    "excludeTags": [
+      "en:prepared-vegetables",
+      "en:canned-foods",
+      "en:pickles",
+      "en:meals"
+    ],
+    "excludeWords": [],
+    "group": "grzyby",
     "staple": false,
     "perishable": false,
     "confirmOnScan": false,

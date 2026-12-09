@@ -179,7 +179,8 @@ export const VocabEntry = z
     namePl: z.string().min(1),
     synonymsPl: z.array(z.string().min(1)),
     formsPl: z.array(z.string().min(1)).min(1),
-    offTags: z.array(tag).min(1),
+    /** Pusta tylko dla pozycji rozpoznawanych wyłącznie po nazwie (brak węzła w taksonomii, id z prefiksem pl:). */
+    offTags: z.array(tag),
     excludeTags: z.array(tag),
     excludeWords: z.array(z.string().min(1)),
     offIngredient: tag.optional(),
@@ -265,7 +266,10 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
     // 2. Tagi istnieją w taksonomii.
     for (const t of e.offTags) if (!tax[t]) r.errors.push(`${e.id}: offTag ${t} not in categories.json`);
     for (const t of e.excludeTags) if (!tax[t]) r.errors.push(`${e.id}: excludeTag ${t} not in categories.json`);
-    if (!tax[e.id] && !e.offTags.includes(e.id)) r.warnings.push(`${e.id}: id is not a taxonomy tag nor in offTags`);
+    if (!e.offTags.length) {
+      if (!e.id.startsWith("pl:")) r.errors.push(`${e.id}: empty offTags allowed only for name-only entries with a pl: id`);
+      else r.warnings.push(`${e.id}: name-only entry (no taxonomy node) — recognised by formsPl only`);
+    } else if (!e.offTags.includes(e.id)) r.errors.push(`${e.id}: id must be one of offTags`);
     if (e.offIngredient && !ing[e.offIngredient]) r.errors.push(`${e.id}: offIngredient ${e.offIngredient} not in ingredients.json`);
     // Zakazane offTags (sekcja 3, wniosek 4).
     for (const bad of ["en:tomato-sauces", "en:tomatoes-and-their-products"])
@@ -420,9 +424,9 @@ export const MEAT_FISH_EXCLUDES = [
 const GROUP_EXTRA_EXCLUDES: Partial<Record<string, string[]>> = {
   "mięso": ["en:cooked-meats", "en:marinated-meats", "en:meats-in-sauce", "en:breaded-products"],
   "ryby": ["en:canned-fishes", "en:canned-seafood", "en:breaded-products"],
-  "warzywa": ["en:prepared-vegetables", "en:meals"],
-  "owoce": ["en:meals"],
-  "grzyby": ["en:prepared-vegetables", "en:meals"],
+  "warzywa": ["en:prepared-vegetables", "en:canned-foods", "en:pickles", "en:dried-products", "en:chips-and-fries", "en:meals"],
+  "owoce": ["en:canned-foods", "en:pickles", "en:dried-products", "en:meals"],
+  "grzyby": ["en:prepared-vegetables", "en:canned-foods", "en:pickles", "en:dried-products", "en:meals"],
 };
 const MEAT_FISH_EXCLUDE_WORDS = [
   "parówki", "parówka", "parowki", "parowka", "kiełbasa", "kielbasa", "kiełbaski", "kielbaski", "wędzony", "wedzony",
@@ -486,8 +490,12 @@ function withAscii(forms: string[]) {
   return out;
 }
 
-export function expandShort(raw: unknown, branch: string): VocabEntry {
+export function expandShort(raw: unknown, branch: string, tax?: Taxonomy): VocabEntry {
   const s = ShortEntry.parse(raw);
+  // Domyślne wykluczenia grupy pomijamy, jeśli wycięłyby samą pozycję (np. pomidory z puszki ⊂ canned-foods).
+  const memo = new Map<string, Set<string>>();
+  const ownUp = new Set((s.offTags ?? [s.id]).flatMap((t) => (tax ? [t, ...ancestors(tax, t, memo)] : [t])));
+  const groupEx = (GROUP_EXTRA_EXCLUDES[s.group] ?? []).filter((x) => !ownUp.has(x) && (!tax || tax[x]));
   const meatFish = s.group === "mięso" || s.group === "ryby";
   const g = GROUP_DEFAULTS[s.group];
   const uniq = (xs: string[]) => [...new Set(xs)];
@@ -497,7 +505,7 @@ export function expandShort(raw: unknown, branch: string): VocabEntry {
     synonymsPl: s.syn ?? [],
     formsPl: withAscii([s.namePl, ...s.forms]),
     offTags: s.offTags ?? [s.id],
-    excludeTags: uniq([...(meatFish ? MEAT_FISH_EXCLUDES : []), ...(GROUP_EXTRA_EXCLUDES[s.group] ?? []), ...(s.ex ?? [])]),
+    excludeTags: uniq([...(meatFish ? MEAT_FISH_EXCLUDES : []), ...groupEx, ...(s.ex ?? [])]),
     excludeWords: uniq([...(meatFish ? MEAT_FISH_EXCLUDE_WORDS : []), ...(s.exw ?? [])]),
     ...(s.ing ? { offIngredient: s.ing } : {}),
     group: s.group,
@@ -520,12 +528,13 @@ function cmdAdd() {
   if (existing.some((e) => e.branch === branch) && !replace)
     throw new Error(`branch ${branch} already in draft — use --replace to redo it`);
   const kept = existing.filter((e) => e.branch !== branch);
+  const tax = loadTaxonomy("categories.json");
   // Plik: tablica pozycji albo { "defaults": {...}, "entries": [...] } (np. wspólna grupa).
   const json = JSON.parse(readFileSync(file, "utf8")) as unknown[] | { defaults?: object; entries: object[] };
   const rows = Array.isArray(json) ? json : json.entries.map((e) => ({ ...(json.defaults ?? {}), ...e }));
   const added = rows.map((r, i) => {
     try {
-      return expandShort(r, branch);
+      return expandShort(r, branch, tax);
     } catch (e) {
       throw new Error(`entry #${i} ${(r as { id?: string }).id ?? "?"}: ${(e as Error).message}`);
     }
