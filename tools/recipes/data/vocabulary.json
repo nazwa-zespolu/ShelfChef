@@ -4269,5 +4269,469 @@
       "en:blue-veined-cheeses",
       "en:halloumi"
     ]
+  },
+  {
+    "id": "xx:tofu",
+    "namePl": "tofu",
+    "synonymsPl": [
+      "tofu naturalne",
+      "tofu wędzone",
+      "ser tofu"
+    ],
+    "formsPl": [
+      "tofu",
+      "tofu naturalne",
+      "tofu wędzone",
+      "tofu wedzone",
+      "ser tofu"
+    ],
+    "offTags": [
+      "xx:tofu"
+    ],
+    "excludeTags": [
+      "en:tofu-patties",
+      "en:vegetarian-tofu-pates",
+      "en:vegetarian-sausages-from-tofu",
+      "en:vegan-sausages-from-tofu"
+    ],
+    "excludeWords": [
+      "pasztet",
+      "kotlety",
+      "parówki",
+      "kiełbaski"
+    ],
+    "offIngredient": "en:tofu",
+    "group": "zamienniki roślinne",
+    "staple": false,
+    "perishable": true,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:plant-based-milk-alternatives",
+    "namePl": "napój roślinny",
+    "synonymsPl": [
+      "mleko roślinne",
+      "napój owsiany",
+      "napój sojowy",
+      "napój migdałowy",
+      "mleko owsiane",
+      "mleko sojowe"
+    ],
+    "formsPl": [
+      "napój roślinny",
+      "napoj roslinny",
+      "napoju roślinnego",
+      "napoju roslinnego",
+      "napojem roślinnym",
+      "napojem roslinnym",
+      "napoje roślinne",
+      "napoje roslinne",
+      "napój owsiany",
+      "napoj owsiany",
+      "napoju owsianego",
+      "napojem owsianym",
+      "napój sojowy",
+      "napoj sojowy",
+      "napoju sojowego",
+      "napojem sojowym",
+      "napój migdałowy",
+      "napoj migdalowy",
+      "napoju migdałowego",
+      "napoju migdalowego",
+      "napój ryżowy",
+      "napoj ryzowy",
+      "mleko roślinne",
+      "mleko roslinne",
+      "mleka roślinnego",
+      "mleka roslinnego",
+      "mleko owsiane",
+      "mleka owsianego",
+      "mleko sojowe",
+      "mleka sojowego",
+      "mleko migdałowe",
+      "mleko migdalowe",
+      "mleka migdałowego",
+      "mleka migdalowego"
+    ],
+    "offTags": [
+      "en:plant-based-milk-alternatives"
+    ],
+    "excludeTags": [
+      "en:coconut-milks-and-creams",
+      "en:cocoa-oat-based-drinks",
+      "en:vanilla-oat-based-drinks"
+    ],
+    "excludeWords": [
+      "kakao",
+      "czekoladowy",
+      "waniliowy",
+      "barista"
+    ],
+    "group": "zamienniki roślinne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:coconut-milks-and-creams",
+    "namePl": "mleko kokosowe",
+    "synonymsPl": [
+      "mleczko kokosowe",
+      "śmietanka kokosowa"
+    ],
+    "formsPl": [
+      "mleko kokosowe",
+      "mleka kokosowego",
+      "mlekiem kokosowym",
+      "mleczko kokosowe",
+      "mleczka kokosowego",
+      "mleczkiem kokosowym",
+      "śmietanka kokosowa",
+      "smietanka kokosowa",
+      "śmietanki kokosowej",
+      "smietanki kokosowej",
+      "śmietankę kokosową",
+      "smietanke kokosowa",
+      "coconut milk"
+    ],
+    "offTags": [
+      "en:coconut-milks-and-creams"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "napój kokosowy",
+      "woda kokosowa"
+    ],
+    "offIngredient": "en:coconut-milk",
+    "group": "zamienniki roślinne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:textured-vegetable-protein",
+    "namePl": "granulat sojowy",
+    "synonymsPl": [
+      "kotlety sojowe",
+      "białko sojowe teksturowane",
+      "soja teksturowana"
+    ],
+    "formsPl": [
+      "granulat sojowy",
+      "granulatu sojowego",
+      "granulatem sojowym",
+      "kotlety sojowe",
+      "kotletów sojowych",
+      "kotletow sojowych",
+      "kotletami sojowymi",
+      "białko sojowe teksturowane",
+      "bialko sojowe teksturowane",
+      "soja teksturowana",
+      "sojowe kawałki",
+      "sojowe kawalki",
+      "kawałki sojowe",
+      "kawalki sojowe"
+    ],
+    "offTags": [
+      "en:textured-vegetable-protein",
+      "en:soy-steak"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "group": "zamienniki roślinne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:vegetable-oils",
+    "namePl": "olej",
+    "synonymsPl": [
+      "olej rzepakowy",
+      "olej słonecznikowy",
+      "olej roślinny"
+    ],
+    "formsPl": [
+      "olej",
+      "oleju",
+      "olejem",
+      "oleje",
+      "olejów",
+      "olejow",
+      "olejami",
+      "olej rzepakowy",
+      "oleju rzepakowego",
+      "olejem rzepakowym",
+      "olej słonecznikowy",
+      "olej slonecznikowy",
+      "oleju słonecznikowego",
+      "oleju slonecznikowego",
+      "olejem słonecznikowym",
+      "olejem slonecznikowym",
+      "olej roślinny",
+      "olej roslinny",
+      "oleju roślinnego",
+      "oleju roslinnego",
+      "olejem roślinnym",
+      "olejem roslinnym",
+      "olej kujawski"
+    ],
+    "offTags": [
+      "en:vegetable-oils"
+    ],
+    "excludeTags": [
+      "en:olive-oils",
+      "en:sesame-oils",
+      "en:coconut-oils",
+      "en:palm-oils",
+      "en:palm-oil-refined",
+      "en:hydrogenated-vegetable-oil"
+    ],
+    "excludeWords": [
+      "w oleju",
+      "oliwa",
+      "sezamowy",
+      "kokosowy"
+    ],
+    "offIngredient": "en:vegetable-oil",
+    "group": "tłuszcze",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:olive-oils",
+    "namePl": "oliwa z oliwek",
+    "synonymsPl": [
+      "oliwa",
+      "oliwa extra virgin"
+    ],
+    "formsPl": [
+      "oliwa z oliwek",
+      "oliwy z oliwek",
+      "oliwie z oliwek",
+      "oliwę z oliwek",
+      "oliwe z oliwek",
+      "oliwą z oliwek",
+      "oliwa",
+      "oliwy",
+      "oliwie",
+      "oliwę",
+      "oliwe",
+      "oliwą",
+      "olive oil",
+      "olio extra vergine"
+    ],
+    "offTags": [
+      "en:olive-oils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "w oliwie",
+      "oliwki"
+    ],
+    "offIngredient": "en:olive-oil",
+    "group": "tłuszcze",
+    "staple": true,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:sesame-oils",
+    "namePl": "olej sezamowy",
+    "synonymsPl": [],
+    "formsPl": [
+      "olej sezamowy",
+      "oleju sezamowego",
+      "olejem sezamowym",
+      "sesame oil"
+    ],
+    "offTags": [
+      "en:sesame-oils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:sesame-oil",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:coconut-oils",
+    "namePl": "olej kokosowy",
+    "synonymsPl": [
+      "tłuszcz kokosowy"
+    ],
+    "formsPl": [
+      "olej kokosowy",
+      "oleju kokosowego",
+      "olejem kokosowym",
+      "tłuszcz kokosowy",
+      "tluszcz kokosowy",
+      "tłuszczu kokosowego",
+      "tluszczu kokosowego"
+    ],
+    "offTags": [
+      "en:coconut-oils"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:coconut-oil",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": true,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:lards",
+    "namePl": "smalec",
+    "synonymsPl": [],
+    "formsPl": [
+      "smalec",
+      "smalcu",
+      "smalcem",
+      "smalcowi"
+    ],
+    "offTags": [
+      "en:lards"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "ze skwarkami"
+    ],
+    "offIngredient": "en:lard",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": false,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:clarified-butter",
+    "namePl": "masło klarowane",
+    "synonymsPl": [
+      "ghee"
+    ],
+    "formsPl": [
+      "masło klarowane",
+      "maslo klarowane",
+      "masła klarowanego",
+      "masla klarowanego",
+      "masłem klarowanym",
+      "maslem klarowanym",
+      "ghee",
+      "ghi"
+    ],
+    "offTags": [
+      "en:clarified-butter"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:clarified-butter",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:margarines",
+    "namePl": "margaryna",
+    "synonymsPl": [
+      "masło roślinne",
+      "tłuszcz roślinny do smarowania"
+    ],
+    "formsPl": [
+      "margaryna",
+      "margaryny",
+      "margarynie",
+      "margarynę",
+      "margaryne",
+      "margaryną",
+      "margaryn",
+      "masło roślinne",
+      "maslo roslinne",
+      "masła roślinnego",
+      "masla roslinnego",
+      "masłem roślinnym",
+      "maslem roslinnym",
+      "miks tłuszczowy",
+      "miks tluszczowy"
+    ],
+    "offTags": [
+      "en:margarines"
+    ],
+    "excludeTags": [],
+    "excludeWords": [],
+    "offIngredient": "en:margarine",
+    "group": "tłuszcze",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": true,
+      "vegan": false,
+      "glutenFree": true,
+      "lactoseFree": false
+    }
   }
 ]
