@@ -321,9 +321,9 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": false,
+      "vegan": "maybe",
       "glutenFree": true,
-      "lactoseFree": false
+      "lactoseFree": "maybe"
     }
   },
   {
@@ -949,7 +949,7 @@
     }
   },
   {
-    "id": "pl:mak",
+    "id": "en:papaver-seeds",
     "namePl": "mak",
     "synonymsPl": [
       "mak niebieski",
@@ -969,7 +969,9 @@
       "masą makową",
       "nasiona maku"
     ],
-    "offTags": [],
+    "offTags": [
+      "en:papaver-seeds"
+    ],
     "excludeTags": [],
     "excludeWords": [
       "olej",
@@ -978,6 +980,7 @@
       "chleb",
       "rogal"
     ],
+    "offIngredient": "en:poppyseed",
     "group": "orzechy i nasiona",
     "staple": false,
     "perishable": false,
@@ -1070,7 +1073,7 @@
       "vegetarian": true,
       "vegan": false,
       "glutenFree": true,
-      "lactoseFree": false
+      "lactoseFree": "maybe"
     }
   },
   {
@@ -1330,7 +1333,7 @@
       "vegetarian": true,
       "vegan": false,
       "glutenFree": true,
-      "lactoseFree": false
+      "lactoseFree": "maybe"
     }
   },
   {
@@ -1499,7 +1502,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1533,7 +1536,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1685,7 +1688,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1736,7 +1739,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1808,7 +1811,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1847,7 +1850,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1898,7 +1901,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1930,7 +1933,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -1965,7 +1968,7 @@
     "perishable": false,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -2034,10 +2037,10 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
-      "lactoseFree": false
+      "lactoseFree": "maybe"
     },
     "broaderThan": [
       "en:mozzarella",
@@ -2079,7 +2082,7 @@
     "perishable": true,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
+      "vegetarian": "maybe",
       "vegan": false,
       "glutenFree": true,
       "lactoseFree": false
@@ -2977,7 +2980,7 @@
     "diet": {
       "vegetarian": true,
       "vegan": true,
-      "glutenFree": false,
+      "glutenFree": "maybe",
       "lactoseFree": true
     }
   },
@@ -3051,10 +3054,10 @@
     "perishable": false,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": false,
-      "vegan": false,
-      "glutenFree": false,
-      "lactoseFree": false
+      "vegetarian": "maybe",
+      "vegan": "maybe",
+      "glutenFree": "maybe",
+      "lactoseFree": "maybe"
     }
   },
   {
@@ -3493,6 +3496,18 @@
       "pietruszka korzen"
     ],
     "offTags": [],
+    "freeTags": [
+      "parsley-root",
+      "parsley-roots",
+      "korzen-pietruszki",
+      "pietruszka-korzen",
+      "racine-de-persil",
+      "racines-de-persil",
+      "wurzelpetersilie"
+    ],
+    "withinTags": [
+      "en:root-vegetables"
+    ],
     "excludeTags": [
       "en:prepared-vegetables",
       "en:canned-foods",
@@ -8658,7 +8673,7 @@
     "diet": {
       "vegetarian": true,
       "vegan": true,
-      "glutenFree": false,
+      "glutenFree": "maybe",
       "lactoseFree": true
     }
   },
@@ -8941,9 +8956,9 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": false,
+      "vegan": "maybe",
       "glutenFree": false,
-      "lactoseFree": false
+      "lactoseFree": "maybe"
     }
   },
   {
@@ -9088,7 +9103,7 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": true,
+      "vegan": "maybe",
       "glutenFree": false,
       "lactoseFree": true
     },
@@ -9239,7 +9254,7 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": true,
+      "vegan": "maybe",
       "glutenFree": false,
       "lactoseFree": true
     }
@@ -9282,7 +9297,7 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": true,
+      "vegan": "maybe",
       "glutenFree": false,
       "lactoseFree": true
     }
@@ -9424,7 +9439,7 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": true,
+      "vegan": "maybe",
       "glutenFree": false,
       "lactoseFree": true
     }
@@ -9595,7 +9610,7 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": true,
+      "vegan": "maybe",
       "glutenFree": false,
       "lactoseFree": true
     }
@@ -9720,7 +9735,7 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": true,
+      "vegan": "maybe",
       "glutenFree": false,
       "lactoseFree": true
     }
@@ -9876,7 +9891,12 @@
       "en:parsley"
     ],
     "excludeTags": [],
-    "excludeWords": [],
+    "excludeWords": [
+      "korzeń",
+      "korzen",
+      "korzenie",
+      "korzeni"
+    ],
     "offIngredient": "en:parsley",
     "group": "zioła",
     "staple": false,
@@ -11385,7 +11405,11 @@
     "excludeTags": [
       "en:sweet-chili-sauces"
     ],
-    "excludeWords": [],
+    "excludeWords": [
+      "gochujang",
+      "gochudżang",
+      "gochudzang"
+    ],
     "offIngredient": "en:hot-sauce",
     "group": "sosy i dodatki",
     "staple": false,
@@ -11451,6 +11475,18 @@
       "고추장"
     ],
     "offTags": [],
+    "freeTags": [
+      "gochujang",
+      "고추장",
+      "gochujang-paste",
+      "korean-chili-paste",
+      "korean-red-pepper-paste",
+      "pate-de-piment-coreen"
+    ],
+    "withinTags": [
+      "en:hot-sauces",
+      "en:condiment-pastes"
+    ],
     "excludeTags": [],
     "excludeWords": [],
     "group": "sosy i dodatki",
@@ -11529,8 +11565,8 @@
     "perishable": false,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": true,
-      "vegan": false,
+      "vegetarian": "maybe",
+      "vegan": "maybe",
       "glutenFree": true,
       "lactoseFree": false
     }
@@ -11836,15 +11872,19 @@
       "en:curry-pastes"
     ],
     "excludeTags": [],
-    "excludeWords": [],
+    "excludeWords": [
+      "gochujang",
+      "gochudżang",
+      "gochudzang"
+    ],
     "offIngredient": "en:curry-paste",
     "group": "sosy i dodatki",
     "staple": false,
     "perishable": false,
     "confirmOnScan": false,
     "diet": {
-      "vegetarian": false,
-      "vegan": false,
+      "vegetarian": "maybe",
+      "vegan": "maybe",
       "glutenFree": true,
       "lactoseFree": true
     }
@@ -12390,9 +12430,9 @@
     "confirmOnScan": false,
     "diet": {
       "vegetarian": true,
-      "vegan": false,
+      "vegan": "maybe",
       "glutenFree": true,
-      "lactoseFree": false
+      "lactoseFree": "maybe"
     }
   },
   {
@@ -12419,7 +12459,7 @@
     "diet": {
       "vegetarian": true,
       "vegan": true,
-      "glutenFree": false,
+      "glutenFree": "maybe",
       "lactoseFree": true
     }
   },
@@ -14358,7 +14398,7 @@
     "diet": {
       "vegetarian": false,
       "vegan": false,
-      "glutenFree": false,
+      "glutenFree": "maybe",
       "lactoseFree": true
     }
   },
@@ -14404,7 +14444,7 @@
     "diet": {
       "vegetarian": false,
       "vegan": false,
-      "glutenFree": false,
+      "glutenFree": "maybe",
       "lactoseFree": true
     }
   },
@@ -14543,7 +14583,7 @@
     "diet": {
       "vegetarian": false,
       "vegan": false,
-      "glutenFree": false,
+      "glutenFree": "maybe",
       "lactoseFree": true
     }
   },

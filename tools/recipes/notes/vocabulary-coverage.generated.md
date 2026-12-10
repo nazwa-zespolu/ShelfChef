@@ -1,6 +1,6 @@
 # Pokrycie słownika — 36 produktów z dodatku 17.1
 
-Wygenerowane przez `npm run vocab:coverage` (2026-12-09), słownik: 327 pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z `categories.json` — tak jak `categories_tags` z API. Tagi spoza taksonomii (`en:Dagligvarer`, `pl:Mrozonki warzywa`, `ko:고추장`) są odfiltrowane.
+Wygenerowane przez `npm run vocab:coverage` (2026-12-10), słownik: 327 pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z `categories.json` — tak jak `categories_tags` z API. Tagi spoza taksonomii nie mają przodków; liczą się tylko przez `freeTags` pozycji (np. `ko:고추장` → gochujang).
 
 Kaskada: uproszczona wersja 15.2 + 15.5 z `src/vocab-match.ts` — najbardziej szczegółowa pozycja z tagów, `excludeTags`, węzły niejednoznaczne z `data/ambiguous-nodes.json`, dopasowanie nazwy po `formsPl` (najdłuższa fraza, `excludeWords`, pierwszy rzeczownik wygrywa). Bez trygramów i bez form obcojęzycznych (`formsOther`).
 
@@ -11,7 +11,7 @@ Składników w próbce: 34 (36 minus Coca-Cola i sos tysiąca wysp, które nie p
 | Wskaźnik | Same tagi | Tagi + nazwa |
 | --- | --- | --- |
 | Trafia w poprawną pozycję | 27/34 (79%) | 34/34 (100%) |
-| — w tym tylko pozycja ogólna, choć jest szczegółowa | 3 | 1 |
+| — w tym tylko pozycja ogólna, choć jest szczegółowa | 2 | 0 |
 | Pytanie do użytkownika (węzeł niejednoznaczny) | 0 | 0 |
 | Brak rozpoznania | 6 | 0 |
 | **Pomyłka** (zła pozycja) | 1 | 0 |
@@ -52,7 +52,7 @@ Składników w próbce: 34 (36 minus Coca-Cola i sos tysiąca wysp, które nie p
 | Jaja moja kurka | `en:chicken-eggs` | jajko | trafienie | jajko | trafienie | tag en:eggs |
 | Prosciutto Cotto | `en:pork` | wieprzowina (ogólna) | pomyłka | szynka | trafienie | tags gave en:pork but name vetoes it; name → en:hams |
 | Twój Smak Serek śmietankowy | `en:cream-cheeses` | serek kremowy (ogólna) | trafienie | serek kremowy | trafienie | tags end on ambiguous node; name → en:cream-cheeses |
-| Gochujang | `en:hot-sauces`, `ko:고추장` | sos ostry (ogólna) | ogólna | sos ostry (ogólna) | ogólna | tag en:hot-sauces (ambiguous node, general entry) |
+| Gochujang | `en:hot-sauces`, `ko:고추장` | gochujang | trafienie | gochujang | trafienie | free tag 고추장 |
 | Warzywa na patelnię po grecku | `en:frozen-vegetables` | — | brak | mieszanka warzyw | trafienie | tags silent; name "warzywa na patelnię po grecku" (less certain) |
 | Super long fries | `en:frozen-potato-fries` | frytki | trafienie | frytki | trafienie | tag en:frozen-potato-fries |
 | Wiśnie Bez Pestek | — | — | brak | wiśnia | trafienie | no tags; name "wiśnie bez pestek" (less certain) |

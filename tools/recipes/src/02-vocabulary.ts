@@ -17,6 +17,7 @@ import {
   ancestors,
   descendants,
   loadTaxonomy,
+  normalizeFreeTag,
   stripDiacritics,
   type Taxonomy,
 } from "./common.js";
@@ -176,14 +177,26 @@ export const GROUPS = [
 const PROCESSED_CHECK_GROUPS = new Set(["mięso", "ryby", "warzywa", "owoce", "grzyby"]);
 
 const tag = z.string().regex(/^[a-z]{2}:[a-z0-9-]+$/, "tag w postaci en:slug");
+/** Tag wolny: znormalizowany slug bez prefiksu języka (patrz normalizeFreeTag), dowolny alfabet. */
+const freeTag = z.string().regex(/^[\p{Ll}\p{Lo}0-9]+(-[\p{Ll}\p{Lo}0-9]+)*$/u, "wolny tag: slug bez prefiksu języka");
+/** true/false albo "maybe": zależy od konkretnego produktu (np. podpuszczka w serze). */
+const tri = z.union([z.boolean(), z.literal("maybe")]);
+const Diet = z.object({ vegetarian: tri, vegan: tri, glutenFree: tri, lactoseFree: tri });
 export const VocabEntry = z
   .object({
     id: tag,
     namePl: z.string().min(1),
     synonymsPl: z.array(z.string().min(1)),
     formsPl: z.array(z.string().min(1)).min(1),
-    /** Pusta tylko dla pozycji rozpoznawanych wyłącznie po nazwie (brak węzła w taksonomii, id z prefiksem pl:). */
+    /** Pusta tylko dla pozycji bez węzła w taksonomii (id z prefiksem pl:) — wtedy wymagane withinTags. */
     offTags: z.array(tag),
+    /**
+     * Tagi spoza taksonomii, które OFF zapisuje produktom (wpisane ręcznie, np. „ko:고추장”, „en:Gochujang”).
+     * Porównywane po normalizacji: bez prefiksu języka, małe litery, bez polskich znaków, spacje → „-”.
+     */
+    freeTags: z.array(freeTag).optional(),
+    /** Węzły taksonomii, pod którymi pozycja leży, choć nie ma własnego (gochujang ⊂ en:hot-sauces). */
+    withinTags: z.array(tag).optional(),
     excludeTags: z.array(tag),
     excludeWords: z.array(z.string().min(1)),
     offIngredient: tag.optional(),
@@ -191,7 +204,7 @@ export const VocabEntry = z
     staple: z.boolean(),
     perishable: z.boolean(),
     confirmOnScan: z.boolean(),
-    diet: z.object({ vegetarian: z.boolean(), vegan: z.boolean(), glutenFree: z.boolean(), lactoseFree: z.boolean() }),
+    diet: Diet,
     /** Świadoma decyzja: ta pozycja jest ogólniejsza niż wymienione (np. ser → mozzarella). */
     broaderThan: z.array(tag).optional(),
     /** Gałąź kandydatów, z której pochodzi decyzja (wznawianie pracy). Nie trafia do vocabulary.json. */
@@ -270,9 +283,20 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
     for (const t of e.offTags) if (!tax[t]) r.errors.push(`${e.id}: offTag ${t} not in categories.json`);
     for (const t of e.excludeTags) if (!tax[t]) r.errors.push(`${e.id}: excludeTag ${t} not in categories.json`);
     if (!e.offTags.length) {
-      if (!e.id.startsWith("pl:")) r.errors.push(`${e.id}: empty offTags allowed only for name-only entries with a pl: id`);
-      else r.warnings.push(`${e.id}: name-only entry (no taxonomy node) — recognised by formsPl only`);
+      if (!e.id.startsWith("pl:")) r.errors.push(`${e.id}: empty offTags allowed only for entries without a taxonomy node (pl: id)`);
+      else if (!e.withinTags?.length) r.errors.push(`${e.id}: entry without offTags needs withinTags (where it sits in the taxonomy)`);
+      else if (!e.freeTags?.length) r.warnings.push(`${e.id}: no offTags and no freeTags — recognised by name only`);
     } else if (!e.offTags.includes(e.id)) r.errors.push(`${e.id}: id must be one of offTags`);
+    if (e.id.startsWith("pl:") && e.offTags.length) r.errors.push(`${e.id}: pl: id only for entries without a taxonomy node`);
+    for (const t of e.withinTags ?? []) {
+      if (!tax[t]) r.errors.push(`${e.id}: withinTag ${t} not in categories.json`);
+      if (e.excludeTags.includes(t)) r.errors.push(`${e.id}: withinTag ${t} is also excluded`);
+    }
+    for (const f of e.freeTags ?? []) {
+      if (normalizeFreeTag(f) !== f) r.errors.push(`${e.id}: freeTag "${f}" is not normalized (expected "${normalizeFreeTag(f)}")`);
+      const hit = Object.keys(tax).find((t) => normalizeFreeTag(t) === f);
+      if (hit) r.errors.push(`${e.id}: freeTag "${f}" is a taxonomy node ${hit} — use offTags`);
+    }
     if (e.offIngredient && !ing[e.offIngredient]) r.errors.push(`${e.id}: offIngredient ${e.offIngredient} not in ingredients.json`);
     // Zakazane offTags (sekcja 3, wniosek 4).
     for (const bad of ["en:tomato-sauces", "en:tomatoes-and-their-products"])
@@ -310,7 +334,9 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
       const ascii = stripPl(f);
       if (ascii !== f && !formSet.has(ascii)) r.errors.push(`${e.id}: form "${f}" lacks diacritic-free variant "${ascii}"`);
     }
-    if (e.diet.vegan && !e.diet.vegetarian) r.errors.push(`${e.id}: vegan implies vegetarian`);
+    // Wegańskie ⊂ wegetariańskie, także dla „maybe”.
+    if (e.diet.vegan === true && e.diet.vegetarian !== true) r.errors.push(`${e.id}: vegan=true requires vegetarian=true`);
+    if (e.diet.vegan === "maybe" && e.diet.vegetarian === false) r.errors.push(`${e.id}: vegan=maybe contradicts vegetarian=false`);
     if (e.staple && e.perishable) r.warnings.push(`${e.id}: staple and perishable at once`);
   }
 
@@ -321,6 +347,10 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
   const forms = new Map<string, string[]>();
   for (const e of entries) for (const f of new Set(e.formsPl)) forms.set(f, [...(forms.get(f) ?? []), e.id]);
   for (const [f, list] of forms) if (list.length > 1) r.errors.push(`form "${f}" in several entries: ${list.join(", ")}`);
+  // Wolny tag w dwóch pozycjach.
+  const freeOwner = new Map<string, string[]>();
+  for (const e of entries) for (const f of e.freeTags ?? []) freeOwner.set(f, [...(freeOwner.get(f) ?? []), e.id]);
+  for (const [f, list] of freeOwner) if (list.length > 1) r.errors.push(`freeTag "${f}" in several entries: ${list.join(", ")}`);
   // Tag offTags w dwóch pozycjach.
   const tagOwner = new Map<string, string[]>();
   for (const e of entries) for (const t of e.offTags) tagOwner.set(t, [...(tagOwner.get(t) ?? []), e.id]);
@@ -358,7 +388,7 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
   // „maybe” w OFF to brak rozstrzygnięcia, nie sprzeczność — trafia do info (--verbose) i notatek.
   for (const d of dietDiscrepancies(entries, ing)) {
     const msg = `diet: ${d.id} (${d.namePl}) ${d.prop}=${d.ours} but ${d.offIngredient} says ${d.prop}:${d.off}`;
-    if (d.off === "maybe") r.info.push(msg);
+    if (d.off === "maybe" || d.ours === "maybe") r.info.push(msg);
     else r.warnings.push(msg);
   }
   return r;
@@ -368,7 +398,7 @@ export function ambiguousNodes(entries: VocabEntry[], tax: Taxonomy) {
   const memoA = new Map<string, Set<string>>();
   const under = new Map<string, Set<string>>();
   for (const e of entries) {
-    for (const t of e.offTags) {
+    for (const t of [...e.offTags, ...(e.withinTags ?? [])]) {
       if (!tax[t]) continue;
       for (const a of [t, ...ancestors(tax, t, memoA)]) {
         const s = under.get(a) ?? new Set<string>();
@@ -440,7 +470,7 @@ const MEAT_FISH_EXCLUDE_WORDS = [
   "salami", "pierogi", "krokiety", "gyros", "kebab",
 ];
 
-type DietFlags = { vegetarian: boolean; vegan: boolean; glutenFree: boolean; lactoseFree: boolean };
+type DietFlags = z.infer<typeof Diet>;
 const ALL_TRUE: DietFlags = { vegetarian: true, vegan: true, glutenFree: true, lactoseFree: true };
 const GROUP_DEFAULTS: Record<(typeof GROUPS)[number], { diet: DietFlags; perishable: boolean }> = {
   "mięso": { diet: { vegetarian: false, vegan: false, glutenFree: true, lactoseFree: true }, perishable: true },
@@ -479,7 +509,9 @@ const ShortEntry = z
     staple: z.boolean().optional(),
     perishable: z.boolean().optional(),
     confirm: z.boolean().optional(),
-    diet: z.object({ vegetarian: z.boolean(), vegan: z.boolean(), glutenFree: z.boolean(), lactoseFree: z.boolean() }).partial().optional(),
+    diet: Diet.partial().optional(),
+    free: z.array(freeTag).optional(),
+    within: z.array(tag).optional(),
     broader: z.array(tag).optional(),
   })
   .strict();
@@ -518,6 +550,8 @@ export function expandShort(raw: unknown, branch: string, tax?: Taxonomy): Vocab
     confirmOnScan: s.confirm ?? meatFish,
     diet: { ...g.diet, ...(s.diet ?? {}) },
     ...(s.broader ? { broaderThan: s.broader } : {}),
+    ...(s.free ? { freeTags: s.free } : {}),
+    ...(s.within ? { withinTags: s.within } : {}),
     branch,
   };
   return VocabEntry.parse(entry);
@@ -636,14 +670,14 @@ export function ingredientFlag(ing: Taxonomy, id: string, prop: "vegan" | "veget
 }
 
 export function dietDiscrepancies(entries: VocabEntry[], ing: Taxonomy) {
-  const out: { id: string; namePl: string; offIngredient: string; prop: string; ours: boolean; off: string }[] = [];
+  const out: { id: string; namePl: string; offIngredient: string; prop: string; ours: boolean | "maybe"; off: string }[] = [];
   for (const e of entries) {
     if (!e.offIngredient) continue;
     for (const prop of ["vegan", "vegetarian"] as const) {
       const off = ingredientFlag(ing, e.offIngredient, prop);
       if (!off) continue;
       const ours = e.diet[prop];
-      const agree = (off === "yes" && ours) || (off === "no" && !ours);
+      const agree = (off === "yes" && ours === true) || (off === "no" && ours === false) || (off === "maybe" && ours === "maybe");
       if (!agree) out.push({ id: e.id, namePl: e.namePl, offIngredient: e.offIngredient, prop, ours, off });
     }
   }
@@ -720,7 +754,7 @@ function cmdCoverage() {
   const md: string[] = [];
   md.push("# Pokrycie słownika — 36 produktów z dodatku 17.1");
   md.push("");
-  md.push(`Wygenerowane przez \`npm run vocab:coverage\` (${new Date().toISOString().slice(0, 10)}), słownik: ${entries.length} pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z \`categories.json\` — tak jak \`categories_tags\` z API. Tagi spoza taksonomii (\`en:Dagligvarer\`, \`pl:Mrozonki warzywa\`, \`ko:고추장\`) są odfiltrowane.`);
+  md.push(`Wygenerowane przez \`npm run vocab:coverage\` (${new Date().toISOString().slice(0, 10)}), słownik: ${entries.length} pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z \`categories.json\` — tak jak \`categories_tags\` z API. Tagi spoza taksonomii nie mają przodków; liczą się tylko przez \`freeTags\` pozycji (np. \`ko:고추장\` → gochujang).`);
   md.push("");
   md.push("Kaskada: uproszczona wersja 15.2 + 15.5 z `src/vocab-match.ts` — najbardziej szczegółowa pozycja z tagów, `excludeTags`, węzły niejednoznaczne z `data/ambiguous-nodes.json`, dopasowanie nazwy po `formsPl` (najdłuższa fraza, `excludeWords`, pierwszy rzeczownik wygrywa). Bez trygramów i bez form obcojęzycznych (`formsOther`).");
   md.push("");

@@ -3,13 +3,15 @@
  * Służy potokowi do pomiaru pokrycia słownika; aplikacja ma własną implementację.
  * Bez trygramów (tolerancji literówek) i bez formsOther — patrz notes/vocabulary-coverage.md.
  */
-import { ancestors, descendants, stripDiacritics, type Taxonomy } from "./common.js";
+import { ancestors, descendants, normalizeFreeTag, stripDiacritics, type Taxonomy } from "./common.js";
 
 export interface Entry {
   id: string;
   namePl: string;
   formsPl: string[];
   offTags: string[];
+  freeTags?: string[];
+  withinTags?: string[];
   excludeTags: string[];
   excludeWords: string[];
   group: string;
@@ -64,14 +66,22 @@ export class Matcher {
     return descendants(this.tax, t, this.memoD);
   }
 
-  /** Tagi produktu: tylko z taksonomii, uzupełnione o przodków (tak przychodzą z API OFF). */
+  /**
+   * Tagi produktu: z taksonomii, uzupełnione o przodków (tak przychodzą z API OFF),
+   * oraz tagi spoza taksonomii po normalizacji (do porównania z freeTags).
+   */
   expandTags(tags: string[]) {
     const known = tags.filter((t) => this.tax[t]);
-    return { known, all: new Set(known.flatMap((t) => [t, ...this.anc(t)])) };
+    const free = new Set(tags.filter((t) => !this.tax[t]).map(normalizeFreeTag));
+    return { known, all: new Set(known.flatMap((t) => [t, ...this.anc(t)])), free };
   }
 
   byTags(tags: string[]): Outcome {
-    const { known, all } = this.expandTags(tags);
+    const { known, all, free } = this.expandTags(tags);
+    // Wolny tag (np. „ko:고추장”) jest bardziej szczegółowy niż cokolwiek z taksonomii.
+    const byFree = this.entries.filter((e) => e.freeTags?.some((f) => free.has(f)) && !e.excludeTags.some((x) => all.has(x)));
+    if (byFree.length === 1) return { kind: "entry", id: byFree[0]!.id, via: `free tag ${byFree[0]!.freeTags!.find((f) => free.has(f))}` };
+    if (byFree.length > 1) return { kind: "ambiguous", candidates: byFree.map((e) => e.id), via: "several free-tag entries" };
     if (!known.length) return { kind: "none", via: "no taxonomy tags" };
     let cands = this.entries.filter((e) => e.offTags.some((t) => all.has(t)) && !e.excludeTags.some((x) => all.has(x)));
     // Najbardziej szczegółowe: odrzuć pozycje, których offTag jest przodkiem offTagu innej kandydatki.
@@ -130,7 +140,7 @@ export class Matcher {
   /** Czy pozycja leży „pod” węzłem: jej offTag jest potomkiem, przodkiem albo ma wspólnego potomka z węzłem. */
   compatible(entryId: string, nodes: string[]) {
     const e = this.byId.get(entryId)!;
-    return e.offTags.some((t) =>
+    return [...e.offTags, ...(e.withinTags ?? [])].some((t) =>
       nodes.some((n) => {
         if (t === n || this.anc(t).has(n) || this.anc(n).has(t)) return true;
         const dn = this.desc(n);

@@ -135,6 +135,7 @@
       "en:oranges",
       "en:oregano",
       "en:oyster-mushrooms",
+      "en:papaver-seeds",
       "en:paprika",
       "en:parsley",
       "en:parsnip",
@@ -215,6 +216,7 @@
       "en:white-cabbage",
       "en:wild-garlic",
       "en:zucchini",
+      "pl:korzen-pietruszki",
       "xx:tofu"
     ]
   },
@@ -353,6 +355,7 @@
       "en:oranges",
       "en:oregano",
       "en:oyster-mushrooms",
+      "en:papaver-seeds",
       "en:paprika",
       "en:parsley",
       "en:parsnip",
@@ -432,6 +435,7 @@
       "en:white-cabbage",
       "en:wild-garlic",
       "en:zucchini",
+      "pl:korzen-pietruszki",
       "xx:tofu"
     ]
   },
@@ -537,7 +541,8 @@
       "en:watermelons",
       "en:white-cabbage",
       "en:wild-garlic",
-      "en:zucchini"
+      "en:zucchini",
+      "pl:korzen-pietruszki"
     ]
   },
   {
@@ -608,7 +613,8 @@
       "en:vinegars",
       "en:wasabi-pastes",
       "en:wild-garlic",
-      "en:worcestershire-sauces"
+      "en:worcestershire-sauces",
+      "pl:gochujang"
     ]
   },
   {
@@ -672,7 +678,8 @@
       "en:tomatoes",
       "en:white-cabbage",
       "en:wild-garlic",
-      "en:zucchini"
+      "en:zucchini",
+      "pl:korzen-pietruszki"
     ]
   },
   {
@@ -736,7 +743,8 @@
       "en:tomatoes",
       "en:white-cabbage",
       "en:wild-garlic",
-      "en:zucchini"
+      "en:zucchini",
+      "pl:korzen-pietruszki"
     ]
   },
   {
@@ -883,7 +891,8 @@
       "en:sweet-potatoes",
       "en:tomatoes",
       "en:white-cabbage",
-      "en:zucchini"
+      "en:zucchini",
+      "pl:korzen-pietruszki"
     ]
   },
   {
@@ -1107,6 +1116,38 @@
     ]
   },
   {
+    "node": "en:seeds",
+    "namePl": "Nasiona",
+    "nameEn": "Seeds",
+    "generalEntry": null,
+    "entries": [
+      "en:basmati-rices",
+      "en:black-beans",
+      "en:buckwheat-groats",
+      "en:canned-corn",
+      "en:chia",
+      "en:chickpeas",
+      "en:common-beans",
+      "en:dried-peas",
+      "en:flax-seeds",
+      "en:lentils",
+      "en:millet-groats",
+      "en:papaver-seeds",
+      "en:pearled-barley",
+      "en:pumpkin-seeds",
+      "en:quinoa",
+      "en:red-beans",
+      "en:red-lentils",
+      "en:rices",
+      "en:rices-for-risotto",
+      "en:sesame",
+      "en:snow-peas",
+      "en:sunflower-seeds",
+      "en:sushi-rice",
+      "en:white-beans"
+    ]
+  },
+  {
     "node": "en:seafood",
     "namePl": "Owoce morza",
     "nameEn": "Seafood",
@@ -1135,37 +1176,6 @@
       "en:surimi",
       "en:tilapia",
       "en:trouts"
-    ]
-  },
-  {
-    "node": "en:seeds",
-    "namePl": "Nasiona",
-    "nameEn": "Seeds",
-    "generalEntry": null,
-    "entries": [
-      "en:basmati-rices",
-      "en:black-beans",
-      "en:buckwheat-groats",
-      "en:canned-corn",
-      "en:chia",
-      "en:chickpeas",
-      "en:common-beans",
-      "en:dried-peas",
-      "en:flax-seeds",
-      "en:lentils",
-      "en:millet-groats",
-      "en:pearled-barley",
-      "en:pumpkin-seeds",
-      "en:quinoa",
-      "en:red-beans",
-      "en:red-lentils",
-      "en:rices",
-      "en:rices-for-risotto",
-      "en:sesame",
-      "en:snow-peas",
-      "en:sunflower-seeds",
-      "en:sushi-rice",
-      "en:white-beans"
     ]
   },
   {
@@ -1351,6 +1361,30 @@
     ]
   },
   {
+    "node": "en:sauces",
+    "namePl": "Sosy",
+    "nameEn": "Sauces",
+    "generalEntry": null,
+    "entries": [
+      "en:barbecue-sauces",
+      "en:hoisin-sauces",
+      "en:hot-sauces",
+      "en:ketchup",
+      "en:mayonnaises",
+      "en:mustards",
+      "en:nuoc-mam-sauce",
+      "en:oyster-sauces",
+      "en:pestos",
+      "en:soy-sauces",
+      "en:sriracha-sauces",
+      "en:sweet-chili-sauces",
+      "en:teriyaki-sauces",
+      "en:tomato-purees",
+      "en:worcestershire-sauces",
+      "pl:gochujang"
+    ]
+  },
+  {
     "node": "en:spices",
     "namePl": "przyprawy z niezielonych części roślin",
     "nameEn": "Spices",
@@ -1372,29 +1406,6 @@
       "en:star-anise",
       "en:turmeric",
       "en:vanilla"
-    ]
-  },
-  {
-    "node": "en:sauces",
-    "namePl": "Sosy",
-    "nameEn": "Sauces",
-    "generalEntry": null,
-    "entries": [
-      "en:barbecue-sauces",
-      "en:hoisin-sauces",
-      "en:hot-sauces",
-      "en:ketchup",
-      "en:mayonnaises",
-      "en:mustards",
-      "en:nuoc-mam-sauce",
-      "en:oyster-sauces",
-      "en:pestos",
-      "en:soy-sauces",
-      "en:sriracha-sauces",
-      "en:sweet-chili-sauces",
-      "en:teriyaki-sauces",
-      "en:tomato-purees",
-      "en:worcestershire-sauces"
     ]
   },
   {
@@ -2058,6 +2069,18 @@
     ]
   },
   {
+    "node": "en:hot-sauces",
+    "namePl": "Pikantne sosy",
+    "nameEn": "Hot sauces",
+    "generalEntry": "en:hot-sauces",
+    "entries": [
+      "en:hot-sauces",
+      "en:sriracha-sauces",
+      "en:sweet-chili-sauces",
+      "pl:gochujang"
+    ]
+  },
+  {
     "node": "en:italian-cheeses",
     "namePl": "Sery włoskie",
     "nameEn": "Italian cheeses",
@@ -2301,6 +2324,17 @@
     ]
   },
   {
+    "node": "en:condiment-pastes",
+    "namePl": "Pasty przyprawa",
+    "nameEn": "Condiment pastes",
+    "generalEntry": null,
+    "entries": [
+      "en:curry-pastes",
+      "en:wasabi-pastes",
+      "pl:gochujang"
+    ]
+  },
+  {
     "node": "en:corns-and-their-products",
     "namePl": null,
     "nameEn": "Corns and their products",
@@ -2375,17 +2409,6 @@
       "en:buckwheat-groats",
       "en:bulgur",
       "en:millet-groats"
-    ]
-  },
-  {
-    "node": "en:hot-sauces",
-    "namePl": "Pikantne sosy",
-    "nameEn": "Hot sauces",
-    "generalEntry": "en:hot-sauces",
-    "entries": [
-      "en:hot-sauces",
-      "en:sriracha-sauces",
-      "en:sweet-chili-sauces"
     ]
   },
   {
@@ -2522,16 +2545,6 @@
     "entries": [
       "en:cherries",
       "en:morello-cherries"
-    ]
-  },
-  {
-    "node": "en:condiment-pastes",
-    "namePl": "Pasty przyprawa",
-    "nameEn": "Condiment pastes",
-    "generalEntry": null,
-    "entries": [
-      "en:curry-pastes",
-      "en:wasabi-pastes"
     ]
   },
   {
@@ -2812,6 +2825,16 @@
     "entries": [
       "en:phyllo-dough",
       "en:raw-puff-pastry"
+    ]
+  },
+  {
+    "node": "en:root-vegetables",
+    "namePl": null,
+    "nameEn": "Root vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:sweet-potatoes",
+      "pl:korzen-pietruszki"
     ]
   },
   {

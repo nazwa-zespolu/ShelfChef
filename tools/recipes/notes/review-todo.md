@@ -1,10 +1,19 @@
 # Słownik składników: do ręcznej decyzji
 
-Stan na 2026-12-09: 327 pozycji, walidator przechodzi bez błędów (`npm run validate:vocab`). Każda pozycja poniżej to decyzja, którą podjąłem sam, a która zmienia przepisy albo rozpoznawanie. Warto, żeby ktoś ją potwierdził albo odwrócił. Identyfikatory pozycji podaję w nawiasach.
+Stan na 2026-12-10: 327 pozycji, walidator przechodzi bez błędów (`npm run validate:vocab`). Każda pozycja poniżej to decyzja, którą podjąłem sam, a która zmienia przepisy albo rozpoznawanie. Warto, żeby ktoś ją potwierdził albo odwrócił. Identyfikatory pozycji podaję w nawiasach.
+
+## Rozstrzygnięte (2026-12-10)
+
+- **Granulacja mięsa zostaje.** Mielone, wątróbka, żołądki, boczek i tuńczyk z puszki to osobne pozycje, a gatunki wykluczają ich tagi. Mielone z kurczaka nie spełni przepisu na filet z kurczaka, i tak ma być.
+- **Pozycje bez węzła w taksonomii zostają.** Rozpoznają je nowe pola (rozszerzenie schematu z sekcji 4):
+  - `freeTags`: tagi spoza taksonomii, które OFF zapisuje produktom (`ko:고추장`, `en:Gochujang`, `hr:Gochujang`, `en:Korean chili paste`). Porównuje się je po normalizacji: bez prefiksu języka, akcentów i wielkości liter.
+  - `withinTags`: węzeł taksonomii, pod którym pozycja leży (gochujang ⊂ `en:hot-sauces`, `en:condiment-pastes`; korzeń pietruszki ⊂ `en:root-vegetables`). Dzięki temu nazwa może zawęzić ogólny „sos ostry” do gochujangu.
+  - Takie pozycje są dwie: `pl:gochujang` i `pl:korzen-pietruszki`. Mak ma jednak węzeł (`en:papaver-seeds`, angielska nazwa „Papaver seeds”) i dostał zwykłe `offTags`.
+  - Tagi gochujangu sprawdziłem w OFF (100 produktów z wyszukiwania „gochujang”). Tagi korzenia pietruszki są zgadnięte, bo wyszukiwarka OFF ich nie zwróciła, i trzeba je sprawdzić na prawdziwych skanach.
+- **Dieta ma trzeci stan `"maybe"`, gdy odpowiedź zależy od konkretnego produktu.** Szczegóły w sekcji „Flagi diety”.
 
 ## Granulacja
 
-- **Mięso mielone, wątróbka i żołądki to osobne pozycje (`en:ground-meats`, `en:chicken-liver`, `en:gizzards`); pozycje gatunkowe wykluczają ich tagi (`excludeTags`), zamiast być ich „przodkiem”.** Paczka mielonego z kurczaka nie spełni więc przepisu na „kurczaka”. To świadomy wybór, bo z mielonego nie zrobi się dania z fileta, ale odwraca on domyślne zachowanie taksonomii.
 - **Wątróbka łączy wszystkie gatunki (drobiowa, wieprzowa, wołowa, cielęca…) (`en:chicken-liver`).** Wątróbka drobiowa i wieprzowa to w polskiej kuchni różne dania, więc być może trzeba je rozdzielić.
 - **Żeberka, golonka, karkówka, schab i łopatka to tylko formy wieprzowiny (`en:pork`).** Zgodnie z regułą „kawałek nie jest pozycją”, ale żeberka i golonka zmieniają danie tak samo jak mięso mielone.
 - **Boczek obejmuje surowy boczek, bekon, pancettę, słoninę i skwarki (`en:bacon` + `en:pork-belly`, `en:back-bacon`, `en:pancetta`, `en:lardons`); wieprzowina wyklucza te tagi.** Surowy boczek do pieczenia i wędzony do żurku to w przepisie różne rzeczy.
@@ -19,10 +28,9 @@ Stan na 2026-12-09: 327 pozycji, walidator przechodzi bez błędów (`npm run va
 - **Makaron chiński łączy pszenne noodle, udon i ramen (`en:wheat-noodles`).** Automatyczne `offIngredient` wskazało przez to `en:udon`.
 - **Czereśnia obejmuje `en:frozen-cherries` (`en:cherries`).** Mrożone „cherries” w Polsce to częściej wiśnie; wiśnia ma osobną pozycję tylko z `en:morello-cherries`.
 - **Dżem łączy dżemy, konfitury, powidła i marmoladę (`en:jams` + `en:fruit-preserves`).** Powidła śliwkowe w wypiekach zachowują się inaczej niż dżem.
-- **„Bulion” obejmuje kostki, bulion w proszku i przyprawę warzywną typu Vegeta (`en:broths`).** Vegeta to raczej przyprawa niż bulion; flagi diety ustawiłem pesymistycznie (nie wegetariańskie, z glutenem i laktozą).
+- **„Bulion” obejmuje kostki, bulion w proszku i przyprawę warzywną typu Vegeta (`en:broths`).** Vegeta to raczej przyprawa niż bulion; wszystkie flagi diety to `"maybe"`, bo bulion bywa mięsny albo warzywny.
 - **„Mieszanka warzyw” (`en:mixed-vegetables`) i włoszczyzna (`en:mixtures-of-vegetables-for-broth`) są osobne; mieszanka wyklucza tagi włoszczyzny.** „Warzywa na patelnię” trafiają w mieszankę, choć sekcja 17.1 uznała je za produkt spoza słownika.
 - **Seler to seler korzeniowy (`en:celeriac`); ogólny `en:celery` nie jest pozycją.** Produkt z samym `en:celery` trafi do węzła niejednoznacznego.
-- **Pozycje rozpoznawane tylko po nazwie: pietruszka (korzeń), mak, gochujang (`pl:korzen-pietruszki`, `pl:mak`, `pl:gochujang`).** Taksonomia nie ma dla nich węzła. Mają puste `offTags` i identyfikator `pl:`. Schemat z sekcji 4 tego nie przewiduje; aplikacja musi to obsłużyć albo trzeba je usunąć.
 - **Oliwa ma `staple: true` (`en:olive-oils`).** Instrukcja wymieniała tylko olej; oliwę uznałem za „podobną”.
 - **Celowo pominięte:** wino do gotowania (instrukcja odrzuca alkohole), sos pomidorowy z półki (zakaz `en:tomato-sauces`), skrobia kukurydziana (brak tagu), ogólna „kasza”, dziczyzna, mieszanki przypraw (do kurczaka, gyrosa, piernika), lubczyk i kabanosy. Każdą z nich przepis może potrzebować.
 
@@ -37,20 +45,18 @@ Stan na 2026-12-09: 327 pozycji, walidator przechodzi bez błędów (`npm run va
 - **„Ryba” (`en:fishes`) wyklucza śledzie, anchois, surimi i przetwory, ale nie pstrąga wędzonego z samym `en:trouts`.** Wędzone bez tagu `en:smoked-fishes` odcina tylko słowo „wędzony”.
 - **Kiełbasa wyklucza parówki i kaszankę (`en:frankfurter-sausages`, `en:black-pudding`).** Przepis na „kiełbasę” nie zostanie spełniony parówkami.
 
-## Rozbieżności flag diety z ingredients.json
+## Flagi diety
 
-Porównanie robi walidator przez `offIngredient` (289/327 pozycji połączonych; 210 automatycznie, reszta ręcznie):
+Każda flaga to `true`, `false` albo `"maybe"`. Zasada: `"maybe"` tylko wtedy, gdy w polskim sklepie są w tej kategorii produkty z obu stron i z samej kategorii nie da się tego rozstrzygnąć. Tam, gdzie OFF pisze `maybe` z ostrożności, a praktycznie każdy produkt jest po jednej stronie, zostaje `true`/`false`.
 
-- **Pasta curry: u nas `vegetarian: false`, `vegan: false`; OFF (`en:curry-paste`) mówi `yes`/`yes`.** Tajskie pasty zwykle zawierają pastę krewetkową. Zostawiłem `false`, ale indyjskie pasty curry jej nie mają.
-- **Makaron jajeczny miał `vegan: true`, a OFF mówi `no`.** Poprawione na `false`. Pozycja ogólna „makaron” zostaje `vegan: true`, choć obejmuje makaron jajeczny; dieta przepisu z „makaronem” może być przez to zbyt optymistyczna.
-- **OFF ma `maybe` dla 52 pozycji, a my podaliśmy `true` albo `false`.** Pełna lista: `npm run validate:vocab -- --verbose | grep diet:`. Najważniejsze grupy:
-  - sery, twaróg, kefir, skyr: OFF `vegetarian: maybe` (podpuszczka zwierzęca). U nas `true`, poza parmezanem (`false`, tradycyjnie podpuszczka cielęca). Wymaga decyzji, jak aplikacja traktuje wegetarian.
-  - makarony, pieczywo, ciasto filo, tortilla, pita: OFF `vegan: maybe` (jajka, mleko, masło). U nas `true` dla pozycji ogólnych.
-  - cukier, cukier puder, cukier waniliowy: OFF `vegan: maybe` (filtrowanie węglem kostnym). U nas `true`.
-  - majonez, pesto, czekolada gorzka, sos worcestershire i ostrygowy: OFF `maybe`; u nas zdecydowanie `false` tam, gdzie składnik zwierzęcy jest w recepturze.
-  - koncentrat pomidorowy, dżem, ketchup, musztarda, sosy sojowy, ostry, teriyaki, hoisin, barbecue, ajwar, mirin, miso: OFF `maybe`, u nas `true`.
-- **Bez glutenu ustawiłem pesymistycznie:** kiełbasa, parówki, kaszanka, surimi, proszek do pieczenia, płatki owsiane, sos sojowy, teriyaki, hoisin, miso i bulion mają `glutenFree: false`. OFF tego nie podaje dla kategorii, więc nie ma z czym porównać.
-- **Parmezan ma `lactoseFree: true` (ser długo dojrzewający), a pesto, czekolady i margaryna `lactoseFree: false`.**
+- **`vegetarian: "maybe"` (podpuszczka zwierzęca albo mikrobiologiczna):** ser, mozzarella, feta, ser kozi, camembert, ser pleśniowy, halloumi, ser topiony, twaróg, serek wiejski, skyr. Parmezan zostaje `false`, bo DOP wymaga podpuszczki cielęcej. Kefir, serek kremowy, mascarpone i ricotta zostają `true`, bo ścina je kwas lub temperatura, nie podpuszczka.
+- **Wegetariańskie i wegańskie `"maybe"`:** pesto (ser albo wersja wegańska), pasta curry (tajska z pastą krewetkową albo indyjska bez), bulion (mięsny albo warzywny).
+- **`vegan: "maybe"`:** makaron ogólny, tagliatelle, płaty lasagne, makaron chiński (z jajkiem albo bez), bułka, bułka tarta (mleko), ciasto francuskie (masło albo margaryna), margaryna (serwatka), czekolada gorzka (tłuszcz mleczny).
+- **`lactoseFree: "maybe"`:** mleko i jogurt naturalny (obejmują wersje bez laktozy), ser (dojrzewające prawie bez laktozy, świeże z laktozą), margaryna, czekolada gorzka, ciasto francuskie, bulion.
+- **`glutenFree: "maybe"`:** kiełbasa, parówka, kaszanka, proszek do pieczenia, miso (ryżowe albo jęczmienne), płatki owsiane (zanieczyszczenie). Sos sojowy, teriyaki, hoisin i surimi zostają `false`, bo wersje bez glutenu to wyjątek.
+- **Zostaje `true` mimo `maybe` w OFF:** cukier (w Polsce buraczany, bez węgla kostnego), dżem, ketchup, musztarda, koncentrat pomidorowy, sosy ostry, barbecue i sojowy, ajwar, mirin, chleb, tortilla, pita, ciasto filo, spaghetti i penne. Pełna lista: `npm run validate:vocab -- --verbose | grep diet:`.
+- **Konsekwencja dla przepisów (prompt B i aplikacja):** dieta przepisu musi być trójstanowa. Przepis jest wegetariański, gdy wszystkie składniki mają `true`; „może wegetariański”, gdy żaden nie ma `false`, a któryś ma `"maybe"`. Kolumna `is_vegetarian INTEGER` z sekcji 15 pomieści 0/1/2, ale trzeba to zapisać w poradniku.
+- **Makaron jajeczny miał `vegan: true`, a OFF mówi `no`.** Poprawione na `false`.
 - **Niepewne powiązania `offIngredient`:** wątróbka → `en:liver`, mleko skondensowane → `en:evaporated-milk` (pozycja obejmuje też słodzone), makaron chiński → `en:udon`, soda oczyszczona → `en:e500ii`, ksylitol → `en:e967`. Flagi diety się zgadzają, ale łącznik może myląco wskazywać na dodatek E.
 
 ## Kolizje i bliskie kolizje form

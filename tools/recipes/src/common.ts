@@ -65,3 +65,19 @@ export function stripDiacritics(s: string) {
     .replace(/ą/g, "a").replace(/ć/g, "c").replace(/ę/g, "e").replace(/ł/g, "l").replace(/ń/g, "n")
     .replace(/ó/g, "o").replace(/ś/g, "s").replace(/ź/g, "z").replace(/ż/g, "z");
 }
+
+/**
+ * Normalizacja tagu spoza taksonomii do porównań: „en:Gochujang paste” → „gochujang-paste”, „ko:고추장” → „고추장”.
+ * Działa też na tagach z taksonomii („en:parsley-root” → „parsley-root”).
+ */
+export function normalizeFreeTag(t: string) {
+  // NFD + usunięcie znaków łączących zdejmuje akcenty (â, é, ó…); NFC składa z powrotem hangul.
+  return stripDiacritics(t.replace(/^[a-z]{2}:/i, "").toLowerCase())
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .normalize("NFC")
+    .replace(/[\s_'’.]+/g, "-")
+    .replace(/[^\p{Ll}\p{Lo}0-9-]/gu, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}

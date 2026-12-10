@@ -1,10 +1,10 @@
 # Pokrycie słownika na produktach z kroku 0
 
-Stan na 2026-12-09, słownik 327 pozycji (`data/vocabulary.json`). Pełne tabele produkt po produkcie generuje `npm run vocab:coverage` do [vocabulary-coverage.generated.md](vocabulary-coverage.generated.md). Ta notatka je podsumowuje i tłumaczy.
+Stan na 2026-12-10, słownik 327 pozycji (`data/vocabulary.json`). Pełne tabele produkt po produkcie generuje `npm run vocab:coverage` do [vocabulary-coverage.generated.md](vocabulary-coverage.generated.md). Ta notatka je podsumowuje i tłumaczy.
 
 ## Jak liczone
 
-- **Bez sieci.** Tagi produktu to wyłącznie tagi z tabeli 17.1 poradnika (tam podane są tylko najbardziej szczegółowe). Skrypt dokłada przodków z `categories.json`, bo tak przychodzi `categories_tags` z API, i wyrzuca tagi spoza taksonomii (`en:Dagligvarer`, `en:Groceries`, `pl:Mrozonki warzywa`, `ko:고추장`, `pl:ryż-do-sushi`).
+- **Bez sieci.** Tagi produktu to wyłącznie tagi z tabeli 17.1 poradnika (tam podane są tylko najbardziej szczegółowe). Skrypt dokłada przodków z `categories.json`, bo tak przychodzi `categories_tags` z API, Tagi spoza taksonomii (`en:Dagligvarer`, `pl:Mrozonki warzywa`, `ko:고추장`) nie mają przodków; liczą się tylko wtedy, gdy pozycja ma je w `freeTags` (gochujang: `ko:고추장`).
 - **Kaskada** to uproszczona wersja sekcji 15.2 i 15.5 w `src/vocab-match.ts`: najbardziej szczegółowa pozycja z tagów, `excludeTags`, węzły niejednoznaczne z `data/ambiguous-nodes.json`, dopasowanie nazwy po `formsPl` (najdłuższa fraza, `excludeWords` jako weto, pierwszy rozpoznany rzeczownik wygrywa). Bez trygramów, `formsOther` i tabeli słów z 15.3.
 - **Oczekiwaną pozycję** dla każdego produktu wpisałem ręcznie w `src/fixtures/kitchen-17-1.json`. Tam, gdzie dopuszczalne są dwie odpowiedzi, zapisałem obie (np. Sriracha: `sriracha` albo ogólny `sos ostry`).
 
@@ -15,7 +15,7 @@ Stan na 2026-12-09, słownik 327 pozycji (`data/vocabulary.json`). Pełne tabele
 | Wskaźnik | Same tagi | Tagi + nazwa | Szacunek ręczny z sekcji 3 |
 | --- | --- | --- | --- |
 | Trafia w poprawną pozycję | **27/34 (79%)** | **34/34 (100%)** | 26/35 (74%) i 31/35 (89%) |
-| — w tym tylko pozycja ogólna, choć jest szczegółowa | 3 | 1 | |
+| — w tym tylko pozycja ogólna, choć jest szczegółowa | 2 | 0 | |
 | Brak rozpoznania | 6 | 0 | |
 | Pomyłka | 1 | 0 | |
 | Nie-składnik poprawnie odrzucony | 2/2 | 2/2 | |
@@ -26,13 +26,14 @@ Stan na 2026-12-09, słownik 327 pozycji (`data/vocabulary.json`). Pełne tabele
 
 Produkty suche, sosy, nabiał, przetwory pomidorowe i jajka. Przetwory pomidorowe trafiają w osobne pozycje (`en:tomato-pastes`, `en:tomato-purees`, `en:dried-tomatoes`, `en:ketchup`), żadna nie używa `en:tomato-sauces` ani `en:tomatoes-and-their-products`. Ketchup ma też `en:tomato-sauces`, ale to nie przeszkadza.
 
-Trzy z tych trafień kończą się na pozycji ogólnej, mimo że w słowniku jest szczegółowa:
+Dwa z tych trafień kończą się na pozycji ogólnej, mimo że w słowniku jest szczegółowa:
 
 | Produkt | Tagi dają | Powinno być | Co pomaga |
 | --- | --- | --- | --- |
 | makaron Penne | makaron (`en:pastas`) | penne | nazwa |
 | Sriracha | sos ostry (`en:hot-sauces`) | sriracha | nazwa |
-| Gochujang | sos ostry (`en:hot-sauces`) | gochujang | nic: gochujang jest pozycją tylko po nazwie, a nazwa nie może zastąpić tagu gałęzią spoza niego (15.5) |
+
+Gochujang trafia teraz samymi tagami przez wolny tag `ko:고추장`. Bez niego (tylko `en:hot-sauces`) nazwa zawęża „sos ostry” do gochujangu, bo pozycja ma `withinTags: en:hot-sauces`. Produkt z OFF błędnie otagowany `en:curry-pastes` też trafia w gochujang, bo słowo „gochujang” wyklucza pastę curry.
 
 ### Dlaczego nie trafia samymi tagami (7)
 
