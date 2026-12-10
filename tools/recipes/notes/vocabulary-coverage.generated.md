@@ -1,6 +1,6 @@
 # Pokrycie słownika — 36 produktów z dodatku 17.1
 
-Wygenerowane przez `npm run vocab:coverage` (2026-12-10), słownik: 327 pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z `categories.json` — tak jak `categories_tags` z API. Tagi spoza taksonomii nie mają przodków; liczą się tylko przez `freeTags` pozycji (np. `ko:고추장` → gochujang).
+Wygenerowane przez `npm run vocab:coverage` (2026-12-10), słownik: 335 pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z `categories.json` — tak jak `categories_tags` z API. Tagi spoza taksonomii nie mają przodków; liczą się tylko przez `freeTags` pozycji (np. `ko:고추장` → gochujang).
 
 Kaskada: uproszczona wersja 15.2 + 15.5 z `src/vocab-match.ts` — najbardziej szczegółowa pozycja z tagów, `excludeTags`, węzły niejednoznaczne z `data/ambiguous-nodes.json`, dopasowanie nazwy po `formsPl` (najdłuższa fraza, `excludeWords`, pierwszy rzeczownik wygrywa). Bez trygramów i bez form obcojęzycznych (`formsOther`).
 

@@ -1,6 +1,6 @@
 # Słownik składników: do ręcznej decyzji
 
-Stan na 2026-12-10: 327 pozycji, walidator przechodzi bez błędów (`npm run validate:vocab`). Każda pozycja poniżej to decyzja, którą podjąłem sam, a która zmienia przepisy albo rozpoznawanie. Warto, żeby ktoś ją potwierdził albo odwrócił. Identyfikatory pozycji podaję w nawiasach.
+Stan na 2026-12-10: 335 pozycji, walidator przechodzi bez błędów (`npm run validate:vocab`). Każda pozycja poniżej to decyzja, którą podjąłem sam, a która zmienia przepisy albo rozpoznawanie. Warto, żeby ktoś ją potwierdził albo odwrócił. Identyfikatory pozycji podaję w nawiasach.
 
 ## Rozstrzygnięte (2026-12-10)
 
@@ -10,18 +10,26 @@ Stan na 2026-12-10: 327 pozycji, walidator przechodzi bez błędów (`npm run va
   - `withinTags`: węzeł taksonomii, pod którym pozycja leży (gochujang ⊂ `en:hot-sauces`, `en:condiment-pastes`; korzeń pietruszki ⊂ `en:root-vegetables`). Dzięki temu nazwa może zawęzić ogólny „sos ostry” do gochujangu.
   - Takie pozycje są dwie: `pl:gochujang` i `pl:korzen-pietruszki`. Mak ma jednak węzeł (`en:papaver-seeds`, angielska nazwa „Papaver seeds”) i dostał zwykłe `offTags`.
   - Tagi gochujangu sprawdziłem w OFF (100 produktów z wyszukiwania „gochujang”). Tagi korzenia pietruszki są zgadnięte, bo wyszukiwarka OFF ich nie zwróciła, i trzeba je sprawdzić na prawdziwych skanach.
+- **Rozdzielone i dodane** (zmiana zapisana w `data/changes/2026-12-10-split-and-additions.json`, nakładana przez `npx tsx src/02-vocabulary.ts upsert …`):
+  - Ogórek kiszony i małosolny (`en:gherkins-pickled-in-brine`, `en:polish-pickles`, `fr:cornichons-malossol`) to inna pozycja niż konserwowy i korniszony (`en:pickled-gherkins`). Ogólny tag `en:pickled-cucumbers` daje konserwowy, a słowo „kiszone” w nazwie przekierowuje na kiszony.
+  - Boczek surowy (`en:pork-belly`, grupa mięso, `confirmOnScan`) to inna pozycja niż boczek wędzony (`en:bacon`: bekon, pancetta, słonina, skwarki). Gołe „boczek” to wędzony, bo tak go rozumie większość przepisów.
+  - Wątróbka drobiowa (`en:chicken-liver` z indyczą, kaczą i gęsią), wieprzowa (`en:pork-liver`) i wołowa z cielęcą (`en:beef-livers`). Gołe „wątróbka” to drobiowa.
+  - Nowe pozycje:
+    - lubczyk (`pl:lubczyk`; brak węzła, `withinTags: en:herbs`, „Maggi” wykluczone);
+    - skrobia kukurydziana (`en:corn-starch`; węzeł jednak istnieje);
+    - ogólna kasza (`en:groats`, szersza niż gryczana, jaglana i bulgur; `glutenFree: "maybe"`);
+    - kabanosy (`pl:kabanosy`; kiełbasa je wyklucza, tak jak parówki).
+  - Mieszanki przypraw celowo pominięte: przepis rozpisuje je na pojedyncze przyprawy.
+- **Nadal poza słownikiem:** wino do gotowania (alkohole odrzucone w instrukcji), sos pomidorowy z półki (zakaz `en:tomato-sauces`), dziczyzna.
 - **Dieta ma trzeci stan `"maybe"`, gdy odpowiedź zależy od konkretnego produktu.** Szczegóły w sekcji „Flagi diety”.
 
 ## Granulacja
 
-- **Wątróbka łączy wszystkie gatunki (drobiowa, wieprzowa, wołowa, cielęca…) (`en:chicken-liver`).** Wątróbka drobiowa i wieprzowa to w polskiej kuchni różne dania, więc być może trzeba je rozdzielić.
 - **Żeberka, golonka, karkówka, schab i łopatka to tylko formy wieprzowiny (`en:pork`).** Zgodnie z regułą „kawałek nie jest pozycją”, ale żeberka i golonka zmieniają danie tak samo jak mięso mielone.
-- **Boczek obejmuje surowy boczek, bekon, pancettę, słoninę i skwarki (`en:bacon` + `en:pork-belly`, `en:back-bacon`, `en:pancetta`, `en:lardons`); wieprzowina wyklucza te tagi.** Surowy boczek do pieczenia i wędzony do żurku to w przepisie różne rzeczy.
 - **Tuńczyk oznacza wyłącznie tuńczyka z puszki (`en:canned-tunas`, grupa „wędliny i przetwory”).** Świeży stek z tuńczyka trafi w niego tylko po nazwie, bez tagu.
 - **Śledź jest przetworem bez `confirmOnScan` (`en:herring`), a ogólna „ryba” wyklucza śledzie i anchois.** W sklepie śledź prawie zawsze jest marynowany lub solony, ale surowe płaty też się zdarzają.
 - **„Ser” to pozycja ogólna (`en:cheeses`), a gouda, edam, cheddar i ementaler są tylko jej formami.** Szczegółowe pozycje dostały mozzarella, feta, parmezan, ser kozi, camembert/brie, ser pleśniowy i halloumi. Z sera wykluczyłem serki kremowe, mascarpone i ricottę. Do sprawdzenia, czy cheddar (burgery) nie zasługuje na własną pozycję.
 - **Jogurt naturalny obejmuje też `en:lactose-free-yogurts` (`en:plain-yogurts`).** Inaczej „Jogurt śmietankowy bez laktozy” z 17.1 nie trafiałby tagiem. Ten węzeł może jednak zawierać jogurty smakowe; zaporą są `excludeWords` („truskawkowy”, „waniliowy”…).
-- **Ogórek kiszony, konserwowy i małosolny to jedna pozycja (`en:pickled-cucumbers`).** Do zupy ogórkowej potrzebny jest kiszony, a konserwowy smakuje inaczej.
 - **Gołe „groszek” należy do groszku zielonego, a nie konserwowego (`en:green-peas`).** W sklepie „Groszek” bez przymiotnika to często puszka; tagi zwykle to rozstrzygają, ale nazwa wskaże zielony.
 - **Gołe „fasola” należy do pozycji ogólnej (`en:common-beans`), która jest szersza niż fasola biała, czerwona i czarna.** Przepis na „fasolę” spełni każda z nich.
 - **Ryż do sushi obejmuje `en:glutinous-rices` (`en:sushi-rice`).** Ryż kleisty (do deserów azjatyckich) to nie to samo co japoński ryż do sushi, ale w sklepie bywa mylony.
@@ -32,7 +40,6 @@ Stan na 2026-12-10: 327 pozycji, walidator przechodzi bez błędów (`npm run va
 - **„Mieszanka warzyw” (`en:mixed-vegetables`) i włoszczyzna (`en:mixtures-of-vegetables-for-broth`) są osobne; mieszanka wyklucza tagi włoszczyzny.** „Warzywa na patelnię” trafiają w mieszankę, choć sekcja 17.1 uznała je za produkt spoza słownika.
 - **Seler to seler korzeniowy (`en:celeriac`); ogólny `en:celery` nie jest pozycją.** Produkt z samym `en:celery` trafi do węzła niejednoznacznego.
 - **Oliwa ma `staple: true` (`en:olive-oils`).** Instrukcja wymieniała tylko olej; oliwę uznałem za „podobną”.
-- **Celowo pominięte:** wino do gotowania (instrukcja odrzuca alkohole), sos pomidorowy z półki (zakaz `en:tomato-sauces`), skrobia kukurydziana (brak tagu), ogólna „kasza”, dziczyzna, mieszanki przypraw (do kurczaka, gyrosa, piernika), lubczyk i kabanosy. Każdą z nich przepis może potrzebować.
 
 ## Wątpliwe excludeTags i excludeWords
 

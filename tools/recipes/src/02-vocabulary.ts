@@ -287,7 +287,7 @@ function validate(entries: VocabEntry[], tax: Taxonomy, ing: Taxonomy): Report {
       else if (!e.withinTags?.length) r.errors.push(`${e.id}: entry without offTags needs withinTags (where it sits in the taxonomy)`);
       else if (!e.freeTags?.length) r.warnings.push(`${e.id}: no offTags and no freeTags — recognised by name only`);
     } else if (!e.offTags.includes(e.id)) r.errors.push(`${e.id}: id must be one of offTags`);
-    if (e.id.startsWith("pl:") && e.offTags.length) r.errors.push(`${e.id}: pl: id only for entries without a taxonomy node`);
+    if (!e.offTags.length && tax[e.id]) r.errors.push(`${e.id}: is a taxonomy node — put it in offTags`);
     for (const t of e.withinTags ?? []) {
       if (!tax[t]) r.errors.push(`${e.id}: withinTag ${t} not in categories.json`);
       if (e.excludeTags.includes(t)) r.errors.push(`${e.id}: withinTag ${t} is also excluded`);
@@ -589,6 +589,45 @@ function cmdAdd() {
 }
 
 // ---------------------------------------------------------------------------
+// upsert: punktowe zmiany w drafcie z pliku w data/changes/ (zapisany ślad decyzji).
+// Plik: { "remove": [id…], "entries": [{ "branch": "...", "e": <ShortEntry> }…],
+//         "patch": [{ "id": "...", "addExcludeTags": [...], "addExcludeWords": [...] }…] }.
+// Pozycja o tym samym id zostaje zastąpiona (offIngredient zachowany, jeśli plik go nie podaje).
+// ---------------------------------------------------------------------------
+function cmdUpsert() {
+  const file = process.argv[3];
+  if (!file) throw new Error("usage: upsert <data/changes/….json>");
+  const tax = loadTaxonomy("categories.json");
+  const json = JSON.parse(readFileSync(file, "utf8")) as {
+    remove?: string[];
+    entries: { branch: string; e: unknown }[];
+    patch?: { id: string; addExcludeTags?: string[]; addExcludeWords?: string[] }[];
+  };
+  let draft = readDraft();
+  for (const id of json.remove ?? []) {
+    // Idempotentne: ponowne uruchomienie tego samego pliku daje ten sam draft.
+    draft = draft.filter((d) => d.id !== id);
+  }
+  for (const { branch, e } of json.entries) {
+    if (!BRANCHES.some((b) => b.name === branch)) throw new Error(`unknown branch ${branch}`);
+    const entry = expandShort(e, branch, tax);
+    const i = draft.findIndex((d) => d.id === entry.id);
+    if (i >= 0) {
+      if (!entry.offIngredient && draft[i]!.offIngredient) entry.offIngredient = draft[i]!.offIngredient;
+      draft[i] = entry;
+    } else draft.push(entry);
+  }
+  for (const p of json.patch ?? []) {
+    const d = draft.find((x) => x.id === p.id);
+    if (!d) throw new Error(`patch: ${p.id} not in draft`);
+    d.excludeTags = [...new Set([...d.excludeTags, ...(p.addExcludeTags ?? [])])];
+    d.excludeWords = [...new Set([...d.excludeWords, ...(p.addExcludeWords ?? [])])];
+  }
+  writeFileSync(DRAFT, draft.map((d) => JSON.stringify(d)).join("\n") + "\n");
+  console.log(`upsert: -${json.remove?.length ?? 0} +${json.entries.length} → draft ${draft.length} entries`);
+}
+
+// ---------------------------------------------------------------------------
 // link: łączy pozycje z ingredients.json (offIngredient) — Wikidata, potem identyfikator
 // w liczbie pojedynczej, potem nazwa angielska. Zapisuje tylko dopasowania jednoznaczne.
 // ---------------------------------------------------------------------------
@@ -691,6 +730,7 @@ const commands: Record<string, () => void | Promise<void>> = {
   status: cmdStatus,
   validate: cmdValidate,
   add: cmdAdd,
+  upsert: cmdUpsert,
   link: cmdLink,
   coverage: () => cmdCoverage(),
 };

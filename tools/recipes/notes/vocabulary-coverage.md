@@ -1,6 +1,6 @@
 # Pokrycie słownika na produktach z kroku 0
 
-Stan na 2026-12-10, słownik 327 pozycji (`data/vocabulary.json`). Pełne tabele produkt po produkcie generuje `npm run vocab:coverage` do [vocabulary-coverage.generated.md](vocabulary-coverage.generated.md). Ta notatka je podsumowuje i tłumaczy.
+Stan na 2026-12-10, słownik 335 pozycji (`data/vocabulary.json`). Pełne tabele produkt po produkcie generuje `npm run vocab:coverage` do [vocabulary-coverage.generated.md](vocabulary-coverage.generated.md). Ta notatka je podsumowuje i tłumaczy.
 
 ## Jak liczone
 

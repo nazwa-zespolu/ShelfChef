@@ -1,0 +1,494 @@
+{
+ "remove": [
+  "en:pickled-cucumbers",
+  "en:bacon",
+  "en:chicken-liver"
+ ],
+ "entries": [
+  {
+   "branch": "vegetables",
+   "e": {
+    "id": "en:gherkins-pickled-in-brine",
+    "namePl": "ogórek kiszony",
+    "group": "warzywa",
+    "offTags": [
+     "en:gherkins-pickled-in-brine",
+     "fr:cornichons-malossol",
+     "en:polish-pickles"
+    ],
+    "syn": [
+     "ogórek małosolny"
+    ],
+    "forms": [
+     "ogórka kiszonego",
+     "ogórkiem kiszonym",
+     "ogórku kiszonym",
+     "ogórki kiszone",
+     "ogórków kiszonych",
+     "ogórkami kiszonymi",
+     "kiszony ogórek",
+     "kiszone ogórki",
+     "kiszonych ogórków",
+     "kiszonego ogórka",
+     "ogórek małosolny",
+     "ogórka małosolnego",
+     "ogórki małosolne",
+     "ogórków małosolnych",
+     "ogórkami małosolnymi",
+     "małosolne ogórki",
+     "małosolnych ogórków",
+     "ogórki kwaszone",
+     "ogórek kwaszony"
+    ],
+    "exw": [
+     "sok z ogórków",
+     "zupa ogórkowa",
+     "konserwow",
+     "korniszon",
+     "słodko-kwaśn",
+     "słodko kwaśn"
+    ],
+    "ing": "en:pickled-cucumber"
+   }
+  },
+  {
+   "branch": "vegetables",
+   "e": {
+    "id": "en:pickled-gherkins",
+    "namePl": "ogórek konserwowy",
+    "group": "warzywa",
+    "offTags": [
+     "en:pickled-gherkins",
+     "en:pickled-cucumbers"
+    ],
+    "ex": [
+     "en:gherkins-pickled-in-brine",
+     "fr:cornichons-malossol",
+     "en:polish-pickles"
+    ],
+    "syn": [
+     "korniszon"
+    ],
+    "forms": [
+     "ogórka konserwowego",
+     "ogórkiem konserwowym",
+     "ogórku konserwowym",
+     "ogórki konserwowe",
+     "ogórków konserwowych",
+     "ogórkami konserwowymi",
+     "konserwowe ogórki",
+     "konserwowych ogórków",
+     "korniszon",
+     "korniszony",
+     "korniszonów",
+     "korniszonami",
+     "ogórki marynowane",
+     "ogórek marynowany",
+     "ogórków marynowanych",
+     "ogórki słodko-kwaśne",
+     "ogórki w occie"
+    ],
+    "exw": [
+     "sok z ogórków",
+     "zupa ogórkowa",
+     "kiszon",
+     "kwaszon",
+     "małosol"
+    ],
+    "ing": "en:pickled-gherkin"
+   }
+  },
+  {
+   "branch": "meat",
+   "e": {
+    "id": "en:pork-belly",
+    "namePl": "boczek surowy",
+    "group": "mięso",
+    "offTags": [
+     "en:pork-belly"
+    ],
+    "ex": [
+     "en:smoked-pork-belly",
+     "en:salt-cured-pork-belly",
+     "xx:kakuni"
+    ],
+    "syn": [
+     "boczek świeży",
+     "boczek wieprzowy"
+    ],
+    "forms": [
+     "boczku surowego",
+     "boczkiem surowym",
+     "surowy boczek",
+     "surowego boczku",
+     "boczek świeży",
+     "boczku świeżego",
+     "świeży boczek",
+     "boczek wieprzowy",
+     "boczku wieprzowego",
+     "boczek wieprzowy surowy",
+     "boczek bez kości",
+     "boczek z kością",
+     "boczek ze skórą",
+     "boczek bez skóry",
+     "boczek pieczeniowy",
+     "boczku pieczeniowego"
+    ],
+    "exw": [
+     "parzony",
+     "parzonego",
+     "dojrzewający",
+     "bekon",
+     "plastrach"
+    ],
+    "ing": "en:pork-belly"
+   }
+  },
+  {
+   "branch": "meat",
+   "e": {
+    "id": "en:bacon",
+    "namePl": "boczek wędzony",
+    "group": "wędliny i przetwory",
+    "offTags": [
+     "en:bacon",
+     "en:back-bacon",
+     "en:pancetta",
+     "en:lardons",
+     "en:smoked-pork-belly",
+     "en:salt-cured-pork-belly"
+    ],
+    "ex": [
+     "en:bacon-substitutes",
+     "en:meat-analogues"
+    ],
+    "syn": [
+     "boczek",
+     "bekon",
+     "pancetta",
+     "słonina"
+    ],
+    "forms": [
+     "boczek",
+     "boczku",
+     "boczkowi",
+     "boczkiem",
+     "boczki",
+     "boczków",
+     "boczkami",
+     "boczku wędzonego",
+     "boczkiem wędzonym",
+     "wędzony boczek",
+     "wędzonego boczku",
+     "boczek parzony",
+     "boczku parzonego",
+     "boczek dojrzewający",
+     "bekon",
+     "bekonu",
+     "bekonem",
+     "bekonie",
+     "pancetta",
+     "pancetty",
+     "pancettą",
+     "słonina",
+     "słoniny",
+     "słoninę",
+     "słoniną",
+     "słoninie",
+     "skwarki",
+     "skwarek",
+     "skwarkami",
+     "guanciale"
+    ],
+    "exw": [
+     "surowy",
+     "surowego",
+     "świeży",
+     "świeżego",
+     "pieczeniowy"
+    ],
+    "ing": "en:bacon",
+    "diet": {
+     "glutenFree": true
+    },
+    "perishable": true
+   }
+  },
+  {
+   "branch": "meat",
+   "e": {
+    "id": "en:chicken-liver",
+    "namePl": "wątróbka drobiowa",
+    "group": "mięso",
+    "offTags": [
+     "en:chicken-liver",
+     "en:poultry-liver",
+     "en:turkey-liver",
+     "en:duck-liver",
+     "en:goose-liver"
+    ],
+    "syn": [
+     "wątróbka",
+     "wątróbka z kurczaka"
+    ],
+    "forms": [
+     "wątróbki drobiowej",
+     "wątróbkę drobiową",
+     "wątróbką drobiową",
+     "wątróbki drobiowe",
+     "wątróbek drobiowych",
+     "wątróbkami drobiowymi",
+     "wątróbka",
+     "wątróbki",
+     "wątróbce",
+     "wątróbkę",
+     "wątróbką",
+     "wątróbek",
+     "wątróbkami",
+     "wątróbkach",
+     "wątróbka z kurczaka",
+     "wątróbki z kurczaka",
+     "wątróbek z kurczaka",
+     "wątróbka kurczaka",
+     "wątróbki kurczaka",
+     "wątróbka kurza",
+     "wątróbki kurze",
+     "wątróbka z indyka",
+     "wątróbki z indyka",
+     "wątróbka indycza",
+     "wątróbka kacza",
+     "wątróbka gęsia"
+    ],
+    "exw": [
+     "foie gras",
+     "wieprzow",
+     "wołow",
+     "cielęc",
+     "pasztet"
+    ],
+    "ing": "en:chicken-liver"
+   }
+  },
+  {
+   "branch": "meat",
+   "e": {
+    "id": "en:pork-liver",
+    "namePl": "wątróbka wieprzowa",
+    "group": "mięso",
+    "offTags": [
+     "en:pork-liver"
+    ],
+    "syn": [
+     "wątroba wieprzowa"
+    ],
+    "forms": [
+     "wątróbki wieprzowej",
+     "wątróbkę wieprzową",
+     "wątróbką wieprzową",
+     "wątróbki wieprzowe",
+     "wątróbek wieprzowych",
+     "wątroba wieprzowa",
+     "wątroby wieprzowej",
+     "wątrobę wieprzową",
+     "wątrobą wieprzową"
+    ],
+    "exw": [
+     "pasztet",
+     "pasztetowa",
+     "kiszka"
+    ],
+    "ing": "en:pork-liver"
+   }
+  },
+  {
+   "branch": "meat",
+   "e": {
+    "id": "en:beef-livers",
+    "namePl": "wątróbka wołowa",
+    "group": "mięso",
+    "offTags": [
+     "en:beef-livers",
+     "en:calf-liver",
+     "en:young-cow-liver"
+    ],
+    "syn": [
+     "wątroba wołowa",
+     "wątróbka cielęca"
+    ],
+    "forms": [
+     "wątróbki wołowej",
+     "wątróbkę wołową",
+     "wątróbką wołową",
+     "wątróbki wołowe",
+     "wątroba wołowa",
+     "wątroby wołowej",
+     "wątrobę wołową",
+     "wątróbka cielęca",
+     "wątróbki cielęcej",
+     "wątróbkę cielęcą",
+     "wątróbką cielęcą",
+     "wątroba cielęca",
+     "wątroby cielęcej"
+    ],
+    "exw": [
+     "pasztet"
+    ],
+    "ing": "en:beef-liver"
+   }
+  },
+  {
+   "branch": "herbs-spices",
+   "e": {
+    "id": "pl:lubczyk",
+    "namePl": "lubczyk",
+    "group": "zioła",
+    "offTags": [],
+    "free": [
+     "lubczyk",
+     "lovage",
+     "lovage-leaves",
+     "dried-lovage",
+     "liebstock",
+     "liveche",
+     "lubczyk-suszony",
+     "lubczyk-ogrodowy"
+    ],
+    "within": [
+     "en:herbs"
+    ],
+    "forms": [
+     "lubczyku",
+     "lubczykiem",
+     "lubczyki",
+     "lubczyk suszony",
+     "lubczyku suszonego",
+     "lubczyk ogrodowy",
+     "liście lubczyku"
+    ],
+    "exw": [
+     "maggi",
+     "przyprawa w płynie"
+    ],
+    "ing": "en:lovage",
+    "perishable": false
+   }
+  },
+  {
+   "branch": "sweet-baking",
+   "e": {
+    "id": "en:corn-starch",
+    "namePl": "skrobia kukurydziana",
+    "group": "słodkie i do pieczenia",
+    "syn": [
+     "mąka kukurydziana skrobiowa"
+    ],
+    "forms": [
+     "skrobi kukurydzianej",
+     "skrobię kukurydzianą",
+     "skrobią kukurydzianą",
+     "maizena",
+     "maizeny",
+     "maizeną",
+     "krochmal kukurydziany",
+     "krochmalu kukurydzianego"
+    ],
+    "ing": "en:corn-starch"
+   }
+  },
+  {
+   "branch": "cereals-pasta",
+   "e": {
+    "id": "en:groats",
+    "namePl": "kasza",
+    "group": "zboża",
+    "broader": [
+     "en:buckwheat-groats",
+     "en:millet-groats",
+     "en:bulgur"
+    ],
+    "forms": [
+     "kaszy",
+     "kaszę",
+     "kaszą",
+     "kasze",
+     "kasz",
+     "kaszami",
+     "kaszach"
+    ],
+    "exw": [
+     "manna",
+     "manny",
+     "mannę",
+     "kuskus",
+     "kukurydzian",
+     "jęczmienn",
+     "jaglan",
+     "gryczan",
+     "pęczak",
+     "bulgur",
+     "budyń",
+     "kleik"
+    ],
+    "diet": {
+     "glutenFree": "maybe"
+    }
+   }
+  },
+  {
+   "branch": "meat",
+   "e": {
+    "id": "pl:kabanosy",
+    "namePl": "kabanosy",
+    "group": "wędliny i przetwory",
+    "ex": [
+     "en:vegan-sausages",
+     "en:meat-analogues"
+    ],
+    "syn": [
+     "kabanos"
+    ],
+    "forms": [
+     "kabanos",
+     "kabanosa",
+     "kabanosem",
+     "kabanosów",
+     "kabanosami",
+     "kabanosach",
+     "kabanosik",
+     "kabanosiki",
+     "kabanosików"
+    ],
+    "exw": [
+     "roślinne",
+     "roślinny",
+     "wegańskie",
+     "wege"
+    ],
+    "diet": {
+     "glutenFree": "maybe"
+    }
+   }
+  }
+ ],
+ "patch": [
+  {
+   "id": "en:sausages",
+   "addExcludeTags": [
+    "pl:kabanosy"
+   ],
+   "addExcludeWords": [
+    "kabanos",
+    "kabanosy",
+    "kabanosów"
+   ]
+  },
+  {
+   "id": "en:pork",
+   "addExcludeWords": [
+    "wątróbka",
+    "wątroba",
+    "watrobka"
+   ]
+  }
+ ]
+}

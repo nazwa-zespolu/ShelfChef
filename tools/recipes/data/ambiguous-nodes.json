@@ -65,6 +65,7 @@
       "en:coriander-leaves",
       "en:corn-salad",
       "en:corn-semolinas",
+      "en:corn-starch",
       "en:cornmeal",
       "en:cranberries",
       "en:cucumbers",
@@ -91,6 +92,7 @@
       "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
+      "en:gherkins-pickled-in-brine",
       "en:ginger",
       "en:gooseberries",
       "en:grapefruits",
@@ -99,6 +101,7 @@
       "en:grated-horseradish",
       "en:green-beans",
       "en:green-peas",
+      "en:groats",
       "en:hazelnuts",
       "en:herbes-de-provence",
       "en:jams",
@@ -148,7 +151,7 @@
       "en:penne",
       "en:peppers",
       "en:phyllo-dough",
-      "en:pickled-cucumbers",
+      "en:pickled-gherkins",
       "en:pine-nuts",
       "en:pineapples",
       "en:pistachios",
@@ -217,6 +220,7 @@
       "en:wild-garlic",
       "en:zucchini",
       "pl:korzen-pietruszki",
+      "pl:lubczyk",
       "xx:tofu"
     ]
   },
@@ -286,6 +290,7 @@
       "en:coriander-leaves",
       "en:corn-salad",
       "en:corn-semolinas",
+      "en:corn-starch",
       "en:cornmeal",
       "en:cranberries",
       "en:cucumbers",
@@ -312,6 +317,7 @@
       "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
+      "en:gherkins-pickled-in-brine",
       "en:ginger",
       "en:gooseberries",
       "en:grapefruits",
@@ -320,6 +326,7 @@
       "en:grated-horseradish",
       "en:green-beans",
       "en:green-peas",
+      "en:groats",
       "en:hazelnuts",
       "en:herbes-de-provence",
       "en:jams",
@@ -368,7 +375,7 @@
       "en:penne",
       "en:peppers",
       "en:phyllo-dough",
-      "en:pickled-cucumbers",
+      "en:pickled-gherkins",
       "en:pine-nuts",
       "en:pineapples",
       "en:pistachios",
@@ -436,6 +443,7 @@
       "en:wild-garlic",
       "en:zucchini",
       "pl:korzen-pietruszki",
+      "pl:lubczyk",
       "xx:tofu"
     ]
   },
@@ -492,6 +500,7 @@
       "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
+      "en:gherkins-pickled-in-brine",
       "en:gooseberries",
       "en:grapefruits",
       "en:grapes",
@@ -519,7 +528,7 @@
       "en:parsnip",
       "en:peaches",
       "en:pears",
-      "en:pickled-cucumbers",
+      "en:pickled-gherkins",
       "en:pineapples",
       "en:plums",
       "en:pomegranates",
@@ -614,7 +623,8 @@
       "en:wasabi-pastes",
       "en:wild-garlic",
       "en:worcestershire-sauces",
-      "pl:gochujang"
+      "pl:gochujang",
+      "pl:lubczyk"
     ]
   },
   {
@@ -651,6 +661,7 @@
       "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
+      "en:gherkins-pickled-in-brine",
       "en:green-beans",
       "en:green-peas",
       "en:ketchup",
@@ -663,7 +674,7 @@
       "en:onions",
       "en:oyster-mushrooms",
       "en:parsnip",
-      "en:pickled-cucumbers",
+      "en:pickled-gherkins",
       "en:radishes",
       "en:red-cabbage",
       "en:rhubarb",
@@ -716,6 +727,7 @@
       "en:garden-cress",
       "en:garlic-powders",
       "en:garlics",
+      "en:gherkins-pickled-in-brine",
       "en:green-beans",
       "en:green-peas",
       "en:ketchup",
@@ -728,7 +740,7 @@
       "en:onions",
       "en:oyster-mushrooms",
       "en:parsnip",
-      "en:pickled-cucumbers",
+      "en:pickled-gherkins",
       "en:radishes",
       "en:red-cabbage",
       "en:rhubarb",
@@ -910,9 +922,11 @@
       "en:bulgur",
       "en:canned-corn",
       "en:corn-semolinas",
+      "en:corn-starch",
       "en:cornmeal",
       "en:durum-wheat-semolinas-for-couscous",
       "en:frozen-potato-fries",
+      "en:groats",
       "en:millet-groats",
       "en:pearled-barley",
       "en:phyllo-dough",
@@ -993,8 +1007,10 @@
       "en:bulgur",
       "en:canned-corn",
       "en:corn-semolinas",
+      "en:corn-starch",
       "en:cornmeal",
       "en:durum-wheat-semolinas-for-couscous",
+      "en:groats",
       "en:millet-groats",
       "en:pearled-barley",
       "en:phyllo-dough",
@@ -1048,7 +1064,8 @@
       "en:tarragon",
       "en:thyme",
       "en:turmeric",
-      "en:vanilla"
+      "en:vanilla",
+      "pl:lubczyk"
     ]
   },
   {
@@ -1080,7 +1097,8 @@
       "en:sage",
       "en:tarragon",
       "en:thyme",
-      "en:wild-garlic"
+      "en:wild-garlic",
+      "pl:lubczyk"
     ]
   },
   {
@@ -1179,6 +1197,36 @@
     ]
   },
   {
+    "node": "en:meats-and-their-products",
+    "namePl": "Produkty na bazie mięsa",
+    "nameEn": "Meats and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:beef",
+      "en:beef-livers",
+      "en:black-pudding",
+      "en:chicken-liver",
+      "en:chickens",
+      "en:chorizos",
+      "en:ducks",
+      "en:frankfurter-sausages",
+      "en:geese",
+      "en:ground-meats",
+      "en:hams",
+      "en:lamb-meat",
+      "en:pork",
+      "en:pork-belly",
+      "en:pork-liver",
+      "en:rabbit-meat",
+      "en:salami",
+      "en:sausages",
+      "en:turkeys",
+      "en:veal-meat",
+      "pl:kabanosy"
+    ]
+  },
+  {
     "node": "en:fermented-foods",
     "namePl": "Żywność fermentowana",
     "nameEn": "Fermented foods",
@@ -1235,6 +1283,32 @@
     ]
   },
   {
+    "node": "en:aromatic-plants",
+    "namePl": null,
+    "nameEn": "Aromatic plants",
+    "generalEntry": null,
+    "entries": [
+      "en:basils",
+      "en:bay-laurel",
+      "en:caraway-seeds",
+      "en:chives",
+      "en:coriander-leaves",
+      "en:dill",
+      "en:herbes-de-provence",
+      "en:juniper-berries",
+      "en:lemon-grass",
+      "en:marjoram",
+      "en:mint",
+      "en:oregano",
+      "en:parsley",
+      "en:rosemary",
+      "en:sage",
+      "en:tarragon",
+      "en:thyme",
+      "pl:lubczyk"
+    ]
+  },
+  {
     "node": "en:fishes-and-their-products",
     "namePl": null,
     "nameEn": "Fishes and their products",
@@ -1258,57 +1332,6 @@
       "en:surimi",
       "en:tilapia",
       "en:trouts"
-    ]
-  },
-  {
-    "node": "en:meats-and-their-products",
-    "namePl": "Produkty na bazie mięsa",
-    "nameEn": "Meats and their products",
-    "generalEntry": null,
-    "entries": [
-      "en:bacon",
-      "en:beef",
-      "en:black-pudding",
-      "en:chicken-liver",
-      "en:chickens",
-      "en:chorizos",
-      "en:ducks",
-      "en:frankfurter-sausages",
-      "en:geese",
-      "en:ground-meats",
-      "en:hams",
-      "en:lamb-meat",
-      "en:pork",
-      "en:rabbit-meat",
-      "en:salami",
-      "en:sausages",
-      "en:turkeys",
-      "en:veal-meat"
-    ]
-  },
-  {
-    "node": "en:aromatic-plants",
-    "namePl": null,
-    "nameEn": "Aromatic plants",
-    "generalEntry": null,
-    "entries": [
-      "en:basils",
-      "en:bay-laurel",
-      "en:caraway-seeds",
-      "en:chives",
-      "en:coriander-leaves",
-      "en:dill",
-      "en:herbes-de-provence",
-      "en:juniper-berries",
-      "en:lemon-grass",
-      "en:marjoram",
-      "en:mint",
-      "en:oregano",
-      "en:parsley",
-      "en:rosemary",
-      "en:sage",
-      "en:tarragon",
-      "en:thyme"
     ]
   },
   {
@@ -1409,6 +1432,29 @@
     ]
   },
   {
+    "node": "en:meats",
+    "namePl": "Mięsa",
+    "nameEn": "Meats",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:beef",
+      "en:beef-livers",
+      "en:chicken-liver",
+      "en:chickens",
+      "en:ducks",
+      "en:geese",
+      "en:ground-meats",
+      "en:lamb-meat",
+      "en:pork",
+      "en:pork-belly",
+      "en:pork-liver",
+      "en:rabbit-meat",
+      "en:turkeys",
+      "en:veal-meat"
+    ]
+  },
+  {
     "node": "en:herbs",
     "namePl": null,
     "nameEn": "Herbs",
@@ -1426,7 +1472,8 @@
       "en:rosemary",
       "en:sage",
       "en:tarragon",
-      "en:thyme"
+      "en:thyme",
+      "pl:lubczyk"
     ]
   },
   {
@@ -1447,26 +1494,6 @@
       "en:red-lentils",
       "en:snow-peas",
       "en:white-beans"
-    ]
-  },
-  {
-    "node": "en:meats",
-    "namePl": "Mięsa",
-    "nameEn": "Meats",
-    "generalEntry": null,
-    "entries": [
-      "en:bacon",
-      "en:beef",
-      "en:chicken-liver",
-      "en:chickens",
-      "en:ducks",
-      "en:geese",
-      "en:ground-meats",
-      "en:lamb-meat",
-      "en:pork",
-      "en:rabbit-meat",
-      "en:turkeys",
-      "en:veal-meat"
     ]
   },
   {
@@ -1731,6 +1758,22 @@
     ]
   },
   {
+    "node": "en:prepared-meats",
+    "namePl": "Mięsa przetworzone",
+    "nameEn": "Prepared meats",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:black-pudding",
+      "en:chorizos",
+      "en:frankfurter-sausages",
+      "en:hams",
+      "en:salami",
+      "en:sausages",
+      "pl:kabanosy"
+    ]
+  },
+  {
     "node": "en:spreads",
     "namePl": "Smarowidła",
     "nameEn": "Spreads",
@@ -1793,18 +1836,18 @@
     ]
   },
   {
-    "node": "en:prepared-meats",
-    "namePl": "Mięsa przetworzone",
-    "nameEn": "Prepared meats",
+    "node": "en:processed-vegetables",
+    "namePl": null,
+    "nameEn": "Processed vegetables",
     "generalEntry": null,
     "entries": [
-      "en:bacon",
-      "en:black-pudding",
-      "en:chorizos",
-      "en:frankfurter-sausages",
-      "en:hams",
-      "en:salami",
-      "en:sausages"
+      "en:canned-corn",
+      "en:canned-peas",
+      "en:canned-tomatoes",
+      "en:dried-tomatoes",
+      "en:gherkins-pickled-in-brine",
+      "en:pickled-gherkins",
+      "en:sauerkrauts"
     ]
   },
   {
@@ -1848,20 +1891,6 @@
       "en:geese",
       "en:ground-meats",
       "en:turkeys"
-    ]
-  },
-  {
-    "node": "en:processed-vegetables",
-    "namePl": null,
-    "nameEn": "Processed vegetables",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-corn",
-      "en:canned-peas",
-      "en:canned-tomatoes",
-      "en:dried-tomatoes",
-      "en:pickled-cucumbers",
-      "en:sauerkrauts"
     ]
   },
   {
@@ -1984,6 +2013,32 @@
     ]
   },
   {
+    "node": "en:pickles",
+    "namePl": "Produkty marynowane",
+    "nameEn": "Pickles",
+    "generalEntry": null,
+    "entries": [
+      "en:capers",
+      "en:gherkins-pickled-in-brine",
+      "en:olives",
+      "en:pickled-gherkins",
+      "en:sauerkrauts"
+    ]
+  },
+  {
+    "node": "en:plant-based-pickles",
+    "namePl": "Marynowane produkty roślinne",
+    "nameEn": "Plant-based pickles",
+    "generalEntry": null,
+    "entries": [
+      "en:capers",
+      "en:gherkins-pickled-in-brine",
+      "en:olives",
+      "en:pickled-gherkins",
+      "en:sauerkrauts"
+    ]
+  },
+  {
     "node": "en:plant-based-spreads",
     "namePl": "Roślinne smarowidła",
     "nameEn": "Plant-based spreads",
@@ -1994,6 +2049,32 @@
       "en:jams",
       "en:peanut-butters",
       "en:tahini"
+    ]
+  },
+  {
+    "node": "en:pork",
+    "namePl": "Wieprzowina",
+    "nameEn": "Pork",
+    "generalEntry": "en:pork",
+    "entries": [
+      "en:bacon",
+      "en:ground-meats",
+      "en:pork",
+      "en:pork-belly",
+      "en:pork-liver"
+    ]
+  },
+  {
+    "node": "en:pork-and-its-products",
+    "namePl": "Wieprzowina i jej produkty",
+    "nameEn": "Pork and its products",
+    "generalEntry": null,
+    "entries": [
+      "en:bacon",
+      "en:ground-meats",
+      "en:pork",
+      "en:pork-belly",
+      "en:pork-liver"
     ]
   },
   {
@@ -2057,6 +2138,18 @@
     ]
   },
   {
+    "node": "en:corns-and-their-products",
+    "namePl": null,
+    "nameEn": "Corns and their products",
+    "generalEntry": null,
+    "entries": [
+      "en:canned-corn",
+      "en:corn-semolinas",
+      "en:corn-starch",
+      "en:cornmeal"
+    ]
+  },
+  {
     "node": "en:flours",
     "namePl": "Mąki",
     "nameEn": "Flours",
@@ -2066,6 +2159,18 @@
       "en:rice-flours",
       "en:rye-flours",
       "en:wheat-flours"
+    ]
+  },
+  {
+    "node": "en:groats",
+    "namePl": "Kasza",
+    "nameEn": "Groats",
+    "generalEntry": "en:groats",
+    "entries": [
+      "en:buckwheat-groats",
+      "en:bulgur",
+      "en:groats",
+      "en:millet-groats"
     ]
   },
   {
@@ -2105,54 +2210,6 @@
     ]
   },
   {
-    "node": "en:pickles",
-    "namePl": "Produkty marynowane",
-    "nameEn": "Pickles",
-    "generalEntry": null,
-    "entries": [
-      "en:capers",
-      "en:olives",
-      "en:pickled-cucumbers",
-      "en:sauerkrauts"
-    ]
-  },
-  {
-    "node": "en:plant-based-pickles",
-    "namePl": "Marynowane produkty roślinne",
-    "nameEn": "Plant-based pickles",
-    "generalEntry": null,
-    "entries": [
-      "en:capers",
-      "en:olives",
-      "en:pickled-cucumbers",
-      "en:sauerkrauts"
-    ]
-  },
-  {
-    "node": "en:pork",
-    "namePl": "Wieprzowina",
-    "nameEn": "Pork",
-    "generalEntry": "en:pork",
-    "entries": [
-      "en:bacon",
-      "en:chicken-liver",
-      "en:ground-meats",
-      "en:pork"
-    ]
-  },
-  {
-    "node": "en:pork-and-its-products",
-    "namePl": "Wieprzowina i jej produkty",
-    "nameEn": "Pork and its products",
-    "generalEntry": null,
-    "entries": [
-      "en:bacon",
-      "en:chicken-liver",
-      "en:ground-meats",
-      "en:pork"
-    ]
-  },
-  {
     "node": "en:rices",
     "namePl": "Ryże",
     "nameEn": "Rices",
@@ -2162,6 +2219,18 @@
       "en:rices",
       "en:rices-for-risotto",
       "en:sushi-rice"
+    ]
+  },
+  {
+    "node": "en:sausages",
+    "namePl": "Kiełbasy",
+    "nameEn": "Sausages",
+    "generalEntry": "en:sausages",
+    "entries": [
+      "en:black-pudding",
+      "en:frankfurter-sausages",
+      "en:sausages",
+      "pl:kabanosy"
     ]
   },
   {
@@ -2335,17 +2404,6 @@
     ]
   },
   {
-    "node": "en:corns-and-their-products",
-    "namePl": null,
-    "nameEn": "Corns and their products",
-    "generalEntry": null,
-    "entries": [
-      "en:canned-corn",
-      "en:corn-semolinas",
-      "en:cornmeal"
-    ]
-  },
-  {
     "node": "en:dairy-desserts",
     "namePl": "Desery mleczne",
     "nameEn": "Dairy desserts",
@@ -2401,17 +2459,6 @@
     ]
   },
   {
-    "node": "en:groats",
-    "namePl": "Kasza",
-    "nameEn": "Groats",
-    "generalEntry": null,
-    "entries": [
-      "en:buckwheat-groats",
-      "en:bulgur",
-      "en:millet-groats"
-    ]
-  },
-  {
     "node": "en:meat-alternatives",
     "namePl": "Alternatywy mięsa",
     "nameEn": "Meat alternatives",
@@ -2423,6 +2470,17 @@
     ]
   },
   {
+    "node": "en:pickled-vegetables",
+    "namePl": null,
+    "nameEn": "Pickled vegetables",
+    "generalEntry": null,
+    "entries": [
+      "en:gherkins-pickled-in-brine",
+      "en:pickled-gherkins",
+      "en:sauerkrauts"
+    ]
+  },
+  {
     "node": "en:potatoes-and-their-products",
     "namePl": null,
     "nameEn": "Potatoes and their products",
@@ -2431,17 +2489,6 @@
       "en:frozen-potato-fries",
       "en:potato-starches",
       "en:potatoes"
-    ]
-  },
-  {
-    "node": "en:sausages",
-    "namePl": "Kiełbasy",
-    "nameEn": "Sausages",
-    "generalEntry": "en:sausages",
-    "entries": [
-      "en:black-pudding",
-      "en:frankfurter-sausages",
-      "en:sausages"
     ]
   },
   {
@@ -2484,7 +2531,7 @@
     "generalEntry": "en:beef",
     "entries": [
       "en:beef",
-      "en:chicken-liver"
+      "en:beef-livers"
     ]
   },
   {
@@ -2494,7 +2541,7 @@
     "generalEntry": null,
     "entries": [
       "en:beef",
-      "en:chicken-liver"
+      "en:beef-livers"
     ]
   },
   {
@@ -2668,16 +2715,6 @@
     ]
   },
   {
-    "node": "en:lamb-meat",
-    "namePl": "Jagnięcina",
-    "nameEn": "Lamb meat",
-    "generalEntry": "en:lamb-meat",
-    "entries": [
-      "en:chicken-liver",
-      "en:lamb-meat"
-    ]
-  },
-  {
     "node": "en:lentils",
     "namePl": "Soczewica",
     "nameEn": "Lentils",
@@ -2758,13 +2795,23 @@
     ]
   },
   {
-    "node": "en:pickled-vegetables",
+    "node": "en:pickled-cucumbers",
     "namePl": null,
-    "nameEn": "Pickled vegetables",
-    "generalEntry": null,
+    "nameEn": "Pickled cucumbers",
+    "generalEntry": "en:pickled-gherkins",
     "entries": [
-      "en:pickled-cucumbers",
-      "en:sauerkrauts"
+      "en:gherkins-pickled-in-brine",
+      "en:pickled-gherkins"
+    ]
+  },
+  {
+    "node": "en:pickled-gherkins",
+    "namePl": null,
+    "nameEn": "Pickled gherkins",
+    "generalEntry": "en:pickled-gherkins",
+    "entries": [
+      "en:gherkins-pickled-in-brine",
+      "en:pickled-gherkins"
     ]
   },
   {
@@ -2798,6 +2845,16 @@
     ]
   },
   {
+    "node": "en:pork-belly",
+    "namePl": null,
+    "nameEn": "Pork belly",
+    "generalEntry": "en:pork-belly",
+    "entries": [
+      "en:bacon",
+      "en:pork-belly"
+    ]
+  },
+  {
     "node": "en:pumpkin-and-squash-plant-products",
     "namePl": null,
     "nameEn": "Pumpkin and Squash plant products",
@@ -2805,16 +2862,6 @@
     "entries": [
       "en:pumpkin-seeds",
       "en:pumpkins"
-    ]
-  },
-  {
-    "node": "en:rabbit-meat",
-    "namePl": null,
-    "nameEn": "Rabbit meat",
-    "generalEntry": "en:rabbit-meat",
-    "entries": [
-      "en:chicken-liver",
-      "en:rabbit-meat"
     ]
   },
   {
@@ -2908,6 +2955,16 @@
     ]
   },
   {
+    "node": "en:starches",
+    "namePl": "Skrobia",
+    "nameEn": "Starches",
+    "generalEntry": null,
+    "entries": [
+      "en:corn-starch",
+      "en:potato-starches"
+    ]
+  },
+  {
     "node": "en:sugar-substitutes",
     "namePl": "Zastępniki cukru",
     "nameEn": "Sugar substitutes",
@@ -2973,7 +3030,7 @@
     "nameEn": "Veal meat",
     "generalEntry": "en:veal-meat",
     "entries": [
-      "en:chicken-liver",
+      "en:beef-livers",
       "en:veal-meat"
     ]
   },
