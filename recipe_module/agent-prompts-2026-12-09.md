@@ -105,13 +105,29 @@ Nie zaczynaj listy dań ani przepisów. Nie modyfikuj kodu aplikacji.
 Kontekst: plik recipe-dataset.md w repo, przeczytaj sekcje 4, 5 i 10.
 Słownik jest w tools/recipes/data/vocabulary.json (szkic, przed
 przeglądem człowieka — identyfikatory mogą się jeszcze zmienić).
+Przeczytaj też tools/recipes/notes/review-todo.md (decyzje o słowniku).
+
+Wnioski ze słownika (2026-12-10), wiążące:
+- Kotwice biorą się z grup: mięso, ryby, wędliny i przetwory, jaja,
+  nabiał, warzywa, grzyby, strączkowe, zboża (ryż, kasze), makarony.
+  Id kotwicy to id pozycji słownika, także z prefiksem pl:.
+- Mięso mielone, wątróbka (drobiowa/wieprzowa/wołowa), boczek surowy
+  i boczek wędzony to osobne pozycje i osobne kotwice. Gatunek nie
+  obejmuje mielonego: kotlety mielone mają kotwicę en:ground-meats,
+  a nie wieprzowinę.
+- Pozycje ogólne (ser, ryba, makaron, kasza, fasola, ryż, orzechy,
+  grzyby) są kotwicą tylko wtedy, gdy danie naprawdę działa z każdą
+  odmianą; inaczej kotwicą jest pozycja szczegółowa.
+- Dieta pozycji jest trójstanowa (true/false/"maybe"). Przy szacowaniu
+  udziału dań wegetariańskich licz "maybe" osobno (sery z podpuszczką,
+  pesto, bulion): dania z serem to „wegetariańskie maybe”, nie pewne.
 
 Zadanie: zbuduj listę dań tools/recipes/data/dishes.jsonl według
 siatki z sekcji 5. Ty jesteś modelem — nie wywołuj API.
 
 Kroki:
-1. src/03-dishes.ts: wypisz kotwice (pozycje nie-staple z grup mięso,
-   ryby, warzywa, nabiał, kasze, strączki, jaja, makarony/ryż) i
+1. src/03-dishes.ts: wypisz kotwice (pozycje nie-staple z grup
+   wymienionych wyżej) i
    komórki siatki kotwica × posiłek (śniadanie, obiad, kolacja,
    przekąska/deser), pomijając komórki bez sensu. Zapisz plan do
    .cache/dish-grid.json.
@@ -125,8 +141,8 @@ Kroki:
 3. Deduplikacja: najpierw po znormalizowanym tytule, potem w obrębie
    każdej kotwicy scal dania, które są tym samym pod inną nazwą.
 4. Zapisz statystyki do notes/dishes-stats.md: liczba dań na posiłek,
-   kuchnię, udział wege/wegan (szacunek z tytułów), kotwice z
-   najmniejszą liczbą dań.
+   kuchnię, udział wege/wegan (szacunek z tytułów, osobno pewne
+   i "maybe"), kotwice z najmniejszą liczbą dań.
 
 Zatrzymaj się po liście dań. Nie generuj przepisów.
 ```
@@ -149,6 +165,11 @@ Kroki:
    bezpieczna obróbka mięsa i jaj, kroki krótkie po polsku, bez marek,
    każdy składnik z kroków jest na liście składników, staple też).
    Słownik ma być wstawiany jako lista "id — namePl".
+   Zasady wyboru składnika (wnioski ze słownika 2026-12-10):
+   pozycja ogólna (ser, makaron, kasza, ryba…) tylko wtedy, gdy
+   pasuje każda odmiana, inaczej szczegółowa; mięso mielone, wątróbka
+   i boczek surowy/wędzony to osobne id, nie gatunek; „boczek” bez
+   przymiotnika oznacza wędzony.
 2. src/recipe-schema.ts: schemat zod Recipe z sekcji 6, z polem
    dishId; id składników walidowane względem słownika.
 3. Wybierz 50 dań z dishes.jsonl, zróżnicowanych: wszystkie posiłki,
@@ -160,7 +181,9 @@ Kroki:
    automatyczne z sekcji 7 (schemat, 3–12 składników, ≥2 kroki,
    timeMin, kotwica wśród wymaganych, nazwy składników spoza listy
    w krokach — szukanie formsPl całego słownika, Jaccard ≥0,8) oraz
-   flagi diety liczone ze słownika. Raport do
+   flagi diety liczone ze słownika, trójstanowo (sekcja 7: false, gdy
+   któryś wymagany składnik ma false; true, gdy wszystkie true;
+   inaczej "maybe"). Raport do
    notes/pilot-validation.md.
 6. Popraw przepisy, które nie przechodzą, ale zapisz w raporcie, co
    i ile razy trzeba było poprawiać — to informacja o jakości promptu.
@@ -193,6 +216,10 @@ Kroki:
    wędzone, parówki, konserwy) znajdź EAN-y przez wyszukiwarkę OFF
    (produkty z Polski, najwyżej 10 zapytań wyszukiwania na minutę)
    i dodaj je tak samo.
+   Uwaga: słownik ma pola freeTags (tagi spoza taksonomii, np.
+   ko:고추장) i withinTags; pozycje bez węzła mają id pl:. Gotowe
+   fixture'y z tabel 17.1/17.2 i uproszczona kaskada do porównania są
+   w tools/recipes/src/fixtures/ i tools/recipes/src/vocab-match.ts.
 3. Zapisz tests/fixtures/recognition-cases.json: dla każdego EAN
    oczekiwane vocabulary_ids (ręcznie, Twoją oceną, według słownika),
    oczekiwany wynik "ask" tam, gdzie aplikacja powinna zapytać,

@@ -141,7 +141,7 @@ Pozycja mięsna, po zmianach z kroku 0:
   "id": "en:chickens",
   "namePl": "kurczak",
   "synonymsPl": ["filet z kurczaka", "pierś z kurczaka", "udko z kurczaka", "podudzie"],
-  "formsPl": ["kurczak", "kurczaka", "kurczakiem", "kurczaku", "filet", "filety", "pierś", "piersi", "udka", "udko", "podudzia"],
+  "formsPl": ["kurczak", "kurczaka", "kurczakiem", "kurczaku", "filet z kurczaka", "pierś z kurczaka", "udko z kurczaka", "podudzie z kurczaka"],
   "offTags": ["en:chickens"],
   "excludeTags": ["en:prepared-meats", "en:meat-preparations", "en:sausages", "en:hams", "en:canned-foods", "en:meals"],
   "excludeWords": ["parówki", "parówka", "kiełbasa", "wędzony", "wędzona", "pieczony", "pieczona", "grillowany", "panierowany", "nuggetsy", "w sosie", "pasztet"],
@@ -161,7 +161,13 @@ Pozycja mięsna, po zmianach z kroku 0:
 - `confirmOnScan` — przy pierwszym skanie EAN-u aplikacja pyta, czy rozpoznanie jest dobre, i zapamiętuje odpowiedź. Dla mięsa i ryb, bo tam tagi nie odróżniają surowego od przetworzonego.
 - `staple` — sól, pieprz, olej, woda, cukier, mąka. Nie liczą się jako braki.
 - `perishable` — szybko się psuje; ranking premiuje przepisy zużywające takie produkty.
-- `diet` — flagi, z których wylicza się dietę całego przepisu.
+- `diet` — flagi, z których wylicza się dietę całego przepisu. Każda flaga to `true`, `false` albo `"maybe"`. `"maybe"` znaczy, że odpowiedź zależy od konkretnego produktu i kategoria jej nie rozstrzyga (ser: podpuszczka zwierzęca albo mikrobiologiczna; bulion: mięsny albo warzywny). Tam, gdzie OFF pisze `maybe` z ostrożności, a praktycznie każdy produkt jest po jednej stronie (cukier, dżem, ketchup), zostaje `true`/`false`.
+
+Pola dodane przy budowie słownika (2026-12-10):
+
+- `freeTags` — tagi spoza taksonomii, które OFF zapisuje produktom, bo dla składnika nie ma węzła (`ko:고추장`, `en:Gochujang`). Porównuje się je po normalizacji: bez prefiksu języka, akcentów i wielkości liter.
+- `withinTags` — węzeł taksonomii, pod którym leży pozycja bez własnego węzła (gochujang ⊂ `en:hot-sauces`). Pozwala nazwie zawęzić pozycję ogólną z tagów (15.5). Takie pozycje mają `id` z prefiksem `pl:` (`pl:gochujang`, `pl:korzen-pietruszki`, `pl:lubczyk`) i puste `offTags`.
+- `broaderThan` — świadoma decyzja, że pozycja ogólna obejmuje szczegółowe („ser” ⊃ mozzarella, „kasza” ⊃ gryczana). Bez niej walidator zgłasza relację przodek–potomek jako błąd.
 
 **Jak go zbudować:**
 
@@ -172,6 +178,8 @@ Pozycja mięsna, po zmianach z kroku 0:
 5. **Przegląd ręczny całości.** 400 pozycji to godzina czytania. Słownik jest fundamentem; błąd tutaj powiela się w tysiącach przepisów.
 
 **Mięso i ryby na poziomie gatunku.** Pozycje to kurczak, indyk, wieprzowina, wołowina, łosoś, dorsz itd. — tyle odczytuje się z tagów. Kawałek (pierś, udko, schab, karkówka) nie jest osobną pozycją: przepis na „pierś z kurczaka” wymaga „kurczaka”, a pierś trafia do `note`. Wyjątki tylko tam, gdzie kawałek zmienia danie i da się go wiarygodnie odczytać z nazwy (np. mięso mielone).
+
+**Decyzja (2026-12-10):** mięso mielone, wątróbka (drobiowa, wieprzowa, wołowa), żołądki i boczek surowy to osobne pozycje, a pozycje gatunkowe **wykluczają** ich tagi w `excludeTags`, zamiast być ich przodkiem. Paczka mielonego z kurczaka nie spełnia przepisu na kurczaka, bo z mielonego nie zrobi się dania z fileta. Wędliny i przetwory rybne (boczek wędzony, kiełbasa, parówka, kabanosy, szynka, tuńczyk z puszki, śledź, łosoś wędzony) mają osobną grupę „wędliny i przetwory”, bez `confirmOnScan`.
 
 **Sery.** Większość serów ma w OFF tylko `en:cheeses`. Pozycja ogólna „ser” jest bezpieczna; pozycje szczegółowe (mozzarella, feta, twaróg, serek kremowy) trzymaj tam, gdzie tag szczegółowy istnieje albo nazwa jednoznacznie go wskazuje.
 
@@ -185,6 +193,8 @@ Pozycja mięsna, po zmianach z kroku 0:
 - dla grup mięso, ryby, warzywa i owoce: jeśli wśród potomków węzła z `offTags` są gałęzie przetworów (`en:prepared-meats`, `en:smoked-fishes`, `en:canned-…`, `en:tomatoes-and-their-products` itp.), pozycja musi je mieć w `excludeTags`;
 - żadne `formsPl` nie powtarza się w dwóch pozycjach (inaczej dopasowanie po nazwie jest niejednoznaczne);
 - wypisz listę **węzłów niejednoznacznych** — węzłów taksonomii, pod którymi leży więcej niż jedna pozycja słownika (`en:cheeses`, `en:meats`, `en:frozen-vegetables`, `en:hot-sauces`…). Używa jej kaskada z sekcji 15.
+
+**Stan (2026-12-10):** szkic gotowy, przed przeglądem ręcznym — 335 pozycji w `tools/recipes/data/vocabulary.json`. Potok, walidator (`npm run validate:vocab`) i pomiar pokrycia (`npm run vocab:coverage`) są w `tools/recipes/`. Na 34 składnikach z 17.1 same tagi trafiają w 27 (79%), tagi z nazwą w 34 — ta druga liczba jest zawyżona, bo formy pisano znając próbkę. Otwarte decyzje: `tools/recipes/notes/review-todo.md`; pomiar: `tools/recipes/notes/vocabulary-coverage.md`. Punktowe zmiany słownika idą przez pliki w `tools/recipes/data/changes/` i polecenie `upsert`, żeby został ślad decyzji.
 
 **Granulacja.** Produkt „mozzarella” ma w tagach i `en:mozzarella`, i `en:cheeses`, więc spełnia obie pozycje. Działa to w jedną stronę: przepis wymagający mozzarelli nie zostanie spełniony przez dowolny ser. Trzymaj w słowniku pozycję ogólną („ser żółty”) i szczegółową („mozzarella”) tylko tam, gdzie rozróżnienie zmienia danie.
 
@@ -296,7 +306,7 @@ Trzy warstwy, od najtańszej.
 - nazwy składników spoza listy nie pojawiają się w krokach (szukanie `namePl` i synonimów całego słownika w tekście kroków);
 - deduplikacja: indeks Jaccarda na zbiorach wymaganych składników; pary powyżej ~0,8 z tym samym typem posiłku do scalenia.
 
-**Flagi dietetyczne liczone, nie deklarowane:** przepis jest wegański, gdy wszystkie wymagane składniki mają `diet.vegan`. Model nie ustawia tych flag wcale.
+**Flagi dietetyczne liczone, nie deklarowane, trójstanowe:** dla każdej flagi przepis ma `true`, gdy wszystkie wymagane składniki mają `true`; `false`, gdy którykolwiek ma `false`; w pozostałych przypadkach `"maybe"` (np. sałatka z fetą: wegetariańska „maybe”, bo feta bywa z podpuszczką zwierzęcą). Aplikacja pokazuje „maybe” jako „sprawdź etykietę”. Model nie ustawia tych flag wcale.
 
 **Drugi model jako recenzent:** inny dostawca (masz Gemini) ocenia każdy przepis według rubryki: czy proporcje są sensowne, czy kroki da się wykonać w podanej kolejności, czy czas jest realny, czy obróbka mięsa jest bezpieczna. Inny model popełnia inne błędy, więc wyłapuje to, czego autor nie widzi. Przepisy z negatywną oceną idą do ponownego wygenerowania albo do kosza.
 
@@ -352,7 +362,7 @@ Robić po PR 3 i PR 4 migracji (expo-sqlite i wersjonowany schemat).
 - `OFF_MINIMUM_FIELDS` w [OpenFoodFactsClient.ts](../infrastructure/OpenFoodFactsClient.ts) rozszerzyć o `categories_tags,ingredients_analysis_tags,allergens_tags,ingredients_tags,additives_tags,product_name_pl,lang`. Skład i dodatki służą do odróżniania surowego od przetworzonego (15.8), a nazwa polska i język do dopasowania po nazwie (15.9).
 - Dziś `mapProduct` bierze pierwszy element tekstowego `categories`. Zapisuj zamiast tego pełną listę `categories_tags` (kolumna z JSON-em w `product_definitions`), przefiltrowaną do tagów istniejących w `categories.json`. Sam prefiks `en:` nie wystarczy — krok 0 znalazł `en:Dagligvarer` i `en:Groceries`. Zbiór dozwolonych tagów (identyfikatory z taksonomii) idzie do aplikacji razem z paczką przepisów.
 - Wynik rozpoznania zapisuj jako `vocabulary_ids` (JSON) i `vocabulary_source` (`user` / `ean-table` / `tags` / `name`) w `product_definitions`. Kaskadę opisuje [sekcja 15](#15-rozpoznawanie-produktu-kategoria-i-nazwa). Poprawka użytkownika nadpisuje wynik na stałe dla tego EAN-u.
-- Flagi diety produktu bierz z rozpoznanych pozycji słownika (`diet`), a `ingredients_analysis_tags` tylko jako uzupełnienie: w kroku 0 mleko miało `vegan-status-unknown`, a majonez `maybe-vegetarian`. `is_gluten_free` z braku `en:gluten` w `allergens_tags` (po odfiltrowaniu tagów spoza taksonomii alergenów). `is_lactose_free` z tagów kategorii `en:lactose-free-…` — alergen mleka tego nie rozstrzyga, bo mleko bez laktozy nadal go ma.
+- Flagi diety produktu bierz z rozpoznanych pozycji słownika (`diet`, trójstanowe), a `ingredients_analysis_tags` tylko jako uzupełnienie — także do rozstrzygnięcia `"maybe"` z pozycji, gdy dla konkretnego produktu OFF podaje `en:vegetarian` albo `en:non-vegetarian`: w kroku 0 mleko miało `vegan-status-unknown`, a majonez `maybe-vegetarian`. `is_gluten_free` z braku `en:gluten` w `allergens_tags` (po odfiltrowaniu tagów spoza taksonomii alergenów). `is_lactose_free` z tagów kategorii `en:lactose-free-…` — alergen mleka tego nie rozstrzyga, bo mleko bez laktozy nadal go ma.
 
 **Produkty generyczne** (bez EAN): przy dodawaniu użytkownik wybiera pozycję ze słownika. `namePl` daje jednocześnie podpowiedzi nazw i nazwę kanoniczną. Ta sama ścieżka obsługuje mięso i ryby z lady.
 
@@ -362,6 +372,7 @@ Robić po PR 3 i PR 4 migracji (expo-sqlite i wersjonowany schemat).
 CREATE TABLE recipes (id TEXT PRIMARY KEY, title TEXT, meal TEXT, time_min INTEGER,
   difficulty TEXT, servings INTEGER, is_vegetarian INTEGER, is_vegan INTEGER,
   is_gluten_free INTEGER, is_lactose_free INTEGER, steps_json TEXT);
+-- is_*: 1 = tak, 0 = nie, 2 = zależy od produktu („maybe” ze słownika)
 CREATE TABLE recipe_ingredients (recipe_id TEXT, ingredient_id TEXT, required INTEGER,
   qty REAL, unit TEXT, note TEXT, substitutes_json TEXT);
 CREATE INDEX idx_recipe_ingredients_ingredient ON recipe_ingredients(ingredient_id);
@@ -605,7 +616,7 @@ Tekst licencji i oficjalne podsumowanie: [opendatacommons.org/licenses/odbl](htt
 | # | Zadanie | Wynik | Zależy od |
 | --- | --- | --- | --- |
 | 1 | Pomiar pokrycia (krok 0) | trzy liczby, decyzja o fallbacku — **zrobione 2026-12-09** | — |
-| 2 | Słownik składników + walidator (z `formsPl`, `excludeTags`, `excludeWords`) | `vocabulary.json` po przeglądzie | 1 |
+| 2 | Słownik składników + walidator (z `formsPl`, `excludeTags`, `excludeWords`) | `vocabulary.json` po przeglądzie — **szkic gotowy 2026-12-10**, przegląd ręczny w toku | 1 |
 | 2a | Tabela słów z OFF (wielojęzyczna), formy z taksonomii, reguły składu, zestaw testowy rozpoznawania | `name-index.json`, test z dodatku | 2 |
 | 2b | Sprawdzenie hipotezy o składzie (`en:e250`) na mięsie z dodatku | decyzja o regule 15.8 | 2a |
 | 2c | Własna baza definicji: import, kolejka, crawler dla najpopularniejszych produktów | `products.jsonl` (`derived` + `verified`) | 2a |
@@ -624,7 +635,7 @@ Punkty 3 i 4–6 mogą iść równolegle. Punkt 9 nie blokuje wydania modułu.
 
 - Czy `expo-sqlite` wygodnie otwiera gotową bazę z zasobów, czy lepiej trzymać przepisy w JSON-ie — do sprawdzenia po PR 3.
 - Czy schemat z enumem kilkuset identyfikatorów przechodzi w structured output — wyjdzie na pilocie.
-- Jak traktować produkty złożone (pesto, gotowy sos): jako osobne pozycje słownika czy pomijać.
+- Jak traktować produkty złożone (pesto, gotowy sos): jako osobne pozycje słownika czy pomijać. Częściowo rozstrzygnięte: pesto, ketchup, majonez, ajwar i pasta curry są pozycjami słownika; sos pomidorowy z półki nie (zakaz `en:tomato-sauces`).
 - ~~Skąd brać `is_lactose_free` dla produktów~~ — rozstrzygnięte w kroku 0: tagi kategorii `en:lactose-free-…`. Dla produktów spoza nabiału warto jeszcze sprawdzić `labels_tags`.
 - Licencja zbioru przepisów i hosting zdjęć — decyzja zespołu.
 - Ile polskich produktów ma zrzut OFF i jak duża wyjdzie tabela EAN (sekcja 15.4) — do zmierzenia na zrzucie.
