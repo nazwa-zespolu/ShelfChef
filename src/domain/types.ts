@@ -13,6 +13,26 @@ export interface ProductDefinition {
     category?: string;
     dietary?: DietaryFlags;
   }
+
+/**
+ * Raw Open Food Facts signals for product recognition, as returned by the API.
+ * Tag lists are unfiltered: they may hold tags outside the OFF taxonomy
+ * (e.g. `en:Dagligvarer`, `pl:Mrozonki warzywa`); see filterTaxonomyTags.
+ */
+export interface OffProductData {
+  categoriesTags: string[];
+  ingredientsAnalysisTags: string[];
+  allergensTags: string[];
+  ingredientsTags: string[];
+  additivesTags: string[];
+  productNamePl?: string;
+  lang?: string;
+}
+
+/** Product definition fetched from Open Food Facts, with recognition signals. */
+export interface ScannedProductDefinition extends ProductDefinition {
+  off: OffProductData;
+}
   
   export interface InventoryItem extends ProductDefinition {
     id: string; // UUID
