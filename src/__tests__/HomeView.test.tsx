@@ -254,7 +254,7 @@ describe('UI: HomeView', () => {
 
     let handled = false;
     await act(() => {
-      handled = backHandler!() === true;
+      handled = backHandler!({type: 'hardwareBackPress', timeStamp: 0}) === true;
     });
 
     expect(handled).toBe(true);
