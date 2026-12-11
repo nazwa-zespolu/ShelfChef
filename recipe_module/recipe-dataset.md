@@ -607,7 +607,7 @@ Tekst licencji i oficjalne podsumowanie: [opendatacommons.org/licenses/odbl](htt
 | 1 | Pomiar pokrycia (krok 0) | trzy liczby, decyzja o fallbacku — **zrobione 2026-12-09** | — |
 | 2 | Słownik składników + walidator (z `formsPl`, `excludeTags`, `excludeWords`) | `vocabulary.json` po przeglądzie | 1 |
 | 2a | Tabela słów z OFF (wielojęzyczna), formy z taksonomii, reguły składu, zestaw testowy rozpoznawania | `name-index.json`, test z dodatku | 2 |
-| 2b | Sprawdzenie hipotezy o składzie (`en:e250`) na mięsie z dodatku | decyzja o regule 15.8 | 2a |
+| 2b | Sprawdzenie hipotezy o składzie (`en:e250`) na mięsie z dodatku | decyzja o regule 15.8 — **zrobione 2026-12-09** ([raport](../notes/e250-check.md)) | 2a |
 | 2c | Własna baza definicji: import, kolejka, crawler dla najpopularniejszych produktów | `products.jsonl` (`derived` + `verified`) | 2a |
 | 2d | Klasyfikator n-gramowy — tylko jeśli test pokaże dziurę | wagi w paczce | 2a, 2c |
 | 3 | Skan: `categories_tags`, kaskada rozpoznawania, potwierdzenie mięsa, wybór ze słownika dla generycznych | zmiana w aplikacji | 2, 2a, PR 3–4 migracji |
@@ -630,7 +630,7 @@ Punkty 3 i 4–6 mogą iść równolegle. Punkt 9 nie blokuje wydania modułu.
 - Ile polskich produktów ma zrzut OFF i jak duża wyjdzie tabela EAN (sekcja 15.4) — do zmierzenia na zrzucie.
 - Czy pytanie przy skanie mięsa nie męczy użytkowników — do sprawdzenia na prawdziwym używaniu; alternatywą jest pytanie tylko przy konflikcie dowodów.
 - Czy poprawki użytkowników warto zgłaszać do OFF (dopisanie kategorii do produktu) — dobre dla bazy, ale wymaga zgody użytkownika i konta OFF.
-- Czy skład (`ingredients_tags`, `additives_tags`) odróżnia surowe mięso od przetworów tak dobrze, jak zakłada 15.8 — do sprawdzenia na produktach z dodatku.
+- Czy reguła składu z 15.8 daje fałszywe alarmy na surowym mięsie ze składem (drób nastrzykiwany, mielone przyprawione) — w próbce z 2026-12-09 były tylko 3 takie produkty.
 - Czy predykcje kategorii z Robotoff są dostępne w formie użytecznej dla potoku.
 - Jakie są aktualne zasady OFF dla automatycznych edycji (bot, crawler) — przed zgłaszaniem poprawek z własnej bazy.
 - Gdzie publikować bazę pochodną na ODbL (repozytorium wystarczy czy osobne wydanie z opisem) — decyzja zespołu.
@@ -749,12 +749,30 @@ Produkty z [dodatku](#17-dodatek-dane-z-kroku-0) z ręcznie wpisaną oczekiwaną
 
 OFF rozbiera `ingredients_text` na kanoniczne `ingredients_tags` (`en:chicken-meat`, `en:salt`) i `additives_tags` (`en:e250`). Identyfikatory są takie same niezależnie od języka etykiety, więc działają dla produktów polskich, włoskich i niemieckich.
 
-Hipoteza do sprawdzenia na produktach z dodatku (17.2):
+Hipoteza sprawdzona 2026-12-09 na 118 polskich produktach mięsnych i rybnych z wyszukiwarki OFF ([raport](../notes/e250-check.md)):
 
-- **Surowe mięso i ryby** zwykle nie mają listy składników albo mają jeden składnik.
-- **Wędliny i przetwory** mają sól, przyprawy, często azotyn sodu (`en:e250`) lub azotan (`en:e252`), dym wędzarniczy, fosforany.
+- **Surowe mięso i ryby** rzeczywiście nie mają składu (22 z 25) albo mają sam mięsny składnik (3 z 3). Brak składu nie oznacza jednak surowego produktu: tak wygląda też 32 z 86 przetworów.
+- **Skład widzi peklowanie, nie widzi procesu.** E250 i fosforany znajdują wędliny i parówki. Wędzenia tradycyjnego („łosoś, sól”), konserw („tuńczyk, woda, sól”) i pieczenia w składzie nie widać — te przypadki łapią tagi i nazwa.
+- **Skład nie jest lepszy od tagów, ale je uzupełnia.** Tam, gdzie jest, łapie przetwory tak samo jak tagi (76%), a na próbce nie dał żadnego fałszywego alarmu. Dołożony do tagów i nazwy podnosi czułość z 85% do 95%.
 
-Reguła dla grup mięso i ryby: pozycja surowa odpada, jeśli produkt ma wśród dodatków konserwanty peklujące albo więcej niż 1–2 składniki poza mięsem i solą. To prawdopodobnie złapie przypadki, w których zawodzą tagi i nazwa — Prosciutto Cotto z samym `en:pork` i „Schab wędzony na wiśniowo” z samym `en:pork-loin`.
+**Reguła dla grup mięso i ryby.** Sygnały przetworzenia:
+
+| Siła | Sygnał |
+| --- | --- |
+| mocny | kategoria: `en:prepared-meats`, `en:meat-preparations`, `en:sausages`, `en:hams`, `en:smoked-fishes`, `en:canned-foods` |
+| mocny | nazwa (małe litery, bez polskich znaków) zawiera `wedzon`, `parow`, `kielbas`, `szynk`, `pieczon`, `gotowan`, `w sosie`, `marynowan`, `pasztet`, albo `poledwic`, gdy w nazwie nie ma ryby („dorsz polędwica” to kawałek) |
+| mocny | `additives_tags` zawiera azotyn lub azotan: `en:e250`, `en:e251`, `en:e252` |
+| mocny | `ingredients_tags` ma więcej niż 2 składniki poza mięsem/rybą i solą (liczone po liściach, patrz niżej) |
+| słaby | `additives_tags` zawiera fosforany (`en:e450`, `en:e451`, `en:e452`), a żaden mocny sygnał nie zachodzi |
+
+- Mocny sygnał: przy potwierdzeniu pierwszego skanu (sekcja 3) podpowiedzią jest „przetworzony”, pozycja surowa nie jest proponowana.
+- Słaby sygnał: pytanie bez domyślnej odpowiedzi. Fosforany bywają w surowym drobiu nastrzykiwanym solanką, który do przepisu nadal jest surowym mięsem.
+- Brak sygnałów przy braku składu i kategorii (ok. ⅓ mięsa i ryb w próbce): też pytanie bez domyślnej odpowiedzi, a nie „surowy”.
+- Reguła tylko podpowiada odpowiedź przy potwierdzeniu, niczego nie odrzuca po cichu, więc fałszywy alarm kosztuje jedno stuknięcie.
+
+**Liczenie składników.** `ingredients_tags` zawiera każdy składnik razem z przodkami (`en:chicken-breast-fillet`, `en:chicken-fillet`, `en:chicken-meat`, `en:poultry`), a `ingredients_n` liczy też podskładniki — oba zawyżają liczbę. Liczyć trzeba liście: tagi, które nie są przodkiem innego tagu z listy według taksonomii `ingredients.json`. Pomija się liście pod `en:meat`, `en:fish`, `en:seafood`, `en:poultry`, `en:salt` i klasy funkcyjne dodatków (`en:preservative` itp.). Aplikacja nie potrzebuje całej taksonomii (3,8 MB) — wystarczy mała lista tagów wyliczona w potoku.
+
+**Do sprawdzenia.** W próbce były tylko 3 surowe produkty ze składem, więc fałszywe alarmy reguły składu na surowym mięsie nie są zmierzone. Przed wydaniem: 20–30 skanów surowego mięsa i ryb ze składem (mięso z dodatkiem wody, mielone przyprawione, drób nastrzykiwany). Jeśli fałszywych alarmów będzie dużo, podnieść próg „więcej niż 2”.
 
 Pole `fields` w zapytaniu skanu trzeba rozszerzyć o `ingredients_tags,additives_tags`. Lista składników bywa pusta tak samo jak kategorie, więc to dodatkowy sygnał, nie zastępstwo.
 
