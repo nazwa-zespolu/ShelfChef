@@ -9,7 +9,8 @@
     "vocab:candidates": "tsx src/02-vocabulary.ts candidates",
     "validate:vocab": "tsx src/02-vocabulary.ts validate",
     "vocab:coverage": "tsx src/02-vocabulary.ts coverage",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "experiment:e250": "tsx src/experiments/e250-check.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

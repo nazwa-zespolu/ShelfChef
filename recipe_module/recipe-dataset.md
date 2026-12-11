@@ -618,7 +618,7 @@ Tekst licencji i oficjalne podsumowanie: [opendatacommons.org/licenses/odbl](htt
 | 1 | Pomiar pokrycia (krok 0) | trzy liczby, decyzja o fallbacku — **zrobione 2026-12-09** | — |
 | 2 | Słownik składników + walidator (z `formsPl`, `excludeTags`, `excludeWords`) | `vocabulary.json` po przeglądzie — **szkic gotowy 2026-12-10**, przegląd ręczny w toku | 1 |
 | 2a | Tabela słów z OFF (wielojęzyczna), formy z taksonomii, reguły składu, zestaw testowy rozpoznawania | `name-index.json`, test z dodatku | 2 |
-| 2b | Sprawdzenie hipotezy o składzie (`en:e250`) na mięsie z dodatku | decyzja o regule 15.8 — **zrobione 2026-12-09** ([raport](../notes/e250-check.md)) | 2a |
+| 2b | Sprawdzenie hipotezy o składzie (`en:e250`) na mięsie z dodatku | decyzja o regule 15.8 — **zrobione 2026-12-09** ([raport](../tools/recipes/notes/e250-check.md)) | 2a |
 | 2c | Własna baza definicji: import, kolejka, crawler dla najpopularniejszych produktów | `products.jsonl` (`derived` + `verified`) | 2a |
 | 2d | Klasyfikator n-gramowy — tylko jeśli test pokaże dziurę | wagi w paczce | 2a, 2c |
 | 3 | Skan: `categories_tags`, kaskada rozpoznawania, potwierdzenie mięsa, wybór ze słownika dla generycznych | zmiana w aplikacji | 2, 2a, PR 3–4 migracji |
@@ -760,7 +760,7 @@ Produkty z [dodatku](#17-dodatek-dane-z-kroku-0) z ręcznie wpisaną oczekiwaną
 
 OFF rozbiera `ingredients_text` na kanoniczne `ingredients_tags` (`en:chicken-meat`, `en:salt`) i `additives_tags` (`en:e250`). Identyfikatory są takie same niezależnie od języka etykiety, więc działają dla produktów polskich, włoskich i niemieckich.
 
-Hipoteza sprawdzona 2026-12-09 na 118 polskich produktach mięsnych i rybnych z wyszukiwarki OFF ([raport](../notes/e250-check.md)):
+Hipoteza sprawdzona 2026-12-09 na 118 polskich produktach mięsnych i rybnych z wyszukiwarki OFF ([raport](../tools/recipes/notes/e250-check.md)):
 
 - **Surowe mięso i ryby** rzeczywiście nie mają składu (22 z 25) albo mają sam mięsny składnik (3 z 3). Brak składu nie oznacza jednak surowego produktu: tak wygląda też 32 z 86 przetworów.
 - **Skład widzi peklowanie, nie widzi procesu.** E250 i fosforany znajdują wędliny i parówki. Wędzenia tradycyjnego („łosoś, sól”), konserw („tuńczyk, woda, sól”) i pieczenia w składzie nie widać — te przypadki łapią tagi i nazwa.

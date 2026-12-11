@@ -3,12 +3,11 @@
  * surowe mięso i ryby od przetworów lepiej niż tagi kategorii.
  * Poradnik: recipe_module/recipe-dataset.md, sekcje 3, 15.8, 17.2.
  *
- * Uruchomienie (Node >= 22.18, bez zależności — TS uruchamiany przez strip-types):
- *   node tools/recipes/src/experiments/e250-check.ts fetch    # wyszukiwarka OFF -> .cache/experiments/
- *   node tools/recipes/src/experiments/e250-check.ts dump     # produkty do ręcznego etykietowania
- *   node tools/recipes/src/experiments/e250-check.ts analyze  # reguły vs etykiety -> tabela markdown
- *
- * Ścieżki są względne wobec tools/recipes (katalog .cache/ jest w .gitignore pakietu).
+ * Uruchomienie z tools/recipes:
+ *   npm run experiment:e250 -- fetch    # wyszukiwarka OFF -> .cache/experiments/
+ *   npm run experiment:e250 -- dump     # produkty do ręcznego etykietowania
+ *   npm run experiment:e250 -- analyze  # reguły vs etykiety -> tabela markdown
+ * Raport: tools/recipes/notes/e250-check.md.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

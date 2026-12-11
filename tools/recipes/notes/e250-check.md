@@ -8,7 +8,7 @@ Data: 2026-12-09. Dotyczy sekcji 15.8 poradnika `recipe_module/recipe-dataset.md
 
 ## Jak zrobione
 
-- Skrypt: `tools/recipes/src/experiments/e250-check.ts` (`fetch`, `dump`, `analyze`). Uruchamiany przez `node` (Node ≥ 22.18, TS bez kompilacji). Na razie bez zależności, bo pakiet `tools/recipes` buduje inna gałąź.
+- Skrypt: `tools/recipes/src/experiments/e250-check.ts` (`fetch`, `dump`, `analyze`), uruchamiany przez `npm run experiment:e250`.
 - Źródło: `cgi/search.pl`, produkty z Polski, do 8 wyników na zapytanie, User-Agent jak w `OpenFoodFactsClient.ts`. Surowe odpowiedzi leżą w `tools/recipes/.cache/experiments/e250/`.
 - Zapytania: 18 z polecenia. „udka” dało 0 wyników, więc dodałem „udko z kurczaka” (1 wynik). Razem 125 unikalnych produktów. 7 z nich to nie mięso ani ryba (zupki instant, przyprawy, wegańskie plastry, prawdopodobnie karma dla kota) i nie wchodzą do porównania. **Zostaje 118: 25 surowych, 86 przetworzonych, 7 niejasnych.**
 - Etykiety: `tools/recipes/data/experiments/meat-labels.jsonl`. Oceniałem z nazwy i składu, każda etykieta ma notatkę. „Niejasne” nie liczą się do trafień ani pomyłek.
@@ -119,6 +119,7 @@ Produkty niejasne, które kombinacja oznacza jako przetworzone: „Schab marynow
 ## Odtworzenie
 
 ```bash
-node tools/recipes/src/experiments/e250-check.ts fetch    # ok. 4–5 min, korzysta z .cache/
-node tools/recipes/src/experiments/e250-check.ts analyze  # tabele i listy przypadków
+cd tools/recipes
+npm run experiment:e250 -- fetch    # ok. 4–5 min, korzysta z .cache/
+npm run experiment:e250 -- analyze  # tabele i listy przypadków
 ```
