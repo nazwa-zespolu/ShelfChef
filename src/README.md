@@ -68,8 +68,13 @@ npx expo start --go
 ```
 
 With `expo-dev-client` installed, `expo start` targets the development build, so `--go` is needed
-to open the project in Expo Go. Expo Go ships its own native code, so the local patch in
-`patches/` (an iOS guard for a missing camera in `expo-image-picker`) is not active there.
+to open the project in Expo Go.
+
+Expo Go ships its own native code and configuration, so none of the project's native settings
+apply there: the config plugins in `plugins/` and the plugin options and permissions in `app.json`,
+the `expo.autolinking` settings in `package.json`, and the local patch in `patches/` (an iOS guard
+for a missing camera in `expo-image-picker`). Use Expo Go for quick checks of JavaScript and UI;
+the development build is the reference for native behaviour such as permissions and the camera.
 
 ## Tests and checks
 
