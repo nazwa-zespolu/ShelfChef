@@ -1,7 +1,7 @@
 import {openDatabaseSync, SQLiteBindValue, SQLiteDatabase} from 'expo-sqlite';
 
-// The only module that talks to the SQLite driver. Repositories use `db.execute`
-// and keep the result shape they had with react-native-quick-sqlite.
+// The only module that talks to the SQLite driver. Repositories use `db.execute`,
+// which returns rows as `{_array, length, item(i)}`.
 
 const DATABASE_NAME = 'shelfchef.db';
 
@@ -27,7 +27,7 @@ export function openDatabase(): void {
   }
   const opened = openDatabaseSync(DATABASE_NAME);
   try {
-    // Foreign keys stay off, as with react-native-quick-sqlite. Enabling them is a separate change.
+    // Foreign keys stay off on purpose: the schema has not been checked against them yet.
     opened.execSync('PRAGMA foreign_keys = OFF');
   } catch (error) {
     try {
