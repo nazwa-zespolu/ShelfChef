@@ -103,3 +103,36 @@ Liczone ze słownika, tylko ze składników wymaganych. „Sprawdź” to `maybe
 | `kabanosy-w-ciescie-francuskim` | nie | nie | nie | sprawdź |
 
 <!-- poniżej: część ręczna, npm run validate jej nie nadpisuje -->
+
+## Poprawki po pierwszym przebiegu
+
+Przepisy powstały przed walidatorem, więc pierwszy przebieg pokazuje prompt bez podpowiedzi. Wynik: **41 z 50 przeszło od razu, 9 nie przeszło (11 zgłoszeń)**. Po jednej rundzie poprawek: 50 z 50. Pełny raport z pierwszego przebiegu jest w historii gita, w commicie „recipe validator (npm run validate), first-pass pilot report”.
+
+Wszystkie 11 zgłoszeń to reguła „składnik spoza listy”. **Żadne nie było naprawdę brakującym składnikiem.** Schemat, liczba składników i kroków, `timeMin`, kotwica i Jaccard: 0 błędów (najwyższe podobieństwo 0,55 przy progu 0,8).
+
+| przyczyna | zgłoszenia | przepisy | poprawka |
+| --- | --- | --- | --- |
+| skrócona nazwa: „kapustę” zamiast „kapustę czerwoną/kiszoną”, „kasza” zamiast „kasza jęczmienna” | 5 | 3: `udka-kacze…`, `kapusta-kiszona-z-grochem`, `peczotto-z-grzybami` | pełna nazwa w kroku |
+| „odparuje woda” z grzybów | 2 | 2: `risotto-z-grzybami`, `zapiekanka-z-pieczarkami…` | „odparuje sok” |
+| porównanie „wielkości orzecha włoskiego” | 1 | `pulpety-w-sosie-koperkowym` | średnica w cm |
+| słownik: „piórka” to forma penne | 1 | `zrazy-wolowe…` | „w paski” |
+| słownik: „pudding” to forma budyniu | 1 | `pudding-ryzowy-z-mango` | „całość” |
+| słownik: „bułka tarta” nie ma formy „bułce tartej” | 1 | `kotlet-schabowy…` | przebudowane zdanie |
+
+Trzy pierwsze przyczyny dotyczą promptu, trzy ostatnie słownika. W tych trzech przepis był dobry, a zmieniłem go tylko po to, żeby przeszedł.
+
+### Błędy, których walidator nie wykrył
+
+Znalazłem je, czytając przepisy jeszcze raz. Poprawione w osobnym commicie, w 8 przepisach, po jednym razie.
+
+| błąd | przepisy | poprawka |
+| --- | --- | --- |
+| zamiennik wymaga innego czasu lub techniki (7 zamienników) | `zrazy-wolowe…`, `kasza-gryczana…` (gryczana → jęczmienna), `kuskus-z-jagniecina` (kuskus → bulgur, jagnięcina → wołowina), `tabbouleh` (bulgur → komosa), `brokuly-z-tofu…` (ryż → makaron), `barszcz-ukrainski` (biała → pekińska) | usunięte z `substitutes` |
+| krok opiera się na składniku z `required: false` | `halloumi-z-pomidorami-i-awokado` (smarowanie opcjonalnego chleba) | krok działa bez chleba |
+| `timeMin` krótszy niż suma kroków: 130 min, a pieczenie dwóch blach nie było doliczone | `cebularze-lubelskie` | 150 min |
+
+Nie poprawiałem trzech kroków z 4 zdaniami zamiast najwyżej 3 (`udka-kacze…` krok 2, `lasagne-z-warzywami` krok 4, `salatka-jarzynowa` krok 1), z 246 kroków w pierwszym przebiegu.
+
+### Ostrzeżenia, które zostały
+
+9 ostrzeżeń „składnik nienazwany w krokach” to fałszywe alarmy. Krok mówi o składniku inaczej: „osolona woda”, „żółtko”, „czekolada”, „udka”, „bagietkach”.
