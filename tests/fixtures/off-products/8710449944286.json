@@ -1,0 +1,23 @@
+{
+  "code": "8710449944286",
+  "product": {
+    "allergens_tags": [],
+    "brands": "Aviko",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:frozen-foods",
+      "en:cereals-and-potatoes",
+      "en:chips-and-fries",
+      "en:potatoes-and-their-products",
+      "en:frozen-fried-potatoes",
+      "en:potato-fries",
+      "en:frozen-potato-fries"
+    ],
+    "code": "8710449944286",
+    "lang": "en",
+    "product_name": "Super long fries"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

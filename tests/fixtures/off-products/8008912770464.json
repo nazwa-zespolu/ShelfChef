@@ -1,0 +1,21 @@
+{
+  "code": "8008912770464",
+  "product": {
+    "allergens_tags": [],
+    "brands": "GustoBello",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:pastas",
+      "en:dry-pastas"
+    ],
+    "code": "8008912770464",
+    "labels_tags": [
+      "en:pgi"
+    ],
+    "lang": "en",
+    "product_name": "Pasta di Gragnano P.G.I. Rigatoni"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

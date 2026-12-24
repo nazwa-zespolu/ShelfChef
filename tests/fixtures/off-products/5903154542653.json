@@ -1,0 +1,77 @@
+{
+  "code": "5903154542653",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:sulphur-dioxide-and-sulphites"
+    ],
+    "brands": "Mroźna Kraina",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:frozen-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:vegetables-based-foods",
+      "en:frozen-plant-based-foods",
+      "en:frozen-vegetables"
+    ],
+    "code": "5903154542653",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+    ],
+    "ingredients_tags": [
+      "en:vegetable",
+      "en:potato",
+      "en:starchy-root-vegetable",
+      "en:tuber",
+      "en:root-vegetable",
+      "en:mixed-spices",
+      "en:spice",
+      "en:condiment",
+      "en:courgette",
+      "en:fruit-vegetable",
+      "en:red-onion",
+      "en:onion",
+      "en:onion-family-vegetable",
+      "en:cucumber",
+      "pl:marchew mini",
+      "en:green-bean",
+      "en:legume",
+      "en:pod-and-seed-vegetable",
+      "en:white-onion",
+      "pl:papryka zolta",
+      "en:red-bell-pepper",
+      "en:bell-pepper",
+      "en:capsicum-annuum",
+      "en:sunflower-oil",
+      "en:vegetable-oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:dried-garlic",
+      "en:garlic",
+      "en:oregano",
+      "en:herb",
+      "en:rosemary",
+      "en:tomato",
+      "en:parsley",
+      "en:leaf-vegetable",
+      "en:basil",
+      "en:salt",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:flavouring"
+    ],
+    "labels_tags": [
+      "en:nutriscore"
+    ],
+    "lang": "pl",
+    "product_name": "Warzywa na patelnię po grecku",
+    "product_name_pl": "Warzywa na patelnię po grecku"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

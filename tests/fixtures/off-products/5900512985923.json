@@ -1,0 +1,36 @@
+{
+  "code": "5900512985923",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:milk"
+    ],
+    "brands": "Mlekovita",
+    "categories_tags": [
+      "en:dairies",
+      "en:spreads",
+      "en:fats",
+      "en:spreadable-fats",
+      "en:animal-fats",
+      "en:dairy-spreads",
+      "en:milkfat",
+      "en:butters"
+    ],
+    "code": "5900512985923",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:cream",
+      "en:dairy"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Masło extra 82% tłuszczu",
+    "product_name_pl": "Masło extra 82% tłuszczu"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

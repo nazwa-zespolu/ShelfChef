@@ -1,0 +1,41 @@
+{
+  "code": "5903154549829",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [],
+    "brands": "Mroźna Kraina",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:frozen-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:vegetables-based-foods",
+      "en:frozen-plant-based-foods",
+      "en:frozen-vegetables",
+      "pl:Mrozonki warzywa"
+    ],
+    "code": "5903154549829",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-content-unknown",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+    ],
+    "ingredients_tags": [
+      "en:green-bean",
+      "en:vegetable",
+      "en:legume",
+      "en:pod-and-seed-vegetable",
+      "pl:i-produkty-pochodne"
+    ],
+    "labels_tags": [
+      "en:nutriscore",
+      "en:nutriscore-grade-a"
+    ],
+    "lang": "pl",
+    "product_name": "Fasola szparagowa cięta Mroźna Kraina",
+    "product_name_pl": "Fasola szparagowa cięta Mroźna Kraina"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

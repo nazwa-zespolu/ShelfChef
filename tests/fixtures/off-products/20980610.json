@@ -1,0 +1,42 @@
+{
+  "code": "20980610",
+  "product": {
+    "additives_tags": [
+      "en:e509"
+    ],
+    "allergens_tags": [
+      "en:milk"
+    ],
+    "brands": "Pilos",
+    "categories_tags": [
+      "en:dairies",
+      "en:fermented-foods",
+      "en:fermented-milk-products",
+      "en:cheeses"
+    ],
+    "code": "20980610",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:milk",
+      "en:dairy",
+      "en:salt",
+      "en:stabiliser",
+      "en:lactic-ferments",
+      "en:ferment",
+      "en:microbial-culture",
+      "en:e509"
+    ],
+    "labels_tags": [
+      "en:no-preservatives"
+    ],
+    "lang": "pl",
+    "product_name": "Salami cheese",
+    "product_name_pl": "Salami cheese"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

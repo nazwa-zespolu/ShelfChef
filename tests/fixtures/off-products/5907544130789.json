@@ -1,0 +1,60 @@
+{
+  "code": "5907544130789",
+  "product": {
+    "additives_tags": [
+      "en:e330"
+    ],
+    "allergens_tags": [],
+    "brands": "GustoBello",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:vegetables-based-foods",
+      "en:dried-products",
+      "en:processed-vegetables",
+      "en:tomatoes-and-their-products",
+      "en:dried-plant-based-foods",
+      "en:dried-vegetables",
+      "en:dried-tomatoes",
+      "en:dried-tomatoes-in-oil"
+    ],
+    "code": "5907544130789",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:tomato",
+      "en:fruit-vegetable",
+      "en:vegetable",
+      "en:sunflower-oil",
+      "en:vegetable-oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:capers",
+      "en:plant",
+      "en:wine-vinegar",
+      "en:vinegar",
+      "en:salt",
+      "en:oregano",
+      "en:herb",
+      "en:garlic",
+      "en:onion-family-vegetable",
+      "en:root-vegetable",
+      "en:chili-pepper",
+      "en:white-pepper",
+      "en:pepper",
+      "en:seed",
+      "en:e330"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Pomodori Secchi Sottolio",
+    "product_name_pl": "Pomodori Secchi Sottolio"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

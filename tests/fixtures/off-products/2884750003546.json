@@ -1,0 +1,23 @@
+{
+  "code": "2884750003546",
+  "product": {
+    "allergens_tags": [],
+    "brands": "Lidl, Targ rybny Lidla",
+    "categories_tags": [
+      "en:seafood",
+      "en:fishes-and-their-products",
+      "en:fishes",
+      "en:fatty-fishes",
+      "en:fish-fillets",
+      "en:salmons",
+      "en:salmon-fillets"
+    ],
+    "code": "2884750003546",
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Łosoś atlantycki filet ze skórą",
+    "product_name_pl": "Łosoś atlantycki filet ze skórą"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

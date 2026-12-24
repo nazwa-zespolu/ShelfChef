@@ -1,0 +1,47 @@
+{
+  "code": "5905118086296",
+  "product": {
+    "additives_tags": [
+      "en:e202",
+      "en:e415"
+    ],
+    "allergens_tags": [],
+    "brands": "Asia Flavors",
+    "categories_tags": [
+      "en:condiments",
+      "en:sauces",
+      "en:hot-sauces"
+    ],
+    "code": "5905118086296",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:chili-pepper",
+      "en:fruit-vegetable",
+      "en:vegetable",
+      "en:water",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:salt",
+      "en:garlic",
+      "en:onion-family-vegetable",
+      "en:root-vegetable",
+      "en:vinegar",
+      "en:modified-corn-starch",
+      "en:corn-starch",
+      "en:modified-starch",
+      "en:starch",
+      "en:e415",
+      "en:e202"
+    ],
+    "lang": "pl",
+    "product_name": "Sriracha",
+    "product_name_pl": "Sriracha"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

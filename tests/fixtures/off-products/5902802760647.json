@@ -1,0 +1,31 @@
+{
+  "code": "5902802760647",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:eggs"
+    ],
+    "brands": "",
+    "categories_tags": [
+      "en:eggs-and-their-products",
+      "en:farming-products",
+      "en:eggs",
+      "en:chicken-eggs"
+    ],
+    "code": "5902802760647",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:egg"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Jaja moja kurka",
+    "product_name_pl": "Jaja moja kurka"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}
