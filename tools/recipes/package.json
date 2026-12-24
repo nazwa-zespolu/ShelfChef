@@ -15,6 +15,7 @@
     "dishes:dedupe": "tsx src/03-dishes.ts dedupe",
     "dishes:merge": "tsx src/03-dishes.ts merge",
     "dishes:stats": "tsx src/03-dishes.ts stats",
+    "prompt:recipe": "tsx src/prompt.ts",
     "typecheck": "tsc --noEmit",
     "experiment:e250": "tsx src/experiments/e250-check.ts"
   },
