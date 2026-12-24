@@ -2,41 +2,23 @@
 
 Wygenerowane przez `npm run validate` z `data/recipes.pilot.jsonl`. Reguły: sekcja 7 `recipe_module/recipe-dataset.md`.
 
-**Przepisy: 50, bez błędów: 41, z błędami: 9.** Ostrzeżenia: 11. Dania bez przepisu: 0.
+**Przepisy: 50, bez błędów: 50, z błędami: 0.** Ostrzeżenia: 9. Dania bez przepisu: 0.
 
 ## Błędy
 
-| reguła | zgłoszenia | przepisy |
-| --- | --- | --- |
-| składnik spoza listy | 11 | 9 |
-
-| przepis | reguła | szczegóły |
-| --- | --- | --- |
-| `kotlet-schabowy-z-ziemniakami-i-mizeria` | składnik spoza listy | krok 4: „bułce” → bułka |
-| `zrazy-wolowe-zawijane-z-kasza-gryczana` | składnik spoza listy | krok 2: „piórka” → penne |
-| `pulpety-w-sosie-koperkowym` | składnik spoza listy | krok 1: „orzecha włoskiego” → orzechy włoskie |
-| `udka-kacze-duszone-z-czerwona-kapusta` | składnik spoza listy | krok 5: „kapuście” → kapusta biała |
-| `udka-kacze-duszone-z-czerwona-kapusta` | składnik spoza listy | krok 6: „kapustę” → kapusta biała |
-| `kapusta-kiszona-z-grochem` | składnik spoza listy | krok 5: „kapustę” → kapusta biała |
-| `risotto-z-grzybami` | składnik spoza listy | krok 2: „woda” → woda |
-| `peczotto-z-grzybami` | składnik spoza listy | krok 3: „kaszę” → kasza |
-| `peczotto-z-grzybami` | składnik spoza listy | krok 4: „kasza” → kasza |
-| `zapiekanka-z-pieczarkami-i-mozzarella` | składnik spoza listy | krok 2: „woda” → woda |
-| `pudding-ryzowy-z-mango` | składnik spoza listy | krok 2: „pudding” → budyń |
+Brak.
 
 ## Ostrzeżenia
 
 | reguła | zgłoszenia | przepisy |
 | --- | --- | --- |
-| składnik nienazwany w krokach | 11 | 11 |
+| składnik nienazwany w krokach | 9 | 9 |
 
 | przepis | reguła | szczegóły |
 | --- | --- | --- |
-| `kotlet-schabowy-z-ziemniakami-i-mizeria` | składnik nienazwany w krokach | bułka tarta |
 | `udka-kacze-duszone-z-czerwona-kapusta` | składnik nienazwany w krokach | kaczka |
 | `losos-teriyaki-z-ryzem` | składnik nienazwany w krokach | sól |
 | `spaghetti-carbonara` | składnik nienazwany w krokach | sól |
-| `peczotto-z-grzybami` | składnik nienazwany w krokach | kasza jęczmienna |
 | `brokuly-z-tofu-po-chinsku` | składnik nienazwany w krokach | sól |
 | `zapiekanka-z-pieczarkami-i-mozzarella` | składnik nienazwany w krokach | bagietka |
 | `kasza-gryczana-z-boczkiem-i-cebula` | składnik nienazwany w krokach | sól |
