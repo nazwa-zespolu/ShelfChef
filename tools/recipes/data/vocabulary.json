@@ -4569,7 +4569,8 @@
     "namePl": "koncentrat pomidorowy",
     "synonymsPl": [
       "przecier pomidorowy 30%",
-      "koncentrat"
+      "koncentrat",
+      "tomatpuré"
     ],
     "formsPl": [
       "koncentrat pomidorowy",
@@ -4581,7 +4582,9 @@
       "tomato paste",
       "concentrado de tomate",
       "concentrato di pomodoro",
-      "doppio concentrato"
+      "doppio concentrato",
+      "tomatpuré",
+      "tomatpure"
     ],
     "offTags": [
       "en:tomato-pastes"
@@ -4614,8 +4617,7 @@
     "namePl": "passata",
     "synonymsPl": [
       "przecier pomidorowy",
-      "passata pomidorowa",
-      "tomatpuré"
+      "passata pomidorowa"
     ],
     "formsPl": [
       "passata",
@@ -4633,8 +4635,6 @@
       "przecier",
       "przecieru",
       "przecierem",
-      "tomatpuré",
-      "tomatpure",
       "passata di pomodoro"
     ],
     "offTags": [
@@ -4653,7 +4653,8 @@
       "jabłkowy",
       "dla dzieci",
       "z marchwi",
-      "z dyni"
+      "z dyni",
+      "koncentrat"
     ],
     "offIngredient": "en:tomato-puree",
     "group": "warzywa",
@@ -14124,12 +14125,26 @@
     "excludeTags": [
       "en:frankfurter-sausages",
       "en:black-pudding",
-      "pl:kabanosy"
+      "pl:kabanosy",
+      "en:meat-analogues"
     ],
     "excludeWords": [
       "kabanos",
       "kabanosy",
-      "kabanosów"
+      "kabanosów",
+      "parówk",
+      "parowk",
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
     ],
     "offIngredient": "en:sausage",
     "group": "wędliny i przetwory",
@@ -14175,8 +14190,22 @@
     "offTags": [
       "en:frankfurter-sausages"
     ],
-    "excludeTags": [],
-    "excludeWords": [],
+    "excludeTags": [
+      "en:meat-analogues"
+    ],
+    "excludeWords": [
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
+    ],
     "offIngredient": "en:frankfurter-sausages",
     "group": "wędliny i przetwory",
     "staple": false,
@@ -14225,8 +14254,22 @@
       "en:hams",
       "en:poultry-hams"
     ],
-    "excludeTags": [],
-    "excludeWords": [],
+    "excludeTags": [
+      "en:meat-analogues"
+    ],
+    "excludeWords": [
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
+    ],
     "offIngredient": "en:ham",
     "group": "wędliny i przetwory",
     "staple": false,
@@ -14253,8 +14296,22 @@
       "en:salami",
       "en:pepperoni"
     ],
-    "excludeTags": [],
-    "excludeWords": [],
+    "excludeTags": [
+      "en:meat-analogues"
+    ],
+    "excludeWords": [
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
+    ],
     "offIngredient": "en:salami",
     "group": "wędliny i przetwory",
     "staple": false,
@@ -14277,8 +14334,22 @@
     "offTags": [
       "en:chorizos"
     ],
-    "excludeTags": [],
-    "excludeWords": [],
+    "excludeTags": [
+      "en:meat-analogues"
+    ],
+    "excludeWords": [
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
+    ],
     "offIngredient": "en:chorizo",
     "group": "wędliny i przetwory",
     "staple": false,
@@ -14314,8 +14385,22 @@
     "offTags": [
       "en:black-pudding"
     ],
-    "excludeTags": [],
-    "excludeWords": [],
+    "excludeTags": [
+      "en:meat-analogues"
+    ],
+    "excludeWords": [
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
+    ],
     "offIngredient": "en:black-pudding",
     "group": "wędliny i przetwory",
     "staple": false,
@@ -16827,7 +16912,17 @@
       "roślinne",
       "roślinny",
       "wegańskie",
-      "wege"
+      "wege",
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
     ],
     "group": "wędliny i przetwory",
     "staple": false,
@@ -16910,7 +17005,18 @@
       "surowego",
       "świeży",
       "świeżego",
-      "pieczeniowy"
+      "pieczeniowy",
+      "bezmięsn",
+      "bezmiesn",
+      "wegańsk",
+      "wegansk",
+      "wegetariańsk",
+      "wegetariansk",
+      "roślinne",
+      "roslinne",
+      "roślinna",
+      "roslinna",
+      "vegan"
     ],
     "offIngredient": "en:bacon",
     "group": "wędliny i przetwory",

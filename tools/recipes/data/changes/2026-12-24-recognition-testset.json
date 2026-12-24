@@ -1,0 +1,188 @@
+{
+ "_comment": "Decyzje z zestawu testowego rozpoznawania (notes/testset.md, 2026-12-24): duńskie „tomatpuré” to koncentrat, nie passata (Pudliszki 5900783009960 ma product_name_pl „Koncentrat Pomidorowy”); kiełbasa wyklucza parówki (Tarczyński 5908230515903 ma tag en:sausages bez en:frankfurter-sausages); przetwory mięsne wykluczają zamienniki roślinne (Bezmięsne parówki 5904754574907 mają tagi mięsne). excludeWords dopasowują się od początku słowa, więc „parówk” obejmuje wszystkie formy.",
+ "entries": [],
+ "patch": [
+  {
+   "id": "en:tomato-purees",
+   "removeForms": [
+    "tomatpuré",
+    "tomatpure"
+   ],
+   "removeSynonyms": [
+    "tomatpuré"
+   ],
+   "addExcludeWords": [
+    "koncentrat"
+   ]
+  },
+  {
+   "id": "en:tomato-pastes",
+   "addForms": [
+    "tomatpuré",
+    "tomatpure"
+   ],
+   "addSynonyms": [
+    "tomatpuré"
+   ]
+  },
+  {
+   "id": "en:sausages",
+   "addExcludeWords": [
+    "parówk",
+    "parowk"
+   ]
+  },
+  {
+   "id": "en:sausages",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "en:frankfurter-sausages",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "en:hams",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "en:salami",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "en:chorizos",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "en:black-pudding",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "pl:kabanosy",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  },
+  {
+   "id": "en:bacon",
+   "addExcludeTags": [
+    "en:meat-analogues"
+   ],
+   "addExcludeWords": [
+    "bezmięsn",
+    "bezmiesn",
+    "wegańsk",
+    "wegansk",
+    "wegetariańsk",
+    "wegetariansk",
+    "roślinne",
+    "roslinne",
+    "roślinna",
+    "roslinna",
+    "vegan"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Pokrycie słownika — 36 produktów z dodatku 17.1
 
-Wygenerowane przez `npm run vocab:coverage` (2026-12-10), słownik: 335 pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z `categories.json` — tak jak `categories_tags` z API. Tagi spoza taksonomii nie mają przodków; liczą się tylko przez `freeTags` pozycji (np. `ko:고추장` → gochujang).
+Wygenerowane przez `npm run vocab:coverage` (2026-12-24), słownik: 335 pozycji. Bez sieci: tagi to wyłącznie te z tabeli 17.1 (najbardziej szczegółowe), uzupełnione o przodków z `categories.json` — tak jak `categories_tags` z API. Tagi spoza taksonomii nie mają przodków; liczą się tylko przez `freeTags` pozycji (np. `ko:고추장` → gochujang).
 
 Kaskada: uproszczona wersja 15.2 + 15.5 z `src/vocab-match.ts` — najbardziej szczegółowa pozycja z tagów, `excludeTags`, węzły niejednoznaczne z `data/ambiguous-nodes.json`, dopasowanie nazwy po `formsPl` (najdłuższa fraza, `excludeWords`, pierwszy rzeczownik wygrywa). Bez trygramów i bez form obcojęzycznych (`formsOther`).
 
@@ -10,11 +10,11 @@ Składników w próbce: 34 (36 minus Coca-Cola i sos tysiąca wysp, które nie p
 
 | Wskaźnik | Same tagi | Tagi + nazwa |
 | --- | --- | --- |
-| Trafia w poprawną pozycję | 27/34 (79%) | 34/34 (100%) |
+| Trafia w poprawną pozycję | 26/34 (76%) | 34/34 (100%) |
 | — w tym tylko pozycja ogólna, choć jest szczegółowa | 2 | 0 |
 | Pytanie do użytkownika (węzeł niejednoznaczny) | 0 | 0 |
 | Brak rozpoznania | 6 | 0 |
-| **Pomyłka** (zła pozycja) | 1 | 0 |
+| **Pomyłka** (zła pozycja) | 2 | 0 |
 | Nie-składnik poprawnie odrzucony | 2/2 | 2/2 |
 
 ## Produkt po produkcie
@@ -36,7 +36,7 @@ Składników w próbce: 34 (36 minus Coca-Cola i sos tysiąca wysp, które nie p
 | Pasta di Gragnano P.G.I. Rigatoni | `en:dry-pastas` | makaron | trafienie | makaron | trafienie | tag en:pastas |
 | Sos tysiąca wysp | `en:thousand-island-dressings` | — | poprawnie brak | — | poprawnie brak | tags outside vocabulary; no form matched |
 | Ketchup premium sycylijski KETO do pizzy | `en:tomato-ketchup`, `en:tomato-sauces` | ketchup | trafienie | ketchup | trafienie | tag en:ketchup |
-| Pudliszki Tomatpuré | `en:tomato-purees`, `en:Dagligvarer` | passata | trafienie | passata | trafienie | tag en:tomato-purees |
+| Koncentrat Pomidorowy | `en:tomato-purees`, `en:Dagligvarer` | passata | pomyłka | koncentrat pomidorowy | trafienie | tags gave en:tomato-purees but name vetoes it; name → en:tomato-pastes |
 | Mleko 1,5% bez laktozy | `en:lactose-free-milk`, `en:uht-milks` | mleko | trafienie | mleko | trafienie | tag en:milks |
 | Coca Cola Zero | `en:diet-cola-soft-drink` | — | poprawnie brak | — | poprawnie brak | tags outside vocabulary; no form matched |
 | Sriracha | `en:hot-sauces` | sos ostry (ogólna) | ogólna | sriracha | trafienie | tags end on ambiguous node; name → en:sriracha-sauces |
@@ -90,7 +90,7 @@ Składników w próbce: 34 (36 minus Coca-Cola i sos tysiąca wysp, które nie p
 | Łosoś w puszce | `en:canned-salmons` | — | poprawnie brak | — | poprawnie brak | excluded by excludeTags (ryba, łosoś); all name hits vetoed by excludeWords |
 | Filet z łososia ze skórą | `en:salmons` | łosoś (ogólna) | trafienie | łosoś | trafienie | tags end on ambiguous node; name → en:salmons |
 | Dorsz filet | — | — | brak | dorsz | trafienie | no tags; name "dorsz" (less certain) |
-| Parówki z piersi kurczaka | `en:chickens`, `en:sausages`, `en:prepared-meats` | kiełbasa (ogólna) | pomyłka | parówka | trafienie | tags end on ambiguous node; name → en:frankfurter-sausages |
+| Parówki z piersi kurczaka | `en:chickens`, `en:sausages`, `en:prepared-meats` | kiełbasa (ogólna) | pomyłka | parówka | trafienie | tags gave en:sausages but name vetoes it; name → en:frankfurter-sausages |
 | Kiełbasa z indyka | `en:sausages`, `en:prepared-meats` | kiełbasa (ogólna) | trafienie | kiełbasa | trafienie | tags end on ambiguous node; name → en:sausages |
 | Kiełbasa śląska | — | — | brak | kiełbasa | trafienie | no tags; name "kiełbasa" (less certain) |
 | Prosciutto Cotto | `en:pork` | wieprzowina (ogólna) | pomyłka | szynka | trafienie | tags gave en:pork but name vetoes it; name → en:hams |

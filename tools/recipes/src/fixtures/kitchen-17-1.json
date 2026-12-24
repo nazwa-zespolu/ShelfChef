@@ -14,7 +14,7 @@
   { "ean": "8008912770464", "name": "Pasta di Gragnano P.G.I. Rigatoni", "tags": ["en:dry-pastas"], "expected": ["en:pastas"] },
   { "ean": "5901044020434", "name": "Sos tysiąca wysp", "tags": ["en:thousand-island-dressings"], "expected": [], "note": "produkt złożony — poza słownikiem" },
   { "ean": "5901044027549", "name": "Ketchup premium sycylijski KETO do pizzy", "tags": ["en:tomato-ketchup", "en:tomato-sauces"], "expected": ["en:ketchup"] },
-  { "ean": "5900783009960", "name": "Pudliszki Tomatpuré", "tags": ["en:tomato-purees", "en:Dagligvarer"], "expected": ["en:tomato-purees"] },
+  { "ean": "5900783009960", "name": "Koncentrat Pomidorowy", "tags": ["en:tomato-purees", "en:Dagligvarer"], "expected": ["en:tomato-pastes"], "note": "błędny tag OFF; product_name_pl i duńskie „tomatpuré” to koncentrat" },
   { "ean": "5900120010277", "name": "Mleko 1,5% bez laktozy", "tags": ["en:lactose-free-milk", "en:uht-milks"], "expected": ["en:milks"] },
   { "ean": "5000112678208", "name": "Coca Cola Zero", "tags": ["en:diet-cola-soft-drink"], "expected": [], "note": "nie-składnik" },
   { "ean": "5905118086296", "name": "Sriracha", "tags": ["en:hot-sauces"], "expected": ["en:sriracha-sauces", "en:hot-sauces"] },
