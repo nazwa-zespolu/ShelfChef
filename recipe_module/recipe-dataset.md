@@ -238,6 +238,7 @@ const Recipe = z.object({
   title: z.string(),
   servings: z.number(),
   timeMin: z.number(),
+  advanceHours: z.number().nullable(),  // namaczanie, marynowanie przez noc; poza timeMin
   difficulty: z.enum(["łatwe", "średnie", "trudne"]),
   ingredients: z.array(z.object({
     id: z.enum(vocabularyIds),          // tylko pozycje słownika
@@ -301,12 +302,12 @@ Trzy warstwy, od najtańszej.
 **Automatyczna (kod, każdy przepis):**
 
 - schemat się parsuje, wszystkie `id` są w słowniku;
-- 3–12 składników, co najmniej 2 kroki, `timeMin` w rozsądnym zakresie;
+- 3–12 składników (bez soli, pieprzu, wody, oleju i oliwy), co najmniej 2 kroki, `timeMin` w rozsądnym zakresie;
 - kotwica dania jest wśród składników wymaganych;
 - nazwy składników spoza listy nie pojawiają się w krokach (szukanie `namePl` i synonimów całego słownika w tekście kroków);
 - deduplikacja: indeks Jaccarda na zbiorach wymaganych składników; pary powyżej ~0,8 z tym samym typem posiłku do scalenia.
 
-**Flagi dietetyczne liczone, nie deklarowane, trójstanowe:** dla każdej flagi przepis ma `true`, gdy wszystkie wymagane składniki mają `true`; `false`, gdy którykolwiek ma `false`; w pozostałych przypadkach `"maybe"` (np. sałatka z fetą: wegetariańska „maybe”, bo feta bywa z podpuszczką zwierzęcą). Aplikacja pokazuje „maybe” jako „sprawdź etykietę”. Model nie ustawia tych flag wcale.
+**Flagi dietetyczne liczone, nie deklarowane, trójstanowe:** dla każdej flagi przepis ma `true`, gdy wszystkie wymagane składniki mają `true`; `false`, gdy którykolwiek ma `false`; w pozostałych przypadkach `"maybe"` (np. sałatka z fetą: wegetariańska „maybe”, bo feta bywa z podpuszczką zwierzęcą). Aplikacja pokazuje „maybe” jako „sprawdź etykietę”. Model nie ustawia tych flag wcale. Gdy składnik opcjonalny zmienia wynik, aplikacja pokazuje o tym uwagę.
 
 **Drugi model jako recenzent:** inny dostawca (masz Gemini) ocenia każdy przepis według rubryki: czy proporcje są sensowne, czy kroki da się wykonać w podanej kolejności, czy czas jest realny, czy obróbka mięsa jest bezpieczna. Inny model popełnia inne błędy, więc wyłapuje to, czego autor nie widzi. Przepisy z negatywną oceną idą do ponownego wygenerowania albo do kosza.
 

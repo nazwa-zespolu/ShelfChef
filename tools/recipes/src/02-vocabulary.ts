@@ -592,7 +592,8 @@ function cmdAdd() {
 // upsert: punktowe zmiany w drafcie z pliku w data/changes/ (zapisany ślad decyzji).
 // Plik: { "remove": [id…], "entries": [{ "branch": "...", "e": <ShortEntry> }…],
 //         "patch": [{ "id": "...", "addExcludeTags": [...], "addExcludeWords": [...],
-//                     "addForms": [...], "removeForms": [...], "addSynonyms": [...], "removeSynonyms": [...] }…] }.
+//                     "addForms": [...], "removeForms": [...], "addSynonyms": [...], "removeSynonyms": [...],
+//                     "addBroader": [...] }…] }.
 // Pozycja o tym samym id zostaje zastąpiona (offIngredient zachowany, jeśli plik go nie podaje).
 // addForms dostają też wersje bez polskich znaków; removeForms usuwa formę razem z jej wersją bez polskich znaków
 // (inne akcenty, np. „tomatpuré” → „tomatpure”, trzeba podać osobno).
@@ -612,6 +613,7 @@ function cmdUpsert() {
       removeForms?: string[];
       addSynonyms?: string[];
       removeSynonyms?: string[];
+      addBroader?: string[];
     }[];
   };
   let draft = readDraft();
@@ -637,6 +639,7 @@ function cmdUpsert() {
     d.formsPl = withAscii([...d.formsPl.filter((f) => !drop.has(f)), ...(p.addForms ?? [])]);
     const dropSyn = new Set(p.removeSynonyms ?? []);
     d.synonymsPl = [...new Set([...d.synonymsPl.filter((x) => !dropSyn.has(x)), ...(p.addSynonyms ?? [])])];
+    if (p.addBroader) d.broaderThan = [...new Set([...(d.broaderThan ?? []), ...p.addBroader])];
   }
   writeFileSync(DRAFT, draft.map((d) => JSON.stringify(d)).join("\n") + "\n");
   console.log(`upsert: -${json.remove?.length ?? 0} +${json.entries.length} → draft ${draft.length} entries`);

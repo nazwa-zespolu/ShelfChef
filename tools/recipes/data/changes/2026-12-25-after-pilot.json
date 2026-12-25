@@ -1,0 +1,449 @@
+{
+ "_comment": "Poprawki po pilocie 50 przepisów (notes/pilot-review.md, S1–S4) i decyzje z 2026-12-25: wino białe, wino czerwone i piwo są pozycjami słownika; brakujące miejscowniki nazw dwuwyrazowych; formy „piórka/pióra” i „pudding” usunięte, bo w krokach znaczą co innego; ogólna kasza obejmuje też jęczmienną. Gołe „wino” celowo nie jest formą: nie wiadomo, które.",
+ "entries": [
+  {
+   "branch": "other",
+   "e": {
+    "id": "en:white-wines",
+    "namePl": "wino białe",
+    "group": "inne",
+    "syn": [
+     "białe wino",
+     "wino białe wytrawne"
+    ],
+    "forms": [
+     "wina białego",
+     "winem białym",
+     "winie białym",
+     "białe wino",
+     "białego wina",
+     "białym winem",
+     "białym winie",
+     "wino białe wytrawne",
+     "wina białego wytrawnego",
+     "białego wytrawnego wina",
+     "białe wytrawne wino",
+     "vino bianco",
+     "white wine"
+    ],
+    "exw": [
+     "ocet",
+     "octu",
+     "bezalkoholow",
+     "galaretka"
+    ],
+    "diet": {
+     "vegetarian": "maybe",
+     "vegan": "maybe"
+    }
+   }
+  },
+  {
+   "branch": "other",
+   "e": {
+    "id": "en:red-wines",
+    "namePl": "wino czerwone",
+    "group": "inne",
+    "syn": [
+     "czerwone wino",
+     "wino czerwone wytrawne"
+    ],
+    "forms": [
+     "wina czerwonego",
+     "winem czerwonym",
+     "winie czerwonym",
+     "czerwone wino",
+     "czerwonego wina",
+     "czerwonym winem",
+     "czerwonym winie",
+     "wino czerwone wytrawne",
+     "wina czerwonego wytrawnego",
+     "czerwonego wytrawnego wina",
+     "czerwone wytrawne wino",
+     "vino rosso",
+     "red wine"
+    ],
+    "exw": [
+     "ocet",
+     "octu",
+     "bezalkoholow",
+     "galaretka"
+    ],
+    "diet": {
+     "vegetarian": "maybe",
+     "vegan": "maybe"
+    }
+   }
+  },
+  {
+   "branch": "other",
+   "e": {
+    "id": "en:beers",
+    "namePl": "piwo",
+    "group": "inne",
+    "syn": [
+     "piwo jasne",
+     "piwo ciemne"
+    ],
+    "forms": [
+     "piwa",
+     "piwu",
+     "piwem",
+     "piwie",
+     "piwo jasne",
+     "piwa jasnego",
+     "jasne piwo",
+     "jasnego piwa",
+     "jasnym piwem",
+     "piwo ciemne",
+     "piwa ciemnego",
+     "ciemne piwo",
+     "ciemnego piwa",
+     "ciemnym piwem",
+     "lager",
+     "beer"
+    ],
+    "exw": [
+     "drożdże",
+     "szampon"
+    ],
+    "diet": {
+     "vegetarian": "maybe",
+     "vegan": "maybe",
+     "glutenFree": false
+    }
+   }
+  }
+ ],
+ "patch": [
+  {
+   "id": "en:penne",
+   "removeForms": [
+    "pióra",
+    "piórka",
+    "piórek"
+   ],
+   "removeSynonyms": [
+    "pióra"
+   ]
+  },
+  {
+   "id": "en:mixes-for-dessert-creams",
+   "removeForms": [
+    "pudding"
+   ]
+  },
+  {
+   "id": "en:groats",
+   "addBroader": [
+    "en:pearled-barley"
+   ]
+  },
+  {
+   "id": "en:bread-crumbs",
+   "addForms": [
+    "bułce tartej",
+    "tartej bułce"
+   ]
+  },
+  {
+   "id": "en:sesame-oils",
+   "addForms": [
+    "oleju sezamowym"
+   ]
+  },
+  {
+   "id": "en:coconut-oils",
+   "addForms": [
+    "oleju kokosowym"
+   ]
+  },
+  {
+   "id": "en:clarified-butter",
+   "addForms": [
+    "maśle klarowanym"
+   ]
+  },
+  {
+   "id": "en:hazelnuts",
+   "addForms": [
+    "orzechach laskowych"
+   ]
+  },
+  {
+   "id": "en:condensed-milks",
+   "addForms": [
+    "mleku skondensowanym"
+   ]
+  },
+  {
+   "id": "en:coconut-milks-and-creams",
+   "addForms": [
+    "mleku kokosowym",
+    "mleczku kokosowym"
+   ]
+  },
+  {
+   "id": "en:cottage-cheeses",
+   "addForms": [
+    "serku wiejskim"
+   ]
+  },
+  {
+   "id": "en:cream-cheeses",
+   "addForms": [
+    "serku kremowym",
+    "serku śmietankowym"
+   ]
+  },
+  {
+   "id": "en:plant-based-milk-alternatives",
+   "addForms": [
+    "napoju roślinnym"
+   ]
+  },
+  {
+   "id": "en:plant-based-creams-for-cooking",
+   "addForms": [
+    "śmietance roślinnej"
+   ]
+  },
+  {
+   "id": "en:green-beans",
+   "addForms": [
+    "fasolce szparagowej"
+   ]
+  },
+  {
+   "id": "en:tomato-pastes",
+   "addForms": [
+    "koncentracie pomidorowym"
+   ]
+  },
+  {
+   "id": "en:dried-tomatoes",
+   "addForms": [
+    "pomidorach suszonych",
+    "suszonych pomidorach"
+   ]
+  },
+  {
+   "id": "en:mixed-vegetables",
+   "addForms": [
+    "mieszance warzyw"
+   ]
+  },
+  {
+   "id": "en:wild-garlic",
+   "addForms": [
+    "czosnku niedźwiedzim"
+   ]
+  },
+  {
+   "id": "en:garlic-powders",
+   "addForms": [
+    "czosnku granulowanym"
+   ]
+  },
+  {
+   "id": "en:dried-mushrooms",
+   "addForms": [
+    "grzybach suszonych",
+    "suszonych grzybach"
+   ]
+  },
+  {
+   "id": "en:dried-prunes",
+   "addForms": [
+    "śliwkach suszonych",
+    "suszonych śliwkach"
+   ]
+  },
+  {
+   "id": "en:dried-apricots",
+   "addForms": [
+    "morelach suszonych",
+    "suszonych morelach"
+   ]
+  },
+  {
+   "id": "en:dried-cranberries",
+   "addForms": [
+    "żurawinę suszoną",
+    "żurawinie suszonej"
+   ]
+  },
+  {
+   "id": "en:grated-coconut",
+   "addForms": [
+    "wiórkach kokosowych"
+   ]
+  },
+  {
+   "id": "en:quinoa",
+   "addForms": [
+    "komosie ryżowej"
+   ]
+  },
+  {
+   "id": "en:wheat-flours",
+   "addForms": [
+    "mące pszennej"
+   ]
+  },
+  {
+   "id": "en:rye-flours",
+   "addForms": [
+    "mące żytniej"
+   ]
+  },
+  {
+   "id": "en:cornmeal",
+   "addForms": [
+    "mące kukurydzianej"
+   ]
+  },
+  {
+   "id": "en:potato-starches",
+   "addForms": [
+    "mące ziemniaczanej"
+   ]
+  },
+  {
+   "id": "en:rice-flours",
+   "addForms": [
+    "mące ryżowej"
+   ]
+  },
+  {
+   "id": "en:egg-pastas",
+   "addForms": [
+    "makaronie jajecznym"
+   ]
+  },
+  {
+   "id": "en:rice-vermicelli",
+   "addForms": [
+    "makaronie ryżowym"
+   ]
+  },
+  {
+   "id": "en:wheat-noodles",
+   "addForms": [
+    "makaronie chińskim"
+   ]
+  },
+  {
+   "id": "en:herbes-de-provence",
+   "addForms": [
+    "ziołach prowansalskich"
+   ]
+  },
+  {
+   "id": "en:lemon-grass",
+   "addForms": [
+    "trawie cytrynowej"
+   ]
+  },
+  {
+   "id": "en:paprika",
+   "addForms": [
+    "papryce mielonej",
+    "mielonej papryki",
+    "mieloną paprykę",
+    "mieloną papryką",
+    "paprykę słodką",
+    "papryką słodką",
+    "paprykę wędzoną",
+    "papryką wędzoną",
+    "słodką paprykę",
+    "wędzoną paprykę"
+   ]
+  },
+  {
+   "id": "en:nutmeg",
+   "addForms": [
+    "gałce muszkatołowej"
+   ]
+  },
+  {
+   "id": "en:curry-pastes",
+   "addForms": [
+    "paście curry"
+   ]
+  },
+  {
+   "id": "en:hot-sauces",
+   "addForms": [
+    "sosie ostrym"
+   ]
+  },
+  {
+   "id": "en:cider-vinegars",
+   "addForms": [
+    "occie jabłkowym"
+   ]
+  },
+  {
+   "id": "en:rice-vinegars",
+   "addForms": [
+    "occie ryżowym"
+   ]
+  },
+  {
+   "id": "en:powdered-sugars",
+   "addForms": [
+    "cukrze pudrze"
+   ]
+  },
+  {
+   "id": "en:maple-syrups",
+   "addForms": [
+    "syropie klonowym"
+   ]
+  },
+  {
+   "id": "en:dark-chocolates",
+   "addForms": [
+    "czekoladzie gorzkiej",
+    "gorzkiej czekoladzie"
+   ]
+  },
+  {
+   "id": "en:milk-chocolates",
+   "addForms": [
+    "czekoladzie mlecznej"
+   ]
+  },
+  {
+   "id": "en:white-chocolates",
+   "addForms": [
+    "czekoladzie białej"
+   ]
+  },
+  {
+   "id": "en:bicarbonates-of-soda",
+   "addForms": [
+    "sodzie oczyszczonej"
+   ]
+  },
+  {
+   "id": "en:chicken-liver",
+   "addForms": [
+    "wątróbce drobiowej"
+   ]
+  },
+  {
+   "id": "en:pork-liver",
+   "addForms": [
+    "wątróbce wieprzowej"
+   ]
+  },
+  {
+   "id": "en:beef-livers",
+   "addForms": [
+    "wątróbce wołowej"
+   ]
+  }
+ ]
+}
