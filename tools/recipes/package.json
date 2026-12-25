@@ -17,6 +17,7 @@
     "dishes:stats": "tsx src/03-dishes.ts stats",
     "validate": "tsx src/05-validate.ts",
     "prompt:recipe": "tsx src/prompt.ts",
+    "build:recognition": "tsx src/06-recognition-bundle.ts",
     "typecheck": "tsc --noEmit",
     "experiment:e250": "tsx src/experiments/e250-check.ts"
   },

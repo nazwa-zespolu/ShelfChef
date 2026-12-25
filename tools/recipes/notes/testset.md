@@ -4,7 +4,7 @@ Stan: 2026-12-18, rozstrzygnięcia 2026-12-24. Pliki:
 
 - `tests/fixtures/off-products/<ean>.json` — surowe odpowiedzi `/api/v2/product/<ean>` z polami ze skanu (`product_name`, `product_name_pl`, `lang`, `brands`, `categories_tags`, `ingredients_tags`, `additives_tags`, `ingredients_analysis_tags`, `allergens_tags`, `labels_tags`). Pobrane z tym samym `User-Agent` co `OpenFoodFactsClient.ts`, z limitem 15 zapytań na minutę. JSON jest tylko sformatowany, treść bez zmian.
 - `tests/fixtures/recognition-cases.json` — ręczne etykiety według `tools/recipes/data/vocabulary.json` (335 pozycji). Opis pól jest w kluczu `_doc` pliku.
-- `tests/domain/recognition-cascade.test.ts` — szkielet: ładuje przypadki i fixture'y, każdy przypadek jest pominięty (`describe.skip.each`), a miary dla warstw to `it.todo`.
+- `tests/domain/recognition-cascade.test.ts` — od 2026-12-25 sprawdza kaskadę aplikacji (`src/domain/productRecognition.ts`): 41 trafień, 5 pytań, 0 pomyłek. Słownik był poprawiany na tych samych 46 produktach, więc na nowych skanach wynik będzie prawdopodobnie gorszy.
 
 ## Liczby
 
