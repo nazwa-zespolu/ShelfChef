@@ -617,6 +617,8 @@ Tekst licencji i oficjalne podsumowanie: [opendatacommons.org/licenses/odbl](htt
 
 ## 13. Kolejność prac
 
+Bieżący stan i następne kroki: [STATUS.md](STATUS.md).
+
 | # | Zadanie | Wynik | Zależy od |
 | --- | --- | --- | --- |
 | 1 | Pomiar pokrycia (krok 0) | trzy liczby, decyzja o fallbacku — **zrobione 2026-12-09** | — |
@@ -626,8 +628,8 @@ Tekst licencji i oficjalne podsumowanie: [opendatacommons.org/licenses/odbl](htt
 | 2c | Własna baza definicji: import, kolejka, crawler dla najpopularniejszych produktów | `products.jsonl` (`derived` + `verified`) | 2a |
 | 2d | Klasyfikator n-gramowy — tylko jeśli test pokaże dziurę | wagi w paczce | 2a, 2c |
 | 3 | Skan: `categories_tags`, kaskada rozpoznawania, potwierdzenie mięsa, wybór ze słownika dla generycznych | zmiana w aplikacji | 2, 2a, PR 3–4 migracji |
-| 4 | Lista dań | `dishes.jsonl` | 2 |
-| 5 | Pilot 50 przepisów, poprawki promptu | zatwierdzony prompt | 4 |
+| 4 | Lista dań | `dishes.jsonl` — **zrobione 2026-12-11**, 2035 dań | 2 |
+| 5 | Pilot 50 przepisów, poprawki promptu | zatwierdzony prompt — **przepisy gotowe 2026-12-24**, poprawki promptu czekają na decyzje | 4 |
 | 6 | Pełne generowanie + walidacja | `recipes.jsonl` | 5 |
 | 7 | Test użyteczności na prawdziwych spiżarniach | metryka dopasowań | 3, 6 |
 | 8 | Dopasowanie, ranking, ekrany | moduł przepisów w aplikacji | 6 |
