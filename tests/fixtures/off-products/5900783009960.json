@@ -1,0 +1,39 @@
+{
+  "code": "5900783009960",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [],
+    "brands": "Pudliszki",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:condiments",
+      "en:vegetables-based-foods",
+      "en:tomatoes-and-their-products",
+      "en:sauces",
+      "en:tomato-sauces",
+      "en:tomato-purees",
+      "en:Dagligvarer"
+    ],
+    "code": "5900783009960",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:tomato-puree",
+      "en:vegetable",
+      "en:fruit-vegetable",
+      "en:tomato"
+    ],
+    "labels_tags": [],
+    "lang": "da",
+    "product_name": "Pudliszki Tomatpuré",
+    "product_name_pl": "Koncentrat Pomidorowy"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

@@ -1,0 +1,23 @@
+{
+  "_comment": "Hand-built from recipe-dataset.md 3 and 17.1: tags outside the taxonomy (en:Dagligvarer, pl:Mrozonki warzywa, pl: allergen) mixed with taxonomy tags.",
+  "code": "5903154549829",
+  "status": 1,
+  "product": {
+    "product_name": "Fasola szparagowa cięta Mroźna Kraina",
+    "product_name_pl": "  ",
+    "lang": "pl",
+    "brands": "Mroźna Kraina",
+    "categories": "Mrozonki warzywa, Dagligvarer",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:frozen-vegetables",
+      "pl:Mrozonki warzywa",
+      "en:Dagligvarer",
+      "ko:고추장"
+    ],
+    "ingredients_analysis_tags": ["en:vegan-status-unknown"],
+    "allergens_tags": ["pl:Żółtko jaja kurzego"],
+    "ingredients_tags": ["en:green-bean"],
+    "additives_tags": []
+  }
+}

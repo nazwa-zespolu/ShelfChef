@@ -1,0 +1,32 @@
+{
+  "code": "5900617002945",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:gluten"
+    ],
+    "brands": "Sante",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:bran"
+    ],
+    "code": "5900617002945",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:oat-bran",
+      "en:cereal",
+      "en:oat"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Otręby owsiane",
+    "product_name_pl": "Otręby owsiane"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

@@ -1,0 +1,22 @@
+{
+  "code": "5900617016492",
+  "product": {
+    "allergens_tags": [],
+    "brands": "Sante",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:seeds",
+      "en:chia"
+    ],
+    "code": "5900617016492",
+    "labels_tags": [
+      "en:no-gluten"
+    ],
+    "lang": "pl",
+    "product_name": "Nasiona Chia",
+    "product_name_pl": "Nasiona Chia"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

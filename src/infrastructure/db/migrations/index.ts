@@ -2,12 +2,16 @@ import {db} from '../client';
 import {DatabaseVersionTooNewError} from '../errors';
 import {runInTransaction} from '../transaction';
 import {migration001InitialSchema} from './001_initial_schema';
+import {migration002ProductRecognitionColumns} from './002_product_recognition_columns';
 import {Migration} from './types';
 
 export type {Migration};
 
 // Append new migrations at the end; never edit or reorder a merged one (docs/db/schema.md).
-export const migrations: readonly Migration[] = [migration001InitialSchema];
+export const migrations: readonly Migration[] = [
+  migration001InitialSchema,
+  migration002ProductRecognitionColumns,
+];
 
 export function getSchemaVersion(): number {
   const result = db.execute('PRAGMA user_version');

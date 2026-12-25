@@ -31,3 +31,6 @@ replay_pid*
 .kotlin/
 
 
+
+# recipe pipeline caches
+.cache/

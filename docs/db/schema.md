@@ -14,6 +14,9 @@ erDiagram
         INTEGER is_vegan
         INTEGER is_gluten_free
         INTEGER is_lactose_free
+        TEXT categories_tags
+        TEXT vocabulary_ids
+        TEXT vocabulary_source
     }
 
     INVENTORY {
@@ -110,6 +113,7 @@ erDiagram
 - Dla pozycji tekstowej bez powiązań finalizacja dopasowuje produkt `generic` po nazwie znormalizowanej w JS (`trim().toLowerCase()`). Jeśli go nie ma, tworzy wpis katalogowy. Każdy dodany egzemplarz otrzymuje jego stabilne ID; sama zgodność nazwy z produktem z EAN nie przypisuje kodu. Istniejące metadane produktu i własna etykieta pozycji zakupowej pozostają zachowane. Tworzenie katalogu, zapis wszystkich sztuk i zmiana statusów zakupów są częścią jednej transakcji — błąd wycofuje całość.
 - Pozycje zakupowe wskazujące produkt katalogowy pokazują jego aktualną nazwę. Zmiana nazwy katalogowej aktualizuje również `shopping_list_items.label` i `updated_at` wszystkich bezpośrednio powiązanych pozycji, niezależnie od listy i statusu, w tej samej transakcji co produkt. Własne etykiety pozycji tekstowych pozostają niezależne od nazw ich alternatyw. Samo uzupełnienie marki, kategorii lub zdjęcia nie aktualizuje pozycji zakupowych.
 - Odczyt pozycji do wyświetlenia wybiera jawne kolumny oraz oddzielne `catalog_name`; `mapShoppingItem` zwraca `catalog_name ?? label`. Wewnętrzne wyszukiwanie istniejącej pozycji dla sugestii zwraca tylko potrzebne ID, ilość i status. Przy szukaniu pozycji tekstowej odczytuje również etykietę do porównania po normalizacji w JS; kolejność listy rozstrzyga między kilkoma dopasowaniami.
+- `product_definitions.categories_tags` (JSON, domyślnie `[]`), `vocabulary_ids` (JSON, `NULL` do czasu rozpoznania) i `vocabulary_source` (`user` / `ean-table` / `tags` / `name`, `NULL` do czasu rozpoznania) przechowują dane rozpoznania produktu z `recipe_module/recipe-dataset.md` (sekcje 9 i 15). Na razie nic ich nie zapisuje: kolumny czekają na paczkę danych ze zbiorem tagów taksonomii i na kaskadę rozpoznawania.
 - Pola dietetyczne i ustawienia modelu zachowują dotychczasowe znaczenie. Początkowe `NULL` w polach dietetycznych oznacza brak klasyfikacji.
 - `inventory.product_ean` wskazuje na `product_definitions.ean`, jesli produkt pochodzi ze skanu.
 - `product_catalog.product_ean` wskazuje na `product_definitions.ean` dla produktow konkretnych (`specific`).
@@ -145,6 +149,7 @@ erDiagram
 - Wersja schematu jest zapisana w `PRAGMA user_version`. Pusta baza ma wersję 0.
 - Migracje znajdują się w `src/infrastructure/db/migrations/`, jedna zmiana schematu na plik (`NNN_opis.ts`). Uporządkowana lista `migrations` w `index.ts` musi mieć kolejne wersje od 1; luka lub zła kolejność przerywa uruchamianie.
 - Migracja 1 (`001_initial_schema.ts`) to schemat sprzed wprowadzenia migracji, przeniesiony bez zmian. Zachowuje `IF NOT EXISTS`, więc baza utworzona wcześniej (tabele istnieją, `user_version = 0`) zostaje jedynie oznaczona wersją 1.
+- Migracja 2 (`002_product_recognition_columns.ts`) dodaje do `product_definitions` kolumny `categories_tags`, `vocabulary_ids` i `vocabulary_source`. Istniejące definicje dostają `categories_tags = '[]'` i puste rozpoznanie.
 - `setupDatabase` uruchamia kolejno wszystkie brakujące migracje. Każda migracja i podbicie `user_version` wykonują się w jednej transakcji. Błąd wycofuje tę migrację (schemat i wersja pozostają bez zmian), zatrzymuje dalsze migracje i pokazuje ekran błędu danych z możliwością ponowienia. Wcześniejsze, udane migracje pozostają zapisane.
 - Gdy wersja bazy jest wyższa niż najnowsza znana aplikacji, `setupDatabase` rzuca `DatabaseVersionTooNewError` bez zmiany danych, a aplikacja prosi o aktualizację.
 - Po migracjach, w osobnej transakcji, działa idempotentne uzupełnienie `product_catalog` z `product_definitions`: dodaje brakujące wpisy `specific` i nie zmienia istniejących. To krok danych, nie migracja, więc wykonuje się przy każdym starcie. Jego błąd nie cofa zatwierdzonych migracji; ponowienie uzupełnia brakujące wpisy. Migracje nie mogą zależeć od wyniku tego kroku.

@@ -1,0 +1,41 @@
+{
+  "code": "4056489789284",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [],
+    "brands": "Crownfield",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:breakfasts",
+      "en:cereals-and-potatoes",
+      "en:cereals-and-their-products",
+      "en:breakfast-cereals",
+      "en:flakes",
+      "en:cereal-flakes",
+      "en:rolled-flakes",
+      "en:rolled-oats"
+    ],
+    "code": "4056489789284",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:whole-grain-oat-flakes",
+      "en:cereal",
+      "en:oat",
+      "en:oat-flakes",
+      "en:wholemeal-oat"
+    ],
+    "labels_tags": [
+      "en:nutriscore",
+      "en:nutriscore-grade-a"
+    ],
+    "lang": "fr",
+    "product_name": "Flocons d'avoine complète"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

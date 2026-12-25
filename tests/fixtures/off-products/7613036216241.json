@@ -1,0 +1,68 @@
+{
+  "code": "7613036216241",
+  "product": {
+    "additives_tags": [
+      "en:e100",
+      "en:e202",
+      "en:e330",
+      "en:e338",
+      "en:e385"
+    ],
+    "allergens_tags": [
+      "en:eggs",
+      "en:mustard"
+    ],
+    "brands": "Winiary",
+    "categories_tags": [
+      "en:condiments",
+      "en:sauces",
+      "en:emulsified-sauces",
+      "en:mayonnaises",
+      "en:light-mayonnaises"
+    ],
+    "code": "7613036216241",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:maybe-vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:water",
+      "en:rapeseed-oil",
+      "en:vegetable-oil-and-fat",
+      "en:oil-and-fat",
+      "en:egg-yolk",
+      "en:egg",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:corn-starch",
+      "en:starch",
+      "en:mustard",
+      "en:vinegar",
+      "en:salt",
+      "en:e338",
+      "en:e330",
+      "en:flavouring",
+      "en:garlic",
+      "en:onion-family-vegetable",
+      "en:root-vegetable",
+      "en:vegetable",
+      "en:e202",
+      "en:e385",
+      "en:e100",
+      "en:mustard-seed",
+      "en:spice",
+      "en:condiment"
+    ],
+    "labels_tags": [
+      "en:low-or-no-sugar",
+      "en:no-sugar"
+    ],
+    "lang": "pl",
+    "product_name": "Majonez lekki",
+    "product_name_pl": "Majonez lekki"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

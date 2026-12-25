@@ -1,0 +1,47 @@
+{
+  "code": "5900084229395",
+  "product": {
+    "additives_tags": [
+      "en:e100"
+    ],
+    "allergens_tags": [
+      "en:mustard"
+    ],
+    "brands": "Kamis",
+    "categories_tags": [
+      "en:condiments",
+      "en:sauces",
+      "en:mustards"
+    ],
+    "code": "5900084229395",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:water",
+      "en:yellow-mustard-seed",
+      "en:mustard-seed",
+      "en:mustard",
+      "en:spice",
+      "en:condiment",
+      "en:black-mustard-seed",
+      "en:spirit-vinegar",
+      "en:vinegar",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar",
+      "en:salt",
+      "en:tarragon",
+      "en:herb",
+      "en:e100"
+    ],
+    "labels_tags": [],
+    "lang": "en",
+    "product_name": "Musztarda Sarepska",
+    "product_name_pl": "Musztarda sarepska"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

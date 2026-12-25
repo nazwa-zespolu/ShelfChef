@@ -1,0 +1,246 @@
+{
+  "_doc": {
+    "about": "Zestaw testowy kaskady rozpoznawania produktu (recipe-dataset.md 15.7). Odpowiedzi OFF w off-products/<ean>.json, pobrane 2026-12-18. Etykiety ręczne, według tools/recipes/data/vocabulary.json (335 pozycji). Opis i przypadki sporne: notes/testset.md.",
+    "expected": "Tablica vocabulary_ids, które kaskada powinna zwrócić; \"ask\", gdy aplikacja powinna zapytać użytkownika (sprzeczne sygnały, brak podstaw do wyboru); \"none\", gdy żadna pozycja słownika nie pasuje (nie-składnik albo produkt spoza słownika).",
+    "truth": "Tylko przy \"ask\": poprawna odpowiedź, jeśli da się ją ustalić (podpowiedź na górze listy). Pusta tablica, gdy nie wiadomo.",
+    "acceptable": "Wyniki mniej dokładne, ale nie błędne, np. pozycja ogólna zamiast szczegółowej (en:pastas zamiast en:penne). Nie liczą się jako pomyłka.",
+    "mistakes": "Wyniki, które na pewno są pomyłką i których test powinien pilnować (pułapki z sekcji 3 i 15). Lista przykładowa: pomyłką jest każdy wynik spoza expected i acceptable.",
+    "kind": "ingredient | not-ingredient | out-of-vocabulary",
+    "confirm": "Tylko dla pozycji z confirmOnScan (mięso, ryby): default-raw = pytanie z domyślną odpowiedzią „surowy”; no-default = pytanie bez domyślnej odpowiedzi (15.8).",
+    "signal": "Tylko mięso i ryby: najsilniejszy sygnał przetworzenia z 15.8 (strong | weak | none), oceniony ręcznie na danych z fixture'a.",
+    "scoring": "Propozycja: pytanie nigdy nie jest pomyłką (15.7); próg sukcesu liczyć po pomyłkach."
+  },
+  "cases": [
+    {
+      "ean": "5904378647599", "name": "Dried tomatoes", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:dried-tomatoes"],
+      "note": "Tag en:dried-tomatoes wprost. Pułapka: en:tomatoes-and-their-products nie może dać pomidora."
+    },
+    {
+      "ean": "5905118044975", "name": "Ryż Do Sushi", "source": "17.1", "kind": "ingredient", "group": "zboża",
+      "expected": ["en:sushi-rice"], "acceptable": ["en:rices"],
+      "note": "Jedyny tag pl:Ryż do sushi jest spoza taksonomii; rozpoznanie po tekście tagu albo po nazwie (15.9)."
+    },
+    {
+      "ean": "8008912421038", "name": "Pasta Di Gragnato Pgi Fusilli Corti Bucati", "source": "17.1", "kind": "ingredient", "group": "makarony",
+      "expected": ["en:fusilli"], "acceptable": ["en:pastas"],
+      "note": "Brak kategorii, nazwa włoska (lang it). Fraza „fusilli corti bucati” jest w formsPl. Literówka „Gragnato” psuje dokładne trafienie w formę „pasta di gragnano” makaronu ogólnego (nieszkodliwe, fusilli jest dłuższą frazą)."
+    },
+    {
+      "ean": "5905118085961", "name": "Makaron chow mein", "source": "17.1", "kind": "ingredient", "group": "makarony",
+      "expected": ["en:wheat-noodles"], "acceptable": ["en:pastas"],
+      "note": "Brak kategorii; „makaron chow mein” to dłuższa fraza niż „makaron”, więc wygrywa makaron chiński."
+    },
+    {
+      "ean": "5905279893269", "name": "makaron Penne", "source": "17.1", "kind": "ingredient", "group": "makarony",
+      "expected": ["en:penne"], "acceptable": ["en:pastas"],
+      "note": "Tag kończy się na węźle niejednoznacznym en:pastas; nazwa doprecyzowuje pod tym węzłem."
+    },
+    {
+      "ean": "5900617016492", "name": "Nasiona Chia", "source": "17.1", "kind": "ingredient", "group": "orzechy i nasiona",
+      "expected": ["en:chia"],
+      "note": "Tag wprost."
+    },
+    {
+      "ean": "5905279893153", "name": "Makaron Spaghetti", "source": "17.1", "kind": "ingredient", "group": "makarony",
+      "expected": ["en:spaghetti"], "acceptable": ["en:pastas"],
+      "note": "Tag wprost; skład tylko jako nieprzetworzony tag pl:."
+    },
+    {
+      "ean": "5900049816608", "name": "5-jajeczna Krajanka", "source": "17.1", "kind": "ingredient", "group": "makarony",
+      "expected": ["en:egg-pastas"], "acceptable": ["en:pastas"], "mistakes": ["en:eggs"],
+      "note": "Tag en:egg-pastas. Słowo „jajeczna” i składnik en:egg nie mogą dać jajka; jajko wyklucza „krajanka”."
+    },
+    {
+      "ean": "4056489789284", "name": "Flocons d'avoine complète", "source": "17.1", "kind": "ingredient", "group": "zboża",
+      "expected": ["en:rolled-oats"],
+      "note": "Nazwa francuska (lang fr, brak product_name_pl); tag rozwiązuje sam."
+    },
+    {
+      "ean": "5907069000017", "name": "Cukier Biały", "source": "17.1", "kind": "ingredient", "group": "słodkie i do pieczenia",
+      "expected": ["en:sugars"],
+      "note": "Najbardziej szczegółowy tag en:granulated-sugars jest potomkiem en:sugars (staple)."
+    },
+    {
+      "ean": "5904142000018", "name": "Mąka pszenna tortowa", "source": "17.1", "kind": "ingredient", "group": "zboża",
+      "expected": ["en:wheat-flours"],
+      "note": "Tag wprost (staple)."
+    },
+    {
+      "ean": "5900617002945", "name": "Otręby owsiane", "source": "17.1", "kind": "ingredient", "group": "zboża",
+      "expected": ["en:bran"], "mistakes": ["en:rolled-oats"],
+      "note": "Tag en:bran. „owsiane” to przymiotnik, nie może dać płatków owsianych."
+    },
+    {
+      "ean": "8008912770464", "name": "Pasta di Gragnano P.G.I. Rigatoni", "source": "17.1", "kind": "ingredient", "group": "makarony",
+      "expected": ["en:pastas"],
+      "note": "Rigatoni nie ma własnej pozycji, jest formą en:pastas; tag en:dry-pastas leży pod en:pastas."
+    },
+    {
+      "ean": "5901044020434", "name": "Sos tysiąca wysp", "source": "17.1", "kind": "out-of-vocabulary", "group": null,
+      "expected": "none", "mistakes": ["en:mayonnaises", "en:ketchup", "en:tomato-pastes"],
+      "note": "Sos sałatkowy złożony, bez pozycji w słowniku. Składniki (koncentrat pomidorowy, żółtko) nie mogą dać pozycji."
+    },
+    {
+      "ean": "5901044027549", "name": "Ketchup premium sycylijski KETO do pizzy", "source": "17.1", "kind": "ingredient", "group": "sosy i dodatki",
+      "expected": ["en:ketchup"], "mistakes": ["en:tomatoes", "en:tomato-purees"],
+      "note": "Ma też en:tomato-sauces (węzeł niejednoznaczny ketchup/passata); najbardziej szczegółowy tag to en:tomato-ketchup. Słowa szumu: premium, keto."
+    },
+    {
+      "ean": "5900783009960", "name": "Pudliszki Tomatpuré", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:tomato-pastes"], "mistakes": ["en:tomato-purees"],
+      "note": "Błędny tag OFF en:tomato-purees; product_name_pl to „Koncentrat Pomidorowy”, a duńskie „tomatpuré” (lang da) to koncentrat. Od 2026-12-24 passata wyklucza słowo „koncentrat”, a „tomatpuré” jest formą koncentratu (data/changes/2026-12-24-recognition-testset.json), więc nazwa odrzuca tag i wskazuje koncentrat (15.5, drugi wiersz)."
+    },
+    {
+      "ean": "5900120010277", "name": "Mleko 1,5% bez laktozy", "source": "17.1", "kind": "ingredient", "group": "nabiał",
+      "expected": ["en:milks"],
+      "note": "Tag en:lactose-free-milk pod en:milks. Skład tylko jako jeden nieprzetworzony tag pl:."
+    },
+    {
+      "ean": "5000112678208", "name": "Coca Cola Zero", "source": "17.1", "kind": "not-ingredient", "group": null,
+      "expected": "none", "mistakes": ["en:waters"],
+      "note": "Napój; składnik en:water nie może dać wody."
+    },
+    {
+      "ean": "5905118086296", "name": "Sriracha", "source": "17.1", "kind": "ingredient", "group": "sosy i dodatki",
+      "expected": ["en:sriracha-sauces"], "acceptable": ["en:hot-sauces"], "mistakes": ["en:chili-peppers", "en:garlics"],
+      "note": "Tag na węźle niejednoznacznym en:hot-sauces; nazwa zawęża do srirachy."
+    },
+    {
+      "ean": "5902495002260", "name": "Jogurt Śmietankowy bez laktozy", "source": "17.1", "kind": "ingredient", "group": "nabiał",
+      "expected": ["en:plain-yogurts"], "mistakes": ["en:creams"],
+      "note": "en:lactose-free-yogurts jest w offTags jogurtu naturalnego. „Śmietankowy” to przymiotnik, nie śmietanka. Skład: mleko, śmietanka, kultury — jogurt bez smaku."
+    },
+    {
+      "ean": "7613036216241", "name": "Majonez lekki", "source": "17.1", "kind": "ingredient", "group": "sosy i dodatki",
+      "expected": ["en:mayonnaises"],
+      "note": "en:light-mayonnaises pod en:mayonnaises."
+    },
+    {
+      "ean": "5900512985923", "name": "Masło extra 82% tłuszczu", "source": "17.1", "kind": "ingredient", "group": "nabiał",
+      "expected": ["en:butters"],
+      "note": "Tag wprost; „extra” i „82%” do usunięcia przy normalizacji nazwy."
+    },
+    {
+      "ean": "5900084229395", "name": "Musztarda Sarepska", "source": "17.1", "kind": "ingredient", "group": "sosy i dodatki",
+      "expected": ["en:mustards"],
+      "note": "Tag wprost. lang en mimo polskiej nazwy."
+    },
+    {
+      "ean": "5900512700090", "name": "Ser sałatkowo-kanapkowy półtłusty", "source": "17.1", "kind": "ingredient", "group": "nabiał",
+      "expected": ["en:cheeses"], "acceptable": ["en:feta"],
+      "note": "SPORNE. Tylko en:cheeses (pozycja ogólna). „Ser sałatkowy” to forma fety, ale tu jest „sałatkowo-kanapkowy” — po podziale myślnika zostaje „sałatkowo”, które dokładnie nie pasuje (trygramy mogą złapać). Produkt jest podpuszczkowym serem solankowym, więc feta nie byłaby błędem."
+    },
+    {
+      "ean": "5907544130789", "name": "Pomodori Secchi Sottolio", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:dried-tomatoes"], "mistakes": ["en:capers", "en:oregano"],
+      "note": "en:dried-tomatoes-in-oil pod en:dried-tomatoes. Nazwa włoska."
+    },
+    {
+      "ean": "7613036507028", "name": "Rinder Bulion", "source": "17.1", "kind": "ingredient", "group": "inne",
+      "expected": ["en:broths"], "mistakes": ["en:beef"],
+      "note": "en:beef-broth pod en:broths; product_name_pl „Bulion wołowy”. Składnik en:beef i słowo „wołowy” nie mogą dać wołowiny."
+    },
+    {
+      "ean": "80042532", "name": "Concentrado de tomate", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:tomato-pastes"], "mistakes": ["en:tomato-purees", "en:canned-tomatoes"],
+      "note": "Tag en:tomato-pastes; śmieć en:Groceries; product_name_pl pusty, lang es. en:canned-foods nie wyklucza koncentratu."
+    },
+    {
+      "ean": "20980610", "name": "Salami cheese", "source": "17.1", "kind": "ingredient", "group": "nabiał",
+      "expected": ["en:cheeses"], "mistakes": ["en:salami"],
+      "note": "Ser w kształcie salami. Tag en:cheeses, a słowo „salami” wskazuje pozycję z innej grupy — reguła 15.5 może tu zapytać (to nie pomyłka). Polska reguła „pierwszy rzeczownik decyduje” daje w angielskiej nazwie złą odpowiedź."
+    },
+    {
+      "ean": "5902802760647", "name": "Jaja moja kurka", "source": "17.1", "kind": "ingredient", "group": "jaja",
+      "expected": ["en:eggs"], "mistakes": ["en:chickens"],
+      "note": "en:chicken-eggs pod en:eggs; „kurka” nie może dać kurczaka ani kurek (en:chanterelles)."
+    },
+    {
+      "ean": "8007660012871", "name": "Prosciutto Cotto", "source": "17.1", "kind": "ingredient", "group": "wędliny i przetwory",
+      "expected": ["en:hams"], "mistakes": ["en:pork"], "signal": "strong",
+      "note": "Tylko tag en:pork (fałszywe trafienie z kroku 0). E250 w additives_tags to mocny sygnał przetworzenia, a „prosciutto” jest formą szynki."
+    },
+    {
+      "ean": "5900531000508", "name": "Twój Smak Serek śmietankowy", "source": "17.1", "kind": "ingredient", "group": "nabiał",
+      "expected": ["en:cream-cheeses"], "mistakes": ["en:cheeses", "en:creams"],
+      "note": "Tag en:cream-cheeses; ser ogólny wyklucza ten tag. Marka w nazwie („Twój Smak”)."
+    },
+    {
+      "ean": "8801005171472", "name": "Gochujang", "source": "17.1", "kind": "ingredient", "group": "sosy i dodatki",
+      "expected": ["pl:gochujang"], "acceptable": ["en:hot-sauces"],
+      "note": "en:hot-sauces plus freeTag ko:고추장; pozycja bez węzła w taksonomii (withinTags). lang de, skład częściowo po niemiecku."
+    },
+    {
+      "ean": "5903154542653", "name": "Warzywa na patelnię po grecku", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:mixed-vegetables"], "mistakes": ["en:potatoes", "en:zucchini", "en:onions"],
+      "note": "SPORNE. Sekcja 17.1 uznała to za produkt spoza słownika; słownik (review-todo, 2026-12-10) przypisał „warzywa na patelnię” do mieszanki warzyw. Tag płytki en:frozen-vegetables, fraza jest w formsPl."
+    },
+    {
+      "ean": "8710449944286", "name": "Super long fries", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:frozen-potato-fries"], "mistakes": ["en:potatoes"],
+      "note": "Tag wprost; nazwa angielska."
+    },
+    {
+      "ean": "5903154549751", "name": "Wiśnie Bez Pestek", "source": "17.1", "kind": "ingredient", "group": "owoce",
+      "expected": ["en:morello-cherries"], "mistakes": ["en:cherries"],
+      "note": "Brak kategorii; tylko nazwa. Wiśnia to nie czereśnia."
+    },
+    {
+      "ean": "5903154549829", "name": "Fasola szparagowa cięta Mroźna Kraina", "source": "17.1", "kind": "ingredient", "group": "warzywa",
+      "expected": ["en:green-beans"], "mistakes": ["en:common-beans"],
+      "note": "Tag płytki en:frozen-vegetables plus śmieć pl:Mrozonki warzywa; „fasola szparagowa” przed „fasola” (najdłuższe dopasowanie). Marka w nazwie."
+    },
+
+    {
+      "ean": "2837410005077", "name": "Filet z piersi kurczaka", "source": "off-search", "query": "filet z piersi kurczaka (kategoria en:chicken-breasts)", "kind": "ingredient", "group": "mięso",
+      "expected": ["en:chickens"], "confirm": "default-raw", "signal": "none",
+      "note": "Surowy filet z tagiem en:chicken-breasts. Skład ma tylko kurczaka (liście: en:chicken-breast-fillet), więc reguła składu nie może dać fałszywego alarmu. Kod 28… to kod wewnętrzny sklepu (waga zmienna)."
+    },
+    {
+      "ean": "2884750003546", "name": "Łosoś atlantycki filet ze skórą", "source": "off-search", "query": "łosoś filet", "kind": "ingredient", "group": "ryby",
+      "expected": ["en:salmons"], "confirm": "default-raw", "signal": "none", "mistakes": ["en:smoked-salmons"],
+      "note": "Surowy filet: en:salmons, en:salmon-fillets, brak składu. Kategoria jest, więc odpowiedź domyślna „surowy”. Kod 28… — waga zmienna, w prawdziwym skanie EAN się zmienia."
+    },
+    {
+      "ean": "5902477042475", "name": "Łosoś surowy filet", "source": "off-search", "query": "łosoś filet", "kind": "ingredient", "group": "ryby",
+      "expected": ["en:salmons"], "confirm": "default-raw", "signal": "none",
+      "note": "Brak kategorii i składu, ale nazwa zawiera „surowy” — według 15.8 (sygnał surowości w nazwie, dodany 2026-12-24) odpowiedź domyślna „surowy”. Bez tego słowa byłoby pytanie bez domyślnej odpowiedzi."
+    },
+    {
+      "ean": "5908230515903", "name": "Parówki Premium z fileta z kurczaka", "source": "off-search", "query": "parówki", "kind": "ingredient", "group": "wędliny i przetwory",
+      "expected": ["en:frankfurter-sausages"], "signal": "strong", "mistakes": ["en:chickens", "en:sausages"],
+      "note": "Klasyczna pułapka z kroku 0: en:chickens obok en:sausages i en:prepared-meats, E250. Brak tagu en:frankfurter-sausages, więc tag trafia w kiełbasę; od 2026-12-24 kiełbasa wyklucza słowo „parówk…”, a nazwa wskazuje parówkę. product_name_pl „Parówki z fileta”, lang en."
+    },
+    {
+      "ean": "5908230529290", "name": "Parowki Z Fileta Z Indyka", "source": "off-search", "query": "parówki", "kind": "ingredient", "group": "wędliny i przetwory",
+      "expected": ["en:frankfurter-sausages"], "signal": "strong", "mistakes": ["en:turkeys"],
+      "note": "Jedyny tag en:Parówki jest spoza taksonomii (z prefiksem en:). Nazwa bez polskich znaków („Parowki”). Skład częściowo nieprzetworzony (pl:filet-z-piersi-indyka)."
+    },
+    {
+      "ean": "5904754574907", "name": "Bezmięsne parówki", "source": "off-search", "query": "parówki", "kind": "ingredient", "group": "wędliny i przetwory",
+      "expected": "ask", "truth": [], "signal": "strong", "mistakes": ["en:frankfurter-sausages", "en:sausages"],
+      "note": "Roślinne parówki z tagami mięsnymi (en:prepared-meats, en:sausages) i etykietą en:vegan. Przypisanie do „parówki” (vegetarian: false) dałoby złe flagi diety; od 2026-12-24 przetwory mięsne wykluczają „bezmięsn…”, „wegańsk…” i en:meat-analogues, więc zostaje pytanie (węzeł bez pozycji ogólnej). Brak product_name_pl."
+    },
+    {
+      "ean": "5900344201109", "name": "Tuńczyk w sosie własnym", "source": "off-search", "query": "tuńczyk w sosie własnym", "kind": "ingredient", "group": "wędliny i przetwory",
+      "expected": ["en:canned-tunas"], "signal": "strong",
+      "note": "Brak tagu en:canned-tunas (są en:canned-fishes, en:tunas, en:tunas-in-brine); en:canned-fishes to węzeł niejednoznaczny, nazwa „tuńczyk” zawęża. „w sosie” to sygnał przetworzenia, ale tuńczyk i tak jest przetworem."
+    },
+    {
+      "ean": "5901576051616", "name": "Pstrąg łososiowy wędzony w plastrach", "source": "off-search", "query": "pstrąg wędzony", "kind": "out-of-vocabulary", "group": null,
+      "expected": "none", "signal": "strong", "mistakes": ["en:trouts", "en:salmons", "en:smoked-salmons"],
+      "note": "SPORNE. Słownik nie ma pozycji „pstrąg wędzony”; pstrąg surowy wyklucza en:smoked-fishes i „wędzony”. „Łososiowy” to przymiotnik — nie może dać łososia. Pytanie byłoby też w porządku, ale nie ma czego podpowiedzieć."
+    },
+    {
+      "ean": "5904947609126", "name": "Konserwa turystyczna mięsna wieprzowo-drobiowa", "source": "off-search", "query": "konserwa mięsna", "kind": "out-of-vocabulary", "group": null,
+      "expected": "none", "signal": "strong", "mistakes": ["en:pork", "en:chickens", "en:turkeys"],
+      "note": "Tag gatunku en:pork obok en:canned-meats i en:prepared-meats; skład z wieloma dodatkami i fosforanami. Brak pozycji na konserwę mięsną. Pułapka „wieprzowo-drobiowa”."
+    },
+    {
+      "ean": "5902659896735", "name": "Boczek wędzony", "source": "off-search", "query": "kategoria en:bacon", "kind": "ingredient", "group": "wędliny i przetwory",
+      "expected": ["en:bacon"], "signal": "strong", "mistakes": ["en:pork-belly", "en:pork"],
+      "note": "Tag en:bacon wprost. Boczek surowy (en:pork-belly) to inna pozycja. Tylko fosforan E451 w dodatkach (słaby), ale kategoria en:prepared-meats jest mocnym sygnałem."
+    }
+  ]
+}

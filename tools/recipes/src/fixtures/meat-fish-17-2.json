@@ -1,0 +1,23 @@
+[
+  { "name": "Filet z piersi kurczaka", "tags": ["en:chickens"], "expected": ["en:chickens"], "note": "17.2: surowe filety mają en:chickens" },
+  { "name": "Filet Kurczaka Kawalki", "tags": [], "expected": ["en:chickens"], "note": "17.2: połowa surowego mięsa bez tagów" },
+  { "name": "Polędwica z kurczaka w plastrach", "tags": ["en:chickens", "en:prepared-meats"], "expected": [], "note": "17.2: plaster wędliny z en:prepared-meats" },
+  { "name": "Kurczak w sosie słodko-kwaśnym z ryżem", "tags": ["en:chickens", "en:meals"], "expected": [], "note": "17.2: danie gotowe z en:meals" },
+  { "name": "Mięso mielone wieprzowo-wołowe", "tags": ["en:pork", "en:beef"], "expected": ["en:ground-meats"], "note": "17.2: wieprzowo-wołowe ma en:pork + en:beef" },
+  { "name": "Mięso mielone z kurczaka", "tags": ["en:chickens"], "expected": ["en:ground-meats"] },
+  { "name": "Mięso mielone z indyka", "tags": ["en:minced-turkey-ham"], "expected": ["en:ground-meats"], "note": "17.2: błędnie en:minced-turkey-ham" },
+  { "name": "Mięso Mielone Wołoww", "tags": [], "expected": ["en:ground-meats"], "note": "15: literówka" },
+  { "name": "Schab wędzony", "tags": ["en:hams", "en:prepared-meats"], "expected": ["en:hams"] },
+  { "name": "Schab wędzony na wiśniowo", "tags": ["en:pork-loin"], "expected": ["en:hams"], "note": "17.2: tylko en:pork-loin" },
+  { "name": "Schab bez kości", "tags": ["en:pork-loin"], "expected": ["en:pork"] },
+  { "name": "Karkówka wieprzowa", "tags": [], "expected": ["en:pork"] },
+  { "name": "Łosoś wędzony plastry", "tags": ["en:smoked-salmons"], "expected": ["en:smoked-salmons"] },
+  { "name": "Łosoś marynowany", "tags": ["en:salmons"], "expected": [], "note": "17.2: marynowany tylko en:salmons — powinno odpaść" },
+  { "name": "Łosoś w puszce", "tags": ["en:canned-salmons"], "expected": [] },
+  { "name": "Filet z łososia ze skórą", "tags": ["en:salmons"], "expected": ["en:salmons"] },
+  { "name": "Dorsz filet", "tags": [], "expected": ["en:cods"] },
+  { "name": "Parówki z piersi kurczaka", "tags": ["en:chickens", "en:sausages", "en:prepared-meats"], "expected": ["en:frankfurter-sausages"], "note": "17.2: parówki z kurczaka mają en:chickens" },
+  { "name": "Kiełbasa z indyka", "tags": ["en:sausages", "en:prepared-meats"], "expected": ["en:sausages"] },
+  { "name": "Kiełbasa śląska", "tags": [], "expected": ["en:sausages"], "note": "17.2: kiełbasa bez tagów" },
+  { "name": "Prosciutto Cotto", "tags": ["en:pork"], "expected": ["en:hams"] }
+]

@@ -1,0 +1,27 @@
+{
+  "_comment": "Hand-built from recipe-dataset.md 17.1 (Mleko 1,5% bez laktozy); shape of /api/v2/product with the scan fields.",
+  "code": "5900120010277",
+  "status": 1,
+  "product": {
+    "product_name": "Mleko 1,5% bez laktozy",
+    "product_name_pl": "Mleko 1,5% bez laktozy",
+    "lang": "pl",
+    "brands": "Łaciate,Mlekpol",
+    "categories": "Nabiał,Mleka,Mleka bez laktozy",
+    "image_url": "https://images.openfoodfacts.org/images/products/590/012/001/0277/front_pl.jpg",
+    "categories_tags": [
+      "en:dairies",
+      "en:milks",
+      "en:uht-milks",
+      "en:lactose-free-milk"
+    ],
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "allergens_tags": ["en:milk"],
+    "ingredients_tags": ["en:milk", "en:dairy", "en:lactase"],
+    "additives_tags": []
+  }
+}

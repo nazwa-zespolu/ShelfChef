@@ -1,0 +1,39 @@
+{
+  "code": "5900512700090",
+  "product": {
+    "additives_tags": [
+      "en:e575"
+    ],
+    "allergens_tags": [
+      "en:milk"
+    ],
+    "brands": "Mlekovita, Tolonis",
+    "categories_tags": [
+      "en:dairies",
+      "en:fermented-foods",
+      "en:fermented-milk-products",
+      "en:cheeses"
+    ],
+    "code": "5900512700090",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:milk",
+      "en:dairy",
+      "en:salt",
+      "en:acidity-regulator",
+      "en:e575"
+    ],
+    "labels_tags": [
+      "en:polish-milk"
+    ],
+    "lang": "pl",
+    "product_name": "Ser sałatkowo-kanapkowy półtłusty",
+    "product_name_pl": "Ser sałatkowo-kanapkowy półtłusty"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

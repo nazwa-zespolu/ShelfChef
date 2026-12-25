@@ -1,0 +1,34 @@
+{
+  "code": "5908230529290",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "pl:skrobia"
+    ],
+    "brands": "Tarczyński",
+    "categories_tags": [
+      "en:Parówki"
+    ],
+    "code": "5908230529290",
+    "ingredients_analysis_tags": [
+      "en:may-contain-palm-oil",
+      "en:non-vegan",
+      "en:non-vegetarian"
+    ],
+    "ingredients_tags": [
+      "pl:filet-z-piersi-indyka",
+      "en:turkey-fat",
+      "en:oil-and-fat",
+      "en:fat",
+      "en:animal-fat",
+      "en:poultry-fat",
+      "en:salt",
+      "en:starch"
+    ],
+    "lang": "pl",
+    "product_name": "Parowki Z Fileta Z Indyka",
+    "product_name_pl": "Parowki Z Fileta Z Indyka"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

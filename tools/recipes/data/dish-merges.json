@@ -1,0 +1,761 @@
+[
+  {
+    "anchor": "en:white-beans",
+    "keep": "fasolka-po-bretonsku",
+    "drop": [
+      "fasolka-po-bretonsku-z-kielbasa",
+      "fasola-po-bretonsku"
+    ],
+    "reason": "to samo danie pod trzema kotwicami"
+  },
+  {
+    "anchor": "en:beef",
+    "keep": "chili-con-carne-z-wolowina",
+    "drop": [
+      "chili-con-carne"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:ground-meats",
+    "keep": "kofty-z-sosem-jogurtowym",
+    "drop": [
+      "kofta-z-sosem-jogurtowo-czosnkowym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:beetroot",
+    "keep": "risotto-z-burakami-i-kozim-serem",
+    "drop": [
+      "risotto-z-kozim-serem-i-burakiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:onions",
+    "keep": "tarta-z-karmelizowana-cebula-i-kozim-serem",
+    "drop": [
+      "tarta-z-kozim-serem-i-cebula"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:shrimps",
+    "keep": "risotto-z-krewetkami",
+    "drop": [
+      "risotto-z-cytryna-i-krewetkami"
+    ],
+    "reason": "wariant przyprawy"
+  },
+  {
+    "anchor": "en:quarks",
+    "keep": "sernik-na-zimno",
+    "drop": [
+      "sernik-na-zimno-ze-smietana"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:mascarpone",
+    "keep": "tiramisu",
+    "drop": [
+      "tiramisu-bez-jajek"
+    ],
+    "reason": "wariant"
+  },
+  {
+    "anchor": "en:pollocks",
+    "keep": "pulpety-z-mintaja-w-sosie-pomidorowym",
+    "drop": [
+      "pulpety-rybne-w-sosie-pomidorowym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:lasagna-sheets",
+    "keep": "lasagne-bolognese",
+    "drop": [
+      "lasagne-z-miesem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:dried-peas",
+    "keep": "grochowka-z-wedzonka",
+    "drop": [
+      "zupa-grochowa-z-boczkiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:gherkins-pickled-in-brine",
+    "keep": "zupa-ogorkowa",
+    "drop": [
+      "zupa-ogorkowa-wegetarianska"
+    ],
+    "reason": "wariant bez mięsa — dietę ustala przepis"
+  },
+  {
+    "anchor": "en:pork",
+    "keep": "kotlet-schabowy-z-ziemniakami-i-mizeria",
+    "drop": [
+      "schabowy-z-mizeria-i-mlodymi-ziemniakami"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:fishes",
+    "keep": "ryba-po-grecku",
+    "drop": [
+      "mintaj-po-grecku-z-marchewka"
+    ],
+    "reason": "to samo danie, ryba po grecku to zwykle mintaj"
+  },
+  {
+    "anchor": "en:beef",
+    "keep": "tatar-wolowy",
+    "drop": [
+      "tatar-z-ogorkiem-kiszonym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:milks",
+    "keep": "kasza-manna-na-mleku-z-sokiem-malinowym",
+    "drop": [
+      "kasza-manna-z-maslem-i-cukrem"
+    ],
+    "reason": "ta sama kasza manna na mleku"
+  },
+  {
+    "anchor": "en:buttermilks",
+    "keep": "placki-na-maslance",
+    "drop": [
+      "pancakes-z-syropem-klonowym"
+    ],
+    "reason": "te same pancakes"
+  },
+  {
+    "anchor": "en:pickled-gherkins",
+    "keep": "sos-tatarski-z-jajkiem",
+    "drop": [
+      "kanapki-z-pasta-tatarska"
+    ],
+    "reason": "ta sama pasta tatarska"
+  },
+  {
+    "anchor": "en:quarks",
+    "keep": "pierogi-leniwe-z-maslem-i-cukrem",
+    "drop": [
+      "kluski-leniwe-ze-smietana"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:quarks",
+    "keep": "zapiekanka-z-twarogiem-i-makaronem",
+    "drop": [
+      "makaron-z-twarogiem-i-rodzynkami-zapiekany"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:egg-pastas",
+    "keep": "kluski-z-makiem",
+    "drop": [
+      "makaron-z-makiem-i-miodem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:pastas",
+    "keep": "makaron-z-truskawkami-i-smietana",
+    "drop": [
+      "makaron-z-truskawkami-i-jogurtem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:potatoes",
+    "keep": "pyry-z-gzikiem",
+    "drop": [
+      "gzik-z-ziemniakami",
+      "ziemniaki-z-twarozkiem-i-smietana"
+    ],
+    "reason": "gzik to twaróg ze śmietaną"
+  },
+  {
+    "anchor": "en:quarks",
+    "keep": "twarozek-ze-szczypiorkiem",
+    "drop": [
+      "twarozek-ze-szczypiorem-i-dymka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:beetroot",
+    "keep": "chlodnik-litewski",
+    "drop": [
+      "chlodnik-z-botwiny"
+    ],
+    "reason": "chłodnik litewski robi się z botwiny"
+  },
+  {
+    "anchor": "en:beetroot",
+    "keep": "botwinka-z-jajkiem",
+    "drop": [
+      "botwinka-z-ziemniakami-i-koperkiem"
+    ],
+    "reason": "ta sama zupa botwinka"
+  },
+  {
+    "anchor": "en:tomatoes",
+    "keep": "zupa-pomidorowa-z-ryzem",
+    "drop": [
+      "zupa-pomidorowa-z-pomidorow-z-puszki",
+      "zupa-pomidorowa-krem-z-passaty"
+    ],
+    "reason": "ta sama pomidorowa, inna postać pomidorów"
+  },
+  {
+    "anchor": "en:canned-tomatoes",
+    "keep": "makaron-z-sosem-pomidorowym",
+    "drop": [
+      "makaron-z-passata-i-bazylia",
+      "spaghetti-z-sosem-pomidorowym-i-bazylia"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:garlics",
+    "keep": "spaghetti-aglio-e-olio",
+    "drop": [
+      "makaron-z-czosnkiem-i-natka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:buckwheat-groats",
+    "keep": "kasza-gryczana-z-gulaszem-wolowym",
+    "drop": [
+      "kasza-z-gulaszem"
+    ],
+    "reason": "to samo danie, kasza ogólna"
+  },
+  {
+    "anchor": "en:sweet-peppers",
+    "keep": "kurczak-paprykarz",
+    "drop": [
+      "gulasz-z-kurczaka-w-smietanie-z-papryka"
+    ],
+    "reason": "to samo danie (paprikash)"
+  },
+  {
+    "anchor": "en:shrimps",
+    "keep": "krewetki-w-sosie-czosnkowym",
+    "drop": [
+      "krewetki-w-czosnku-z-ryzem"
+    ],
+    "reason": "gambas al ajillo"
+  },
+  {
+    "anchor": "en:sushi-rice",
+    "keep": "onigiri-z-tunczykiem",
+    "drop": [
+      "kulki-ryzowe-onigiri"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:beef",
+    "keep": "zrazy-wolowe-zawijane-z-kasza-gryczana",
+    "drop": [
+      "zrazy-z-ogorkiem-kiszonym-i-boczkiem",
+      "rolada-wolowa-z-modra-kapusta"
+    ],
+    "reason": "te same zrazy zawijane, inny dodatek"
+  },
+  {
+    "anchor": "en:ground-meats",
+    "keep": "burgery-wolowe",
+    "drop": [
+      "burgery-z-ogorkiem-konserwowym-i-serem"
+    ],
+    "reason": "ten sam burger"
+  },
+  {
+    "anchor": "en:ground-meats",
+    "keep": "tacos-z-miesem-mielonym",
+    "drop": [
+      "tortille-kukurydziane-z-miesem"
+    ],
+    "reason": "te same tacos"
+  },
+  {
+    "anchor": "en:cornmeal",
+    "keep": "chleb-kukurydziany",
+    "drop": [
+      "chleb-kukurydziany-z-chili",
+      "ciasto-kukurydziane-z-miodem"
+    ],
+    "reason": "ten sam chleb kukurydziany"
+  },
+  {
+    "anchor": "en:red-beans",
+    "keep": "chili-sin-carne",
+    "drop": [
+      "chili-z-kukurydza-i-fasola"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:white-beans",
+    "keep": "fasola-biala-z-tunczykiem-i-cebula",
+    "drop": [
+      "salatka-z-fasola-i-tunczykiem"
+    ],
+    "reason": "fagioli e tonno"
+  },
+  {
+    "anchor": "en:white-beans",
+    "keep": "fasola-biala-na-grzankach-z-szynka",
+    "drop": [
+      "fasola-z-boczkiem-na-grzankach"
+    ],
+    "reason": "beans on toast"
+  },
+  {
+    "anchor": "en:sauerkrauts",
+    "keep": "kapusta-kiszona-z-grochem",
+    "drop": [
+      "groch-z-kapusta-i-boczkiem"
+    ],
+    "reason": "groch z kapustą"
+  },
+  {
+    "anchor": "en:cheeses",
+    "keep": "croque-monsieur",
+    "drop": [
+      "croque-madame"
+    ],
+    "reason": "wariant z jajkiem"
+  },
+  {
+    "anchor": "en:ground-meats",
+    "keep": "spaghetti-bolognese",
+    "drop": [
+      "tagliatelle-z-ragu-bolognese",
+      "fusilli-z-miesem-mielonym-i-pomidorami"
+    ],
+    "reason": "ten sam sos bolognese, inny makaron"
+  },
+  {
+    "anchor": "en:tagliatelle",
+    "keep": "tagliatelle-z-kurczakiem-i-szpinakiem",
+    "drop": [
+      "spaghetti-z-kurczakiem-i-szpinakiem"
+    ],
+    "reason": "inny makaron"
+  },
+  {
+    "anchor": "en:penne",
+    "keep": "penne-z-kurczakiem-w-sosie-pesto",
+    "drop": [
+      "tagliatelle-z-kurczakiem-i-pesto"
+    ],
+    "reason": "inny makaron"
+  },
+  {
+    "anchor": "en:pastas",
+    "keep": "makaron-z-pesto-bazyliowym",
+    "drop": [
+      "fusilli-z-pesto-i-pomidorkami"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:spinachs",
+    "keep": "makaron-ze-szpinakiem-i-gorgonzola",
+    "drop": [
+      "penne-z-gorgonzola-i-szpinakiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:plain-yogurts",
+    "keep": "jajka-po-turecku-z-jogurtem",
+    "drop": [
+      "jogurt-grecki-z-jajkiem-w-koszulce"
+    ],
+    "reason": "çılbır"
+  },
+  {
+    "anchor": "en:cucumbers",
+    "keep": "tarator",
+    "drop": [
+      "zupa-chlodnik-jogurtowy-z-ogorkiem"
+    ],
+    "reason": "tarator"
+  },
+  {
+    "anchor": "en:olives",
+    "keep": "makaron-puttanesca",
+    "drop": [
+      "spaghetti-alla-puttanesca-z-tunczykiem"
+    ],
+    "reason": "wariant"
+  },
+  {
+    "anchor": "en:dried-tomatoes",
+    "keep": "makaron-z-suszonymi-pomidorami-i-kurczakiem",
+    "drop": [
+      "penne-z-kurczakiem-i-suszonymi-pomidorami-w-smietanie"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:chickens",
+    "keep": "kotlet-de-volaille",
+    "drop": [
+      "kotlety-po-kijowsku"
+    ],
+    "reason": "to samo danie pod dwiema nazwami"
+  },
+  {
+    "anchor": "en:buttermilks",
+    "keep": "kurczak-w-maslance-z-goframi",
+    "drop": [
+      "kurczak-w-maslance-z-panierka"
+    ],
+    "reason": "ten sam kurczak w maślance"
+  },
+  {
+    "anchor": "en:chickens",
+    "keep": "pikantne-skrzydelka-buffalo",
+    "drop": [
+      "skrzydelka-z-dipem-z-sera-plesniowego"
+    ],
+    "reason": "buffalo wings z dipem"
+  },
+  {
+    "anchor": "en:beef",
+    "keep": "stek-wolowy-z-maslem-czosnkowym",
+    "drop": [
+      "stek-z-maslem-ziolowym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:chickens",
+    "keep": "rosol-z-kurczaka-z-makaronem",
+    "drop": [
+      "rosol-z-makaronem-jajecznym-domowym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:white-cabbage",
+    "keep": "haluszki-z-kapusta-i-boczkiem",
+    "drop": [
+      "makaron-z-kapusta-i-boczkiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:buckwheat-groats",
+    "keep": "blinis-gryczane-z-lososiem",
+    "drop": [
+      "bliny-ze-smietana-i-lososiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:leeks",
+    "keep": "zupa-serowa-z-porem-i-miesem-mielonym",
+    "drop": [
+      "zupa-z-serkiem-kremowym-i-porem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:green-peas",
+    "keep": "groszek-z-marchewka-na-masle",
+    "drop": [
+      "marchewka-z-groszkiem-i-ziemniakami"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:cucumbers",
+    "keep": "kanapki-z-twarozkiem-i-ogorkiem",
+    "drop": [
+      "twarozek-z-ogorkiem-i-koperkiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:cottage-cheeses",
+    "keep": "serek-wiejski-z-ogorkiem-i-rzodkiewka",
+    "drop": [
+      "serek-wiejski-z-rzodkiewka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:radishes",
+    "keep": "salatka-z-rzodkiewki-ze-smietana",
+    "drop": [
+      "salatka-z-ogorkow-i-rzodkiewki-w-smietanie"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:fermented-creams",
+    "keep": "ciasto-smietanowe-z-wisniami",
+    "drop": [
+      "placek-ze-smietana-i-owocami"
+    ],
+    "reason": "to samo ciasto"
+  },
+  {
+    "anchor": "en:quarks",
+    "keep": "twarozek-z-miodem-i-orzechami",
+    "drop": [
+      "twarozek-z-owocami-i-miodem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:greek-style-yogurts",
+    "keep": "parfait-z-jogurtem-greckim-i-owocami",
+    "drop": [
+      "bowl-z-jogurtem-greckim-i-granola"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:zucchini",
+    "keep": "placki-z-cukinii-z-sosem-jogurtowym",
+    "drop": [
+      "mucver"
+    ],
+    "reason": "mücver to placki z cukinii"
+  },
+  {
+    "anchor": "en:corn-semolinas",
+    "keep": "polenta-z-grzybami",
+    "drop": [
+      "polenta-z-parmezanem-i-grzybami"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:buckwheat-groats",
+    "keep": "kasza-gryczana-z-boczkiem-i-cebula",
+    "drop": [
+      "kasza-gryczana-ze-skwarkami-i-ogorkiem-kiszonym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:quinoa",
+    "keep": "komosa-z-kurczakiem-i-warzywami",
+    "drop": [
+      "bowl-z-komosa-kurczakiem-i-warzywami"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:rices",
+    "keep": "risotto-z-kurczakiem-i-pieczarkami",
+    "drop": [
+      "risotto-pieczone-z-kurczakiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:spinachs",
+    "keep": "szpinak-z-ciecierzyca",
+    "drop": [
+      "ciecierzyca-ze-szpinakiem-i-jajkiem"
+    ],
+    "reason": "espinacas con garbanzos"
+  },
+  {
+    "anchor": "en:lentils",
+    "keep": "soczewica-duszona-z-warzywami",
+    "drop": [
+      "soczewica-z-selerem-naciowym-i-marchewka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:black-beans",
+    "keep": "huevos-rancheros",
+    "drop": [
+      "fasola-z-jajkiem-sadzonym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:canned-corn",
+    "keep": "salatka-z-kukurydza-i-kurczakiem",
+    "drop": [
+      "salatka-z-papryka-kurczakiem-i-kukurydza"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:penne",
+    "keep": "salatka-z-penne-tunczykiem-i-oliwkami",
+    "drop": [
+      "salatka-z-fusilli-i-tunczykiem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:black-beans",
+    "keep": "tacos-z-czarna-fasola",
+    "drop": [
+      "tacos-z-czerwona-kapusta-i-fasola"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:sauerkrauts",
+    "keep": "surowka-z-kiszonej-kapusty",
+    "drop": [
+      "kapusta-kiszona-z-jablkiem-i-marchewka"
+    ],
+    "reason": "ta sama surówka"
+  },
+  {
+    "anchor": "en:beetroot",
+    "keep": "kotlety-z-burakow-i-kaszy",
+    "drop": [
+      "burgery-z-buraka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:celery-stalk",
+    "keep": "zupa-krem-z-selera-naciowego",
+    "drop": [
+      "zupa-z-selera-naciowego-i-ziemniakow"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "pl:korzen-pietruszki",
+    "keep": "zupa-krem-z-pietruszki",
+    "drop": [
+      "zupa-pietruszkowa-z-grzankami"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:camemberts",
+    "keep": "camembert-pieczony-z-zurawina",
+    "drop": [
+      "camembert-zapiekany-z-miodem-i-rozmarynem"
+    ],
+    "reason": "ten sam pieczony camembert"
+  },
+  {
+    "anchor": "en:sausages",
+    "keep": "zurek-z-kielbasa-i-jajkiem",
+    "drop": [
+      "zurek-ze-smietana-i-jajkiem"
+    ],
+    "reason": "ten sam żurek"
+  },
+  {
+    "anchor": "en:smoked-salmons",
+    "keep": "jajecznica-z-lososiem-wedzonym",
+    "drop": [
+      "jajecznica-z-lososiem-i-szczypiorkiem"
+    ],
+    "reason": "jajecznicę robi się z łososia wędzonego"
+  },
+  {
+    "anchor": "en:eggs",
+    "keep": "jajecznica-z-kielbasa",
+    "drop": [
+      "jajecznica-z-kielbasa-i-cebula-na-chlebie"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:cheeses",
+    "keep": "gofry-wytrawne-z-serem-i-szynka",
+    "drop": [
+      "gofry-z-szynka-i-serem"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:tomato-purees",
+    "keep": "pizza-z-salami",
+    "drop": [
+      "pizza-z-salami-i-papryka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:quarks",
+    "keep": "twarozek-z-wedzona-makrela",
+    "drop": [
+      "makrela-wedzona-z-twarozkiem-i-rzodkiewka"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:dried-peas",
+    "keep": "grochowka-z-wedzonka",
+    "drop": [
+      "zupa-grochowa-z-szynka"
+    ],
+    "reason": "ta sama grochówka"
+  },
+  {
+    "anchor": "en:buckwheat-groats",
+    "keep": "blinis-gryczane-z-lososiem",
+    "drop": [
+      "blini-z-lososiem-wedzonym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:basmati-rices",
+    "keep": "kedgeree",
+    "drop": [
+      "kedgeree-z-makrela-wedzona"
+    ],
+    "reason": "wariant ryby"
+  },
+  {
+    "anchor": "en:salmons",
+    "keep": "jajka-w-koszulce-z-lososiem-na-grzance",
+    "drop": [
+      "jajka-po-benedyktynsku-z-lososiem-wedzonym"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:chorizos",
+    "keep": "gulasz-z-ciecierzycy-z-chorizo",
+    "drop": [
+      "zupa-z-ciecierzycy-i-chorizo"
+    ],
+    "reason": "to samo danie"
+  },
+  {
+    "anchor": "en:lettuces",
+    "keep": "salatka-cezar-z-jajkiem",
+    "drop": [
+      "salatka-cezar-z-anchois"
+    ],
+    "reason": "ta sama sałatka cezar"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "code": "5905279893153",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:gluten"
+    ],
+    "brands": "Pastani",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:pastas-and-dumplings",
+      "en:pastas",
+      "en:spaghetti"
+    ],
+    "code": "5905279893153",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-content-unknown",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "pl:Semolina z pszenicy twardej Triticum durum"
+    ],
+    "labels_tags": [
+      "en:vegetarian",
+      "en:vegan"
+    ],
+    "lang": "pl",
+    "product_name": "Makaron Spaghetti",
+    "product_name_pl": "Makaron Spaghetti"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

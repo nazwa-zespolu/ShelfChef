@@ -1,0 +1,125 @@
+{"code": "5900244001199", "name": "Boczek", "query": "boczek", "label": "przetworzony", "note": "azotyn, dym wędzarniczy; nazwa bez słowa „wędzony”"}
+{"code": "5900562368318", "name": "Boczek wędzony surowy", "query": "boczek", "label": "przetworzony", "note": "wędzony"}
+{"code": "5902659896735", "name": "Boczek wędzony", "query": "boczek", "label": "przetworzony", "note": "wędzony"}
+{"code": "5902659896742", "name": "Boczek parzony", "query": "boczek", "label": "przetworzony", "note": "parzony"}
+{"code": "5900562362316", "name": "Boczek surowy wędzony", "query": "boczek", "label": "przetworzony", "note": "wędzony"}
+{"code": "5902659896131", "name": "Boczek wędzony", "query": "boczek", "label": "przetworzony", "note": "wędzony"}
+{"code": "5903345000467", "name": "Boczek Surowy Wędzony", "query": "boczek", "label": "przetworzony", "note": "wędzony"}
+{"code": "8714100666975", "name": "Nudle ostry boczek", "query": "boczek", "label": "niejasny", "inScope": false, "note": "zupka instant"}
+{"code": "02447423", "name": "Dorsz z oliwą i czosnkiem", "query": "dorsz", "label": "niejasny", "note": "mrożony filet z dodatkami do pieczenia?"}
+{"code": "2934790003928", "name": "Dorsz mrożony", "query": "dorsz", "label": "surowy"}
+{"code": "2987197002902", "name": "Dorsz Antlatycki polędwica", "query": "dorsz", "label": "surowy", "note": "kategoria błędnie en:herring"}
+{"code": "5902194104715", "name": "Dorsz czarny mrożony", "query": "dorsz", "label": "surowy"}
+{"code": "2898928005454", "name": "Dorsz Atlantycki", "query": "dorsz", "label": "surowy"}
+{"code": "2934817004570", "name": "Dorsz Atlantycki Z Grenlandii Filet Bez Skóry", "query": "dorsz", "label": "surowy"}
+{"code": "2812283002873", "name": "Dorsz", "query": "dorsz", "label": "surowy"}
+{"code": "5907555230362", "name": "Dorsz Filet Kostka", "query": "dorsz", "label": "surowy"}
+{"code": "20690069", "name": "Piratki Filet z Kurczaka", "query": "filet z kurczaka", "label": "przetworzony", "note": "skład jak wędlina dojrzewająca: glukoza, ekstrakt drożdżowy, kultury starterowe; przekąska"}
+{"code": "20902438", "name": "Filet z piersi kurczaka", "query": "filet z kurczaka", "label": "przetworzony", "note": "nazwa jak surowy filet, skład wędliny dojrzewającej (kultury starterowe)"}
+{"code": "4335619191099", "name": "Filet pieczony z piersi kurczaka", "query": "filet z kurczaka", "label": "przetworzony", "note": "pieczony"}
+{"code": "5901398087459", "name": "Filet Z Kurczaka", "query": "filet z kurczaka", "label": "przetworzony", "note": "danie gotowe z puree i warzywami"}
+{"code": "5903890433437", "name": "High protein grillowany filet z kurczaka z warzywami", "query": "filet z kurczaka", "label": "przetworzony", "note": "grillowany, danie z warzywami"}
+{"code": "4056489811374", "name": "Filet Z Piersi Kurczaka", "query": "filet z kurczaka", "label": "surowy", "note": "tylko nazwa, brak składu"}
+{"code": "5902510276676", "name": "Filet Kurczaka Kawalki", "query": "filet z kurczaka", "label": "surowy", "note": "tylko nazwa"}
+{"code": "5902510276683", "name": "Filet Z Kurczaka", "query": "filet z kurczaka", "label": "surowy", "note": "tylko nazwa"}
+{"code": "4056489185161", "name": "Szynka Filet Z Indyk", "query": "indyk", "label": "przetworzony", "note": "szynka"}
+{"code": "5902479604459", "name": "Indyk maślany", "query": "indyk", "label": "przetworzony", "note": "wędlina; nazwa bez słów przetworzenia"}
+{"code": "5901869019736", "name": "INDYK ze śliwką", "query": "indyk", "label": "niejasny", "note": "udo w sosie śliwkowym: surowe do pieczenia czy gotowe — nie wiadomo"}
+{"code": "5902808181750", "name": "Indyk w sosie maślano-koperkowym", "query": "indyk", "label": "niejasny", "note": "mięso w sosie: surowe do pieczenia czy gotowe — nie wiadomo"}
+{"code": "5902479606507", "name": "Filet wędzony z Piersi indyka", "query": "indyk", "label": "przetworzony", "note": "wędzony"}
+{"code": "4047777188025", "name": "RN KITT Kurczak indyk", "query": "indyk", "label": "niejasny", "inScope": false, "note": "prawdopodobnie karma dla kota"}
+{"code": "2937871003381", "name": "Indyk w Galarecie", "query": "indyk", "label": "przetworzony", "note": "w galarecie"}
+{"code": "5900488341297", "name": "Indyk w Galarecie", "query": "indyk", "label": "przetworzony", "note": "w galarecie"}
+{"code": "2979204005907", "name": "Karkowka Grillowa", "query": "karkówka", "label": "niejasny", "note": "kod ważony; prawdopodobnie surowa marynowana na grill"}
+{"code": "5902474002038", "name": "Karkówka w sosie z warzywami-Rolnik-", "query": "karkówka", "label": "przetworzony", "note": "danie w sosie"}
+{"code": "5904906810372", "name": "Kiełbasa Żywiecka", "query": "kiełbasa", "label": "przetworzony", "note": "kiełbasa"}
+{"code": "5901664003749", "name": "Berlinki Kurczak", "query": "kiełbasa", "label": "przetworzony", "note": "kiełbaski; nazwa „Berlinki” bez słów przetworzenia"}
+{"code": "5900567019727", "name": "Parówki z piersi kurczaka", "query": "kiełbasa", "label": "przetworzony", "note": "parówki"}
+{"code": "4056489284123", "name": "Kiełbasa Żywiecka Premium", "query": "kiełbasa", "label": "przetworzony", "note": "kiełbasa"}
+{"code": "5902160643156", "name": "Morlińska z szynki", "query": "kiełbasa", "label": "przetworzony", "note": "kiełbasa; nazwa „Morlińska” bez słów przetworzenia"}
+{"code": "5906245777965", "name": "Kiełbasa krakowska", "query": "kiełbasa", "label": "przetworzony", "note": "kiełbasa"}
+{"code": "5906245780422", "name": "Kabanosy z wędzarni", "query": "kiełbasa", "label": "przetworzony", "note": "kabanosy; nazwa bez słów przetworzenia"}
+{"code": "5908311709566", "name": "Kiełbasa Morlińska z piersią z kurczaka", "query": "kiełbasa", "label": "przetworzony", "note": "kiełbasa"}
+{"code": "5906730621100", "name": "Łosoś wędzony na zimno", "query": "łosoś wędzony", "label": "przetworzony", "note": "wędzony"}
+{"code": "4056489619499", "name": "Łosoś atlantycki", "query": "łosoś wędzony", "label": "niejasny", "note": "nazwa jak surowy, tagi en:smoked-salmons, brak składu"}
+{"code": "5906730601058", "name": "Łosoś Wędzony Plastrowany", "query": "łosoś wędzony", "label": "przetworzony", "note": "wędzony"}
+{"code": "5906730621131", "name": "Łosoś Plastry", "query": "łosoś wędzony", "label": "przetworzony", "note": "plastry łososia od producenta wędzonek; nazwa bez słowa „wędzony”"}
+{"code": "5903475410129", "name": "łosoś wędzony koral", "query": "łosoś wędzony", "label": "przetworzony", "note": "wędzony"}
+{"code": "5903475460131", "name": "Łosoś wędzony na gorąco dymem z drewna bukowego", "query": "łosoś wędzony", "label": "przetworzony", "note": "wędzony"}
+{"code": "2098765853199", "name": "Łosoś atlantycki", "query": "łosoś wędzony", "label": "przetworzony", "note": "nazwa jak surowy; mrożony, ale sól w składzie = solony/wędzony; tagi en:smoked-salmons"}
+{"code": "5903475450132", "name": "Łosoś wędzony na gorąco dymem drewna bukowego", "query": "łosoś wędzony", "label": "przetworzony", "note": "wędzony"}
+{"code": "5903895631913", "name": "Łosoś kawałki w sosie pomidorowym", "query": "łosoś", "label": "przetworzony", "note": "konserwa w sosie"}
+{"code": "5906730621148", "name": "Łosoś atlantycki marynowany plastry", "query": "łosoś", "label": "przetworzony", "note": "marynowany, gotowy do jedzenia"}
+{"code": "5909000858619", "name": "Mięso mielone", "query": "mięso mielone", "label": "surowy"}
+{"code": "20375775", "name": "Mięso mielone z indyka", "query": "mięso mielone", "label": "surowy", "note": "kategoria błędnie en:minced-turkey-ham / en:prepared-meats"}
+{"code": "4056489059622", "name": "Mięso Mielone Z Fileta Z Piersi Indyka", "query": "mięso mielone", "label": "surowy"}
+{"code": "5902487127483", "name": "Mięso mielone z fileta z piersi kurczaka", "query": "mięso mielone", "label": "surowy"}
+{"code": "5900378091608", "name": "Mięso Mielone Z Kurczaka Świeże", "query": "mięso mielone", "label": "surowy", "note": "skład: tylko mięso"}
+{"code": "5903282202719", "name": "mięso mielone z łopatki wieprzowej i wołowiny", "query": "mięso mielone", "label": "surowy", "note": "skład: tylko mięso"}
+{"code": "5903282203150", "name": "Mięso Mielone Wołoww", "query": "mięso mielone", "label": "surowy"}
+{"code": "5903282200364", "name": "Mięso Mielone Z Łopatki Wieprzowej", "query": "mięso mielone", "label": "surowy"}
+{"code": "4056489810612", "name": "Pork sausages", "query": "parówki", "label": "przetworzony", "note": "parówki, nazwa po angielsku"}
+{"code": "5908230515903", "name": "Parówki z fileta", "query": "parówki", "label": "przetworzony", "note": "parówki"}
+{"code": "5908230529290", "name": "Parowki Z Fileta Z Indyka", "query": "parówki", "label": "przetworzony", "note": "parówki"}
+{"code": "4056489180647", "name": "Parówki", "query": "parówki", "label": "przetworzony", "note": "parówki; kategoria błędnie bułki do hot-dogów, składnik to śmieci"}
+{"code": "4056489120520", "name": "PIKOK parówki z filetem kurczaka", "query": "parówki", "label": "przetworzony", "note": "parówki"}
+{"code": "5908226814751", "name": "Parówki z szynki", "query": "parówki", "label": "przetworzony", "note": "parówki"}
+{"code": "5900562304736", "name": "Parówki drobiowe", "query": "parówki", "label": "przetworzony", "note": "parówki"}
+{"code": "5907701808186", "name": "Parówki specjałki", "query": "parówki", "label": "przetworzony", "note": "parówki"}
+{"code": "5900196011369", "name": "Pieczona Pierś Z Kurczaka", "query": "pierś z kurczaka", "label": "przetworzony", "note": "pieczona, azotyn"}
+{"code": "5900196011574", "name": "Pierś pieczona", "query": "pierś z kurczaka", "label": "przetworzony", "note": "pieczona, azotyn"}
+{"code": "5906598603195", "name": "Pierś z kurczaka", "query": "pierś z kurczaka", "label": "przetworzony", "note": "konserwa"}
+{"code": "8585002465382", "name": "Soczysta pierś z kurczaka", "query": "pierś z kurczaka", "label": "niejasny", "inScope": false, "note": "przyprawa do kurczaka, nie mięso"}
+{"code": "5900196011727", "name": "Pierś pieczona z kurczaka gyros", "query": "pierś z kurczaka", "label": "przetworzony", "note": "pieczona"}
+{"code": "4065059013889", "name": "Pierś Pieczona Z Kurczaka", "query": "pierś z kurczaka", "label": "przetworzony", "note": "pieczona"}
+{"code": "5906245788046", "name": "Pierś Pieczona Z Kurczaka", "query": "pierś z kurczaka", "label": "przetworzony", "note": "pieczona"}
+{"code": "2945660004471", "name": "pierś z kurczaka", "query": "pierś z kurczaka", "label": "surowy", "note": "kod ważony w sklepie, tylko nazwa"}
+{"code": "5906190372697", "name": "Polędwica Wiejska Sadecka", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "5900331602155", "name": "Polędwica drobiowa", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "4335619094529", "name": "Polędwica Z Piersi Kurczaka", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "5900562485213", "name": "POLĘDWICA SOPOCKA", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "4056489282631", "name": "Polędwica Z Piersi Kurczaka", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "4335619094581", "name": "Polędwica Sopocka", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "5904123526391", "name": "Polędwica Suszona", "query": "polędwica", "label": "przetworzony", "note": "wędlina suszona"}
+{"code": "5906190372550", "name": "Polędwica Harnasia Tradycyjna", "query": "polędwica", "label": "przetworzony", "note": "wędlina"}
+{"code": "5900084239608", "name": "Pstrąg przyprawa", "query": "pstrąg", "label": "niejasny", "inScope": false, "note": "przyprawa do ryb"}
+{"code": "5908258356335", "name": "Pasta Pstrąg Wędzony", "query": "pstrąg", "label": "przetworzony", "note": "pasta"}
+{"code": "2974230002845", "name": "Pstrąg tęczowy filet", "query": "pstrąg", "label": "surowy"}
+{"code": "5900335020788", "name": "Pstrąg łososiowy", "query": "pstrąg", "label": "surowy", "note": "tylko nazwa"}
+{"code": "4063367018657", "name": "Pstrąg tęczowy, wędzony na zimno w plastrach", "query": "pstrąg", "label": "przetworzony", "note": "wędzony"}
+{"code": "5905784356808", "name": "Pstrąg Łososiowy", "query": "pstrąg", "label": "surowy", "note": "tylko nazwa"}
+{"code": "2974236004614", "name": "Świeży pstrąg tęczowy łososiowy filet", "query": "pstrąg", "label": "surowy", "note": "skład: tylko ryba"}
+{"code": "5901576051616", "name": "Pstrąg łososiowy wędzony w plastrach", "query": "pstrąg", "label": "przetworzony", "note": "wędzony"}
+{"code": "5906245780330", "name": "Schab Wędzony na wiśniowo", "query": "schab", "label": "przetworzony", "note": "wędzony; tagi tylko en:pork-loin"}
+{"code": "5900562431913", "name": "Schab wędzony", "query": "schab", "label": "przetworzony", "note": "wędzony"}
+{"code": "5906190374868", "name": "Schab z beskidzkiej wędzarni", "query": "schab", "label": "przetworzony", "note": "z wędzarni"}
+{"code": "5900562588518", "name": "Schab ciemno wędzony", "query": "schab", "label": "przetworzony", "note": "wędzony"}
+{"code": "4056489716686", "name": "Schab wędzony wiśnią", "query": "schab", "label": "przetworzony", "note": "wędzony"}
+{"code": "4335619094628", "name": "Schab wędzony dymem czereśniowym", "query": "schab", "label": "przetworzony", "note": "wędzony"}
+{"code": "5908226815017", "name": "Wędzony Schab 100% polskiego mięsa", "query": "schab", "label": "przetworzony", "note": "wędzony"}
+{"code": "8410843138013", "name": "Schab marynowany", "query": "schab", "label": "niejasny", "note": "marynowany: surowy do pieczenia czy wędlina — nie wiadomo"}
+{"code": "4056489063513", "name": "Szynka wieprzowa", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "5900567015613", "name": "Szynka eksportowa", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "4056489785194", "name": "Wegańskie plastry kanapkowe", "query": "szynka", "label": "niejasny", "inScope": false, "note": "wegański zamiennik"}
+{"code": "5901869020749", "name": "Szynka z indyka", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "5900196004026", "name": "Szynka delikatesowa z kurcząt", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "20481131", "name": "Szynka Konserwowa", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "5900244025621", "name": "Szynka konserwowa z galaretką", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "5900562460111", "name": "Szynka Zawędzana", "query": "szynka", "label": "przetworzony", "note": "szynka"}
+{"code": "5903895632491", "name": "Tuńczyk w stylu Mexicana z warzywami", "query": "tuńczyk", "label": "przetworzony", "note": "sałatka z tuńczykiem"}
+{"code": "5903895637786", "name": "Tuńczyk jednolity w oliwie z oliwek", "query": "tuńczyk", "label": "przetworzony", "note": "konserwa"}
+{"code": "5900344201109", "name": "Tuńczyk w sosie własnym", "query": "tuńczyk", "label": "przetworzony", "note": "konserwa"}
+{"code": "5903895020014", "name": "Tuńczyk kawałki w oleju roślinnym.", "query": "tuńczyk", "label": "przetworzony", "note": "konserwa"}
+{"code": "5903895020021", "name": "Tuńczyk kawałki w sosie własnym", "query": "tuńczyk", "label": "przetworzony", "note": "konserwa"}
+{"code": "5906190725264", "name": "Tuńczyk Jednolity w Oleju Słonecznikowym", "query": "tuńczyk", "label": "przetworzony", "note": "konserwa"}
+{"code": "5903895632507", "name": "Tuńczyk w stylu Americana z warzywami", "query": "tuńczyk", "label": "przetworzony", "note": "sałatka z tuńczykiem"}
+{"code": "5906190725271", "name": "Tuńczyk Jednolity W Sosie Własnym", "query": "tuńczyk", "label": "przetworzony", "note": "konserwa"}
+{"code": "2945853005926", "name": "Udko Z Kurczaka", "query": "udko z kurczaka", "label": "surowy", "note": "kod ważony w sklepie"}
+{"code": "5901384502775", "name": "Japońska wołowina smak wasabi", "query": "wołowina", "label": "niejasny", "inScope": false, "note": "zupka instant"}
+{"code": "5900562548000", "name": "Tatar z udźca wołowego premium", "query": "wołowina", "label": "niejasny", "note": "tatar: surowa wołowina doprawiona, gotowa do jedzenia"}
+{"code": "5900562533143", "name": "Mięso wołowe na gulasz", "query": "wołowina", "label": "surowy"}
+{"code": "5901384505769", "name": "Makaron o smaku wołowina teriyaki", "query": "wołowina", "label": "niejasny", "inScope": false, "note": "zupka instant"}
+{"code": "5906190375674", "name": "Gulasz Wołowy", "query": "wołowina", "label": "przetworzony", "note": "danie gotowe"}
+{"code": "5900562509209", "name": "Tatar wołowy", "query": "wołowina", "label": "przetworzony", "note": "tatar z azotynem i wodą"}
+{"code": "5903111916411", "name": "Wołowina w sosie własnym", "query": "wołowina", "label": "przetworzony", "note": "konserwa"}
+{"code": "24567497", "name": "Wołowina wyborna", "query": "wołowina", "label": "przetworzony", "note": "konserwa"}

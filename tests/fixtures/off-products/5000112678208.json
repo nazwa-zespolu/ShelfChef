@@ -1,0 +1,57 @@
+{
+  "code": "5000112678208",
+  "product": {
+    "additives_tags": [
+      "en:e150d",
+      "en:e290",
+      "en:e950",
+      "en:e951",
+      "en:e952"
+    ],
+    "allergens_tags": [],
+    "brands": "Coca cola zero",
+    "categories_tags": [
+      "en:beverages-and-beverages-preparations",
+      "en:beverages",
+      "en:non-alcoholic-beverages",
+      "en:soft-drinks",
+      "en:artificially-sweetened-beverages",
+      "en:carbonated-drinks",
+      "en:flavoured-soft-drinks",
+      "en:diet-beverages",
+      "en:sodas",
+      "en:colas",
+      "en:diet-sodas",
+      "en:diet-cola-soft-drink"
+    ],
+    "code": "5000112678208",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:maybe-vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:e950",
+      "en:e951",
+      "en:water",
+      "en:e150d",
+      "en:folic-acid",
+      "en:folate",
+      "en:vitamins",
+      "en:sodium-citrate",
+      "en:sodium",
+      "en:minerals",
+      "en:caffeine-flavour",
+      "en:flavouring",
+      "en:natural-flavouring",
+      "en:e290",
+      "en:e952"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Coca Cola Zero",
+    "product_name_pl": "Coca Cola Zero"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}
