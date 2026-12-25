@@ -1,0 +1,31 @@
+{
+  "code": "5907069000017",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [],
+    "brands": "Diamant",
+    "categories_tags": [
+      "en:sweeteners",
+      "en:sugars",
+      "en:granulated-sugars"
+    ],
+    "code": "5907069000017",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:maybe-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:white-sugar",
+      "en:sugar",
+      "en:disaccharide",
+      "en:added-sugar"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Cukier Biały",
+    "product_name_pl": "Cukier Biały"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

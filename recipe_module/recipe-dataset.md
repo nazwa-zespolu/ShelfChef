@@ -782,7 +782,7 @@ Hipoteza sprawdzona 2026-12-09 na 118 polskich produktach mięsnych i rybnych z 
 
 - Mocny sygnał: przy potwierdzeniu pierwszego skanu (sekcja 3) podpowiedzią jest „przetworzony”, pozycja surowa nie jest proponowana.
 - Słaby sygnał: pytanie bez domyślnej odpowiedzi. Fosforany bywają w surowym drobiu nastrzykiwanym solanką, który do przepisu nadal jest surowym mięsem.
-- Brak sygnałów przy braku składu i kategorii (ok. ⅓ mięsa i ryb w próbce): też pytanie bez domyślnej odpowiedzi, a nie „surowy”.
+- Brak sygnałów przy braku składu i kategorii (ok. ⅓ mięsa i ryb w próbce): też pytanie bez domyślnej odpowiedzi, a nie „surowy”. Wyjątek (2026-12-24): nazwa zawiera `surow` („Łosoś surowy filet”) — wtedy podpowiedzią jest „surowy”. Słowo działa tylko przy braku sygnałów przetworzenia, więc „boczek surowy wędzony” zostaje przetworem.
 - Reguła tylko podpowiada odpowiedź przy potwierdzeniu, niczego nie odrzuca po cichu, więc fałszywy alarm kosztuje jedno stuknięcie.
 
 **Liczenie składników.** `ingredients_tags` zawiera każdy składnik razem z przodkami (`en:chicken-breast-fillet`, `en:chicken-fillet`, `en:chicken-meat`, `en:poultry`), a `ingredients_n` liczy też podskładniki — oba zawyżają liczbę. Liczyć trzeba liście: tagi, które nie są przodkiem innego tagu z listy według taksonomii `ingredients.json`. Pomija się liście pod `en:meat`, `en:fish`, `en:seafood`, `en:poultry`, `en:salt` i klasy funkcyjne dodatków (`en:preservative` itp.). Aplikacja nie potrzebuje całej taksonomii (3,8 MB) — wystarczy mała lista tagów wyliczona w potoku.
@@ -900,7 +900,7 @@ Kolumna „Tagi” pokazuje tylko najbardziej szczegółowe tagi z taksonomii. �
 | 8008912770464 | Pasta di Gragnano P.G.I. Rigatoni | `en:dry-pastas` | tagi |
 | 5901044020434 | Sos tysiąca wysp | `en:thousand-island-dressings` | poza słownikiem (produkt złożony) |
 | 5901044027549 | Ketchup premium sycylijski KETO do pizzy | `en:tomato-ketchup` | tagi; ma też `en:tomato-sauces` |
-| 5900783009960 | Pudliszki Tomatpuré | `en:tomato-purees`, śmieć `en:Dagligvarer` | tagi; sprawdzić: przecier czy koncentrat |
+| 5900783009960 | Pudliszki Tomatpuré | `en:tomato-purees`, śmieć `en:Dagligvarer` | **błędny tag**: to koncentrat (`product_name_pl` „Koncentrat Pomidorowy”, duńskie „tomatpuré”); nazwa to poprawia |
 | 5900120010277 | Mleko 1,5% bez laktozy | `en:lactose-free-milk`, `en:uht-milks` | tagi |
 | 5000112678208 | Coca Cola Zero | `en:diet-cola-soft-drink` | nie-składnik |
 | 5905118086296 | Sriracha | `en:hot-sauces` | tagi (węzeł niejednoznaczny) |

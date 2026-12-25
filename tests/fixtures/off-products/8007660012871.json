@@ -1,0 +1,45 @@
+{
+  "code": "8007660012871",
+  "product": {
+    "additives_tags": [
+      "en:e250",
+      "en:e301"
+    ],
+    "allergens_tags": [],
+    "brands": "GustoBello",
+    "categories_tags": [
+      "en:meats-and-their-products",
+      "en:meats",
+      "en:pork-and-its-products",
+      "en:pork"
+    ],
+    "code": "8007660012871",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:pork-meat",
+      "en:animal",
+      "en:meat",
+      "en:pork",
+      "en:salt",
+      "en:dextrose",
+      "en:added-sugar",
+      "en:monosaccharide",
+      "en:glucose",
+      "en:flavouring",
+      "en:antioxidant",
+      "en:preservative",
+      "en:e301",
+      "en:e250"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Prosciutto Cotto",
+    "product_name_pl": "Prosciutto Cotto"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

@@ -1,0 +1,25 @@
+{
+  "code": "5904378647599",
+  "product": {
+    "allergens_tags": [],
+    "brands": "Biedronka, GustoBello",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:vegetables-based-foods",
+      "en:dried-products",
+      "en:tomatoes-and-their-products",
+      "en:dried-plant-based-foods",
+      "en:dried-vegetables",
+      "en:dried-tomatoes"
+    ],
+    "code": "5904378647599",
+    "lang": "en",
+    "product_name": "Dried tomatoes",
+    "product_name_pl": "Pomidory suszone"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

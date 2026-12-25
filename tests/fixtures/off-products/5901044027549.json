@@ -1,0 +1,55 @@
+{
+  "code": "5901044027549",
+  "product": {
+    "additives_tags": [
+      "en:e955"
+    ],
+    "allergens_tags": [],
+    "brands": "Roleski",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:condiments",
+      "en:vegetables-based-foods",
+      "en:tomatoes-and-their-products",
+      "en:sauces",
+      "en:tomato-sauces",
+      "en:ketchup",
+      "en:tomato-ketchup"
+    ],
+    "code": "5901044027549",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:tomato",
+      "en:vegetable",
+      "en:fruit-vegetable",
+      "en:apple-vinegar",
+      "en:vinegar",
+      "en:himalayan-salt",
+      "en:salt",
+      "en:condiment",
+      "en:sweetener",
+      "en:e955"
+    ],
+    "labels_tags": [
+      "en:vegetarian",
+      "en:european-vegetarian-union",
+      "en:vegan",
+      "en:european-vegetarian-union-vegan",
+      "en:keto",
+      "en:no-added-sugar",
+      "pl:Z octem jabłkowym"
+    ],
+    "lang": "pl",
+    "product_name": "Ketchup premium sycylijski KETO do pizzy",
+    "product_name_pl": "Ketchup premium sycylijski KETO do pizzy"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

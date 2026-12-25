@@ -1,0 +1,53 @@
+{
+  "code": "5902659896735",
+  "product": {
+    "additives_tags": [
+      "en:e316",
+      "en:e325",
+      "en:e451"
+    ],
+    "allergens_tags": [],
+    "brands": "Morliny",
+    "categories_tags": [
+      "en:meats-and-their-products",
+      "en:pork-and-its-products",
+      "en:prepared-meats",
+      "en:prepared-pork-meats",
+      "en:cured-pork-meats",
+      "en:raw-cured-meats",
+      "en:bacon"
+    ],
+    "code": "5902659896735",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:bacon",
+      "en:pork-meat",
+      "en:meat",
+      "en:pork",
+      "en:animal",
+      "en:e325",
+      "en:salt",
+      "en:e451",
+      "en:e316",
+      "en:natural-flavouring",
+      "en:flavouring",
+      "en:smoke-flavouring",
+      "en:microbial-culture",
+      "en:ferment",
+      "pl:azot sodu"
+    ],
+    "labels_tags": [
+      "en:made-in-poland",
+      "pl:produkt-polski"
+    ],
+    "lang": "en",
+    "product_name": "Boczek wędzony",
+    "product_name_pl": "Boczek wędzony"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

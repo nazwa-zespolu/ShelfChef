@@ -1,0 +1,38 @@
+{
+  "code": "5901576051616",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:fish"
+    ],
+    "brands": "Fisher King",
+    "categories_tags": [
+      "en:seafood",
+      "en:fishes-and-their-products",
+      "en:fishes",
+      "en:fatty-fishes",
+      "en:trouts",
+      "en:smoked-fishes",
+      "en:salmon-trout"
+    ],
+    "code": "5901576051616",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:non-vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:rainbow-trout",
+      "en:fish",
+      "en:oily-fish",
+      "en:trout",
+      "en:salt"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Pstrąg łososiowy wędzony w plastrach",
+    "product_name_pl": "Pstrąg łososiowy wędzony w plastrach"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

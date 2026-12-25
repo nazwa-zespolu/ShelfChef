@@ -1,0 +1,50 @@
+{
+  "code": "5900049816608",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:eggs",
+      "en:gluten"
+    ],
+    "brands": "Lubella, Maspex",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:pastas-and-dumplings",
+      "en:pastas",
+      "en:noodles",
+      "en:egg-pastas",
+      "en:egg-noodles"
+    ],
+    "code": "5900049816608",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:durum-wheat-flour",
+      "en:wheat-flour",
+      "en:cereal-flour",
+      "en:wheat",
+      "en:flour",
+      "en:cereal",
+      "en:free-range-eggs",
+      "en:egg",
+      "en:whole-egg",
+      "en:condiment",
+      "en:turmeric-powder",
+      "en:turmeric",
+      "en:spice"
+    ],
+    "labels_tags": [
+      "en:free-range",
+      "en:free-range-eggs"
+    ],
+    "lang": "pl",
+    "product_name": "5-jajeczna Krajanka",
+    "product_name_pl": "5-jajeczna Krajanka"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

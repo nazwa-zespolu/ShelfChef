@@ -1,0 +1,23 @@
+{
+  "code": "5904142000018",
+  "product": {
+    "allergens_tags": [],
+    "brands": "PZZ Kraków",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:cereals-and-potatoes",
+      "en:cereals-and-their-products",
+      "en:flours",
+      "en:cereal-flours",
+      "en:wheat-flours"
+    ],
+    "code": "5904142000018",
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Mąka pszenna tortowa",
+    "product_name_pl": "Mąka pszenna tortowa"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

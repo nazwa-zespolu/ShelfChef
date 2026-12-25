@@ -1,0 +1,50 @@
+{
+  "code": "80042532",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [],
+    "brands": "Mutti",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:vegetable-based-foods-and-beverages",
+      "en:canned-foods",
+      "en:condiments",
+      "en:vegetables-based-foods",
+      "en:canned-plant-based-foods",
+      "en:tomatoes-and-their-products",
+      "en:canned-tomato-products",
+      "en:cooking-helpers",
+      "en:sauces",
+      "en:concentrated-tomato-products",
+      "en:tomato-sauces",
+      "en:tomato-pastes",
+      "en:Groceries"
+    ],
+    "code": "80042532",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:tomato",
+      "en:fruit-vegetable",
+      "en:vegetable",
+      "en:salt"
+    ],
+    "labels_tags": [
+      "en:no-gluten",
+      "en:nutriscore",
+      "en:green-dot",
+      "en:made-in-italy",
+      "en:metal-recycles-forever"
+    ],
+    "lang": "es",
+    "product_name": "Concentrado de tomate",
+    "product_name_pl": ""
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

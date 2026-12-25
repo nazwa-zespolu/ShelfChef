@@ -1,0 +1,25 @@
+{
+  "code": "5904754574907",
+  "product": {
+    "allergens_tags": [],
+    "brands": "Bez Mięsny",
+    "categories_tags": [
+      "en:meats-and-their-products",
+      "en:prepared-meats",
+      "en:sausages"
+    ],
+    "code": "5904754574907",
+    "ingredients_analysis_tags": [
+      "en:vegan",
+      "en:vegetarian"
+    ],
+    "labels_tags": [
+      "en:vegetarian",
+      "en:vegan"
+    ],
+    "lang": "en",
+    "product_name": "Bezmięsne parówki"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

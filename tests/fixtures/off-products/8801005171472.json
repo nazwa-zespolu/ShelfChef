@@ -1,0 +1,57 @@
+{
+  "code": "8801005171472",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:gluten",
+      "en:soybeans"
+    ],
+    "brands": "Sempio, Sempio Korea, Sempui",
+    "categories_tags": [
+      "en:condiments",
+      "en:sauces",
+      "en:hot-sauces",
+      "ko:고추장"
+    ],
+    "code": "8801005171472",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+    ],
+    "ingredients_tags": [
+      "de:Fermentierte Reispaste",
+      "en:glucose-syrup",
+      "en:added-sugar",
+      "en:monosaccharide",
+      "en:glucose",
+      "de:scharfes Paprikapulver",
+      "en:water",
+      "en:soya-bean-paste",
+      "en:vegetable",
+      "en:legume",
+      "en:pulse",
+      "en:soya",
+      "en:soya-bean",
+      "en:alcohol",
+      "en:salt",
+      "en:wheat",
+      "en:cereal",
+      "en:condiment",
+      "en:garlic",
+      "en:root-vegetable",
+      "en:onion-family-vegetable",
+      "en:rice",
+      "en:wheat-gluten",
+      "en:gluten",
+      "en:yeast-extract",
+      "en:yeast",
+      "en:maltodextrin"
+    ],
+    "labels_tags": [],
+    "lang": "de",
+    "product_name": "Gochujang"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

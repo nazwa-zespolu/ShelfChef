@@ -1,0 +1,19 @@
+{
+  "code": "5905279893269",
+  "product": {
+    "allergens_tags": [],
+    "brands": "Pastani",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:pastas-and-dumplings",
+      "en:pastas"
+    ],
+    "code": "5905279893269",
+    "lang": "en",
+    "product_name": "makaron Penne",
+    "product_name_pl": "Makaron Penne"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

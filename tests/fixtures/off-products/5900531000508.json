@@ -1,0 +1,42 @@
+{
+  "code": "5900531000508",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:milk"
+    ],
+    "brands": "Piątnica",
+    "categories_tags": [
+      "en:dairies",
+      "en:fermented-foods",
+      "en:fermented-milk-products",
+      "en:cheeses",
+      "en:cream-cheeses"
+    ],
+    "code": "5900531000508",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-free",
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "ingredients_tags": [
+      "en:cream-cheese",
+      "en:cheese",
+      "en:dairy",
+      "en:salt",
+      "en:milk-proteins",
+      "en:animal-protein",
+      "en:protein",
+      "en:milk",
+      "en:smetana",
+      "en:sour-cream",
+      "en:cream"
+    ],
+    "labels_tags": [],
+    "lang": "pl",
+    "product_name": "Twój Smak Serek śmietankowy",
+    "product_name_pl": "Twój Smak Serek śmietankowy"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

@@ -1,0 +1,40 @@
+{
+  "code": "5900120010277",
+  "product": {
+    "additives_tags": [],
+    "allergens_tags": [
+      "en:milk"
+    ],
+    "brands": "Mleczna Dolina",
+    "categories_tags": [
+      "en:dairies",
+      "en:milks-liquid-and-powder",
+      "en:milks",
+      "en:homogenized-milks",
+      "en:pasteurised-products",
+      "en:uht-milks",
+      "en:cow-milks",
+      "en:lactose-free-milk"
+    ],
+    "code": "5900120010277",
+    "ingredients_analysis_tags": [
+      "en:palm-oil-content-unknown",
+      "en:vegan-status-unknown",
+      "en:vegetarian-status-unknown"
+    ],
+    "ingredients_tags": [
+      "pl:mleko-uht-bez-laktozy-częściowo-odtłuszczone"
+    ],
+    "labels_tags": [
+      "en:no-gmos",
+      "en:fsc",
+      "en:no-lactose",
+      "en:fsc-mix"
+    ],
+    "lang": "pl",
+    "product_name": "Mleko 1,5% bez laktozy",
+    "product_name_pl": "Mleko 1,5% bez laktozy"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

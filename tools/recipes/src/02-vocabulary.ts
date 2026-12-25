@@ -591,8 +591,11 @@ function cmdAdd() {
 // ---------------------------------------------------------------------------
 // upsert: punktowe zmiany w drafcie z pliku w data/changes/ (zapisany ślad decyzji).
 // Plik: { "remove": [id…], "entries": [{ "branch": "...", "e": <ShortEntry> }…],
-//         "patch": [{ "id": "...", "addExcludeTags": [...], "addExcludeWords": [...] }…] }.
+//         "patch": [{ "id": "...", "addExcludeTags": [...], "addExcludeWords": [...],
+//                     "addForms": [...], "removeForms": [...], "addSynonyms": [...], "removeSynonyms": [...] }…] }.
 // Pozycja o tym samym id zostaje zastąpiona (offIngredient zachowany, jeśli plik go nie podaje).
+// addForms dostają też wersje bez polskich znaków; removeForms usuwa formę razem z jej wersją bez polskich znaków
+// (inne akcenty, np. „tomatpuré” → „tomatpure”, trzeba podać osobno).
 // ---------------------------------------------------------------------------
 function cmdUpsert() {
   const file = process.argv[3];
@@ -601,7 +604,15 @@ function cmdUpsert() {
   const json = JSON.parse(readFileSync(file, "utf8")) as {
     remove?: string[];
     entries: { branch: string; e: unknown }[];
-    patch?: { id: string; addExcludeTags?: string[]; addExcludeWords?: string[] }[];
+    patch?: {
+      id: string;
+      addExcludeTags?: string[];
+      addExcludeWords?: string[];
+      addForms?: string[];
+      removeForms?: string[];
+      addSynonyms?: string[];
+      removeSynonyms?: string[];
+    }[];
   };
   let draft = readDraft();
   for (const id of json.remove ?? []) {
@@ -622,6 +633,10 @@ function cmdUpsert() {
     if (!d) throw new Error(`patch: ${p.id} not in draft`);
     d.excludeTags = [...new Set([...d.excludeTags, ...(p.addExcludeTags ?? [])])];
     d.excludeWords = [...new Set([...d.excludeWords, ...(p.addExcludeWords ?? [])])];
+    const drop = new Set(withAscii(p.removeForms ?? []));
+    d.formsPl = withAscii([...d.formsPl.filter((f) => !drop.has(f)), ...(p.addForms ?? [])]);
+    const dropSyn = new Set(p.removeSynonyms ?? []);
+    d.synonymsPl = [...new Set([...d.synonymsPl.filter((x) => !dropSyn.has(x)), ...(p.addSynonyms ?? [])])];
   }
   writeFileSync(DRAFT, draft.map((d) => JSON.stringify(d)).join("\n") + "\n");
   console.log(`upsert: -${json.remove?.length ?? 0} +${json.entries.length} → draft ${draft.length} entries`);
