@@ -110,7 +110,9 @@ describe('UI: Product photo preview in the existing native modal', () => {
         })),
       },
     } as unknown as GestureResponderEvent;
-    await act(async () => config[name]!(event, {} as PanResponderGestureState));
+    await act(async () => {
+      config[name]!(event, {} as PanResponderGestureState);
+    });
   };
   const imageTransform = () => {
     const transforms = renderer!.root.findByProps({

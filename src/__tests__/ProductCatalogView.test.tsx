@@ -118,7 +118,7 @@ describe('UI: ProductCatalogView', () => {
   const hardwareBack = async () => {
     const handler = backHandler.mock.calls.at(-1)?.[1];
     expect(handler).toBeDefined();
-    await act(async () => { expect(handler!()).toBe(true); });
+    await act(async () => { expect(handler!({type: 'hardwareBackPress', timeStamp: 0})).toBe(true); });
   };
   const deleteConfirmation = () => {
     return renderer!.root.findByProps({testID: 'catalog-delete-confirm'}).props.onPress as () => void;

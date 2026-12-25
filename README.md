@@ -1,19 +1,20 @@
 # ShelfChef - Instrukcja Uruchamiania
 
-Aplikacja (`src/`) to projekt **Expo SDK 56** (React Native 0.85) z _Continuous Native Generation_:
+Aplikacja (`src/`) to projekt **Expo SDK 58** (React Native 0.88, React 19.3) z _Continuous Native Generation_:
 foldery `src/android` i `src/ios` nie są w repozytorium — generuje je Expo na podstawie `src/app.json`
 i pluginów z `src/plugins/`. Ustawienia natywne (identyfikatory, uprawnienia, ikona, orientacja)
 zmieniaj w `src/app.json`, nie w wygenerowanych plikach.
 
-Aplikacja korzysta z bibliotek natywnych spoza Expo Go, dlatego działa w **development buildzie**
-(`expo-dev-client`), a nie w aplikacji Expo Go. Szczegóły: [`src/README.md`](src/README.md).
+Na co dzień aplikacja działa w **development buildzie** (`expo-dev-client`). Wszystkie biblioteki
+natywne pochodzą z Expo SDK, więc da się ją też szybko uruchomić w aplikacji Expo Go
+(`npx expo start --go`). Szczegóły: [`src/README.md`](src/README.md).
 
 ## 1. Pierwsze uruchomienie projektu na emulatorze
 
 Tę procedurę wykonaj po raz pierwszy po pobraniu projektu, przy nowym emulatorze lub po instalacji
 biblioteki natywnej.
 
-Wymagany Node.js: **22.13 lub nowszy** z linii 22.x albo 24.3+ (wymaga tego Metro).
+Wymagany Node.js: **22.13 lub nowszy** z linii 22.x, 24.3+ z linii 24.x albo 26+ (wymaga tego Metro).
 
 1.  **Instalacja zależności** (z głównego katalogu repozytorium):
     ```bash
@@ -85,6 +86,13 @@ Raporty pokrycia dla obu zestawów generuje:
 
 ```bash
 npm run test:coverage
+```
+
+Sprawdzenie typów i konfiguracji Expo (z katalogu `src/`):
+
+```bash
+npm run typecheck
+npx expo-doctor
 ```
 
 Raporty HTML znajdują się w `src/coverage/logic/lcov-report/index.html` oraz

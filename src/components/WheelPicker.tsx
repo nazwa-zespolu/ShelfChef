@@ -3,6 +3,7 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   View,
@@ -31,7 +32,7 @@ export default function WheelPicker({
   onInteractionStart,
   onInteractionEnd,
 }: WheelPickerProps) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     const selectedIndex = Math.max(values.indexOf(selectedValue), 0);

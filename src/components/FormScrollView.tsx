@@ -1,11 +1,11 @@
 import React, {useEffect, useRef} from 'react';
-import {KeyboardAvoidingView, Platform, ScrollView, StyleSheet} from 'react-native';
+import {KeyboardAvoidingView, Platform, ScrollView, type ScrollViewInstance, StyleSheet} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {shadowGutters} from '../theme/shadows';
 
 export function FormScrollView({children, visible}: {children: React.ReactNode; visible: boolean}) {
   const insets = useSafeAreaInsets();
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
   useEffect(() => {
     if (visible) {
       scroll.current?.scrollTo({y: 0, animated: false});
