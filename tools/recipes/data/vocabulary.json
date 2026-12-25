@@ -172,7 +172,8 @@
       "olej sezamowy",
       "oleju sezamowego",
       "olejem sezamowym",
-      "sesame oil"
+      "sesame oil",
+      "oleju sezamowym"
     ],
     "offTags": [
       "en:sesame-oils"
@@ -204,7 +205,8 @@
       "tłuszcz kokosowy",
       "tluszcz kokosowy",
       "tłuszczu kokosowego",
-      "tluszczu kokosowego"
+      "tluszczu kokosowego",
+      "oleju kokosowym"
     ],
     "offTags": [
       "en:coconut-oils"
@@ -266,7 +268,9 @@
       "masłem klarowanym",
       "maslem klarowanym",
       "ghee",
-      "ghi"
+      "ghi",
+      "maśle klarowanym",
+      "masle klarowanym"
     ],
     "offTags": [
       "en:clarified-butter"
@@ -462,7 +466,8 @@
       "orzeszków laskowych",
       "orzeszkow laskowych",
       "hazelnuts",
-      "nocciole"
+      "nocciole",
+      "orzechach laskowych"
     ],
     "offTags": [
       "en:hazelnuts"
@@ -1094,7 +1099,8 @@
       "mlekiem zagęszczonym",
       "mlekiem zageszczonym",
       "mleko skondensowane słodzone",
-      "mleko skondensowane slodzone"
+      "mleko skondensowane slodzone",
+      "mleku skondensowanym"
     ],
     "offTags": [
       "en:condensed-milks",
@@ -1523,7 +1529,8 @@
       "cottage cheese",
       "ser ziarnisty",
       "sera ziarnistego",
-      "serek ziarnisty"
+      "serek ziarnisty",
+      "serku wiejskim"
     ],
     "offTags": [
       "en:cottage-cheeses"
@@ -1565,7 +1572,10 @@
       "ser kremowy",
       "sera kremowego",
       "serek do smarowania",
-      "philadelphia"
+      "philadelphia",
+      "serku kremowym",
+      "serku śmietankowym",
+      "serku smietankowym"
     ],
     "offTags": [
       "en:cream-cheeses"
@@ -2175,7 +2185,9 @@
       "mleko migdałowe",
       "mleko migdalowe",
       "mleka migdałowego",
-      "mleka migdalowego"
+      "mleka migdalowego",
+      "napoju roślinnym",
+      "napoju roslinnym"
     ],
     "offTags": [
       "en:plant-based-milk-alternatives"
@@ -2222,7 +2234,9 @@
       "smietanki kokosowej",
       "śmietankę kokosową",
       "smietanke kokosowa",
-      "coconut milk"
+      "coconut milk",
+      "mleku kokosowym",
+      "mleczku kokosowym"
     ],
     "offTags": [
       "en:coconut-milks-and-creams"
@@ -2314,7 +2328,9 @@
       "roślinnej śmietanki",
       "roslinnej smietanki",
       "cuisine owsiane",
-      "cuisine sojowe"
+      "cuisine sojowe",
+      "śmietance roślinnej",
+      "smietance roslinnej"
     ],
     "offTags": [
       "en:plant-based-creams-for-cooking"
@@ -2801,7 +2817,8 @@
       "szparagowki",
       "szparagówkę",
       "szparagowke",
-      "szparagówką"
+      "szparagówką",
+      "fasolce szparagowej"
     ],
     "offTags": [
       "en:green-beans",
@@ -4584,7 +4601,8 @@
       "concentrato di pomodoro",
       "doppio concentrato",
       "tomatpuré",
-      "tomatpure"
+      "tomatpure",
+      "koncentracie pomidorowym"
     ],
     "offTags": [
       "en:tomato-pastes"
@@ -4687,7 +4705,9 @@
       "suszonymi pomidorami",
       "pomidory suszone w oleju",
       "pomodori secchi",
-      "dried tomatoes"
+      "dried tomatoes",
+      "pomidorach suszonych",
+      "suszonych pomidorach"
     ],
     "offTags": [
       "en:dried-tomatoes"
@@ -5606,7 +5626,8 @@
       "warzywa na patelnię po grecku",
       "warzywa na patelnie po grecku",
       "jarzyny",
-      "jarzyn"
+      "jarzyn",
+      "mieszance warzyw"
     ],
     "offTags": [
       "en:mixed-vegetables"
@@ -5654,7 +5675,9 @@
       "liście czosnku niedźwiedziego",
       "liscie czosnku niedzwiedziego",
       "bärlauch",
-      "ramsons"
+      "ramsons",
+      "czosnku niedźwiedzim",
+      "czosnku niedzwiedzim"
     ],
     "offTags": [
       "en:wild-garlic"
@@ -6070,7 +6093,9 @@
       "borowiki suszone",
       "suszone prawdziwki",
       "prawdziwki suszone",
-      "podgrzybki suszone"
+      "podgrzybki suszone",
+      "grzybach suszonych",
+      "suszonych grzybach"
     ],
     "offTags": [
       "en:dried-mushrooms"
@@ -7595,7 +7620,11 @@
       "suszona śliwka",
       "suszona sliwka",
       "śliwka suszona",
-      "sliwka suszona"
+      "sliwka suszona",
+      "śliwkach suszonych",
+      "sliwkach suszonych",
+      "suszonych śliwkach",
+      "suszonych sliwkach"
     ],
     "offTags": [
       "en:dried-prunes"
@@ -7629,7 +7658,9 @@
       "suszone morele",
       "suszonych moreli",
       "suszonymi morelami",
-      "morela suszona"
+      "morela suszona",
+      "morelach suszonych",
+      "suszonych morelach"
     ],
     "offTags": [
       "en:dried-apricots"
@@ -7666,7 +7697,11 @@
       "suszonej zurawiny",
       "suszoną żurawinę",
       "suszona zurawine",
-      "suszoną żurawiną"
+      "suszoną żurawiną",
+      "żurawinę suszoną",
+      "zurawine suszona",
+      "żurawinie suszonej",
+      "zurawinie suszonej"
     ],
     "offTags": [
       "en:dried-cranberries"
@@ -7741,7 +7776,9 @@
       "wiórek kokosowy",
       "wiorek kokosowy",
       "kokos tarty",
-      "kokosu tartego"
+      "kokosu tartego",
+      "wiórkach kokosowych",
+      "wiorkach kokosowych"
     ],
     "offTags": [
       "en:grated-coconut"
@@ -8487,7 +8524,9 @@
       "quinoa",
       "kinoa",
       "kinoy",
-      "kinuy"
+      "kinuy",
+      "komosie ryżowej",
+      "komosie ryzowej"
     ],
     "offTags": [
       "en:quinoa"
@@ -8708,7 +8747,9 @@
       "maka chlebowa",
       "farina",
       "farina di grano tenero",
-      "weizenmehl"
+      "weizenmehl",
+      "mące pszennej",
+      "mace pszennej"
     ],
     "offTags": [
       "en:wheat-flours"
@@ -8763,7 +8804,9 @@
       "maka zytnia typ 720",
       "mąka żytnia typ 2000",
       "maka zytnia typ 2000",
-      "roggenmehl"
+      "roggenmehl",
+      "mące żytniej",
+      "mace zytniej"
     ],
     "offTags": [
       "en:rye-flours"
@@ -8793,7 +8836,9 @@
       "maki kukurydzianej",
       "mąkę kukurydzianą",
       "make kukurydziana",
-      "mąką kukurydzianą"
+      "mąką kukurydzianą",
+      "mące kukurydzianej",
+      "mace kukurydzianej"
     ],
     "offTags": [
       "en:cornmeal"
@@ -8831,7 +8876,9 @@
       "skrobię ziemniaczaną",
       "skrobie ziemniaczana",
       "kartoflanka mąka",
-      "kartoflanka maka"
+      "kartoflanka maka",
+      "mące ziemniaczanej",
+      "mace ziemniaczanej"
     ],
     "offTags": [
       "en:potato-starches"
@@ -8934,7 +8981,9 @@
       "mąkę ryżową",
       "make ryzowa",
       "mąką ryżową",
-      "rice flour"
+      "rice flour",
+      "mące ryżowej",
+      "mace ryzowej"
     ],
     "offTags": [
       "en:rice-flours"
@@ -9082,21 +9131,14 @@
     "id": "en:penne",
     "namePl": "penne",
     "synonymsPl": [
-      "makaron penne",
-      "pióra"
+      "makaron penne"
     ],
     "formsPl": [
       "penne",
       "makaron penne",
       "makaronu penne",
       "makaronem penne",
-      "penne rigate",
-      "pióra",
-      "piora",
-      "piórka",
-      "piorka",
-      "piórek",
-      "piorek"
+      "penne rigate"
     ],
     "offTags": [
       "en:penne"
@@ -9258,7 +9300,8 @@
       "4-jajeczny",
       "5-jajeczny",
       "egg noodles",
-      "eiernudeln"
+      "eiernudeln",
+      "makaronie jajecznym"
     ],
     "offTags": [
       "en:egg-pastas"
@@ -9298,7 +9341,9 @@
       "rice noodles",
       "rice vermicelli",
       "vermicelli ryżowe",
-      "vermicelli ryzowe"
+      "vermicelli ryzowe",
+      "makaronie ryżowym",
+      "makaronie ryzowym"
     ],
     "offTags": [
       "en:rice-vermicelli",
@@ -9342,7 +9387,9 @@
       "ramen",
       "makaron mie",
       "mie",
-      "lo mein"
+      "lo mein",
+      "makaronie chińskim",
+      "makaronie chinskim"
     ],
     "offTags": [
       "en:wheat-noodles",
@@ -9645,7 +9692,11 @@
       "tarta bulke",
       "panko",
       "bułka tarta panko",
-      "bulka tarta panko"
+      "bulka tarta panko",
+      "bułce tartej",
+      "bulce tartej",
+      "tartej bułce",
+      "tartej bulce"
     ],
     "offTags": [
       "en:bread-crumbs"
@@ -10240,7 +10291,9 @@
       "ziol prowansalskich",
       "ziołami prowansalskimi",
       "ziolami prowansalskimi",
-      "herbes de provence"
+      "herbes de provence",
+      "ziołach prowansalskich",
+      "ziolach prowansalskich"
     ],
     "offTags": [
       "en:herbes-de-provence"
@@ -10337,7 +10390,8 @@
       "trawę cytrynową",
       "trawe cytrynowa",
       "trawą cytrynową",
-      "lemongrass"
+      "lemongrass",
+      "trawie cytrynowej"
     ],
     "offTags": [
       "en:lemon-grass"
@@ -10501,7 +10555,23 @@
       "wedzona papryka",
       "pimentón",
       "pimenton",
-      "paprika"
+      "paprika",
+      "papryce mielonej",
+      "mielonej papryki",
+      "mieloną paprykę",
+      "mielona papryke",
+      "mieloną papryką",
+      "mielona papryka",
+      "paprykę słodką",
+      "papryke slodka",
+      "papryką słodką",
+      "paprykę wędzoną",
+      "papryke wedzona",
+      "papryką wędzoną",
+      "słodką paprykę",
+      "slodka papryke",
+      "wędzoną paprykę",
+      "wedzona papryke"
     ],
     "offTags": [
       "en:paprika"
@@ -10630,7 +10700,9 @@
       "galke muszkatolowa",
       "gałką muszkatołową",
       "gałka muszkatołowa mielona",
-      "galka muszkatolowa mielona"
+      "galka muszkatolowa mielona",
+      "gałce muszkatołowej",
+      "galce muszkatolowej"
     ],
     "offTags": [
       "en:nutmeg"
@@ -11044,7 +11116,8 @@
       "czosnek mielony",
       "czosnku mielonego",
       "granulowany czosnek",
-      "garlic powder"
+      "garlic powder",
+      "czosnku granulowanym"
     ],
     "offTags": [
       "en:garlic-powders"
@@ -11321,7 +11394,8 @@
       "hot sauce",
       "harissa",
       "sambal oelek",
-      "sambal"
+      "sambal",
+      "sosie ostrym"
     ],
     "offTags": [
       "en:hot-sauces"
@@ -11595,7 +11669,9 @@
       "octem jablkowym",
       "apple cider vinegar",
       "ocet z jabłek",
-      "ocet z jablek"
+      "ocet z jablek",
+      "occie jabłkowym",
+      "occie jablkowym"
     ],
     "offTags": [
       "en:cider-vinegars"
@@ -11629,7 +11705,9 @@
       "octem ryzowym",
       "ocet do sushi",
       "octu do sushi",
-      "rice vinegar"
+      "rice vinegar",
+      "occie ryżowym",
+      "occie ryzowym"
     ],
     "offTags": [
       "en:rice-vinegars"
@@ -11790,7 +11868,9 @@
       "zielonej pasty curry",
       "curry paste",
       "red curry paste",
-      "green curry paste"
+      "green curry paste",
+      "paście curry",
+      "pascie curry"
     ],
     "offTags": [
       "en:curry-pastes"
@@ -12117,7 +12197,8 @@
       "puder",
       "pudru",
       "icing sugar",
-      "puderzucker"
+      "puderzucker",
+      "cukrze pudrze"
     ],
     "offTags": [
       "en:powdered-sugars"
@@ -12240,7 +12321,8 @@
       "syrop klonowy",
       "syropu klonowego",
       "syropem klonowym",
-      "maple syrup"
+      "maple syrup",
+      "syropie klonowym"
     ],
     "offTags": [
       "en:maple-syrups"
@@ -12328,7 +12410,9 @@
       "ciemna czekolada",
       "ciemnej czekolady",
       "dark chocolate",
-      "bitterschokolade"
+      "bitterschokolade",
+      "czekoladzie gorzkiej",
+      "gorzkiej czekoladzie"
     ],
     "offTags": [
       "en:dark-chocolates"
@@ -12408,7 +12492,8 @@
       "wodorowęglan sodu",
       "wodoroweglan sodu",
       "natron",
-      "baking soda"
+      "baking soda",
+      "sodzie oczyszczonej"
     ],
     "offTags": [
       "en:bicarbonates-of-soda"
@@ -12554,8 +12639,7 @@
       "budyń czekoladowy",
       "budyn czekoladowy",
       "budyń śmietankowy",
-      "budyn smietankowy",
-      "pudding"
+      "budyn smietankowy"
     ],
     "offTags": [
       "en:mixes-for-dessert-creams"
@@ -12761,7 +12845,8 @@
       "mlecznej czekolady",
       "mleczną czekoladę",
       "mleczna czekolade",
-      "milk chocolate"
+      "milk chocolate",
+      "czekoladzie mlecznej"
     ],
     "offTags": [
       "en:milk-chocolates"
@@ -12809,7 +12894,9 @@
       "białą czekoladę",
       "biala czekolade",
       "białą czekoladą",
-      "white chocolate"
+      "white chocolate",
+      "czekoladzie białej",
+      "czekoladzie bialej"
     ],
     "offTags": [
       "en:white-chocolates"
@@ -16561,7 +16648,9 @@
       "watroby wieprzowej",
       "wątrobę wieprzową",
       "watrobe wieprzowa",
-      "wątrobą wieprzową"
+      "wątrobą wieprzową",
+      "wątróbce wieprzowej",
+      "watrobce wieprzowej"
     ],
     "offTags": [
       "en:pork-liver"
@@ -16673,7 +16762,9 @@
       "wątroba cielęca",
       "watroba cieleca",
       "wątroby cielęcej",
-      "watroby cielecej"
+      "watroby cielecej",
+      "wątróbce wołowej",
+      "watrobce wolowej"
     ],
     "offTags": [
       "en:beef-livers",
@@ -16878,7 +16969,8 @@
     "broaderThan": [
       "en:buckwheat-groats",
       "en:millet-groats",
-      "en:bulgur"
+      "en:bulgur",
+      "en:pearled-barley"
     ]
   },
   {
@@ -17089,7 +17181,9 @@
       "wątróbka kacza",
       "watrobka kacza",
       "wątróbka gęsia",
-      "watrobka gesia"
+      "watrobka gesia",
+      "wątróbce drobiowej",
+      "watrobce drobiowej"
     ],
     "offTags": [
       "en:chicken-liver",
@@ -17171,6 +17265,151 @@
       "vegetarian": false,
       "vegan": false,
       "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:white-wines",
+    "namePl": "wino białe",
+    "synonymsPl": [
+      "białe wino",
+      "wino białe wytrawne"
+    ],
+    "formsPl": [
+      "wino białe",
+      "wino biale",
+      "wina białego",
+      "wina bialego",
+      "winem białym",
+      "winem bialym",
+      "winie białym",
+      "winie bialym",
+      "białe wino",
+      "biale wino",
+      "białego wina",
+      "bialego wina",
+      "białym winem",
+      "bialym winem",
+      "białym winie",
+      "bialym winie",
+      "wino białe wytrawne",
+      "wino biale wytrawne",
+      "wina białego wytrawnego",
+      "wina bialego wytrawnego",
+      "białego wytrawnego wina",
+      "bialego wytrawnego wina",
+      "białe wytrawne wino",
+      "biale wytrawne wino",
+      "vino bianco",
+      "white wine"
+    ],
+    "offTags": [
+      "en:white-wines"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "ocet",
+      "octu",
+      "bezalkoholow",
+      "galaretka"
+    ],
+    "group": "inne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": "maybe",
+      "vegan": "maybe",
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:red-wines",
+    "namePl": "wino czerwone",
+    "synonymsPl": [
+      "czerwone wino",
+      "wino czerwone wytrawne"
+    ],
+    "formsPl": [
+      "wino czerwone",
+      "wina czerwonego",
+      "winem czerwonym",
+      "winie czerwonym",
+      "czerwone wino",
+      "czerwonego wina",
+      "czerwonym winem",
+      "czerwonym winie",
+      "wino czerwone wytrawne",
+      "wina czerwonego wytrawnego",
+      "czerwonego wytrawnego wina",
+      "czerwone wytrawne wino",
+      "vino rosso",
+      "red wine"
+    ],
+    "offTags": [
+      "en:red-wines"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "ocet",
+      "octu",
+      "bezalkoholow",
+      "galaretka"
+    ],
+    "group": "inne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": "maybe",
+      "vegan": "maybe",
+      "glutenFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "en:beers",
+    "namePl": "piwo",
+    "synonymsPl": [
+      "piwo jasne",
+      "piwo ciemne"
+    ],
+    "formsPl": [
+      "piwo",
+      "piwa",
+      "piwu",
+      "piwem",
+      "piwie",
+      "piwo jasne",
+      "piwa jasnego",
+      "jasne piwo",
+      "jasnego piwa",
+      "jasnym piwem",
+      "piwo ciemne",
+      "piwa ciemnego",
+      "ciemne piwo",
+      "ciemnego piwa",
+      "ciemnym piwem",
+      "lager",
+      "beer"
+    ],
+    "offTags": [
+      "en:beers"
+    ],
+    "excludeTags": [],
+    "excludeWords": [
+      "drożdże",
+      "szampon"
+    ],
+    "group": "inne",
+    "staple": false,
+    "perishable": false,
+    "confirmOnScan": false,
+    "diet": {
+      "vegetarian": "maybe",
+      "vegan": "maybe",
+      "glutenFree": false,
       "lactoseFree": true
     }
   }

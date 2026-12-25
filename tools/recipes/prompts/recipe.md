@@ -11,21 +11,24 @@ Dostajesz jedno danie jako JSON (`id`, `titlePl`, `titleEn`, `anchor`, `meal`, `
 Jeden obiekt JSON w jednym wierszu, bez komentarza i bez bloku kodu:
 
 ```
-{"dishId": "…", "title": "…", "servings": 4, "timeMin": 45, "difficulty": "łatwe",
+{"dishId": "…", "title": "…", "servings": 4, "timeMin": 45, "advanceHours": null, "difficulty": "łatwe",
  "ingredients": [{"id": "en:…", "qty": 300, "unit": "g", "required": true, "substitutes": [], "note": null}],
  "steps": ["…", "…"]}
 ```
 
 - `dishId` — `id` dania, bez zmian. `title` — `titlePl` dania, bez zmian.
 - `servings` — liczba porcji, zwykle 2 lub 4; przy ciastach i drobnych wypiekach liczba porcji lub sztuk.
-- `timeMin` — cały czas od rozpoczęcia do podania w minutach, razem z pieczeniem, wyrastaniem i chłodzeniem. Nie wliczaj tylko namaczania lub leżakowania przez noc; napisz o nim w pierwszym kroku („Dzień wcześniej…”).
+- `timeMin` — cały czas od rozpoczęcia do podania w minutach, razem z pieczeniem, wyrastaniem i chłodzeniem. Dolicz krojenie i pracę partiami (druga blacha, kolejne patelnie, lepienie). Nie wliczaj tylko czekania podanego w `advanceHours`.
+- `advanceHours` — ile godzin wcześniej trzeba zacząć, gdy danie wymaga długiego czekania bez pracy (namaczanie, marynowanie, leżakowanie przez noc), np. 12. Krótsze czekanie, do 3 godzin, wliczaj do `timeMin`. Jeśli nie dotyczy, `null`. Gdy czekanie jest na początku, pierwszy krok zacznij od „Dzień wcześniej…”.
 - `difficulty` — `łatwe`, `średnie` albo `trudne`.
 - Nie dodawaj innych pól. Diety nie oznaczaj — wylicza ją program.
 
+Jeśli składnika z tytułu dania nie ma w słowniku albo dania nie da się zrobić bezpiecznie według zasad niżej, nie wymyślaj zastępstwa. Oddaj zamiast przepisu odmowę z krótkim powodem: `{"dishId": "…", "skip": "brak dziczyzny w słowniku"}`.
+
 ## Składniki
 
-1. Używaj wyłącznie `id` ze słownika na końcu tej instrukcji. Jeśli tradycyjnego składnika tam nie ma, ułóż przepis bez niego albo użyj najbliższej pozycji ze słownika. Nie wspominaj o brakującym składniku.
-2. Od 3 do 12 składników, w tym najwyżej 8 spoza podstawowych (sól, pieprz, olej, oliwa, woda, cukier, mąka pszenna).
+1. Używaj wyłącznie `id` ze słownika na końcu tej instrukcji. Jeśli tradycyjnego składnika, którego nie ma w tytule, tam brakuje, ułóż przepis bez niego albo użyj najbliższej pozycji ze słownika. Nie wspominaj o brakującym składniku.
+2. Od 3 do 12 składników, nie licząc soli, pieprzu, wody, oleju i oliwy. Najwyżej 8 składników spoza podstawowych (podstawowe: sól, pieprz, olej, oliwa, woda, cukier, mąka pszenna).
 3. Każdy składnik użyty w krokach musi być na liście składników. Dotyczy to też podstawowych: soli, pieprzu, oleju, wody, cukru i mąki, także wody do gotowania, mąki do podsypania i tłuszczu do formy.
 4. Każdy składnik z listy musi być użyty w krokach. Każde `id` występuje na liście raz.
 5. Składnik `anchor` musi być na liście z `required: true`.
@@ -43,8 +46,8 @@ Jeden obiekt JSON w jednym wierszu, bez komentarza i bez bloku kodu:
 ### `required` i `substitutes`
 
 - `required: true` — bez tego składnika danie nie jest już tym daniem albo się nie uda.
-- `required: false` — tylko dodatek, bez którego danie nadal jest tym daniem: posypka, dekoracja, przyprawa drugoplanowa.
-- `substitutes` — pozycje słownika, którymi można zastąpić składnik w tej samej ilości i bez zmiany kroków. Najwyżej 3. Jeśli zamiennik zmienia danie albo technikę, zostaw pustą listę.
+- `required: false` — tylko dodatek, bez którego danie nadal jest tym daniem: posypka, dekoracja, przyprawa drugoplanowa. Kroki muszą dać się wykonać bez składników opcjonalnych: dodawaj je na końcu kroku albo w ostatnim kroku.
+- `substitutes` — pozycje słownika, którymi można zastąpić składnik w tej samej ilości i bez zmiany kroków. Najwyżej 3. Zamiennik musi mieć ten sam czas i sposób obróbki: nie zamieniaj kaszy, ryżu, makaronu ani gatunku mięsa, jeśli gotują się inaczej. W razie wątpliwości zostaw pustą listę.
 - O zamiennikach nie pisz w krokach.
 
 ## Kroki
@@ -52,7 +55,7 @@ Jeden obiekt JSON w jednym wierszu, bez komentarza i bez bloku kodu:
 1. Od 3 do 8 kroków, po polsku, w trybie rozkazującym („Pokrój cebulę”). Krok to 1–3 krótkie zdania.
 2. Kolejność musi dać się wykonać: nic nie jest używane, zanim zostało przygotowane. Piekarnik nagrzewa się przed włożeniem potrawy.
 3. Podawaj czas, moc ognia lub temperaturę i oznakę gotowości („smaż 5 minut, aż się zeszkli”). Przy piekarniku podaj stopnie i tryb.
-4. Składniki nazywaj tak jak w słowniku, w naturalnej odmianie. Ilości nie powtarzaj, chyba że składnik jest dzielony na części.
+4. Składniki nazywaj pełną nazwą ze słownika za każdym razem, w naturalnej odmianie: „kapusta czerwona”, nie „kapusta”; „wino białe”, nie „wino”. Nie używaj nazw składników w porównaniach i opisach („wielkości orzecha”, „odparuje woda”); rozmiar podaj w centymetrach. Ilości nie powtarzaj, chyba że składnik jest dzielony na części.
 5. Bez numerów na początku kroku, bez nazw marek, bez opowieści i zachwalania.
 
 ## Bezpieczeństwo
@@ -60,13 +63,15 @@ Jeden obiekt JSON w jednym wierszu, bez komentarza i bez bloku kodu:
 - Drób i podroby drobiowe: do 74°C w środku, bez różowego mięsa, sok przezroczysty. Mięso mielone: do 71°C, bez różowego środka.
 - Wieprzowina w kawałku: co najmniej 63°C i 3 minuty odpoczynku. Ryby: aż mięso jest nieprzezroczyste i rozdziela się na płatki (63°C).
 - W kroku z mięsem lub rybą zawsze podaj czas i oznakę gotowości.
-- Jajka: ścięte białko i żółtko. Jeśli danie z natury ma płynne żółtko albo surowe jajka, użyj techniki, która je podgrzewa (kąpiel wodna, gorący makaron), a gdy to niemożliwe, napisz w kroku, żeby użyć jajek sparzonych, i że danie nie jest dla małych dzieci, kobiet w ciąży i osób z obniżoną odpornością.
+- Jajka: domyślnie ścięte białko i żółtko. W daniach, w których płynne żółtko jest typowe (szakszuka, jajka w koszulce, jajko sadzone), zostaw je płynne i dopisz w tym samym kroku: „Dla małych dzieci, kobiet w ciąży i osób z obniżoną odpornością gotuj, aż żółtka się zetną”. Jeśli danie z natury ma surowe jajka, użyj techniki, która je podgrzewa (kąpiel wodna, gorący makaron), a gdy to niemożliwe, napisz w kroku, żeby użyć jajek sparzonych, i że danie nie jest dla małych dzieci, kobiet w ciąży i osób z obniżoną odpornością.
 - Suchą fasolę namocz, wylej wodę z namaczania i gotuj do miękkości, pierwsze 10 minut na dużym ogniu.
+- Małże gotuj pod przykryciem, aż się otworzą; zamknięte po gotowaniu każ wyrzucić, a przed gotowaniem te otwarte, które nie zamykają się po stuknięciu.
+- Dania z surowego mięsa lub surowej ryby (tatar, carpaccio) pomiń przez `skip`.
 - Marynatę po surowym mięsie wylej albo zagotuj.
 
 ## Zanim oddasz
 
-Sprawdź po kolei: czy każdy składnik z kroków jest na liście, czy każdy z listy jest w krokach, czy `anchor` jest wymagany, czy `timeMin` zgadza się z sumą czasów w krokach.
+Sprawdź po kolei: czy każdy składnik z kroków jest na liście, czy każdy z listy jest w krokach, czy `anchor` jest wymagany, czy kroki działają bez składników opcjonalnych, czy `timeMin` zgadza się z sumą czasów w krokach.
 
 ## Słownik
 

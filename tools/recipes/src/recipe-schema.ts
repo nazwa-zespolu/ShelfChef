@@ -56,6 +56,8 @@ export const Recipe = z
     title: z.string().min(3),
     servings: z.number().int().positive(),
     timeMin: z.number().int().positive(),
+    /** Ile godzin wcześniej trzeba zacząć (namaczanie, marynowanie przez noc); nie wchodzi w timeMin. */
+    advanceHours: z.number().int().min(4).max(48).nullable(),
     difficulty: z.enum(["łatwe", "średnie", "trudne"]),
     ingredients: z.array(Ingredient),
     steps: z.array(z.string().min(1)),
@@ -63,3 +65,7 @@ export const Recipe = z
   .strict();
 
 export type Recipe = z.infer<typeof Recipe>;
+
+/** Świadoma odmowa autora: brak składnika z tytułu albo danie, którego nie da się zrobić bezpiecznie. */
+export const Skip = z.object({ dishId: Recipe.shape.dishId, skip: z.string().min(5) }).strict();
+export type Skip = z.infer<typeof Skip>;

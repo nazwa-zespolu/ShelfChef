@@ -1694,6 +1694,22 @@
     ]
   },
   {
+    "node": "en:beverages-and-beverages-preparations",
+    "namePl": "Napoje i składniki do napojów",
+    "nameEn": "Beverages and beverages preparations",
+    "generalEntry": null,
+    "entries": [
+      "en:beers",
+      "en:kefir",
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives",
+      "en:red-wines",
+      "en:star-anise",
+      "en:waters",
+      "en:white-wines"
+    ]
+  },
+  {
     "node": "en:fatty-fishes",
     "namePl": "Tłuste ryby",
     "nameEn": "Fatty fishes",
@@ -1821,6 +1837,21 @@
     ]
   },
   {
+    "node": "en:beverages",
+    "namePl": "Napoje",
+    "nameEn": "Beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:beers",
+      "en:kefir",
+      "en:lemon-juice",
+      "en:plant-based-milk-alternatives",
+      "en:red-wines",
+      "en:waters",
+      "en:white-wines"
+    ]
+  },
+  {
     "node": "en:fats",
     "namePl": "Tłuszcze",
     "nameEn": "Fats",
@@ -1919,19 +1950,6 @@
       "en:grated-coconut",
       "en:mangoes",
       "en:pineapples"
-    ]
-  },
-  {
-    "node": "en:beverages-and-beverages-preparations",
-    "namePl": "Napoje i składniki do napojów",
-    "nameEn": "Beverages and beverages preparations",
-    "generalEntry": null,
-    "entries": [
-      "en:kefir",
-      "en:lemon-juice",
-      "en:plant-based-milk-alternatives",
-      "en:star-anise",
-      "en:waters"
     ]
   },
   {
@@ -2075,18 +2093,6 @@
       "en:pork",
       "en:pork-belly",
       "en:pork-liver"
-    ]
-  },
-  {
-    "node": "en:beverages",
-    "namePl": "Napoje",
-    "nameEn": "Beverages",
-    "generalEntry": null,
-    "entries": [
-      "en:kefir",
-      "en:lemon-juice",
-      "en:plant-based-milk-alternatives",
-      "en:waters"
     ]
   },
   {
@@ -2291,6 +2297,17 @@
       "en:cider-vinegars",
       "en:rice-vinegars",
       "en:vinegars"
+    ]
+  },
+  {
+    "node": "en:alcoholic-beverages",
+    "namePl": "Napoje alkoholowe",
+    "nameEn": "Alcoholic beverages",
+    "generalEntry": null,
+    "entries": [
+      "en:beers",
+      "en:red-wines",
+      "en:white-wines"
     ]
   },
   {
@@ -3042,6 +3059,16 @@
     "entries": [
       "en:durum-wheat-semolinas-for-couscous",
       "en:wheat-semolinas"
+    ]
+  },
+  {
+    "node": "en:wines",
+    "namePl": "Wina",
+    "nameEn": "Wines",
+    "generalEntry": null,
+    "entries": [
+      "en:red-wines",
+      "en:white-wines"
     ]
   },
   {

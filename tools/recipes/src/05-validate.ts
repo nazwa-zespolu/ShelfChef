@@ -2,7 +2,7 @@
  * Walidacja przepisów (sekcja 7 poradnika recipe-dataset.md, warstwa automatyczna).
  *
  *   npm run validate
- *   npm run validate -- --recipes data/recipes.jsonl --dishes data/dishes.jsonl --report notes/validation.md
+ *   npm run validate -- --recipes inna.jsonl --dishes data/dishes.jsonl --report .cache/raport.md
  *
  * Błąd = przepis nie przechodzi (kod wyjścia 1). Ostrzeżenie = do obejrzenia przez człowieka.
  * Flagi diety są liczone ze słownika i trafiają tylko do raportu.
@@ -11,10 +11,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ROOT } from "./common.js";
-import { DIET_FLAGS, Recipe, vocabulary, type DietFlag, type Tri } from "./recipe-schema.js";
+import { DIET_FLAGS, Recipe, Skip, vocabulary, type DietFlag, type Tri } from "./recipe-schema.js";
 
 const MIN_INGREDIENTS = 3;
 const MAX_INGREDIENTS = 12;
+/** Nie wliczają się do limitu 12 składników. */
+const UNCOUNTED = new Set(["en:salts", "en:peppers", "en:waters", "en:vegetable-oils", "en:olive-oils"]);
 const MAX_NON_STAPLE = 8;
 const MIN_STEPS = 2;
 const TIME_RANGE = [5, 360] as const;
@@ -106,8 +108,9 @@ function checkRecipe(r: Recipe, dish: Dish | undefined): { errors: Finding[]; wa
   const warn = (rule: string, message: string) => warnings.push({ recipe: r.dishId, rule, message });
   const ids = r.ingredients.map((i) => i.id);
 
-  if (ids.length < MIN_INGREDIENTS || ids.length > MAX_INGREDIENTS)
-    error("liczba składników", `${ids.length}, dozwolone ${MIN_INGREDIENTS}–${MAX_INGREDIENTS}`);
+  const counted = ids.filter((id) => !UNCOUNTED.has(id)).length;
+  if (ids.length < MIN_INGREDIENTS || counted > MAX_INGREDIENTS)
+    error("liczba składników", `${ids.length} (${counted} bez soli, pieprzu, wody i oleju), dozwolone ${MIN_INGREDIENTS}–${MAX_INGREDIENTS}`);
   for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) error("powtórzony składnik", name(id));
   if (r.steps.length < MIN_STEPS) error("liczba kroków", `${r.steps.length}, minimum ${MIN_STEPS}`);
   if (r.timeMin < TIME_RANGE[0] || r.timeMin > TIME_RANGE[1]) error("timeMin", `${r.timeMin}, zakres ${TIME_RANGE.join("–")}`);
@@ -119,6 +122,8 @@ function checkRecipe(r: Recipe, dish: Dish | undefined): { errors: Finding[]; wa
     if (r.title !== dish.titlePl) warn("tytuł", `„${r.title}” zamiast „${dish.titlePl}”`);
   }
 
+  if (r.advanceHours === null && /dzień wcześniej|na noc|przez noc/i.test(r.steps.join(" "))) error("advanceHours", "kroki każą zacząć dzień wcześniej, a pole jest puste");
+
   const mentioned = new Set<string>();
   r.steps.forEach((step, n) => {
     for (const { id, form } of findNames(step)) {
@@ -126,6 +131,8 @@ function checkRecipe(r: Recipe, dish: Dish | undefined): { errors: Finding[]; wa
       if (!ids.some((x) => covers(id, x))) error("składnik spoza listy", `krok ${n + 1}: „${form}” → ${name(id)}`);
     }
   });
+  // „Posól”, „osolona woda” to też użycie soli, choć nie ma w nich jej nazwy.
+  if (/(^|[^\p{L}])((po|do|o)s[óo]l|osolon|posolon)/iu.test(r.steps.join(" "))) mentioned.add("en:salts");
   for (const id of ids) if (![...mentioned].some((m) => covers(m, id))) warn("składnik nienazwany w krokach", name(id));
 
   const nonStaple = ids.filter((id) => !byId.get(id)!.staple).length;
@@ -152,14 +159,15 @@ function arg(flag: string, fallback: string) {
 const lines = (file: string) => readFileSync(file, "utf8").split("\n").filter((l) => l.trim());
 
 function main() {
-  const recipesFile = arg("--recipes", "data/recipes.pilot.jsonl");
-  const dishesFile = arg("--dishes", "data/pilot-dishes.jsonl");
-  const reportFile = arg("--report", "notes/pilot-validation.md");
+  const recipesFile = arg("--recipes", "data/recipes.jsonl");
+  const dishesFile = arg("--dishes", "data/dishes.jsonl");
+  const reportFile = arg("--report", "notes/recipes-validation.md");
 
   const dishes = new Map(lines(dishesFile).map((l) => JSON.parse(l) as Dish).map((d) => [d.id, d]));
   const errors: Finding[] = [];
   const warnings: Finding[] = [];
   const recipes: Recipe[] = [];
+  const skips: Skip[] = [];
   const seen = new Set<string>();
   const total = lines(recipesFile).length;
 
@@ -176,6 +184,13 @@ function main() {
     if (typeof rawId === "string") {
       if (seen.has(rawId)) errors.push({ recipe: label, rule: "powtórzone danie", message: `drugi raz w wierszu ${n + 1}` });
       seen.add(rawId);
+    }
+    if (raw && typeof raw === "object" && "skip" in raw) {
+      const skip = Skip.safeParse(raw);
+      if (!skip.success) for (const i of skip.error.issues) errors.push({ recipe: label, rule: "schemat", message: `${i.path.join(".")}: ${i.message}` });
+      else if (!dishes.has(skip.data.dishId)) errors.push({ recipe: label, rule: "danie", message: "dishId nie występuje na liście dań" });
+      else skips.push(skip.data);
+      return;
     }
     const parsed = Recipe.safeParse(raw);
     if (!parsed.success) {
@@ -231,10 +246,14 @@ function main() {
     "",
     `Wygenerowane przez \`npm run validate\` z \`${rel(recipesFile)}\`. Reguły: sekcja 7 \`recipe_module/recipe-dataset.md\`.`,
     "",
-    `**Przepisy: ${total}, bez błędów: ${total - failed}, z błędami: ${failed}.** Ostrzeżenia: ${warnings.length}. Dania bez przepisu: ${missing.length}${missing.length && missing.length <= 20 ? ` (${missing.join(", ")})` : ""}.`,
+    `**Przepisy: ${total - skips.length}, bez błędów: ${total - skips.length - failed}, z błędami: ${failed}.** Pominięte dania: ${skips.length}. Ostrzeżenia: ${warnings.length}. Dania bez przepisu: ${missing.length}${missing.length && missing.length <= 20 ? ` (${missing.join(", ")})` : ""}.`,
     "",
     ...section("Błędy", errors),
     ...section("Ostrzeżenia", warnings),
+    "## Pominięte dania",
+    "",
+    ...(skips.length ? skips.map((s) => `- \`${s.dishId}\`: ${s.skip}`) : ["Brak."]),
+    "",
     "## Najbardziej podobne pary",
     "",
     `Indeks Jaccarda na składnikach wymaganych. Próg ${JACCARD_LIMIT}: ten sam posiłek to błąd, inny to ostrzeżenie.`,
@@ -262,7 +281,7 @@ function main() {
   writeFileSync(reportFile, `${generated}\n${at < 0 ? `${MANUAL_MARK}\n` : previous.slice(at)}`);
 
   for (const f of errors) console.log(`BŁĄD  ${f.recipe}: ${f.rule} — ${f.message}`);
-  console.log(`${total} przepisów, ${failed} z błędami, ${warnings.length} ostrzeżeń, ${missing.length} dań bez przepisu → ${rel(reportFile)}`);
+  console.log(`${total - skips.length} przepisów, ${skips.length} pominiętych, ${failed} z błędami, ${warnings.length} ostrzeżeń, ${missing.length} dań bez przepisu → ${rel(reportFile)}`);
   if (errors.length) process.exitCode = 1;
 }
 

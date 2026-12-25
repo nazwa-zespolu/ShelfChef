@@ -1,5 +1,9 @@
 # Pilot 50 przepisów — uwagi do promptu
 
+> **Aktualizacja 2026-12-25.** P1–P6 i S1–S4 są wprowadzone (`prompts/recipe.md`, `data/changes/2026-12-25-after-pilot.json`), a przepisy leżą w `data/recipes.jsonl`. Decyzje: dieta liczona z wymaganych, z uwagą przy opcjonalnych; płynne żółtko z ostrzeżeniem tam, gdzie jest typowe; namaczanie w polu `advanceHours`; do limitu 12 nie wlicza się sól, pieprz, woda, olej i oliwa. Parmezan zostaje niewegetariański, bez wariantu.
+>
+> **Próba nowego promptu (14 przepisów i jedna odmowa):** przed poprawkami 4 z 14 nie przeszły walidacji (słowa w innym znaczeniu: „nitki” małży, „woda” do płukania, „kopytka” jako gnocchi, „wywar” jako bulion), a 6 z 14 przekroczyło limit 8 składników spoza podstawowych. Limit wymusił usunięcie m.in. grzybów i natki z krupniku. Próba jest mała, a dania były celowo trudniejsze, więc wyniku nie da się wprost porównać z pilotem.
+
 Stan na 2026-12-24. Przepisy: `data/recipes.pilot.jsonl`, wyniki i lista poprawek: `notes/pilot-validation.md`. Zmian z tego pliku **nie wprowadziłem** ani w `prompts/recipe.md`, ani w słowniku. Czekają na przegląd człowieka.
 
 ## Wniosek
