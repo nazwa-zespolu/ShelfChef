@@ -57,7 +57,7 @@ export const Recipe = z
     servings: z.number().int().positive(),
     timeMin: z.number().int().positive(),
     /** Ile godzin wcześniej trzeba zacząć (namaczanie, marynowanie przez noc); nie wchodzi w timeMin. */
-    advanceHours: z.number().int().min(4).max(48).nullable(),
+    advanceHours: z.number().int().min(4).max(168).nullable(),
     difficulty: z.enum(["łatwe", "średnie", "trudne"]),
     ingredients: z.array(Ingredient),
     steps: z.array(z.string().min(1)),
