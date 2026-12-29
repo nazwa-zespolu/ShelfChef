@@ -104,7 +104,9 @@ Oznaczenie nadane przy pisaniu tytułu (`m`/`v`/`w` w `.cache/dishes-raw/`), nie
 
 ## Komórki poniżej 6 dań
 
-Brak.
+| kotwica | posiłek | dania |
+| --- | --- | --- |
+| seler (`en:celeriac`) | kolacja | 5 |
 
 ## Pominięte kotwice
 

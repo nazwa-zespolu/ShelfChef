@@ -211,7 +211,7 @@ Prośba „wygeneruj 3000 przepisów” daje powtórki i losowy dobór. Najpierw
 **Ograniczenia w prompcie** (to one decydują o użyteczności zbioru):
 
 - mniej więcej połowa dań z kuchni polskiej i domowej, reszta z popularnych kuchni świata;
-- najwyżej 8 składników spoza `staple` na danie;
+- najwyżej 8 wymaganych składników spoza `staple` na danie (opcjonalne liczą się tylko do limitu 12);
 - udział dań wegetariańskich i wegańskich ustalony z góry (np. 30% i 10%);
 - dania możliwe w zwykłej kuchni, bez specjalistycznego sprzętu.
 
@@ -305,7 +305,7 @@ Trzy warstwy, od najtańszej.
 - 3–12 składników (bez soli, pieprzu, wody, oleju i oliwy), co najmniej 2 kroki, `timeMin` w rozsądnym zakresie;
 - kotwica dania jest wśród składników wymaganych;
 - nazwy składników spoza listy nie pojawiają się w krokach (szukanie `namePl` i synonimów całego słownika w tekście kroków);
-- deduplikacja: indeks Jaccarda na zbiorach wymaganych składników; pary powyżej ~0,8 z tym samym typem posiłku do scalenia.
+- deduplikacja: indeks Jaccarda na zbiorach wymaganych składników; pary powyżej ~0,8 trafiają do ostrzeżeń, a o scaleniu decyduje człowiek.
 
 **Flagi dietetyczne liczone, nie deklarowane, trójstanowe:** dla każdej flagi przepis ma `true`, gdy wszystkie wymagane składniki mają `true`; `false`, gdy którykolwiek ma `false`; w pozostałych przypadkach `"maybe"` (np. sałatka z fetą: wegetariańska „maybe”, bo feta bywa z podpuszczką zwierzęcą). Aplikacja pokazuje „maybe” jako „sprawdź etykietę”. Model nie ustawia tych flag wcale. Gdy składnik opcjonalny zmienia wynik, aplikacja pokazuje o tym uwagę.
 
@@ -479,28 +479,11 @@ Limity i cenniki poniżej zmieniają się co kilka miesięcy, a źródła, któr
 
 ### A. Agent w subskrypcji — rekomendowany wariant bez API
 
-Zamiast wklejać cokolwiek ręcznie, każ agentowi pracować na plikach w repo. Abonament już to pokrywa.
+Tak powstał zbiór poza pierwszymi 64 przepisami z pilota i prób. Skrypt `npm run generate` uruchamia `claude -p` w abonamencie, osobno dla każdej porcji i każdego etapu, więc każde uruchomienie zaczyna z nowym kontekstem. Model nie ma narzędzi: dostaje tekst i oddaje wiersze JSON. Opis etapów, wznawiania i limitów: [`tools/recipes/README.md`](../tools/recipes/README.md).
 
-Polecenie dla Claude Code albo agenta w Cursorze, powtarzane aż do wyczerpania listy:
-
-```
-Przeczytaj tools/recipes/prompts/recipe.md i tools/recipes/data/vocabulary.json.
-Weź 40 kolejnych dań z dishes.jsonl, które nie mają jeszcze wpisu w recipes.jsonl.
-Dla każdego dopisz jeden wiersz do recipes.jsonl zgodny ze schematem.
-Na koniec uruchom `npm run validate` i popraw wiersze, które nie przechodzą.
-```
-
-Wersja bez pilnowania, w pętli powłoki:
-
-```bash
-while npx tsx src/has-missing.ts; do
-  claude -p "$(cat prompts/agent-batch.md)" --allowedTools "Read,Edit,Bash(npm run validate)"
-done
-```
-
-- Porcja 30–50 dań na jedno uruchomienie; przy większych jakość końcówki spada.
+- Pełne generowanie szło w porcjach po 20 dań, po 4 naraz.
 - Walidator w pętli jest obowiązkowy, bo agent nie ma tu twardo wymuszonego schematu.
-- Po trafieniu w limit abonamentu pętla po prostu czeka do odnowienia. Etap jest wznawialny, więc nic nie przepada.
+- Po trafieniu w limit abonamentu skrypt czeka na odnowienie. Etap jest wznawialny, więc nic nie przepada.
 - Słownik i listę dań (kilkadziesiąt zapytań) zrób tą drogą zawsze, niezależnie od tego, czym powstaną przepisy.
 
 ### B. Ręczne wklejanie do czatu

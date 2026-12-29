@@ -28,7 +28,7 @@ Jeśli składnika z tytułu dania nie ma w słowniku albo dania nie da się zrob
 ## Składniki
 
 1. Używaj wyłącznie `id` ze słownika na końcu tej instrukcji. Jeśli tradycyjnego składnika, którego nie ma w tytule, tam brakuje, ułóż przepis bez niego albo użyj najbliższej pozycji ze słownika. Nie wspominaj o brakującym składniku.
-2. Od 3 do 12 składników, nie licząc soli, pieprzu, wody, oleju i oliwy. Najwyżej 8 składników spoza podstawowych (podstawowe: sól, pieprz, olej, oliwa, woda, cukier, mąka pszenna).
+2. Od 3 do 12 składników, nie licząc soli, pieprzu, wody, oleju i oliwy. Najwyżej 8 składników wymaganych (`required: true`) spoza podstawowych (podstawowe: sól, pieprz, olej, oliwa, woda, cukier, mąka pszenna).
 3. Każdy składnik użyty w krokach musi być na liście składników. Dotyczy to też podstawowych: soli, pieprzu, oleju, wody, cukru i mąki, także wody do gotowania, mąki do podsypania i tłuszczu do formy.
 4. Każdy składnik z listy musi być użyty w krokach. Każde `id` występuje na liście raz.
 5. Składnik `anchor` musi być na liście z `required: true`.
@@ -46,7 +46,7 @@ Jeśli składnika z tytułu dania nie ma w słowniku albo dania nie da się zrob
 ### `required` i `substitutes`
 
 - `required: true` — bez tego składnika danie nie jest już tym daniem albo się nie uda.
-- `required: false` — tylko dodatek, bez którego danie nadal jest tym daniem: posypka, dekoracja, przyprawa drugoplanowa. Kroki muszą dać się wykonać bez składników opcjonalnych: dodawaj je na końcu kroku albo w ostatnim kroku.
+- `required: false` — tylko dodatek, bez którego danie nadal jest tym daniem: posypka, dekoracja, przyprawa drugoplanowa. Kroki muszą dać się wykonać bez składników opcjonalnych, ale każdy dodawaj wtedy, kiedy robi to kucharz: liść laurowy na początku duszenia, gałkę muszkatołową razem z innymi przyprawami, posypkę na końcu. Nie pisz „możesz dodać” ani „jeśli używasz”: aplikacja sama oznacza składniki opcjonalne.
 - `substitutes` — pozycje słownika, którymi można zastąpić składnik w tej samej ilości i bez zmiany kroków. Najwyżej 3. Zamiennik musi mieć ten sam czas i sposób obróbki: nie zamieniaj kaszy, ryżu, makaronu ani gatunku mięsa, jeśli gotują się inaczej. W razie wątpliwości zostaw pustą listę.
 - O zamiennikach nie pisz w krokach.
 
@@ -66,7 +66,7 @@ Jeśli składnika z tytułu dania nie ma w słowniku albo dania nie da się zrob
 - Jajka: domyślnie ścięte białko i żółtko. W daniach, w których płynne żółtko jest typowe (szakszuka, jajka w koszulce, jajko sadzone), zostaw je płynne i dopisz w tym samym kroku: „Dla małych dzieci, kobiet w ciąży i osób z obniżoną odpornością gotuj, aż żółtka się zetną”. Jeśli danie z natury ma surowe jajka, użyj techniki, która je podgrzewa (kąpiel wodna, gorący makaron), a gdy to niemożliwe, napisz w kroku, żeby użyć jajek sparzonych, i że danie nie jest dla małych dzieci, kobiet w ciąży i osób z obniżoną odpornością.
 - Suchą fasolę namocz, wylej wodę z namaczania i gotuj do miękkości, pierwsze 10 minut na dużym ogniu.
 - Małże gotuj pod przykryciem, aż się otworzą; zamknięte po gotowaniu każ wyrzucić, a przed gotowaniem te otwarte, które nie zamykają się po stuknięciu.
-- Dania z surowego mięsa lub surowej ryby (tatar, carpaccio) pomiń przez `skip`.
+- Dania z surowego mięsa lub surowej ryby (tatar, carpaccio, ceviche) pomiń przez `skip`. Warzywne carpaccio i sos tatarski są w porządku. Sushi rób z rybą wędzoną, surimi albo warzywami.
 - Marynatę po surowym mięsie wylej albo zagotuj.
 
 ## Zanim oddasz

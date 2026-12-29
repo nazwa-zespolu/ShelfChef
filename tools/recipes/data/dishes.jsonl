@@ -485,7 +485,7 @@
 {"id":"salatka-jarzynowa","titlePl":"Sałatka jarzynowa","titleEn":"Polish vegetable salad","anchor":"en:celeriac","meal":"kolacja","cuisine":"polska","classic":true}
 {"id":"surowka-z-selera-z-rodzynkami","titlePl":"Surówka z selera z rodzynkami","titleEn":"Celeriac slaw with raisins","anchor":"en:celeriac","meal":"kolacja","cuisine":"polska","classic":true}
 {"id":"remoulade-z-selera","titlePl":"Remoulade z selera","titleEn":"Celeriac remoulade","anchor":"en:celeriac","meal":"kolacja","cuisine":"francuska","classic":true}
-{"id":"salatka-waldorf","titlePl":"Sałatka Waldorf","titleEn":"Waldorf salad","anchor":"en:celeriac","meal":"kolacja","cuisine":"amerykańska","classic":true}
+{"id":"salatka-waldorf","titlePl":"Sałatka Waldorf","titleEn":"Waldorf salad","anchor":"en:celery-stalk","meal":"kolacja","cuisine":"amerykańska","classic":true}
 {"id":"frytki-z-selera","titlePl":"Frytki z selera","titleEn":"Celeriac fries","anchor":"en:celeriac","meal":"kolacja","cuisine":"domowa","classic":false}
 {"id":"carpaccio-z-selera-z-orzechami","titlePl":"Carpaccio z selera z orzechami","titleEn":"Celeriac carpaccio with walnuts","anchor":"en:celeriac","meal":"kolacja","cuisine":"włoska","classic":false}
 {"id":"zupa-krem-z-selera-naciowego","titlePl":"Zupa krem z selera naciowego","titleEn":"Celery cream soup","anchor":"en:celery-stalk","meal":"obiad","cuisine":"domowa","classic":false}
@@ -729,7 +729,7 @@
 {"id":"tarta-z-pomidorkami-i-ciastem-francuskim","titlePl":"Tarta z pomidorkami i ciastem francuskim","titleEn":"Puff pastry cherry tomato tart","anchor":"en:tomatoes","meal":"przekąska-deser","cuisine":"domowa","classic":false}
 {"id":"pomidory-zapiekane-z-ziolami-i-bulka","titlePl":"Pomidory zapiekane z ziołami i bułką","titleEn":"Tomatoes provençale","anchor":"en:tomatoes","meal":"przekąska-deser","cuisine":"francuska","classic":true}
 {"id":"makaron-z-sosem-pomidorowym","titlePl":"Makaron z sosem pomidorowym","titleEn":"Pasta with tomato sauce","anchor":"en:canned-tomatoes","meal":"obiad","cuisine":"włoska","classic":true}
-{"id":"spaghetti-all-arrabbiata","titlePl":"Spaghetti all'arrabbiata","titleEn":"Penne all'arrabbiata","anchor":"en:canned-tomatoes","meal":"obiad","cuisine":"włoska","classic":true}
+{"id":"spaghetti-all-arrabbiata","titlePl":"Spaghetti all'arrabbiata","titleEn":"Spaghetti all'arrabbiata","anchor":"en:canned-tomatoes","meal":"obiad","cuisine":"włoska","classic":true}
 {"id":"pulpety-w-sosie-pomidorowym","titlePl":"Pulpety w sosie pomidorowym","titleEn":"Meatballs in tomato sauce","anchor":"en:canned-tomatoes","meal":"obiad","cuisine":"polska","classic":true}
 {"id":"kurczak-cacciatore","titlePl":"Kurczak cacciatore","titleEn":"Chicken cacciatore","anchor":"en:canned-tomatoes","meal":"obiad","cuisine":"włoska","classic":true}
 {"id":"jajka-w-pomidorach-po-wlosku","titlePl":"Jajka w pomidorach po włosku","titleEn":"Eggs in purgatory","anchor":"en:canned-tomatoes","meal":"obiad","cuisine":"włoska","classic":true}
@@ -1161,7 +1161,7 @@
 {"id":"ciasto-red-velvet","titlePl":"Ciasto red velvet","titleEn":"Red velvet cake","anchor":"en:cream-cheeses","meal":"przekąska-deser","cuisine":"amerykańska","classic":true}
 {"id":"trufle-z-serka-kremowego","titlePl":"Trufle z serka kremowego","titleEn":"Cream cheese truffles","anchor":"en:cream-cheeses","meal":"przekąska-deser","cuisine":"domowa","classic":false}
 {"id":"dip-z-serka-kremowego-i-ziol","titlePl":"Dip z serka kremowego i ziół","titleEn":"Herbed cream cheese dip","anchor":"en:cream-cheeses","meal":"przekąska-deser","cuisine":"domowa","classic":false}
-{"id":"rogaliki-z-serkiem-kremowym","titlePl":"Rogaliki z serkiem kremowym","titleEn":"Cream cheese crescent rolls","anchor":"en:cream-cheeses","meal":"przekąska-deser","cuisine":"domowa","classic":false}
+{"id":"rogaliki-z-serkiem-kremowym","titlePl":"Rogaliki na serku kremowym z dżemem","titleEn":"Cream cheese dough crescents with jam","anchor":"en:cream-cheeses","meal":"przekąska-deser","cuisine":"domowa","classic":false}
 {"id":"makaron-z-mascarpone-i-szpinakiem","titlePl":"Makaron z mascarpone i szpinakiem","titleEn":"Pasta with mascarpone and spinach","anchor":"en:mascarpone","meal":"obiad","cuisine":"włoska","classic":false}
 {"id":"risotto-z-mascarpone-i-cytryna","titlePl":"Risotto z mascarpone i cytryną","titleEn":"Lemon mascarpone risotto","anchor":"en:mascarpone","meal":"obiad","cuisine":"włoska","classic":false}
 {"id":"kurczak-w-sosie-z-mascarpone-i-pieczarek","titlePl":"Kurczak w sosie z mascarpone i pieczarek","titleEn":"Chicken in mascarpone mushroom sauce","anchor":"en:mascarpone","meal":"obiad","cuisine":"włoska","classic":false}
