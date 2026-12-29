@@ -18,6 +18,7 @@
     "validate": "tsx src/05-validate.ts",
     "prompt:recipe": "tsx src/prompt.ts",
     "build:recognition": "tsx src/06-recognition-bundle.ts",
+    "preview": "tsx src/07-preview.ts",
     "typecheck": "tsc --noEmit",
     "experiment:e250": "tsx src/experiments/e250-check.ts"
   },
