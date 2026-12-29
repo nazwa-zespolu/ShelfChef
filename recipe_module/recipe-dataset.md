@@ -211,7 +211,7 @@ Prośba „wygeneruj 3000 przepisów” daje powtórki i losowy dobór. Najpierw
 **Ograniczenia w prompcie** (to one decydują o użyteczności zbioru):
 
 - mniej więcej połowa dań z kuchni polskiej i domowej, reszta z popularnych kuchni świata;
-- najwyżej 8 składników spoza `staple` na danie;
+- najwyżej 8 wymaganych składników spoza `staple` na danie (opcjonalne liczą się tylko do limitu 12);
 - udział dań wegetariańskich i wegańskich ustalony z góry (np. 30% i 10%);
 - dania możliwe w zwykłej kuchni, bez specjalistycznego sprzętu.
 
@@ -305,7 +305,7 @@ Trzy warstwy, od najtańszej.
 - 3–12 składników (bez soli, pieprzu, wody, oleju i oliwy), co najmniej 2 kroki, `timeMin` w rozsądnym zakresie;
 - kotwica dania jest wśród składników wymaganych;
 - nazwy składników spoza listy nie pojawiają się w krokach (szukanie `namePl` i synonimów całego słownika w tekście kroków);
-- deduplikacja: indeks Jaccarda na zbiorach wymaganych składników; pary powyżej ~0,8 z tym samym typem posiłku do scalenia.
+- deduplikacja: indeks Jaccarda na zbiorach wymaganych składników; pary powyżej ~0,8 trafiają do ostrzeżeń, a o scaleniu decyduje człowiek.
 
 **Flagi dietetyczne liczone, nie deklarowane, trójstanowe:** dla każdej flagi przepis ma `true`, gdy wszystkie wymagane składniki mają `true`; `false`, gdy którykolwiek ma `false`; w pozostałych przypadkach `"maybe"` (np. sałatka z fetą: wegetariańska „maybe”, bo feta bywa z podpuszczką zwierzęcą). Aplikacja pokazuje „maybe” jako „sprawdź etykietę”. Model nie ustawia tych flag wcale. Gdy składnik opcjonalny zmienia wynik, aplikacja pokazuje o tym uwagę.
 

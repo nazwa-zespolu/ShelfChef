@@ -8,7 +8,7 @@
  * a przepis zmieniony po ocenie dostaje oznaczenie.
  */
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { CACHE_DIR, DATA_DIR } from "./common.js";
@@ -30,6 +30,10 @@ function diet(ids: string[], flag: DietFlag): Tri {
   return values.every((v) => v === true) ? true : "maybe";
 }
 
+interface Review { dishId: string; status: string; note: string }
+const reviewsFile = path.join(DATA_DIR, "recipe-reviews.jsonl");
+const reviews = new Map((existsSync(reviewsFile) ? lines(reviewsFile) : []).map((l) => JSON.parse(l) as Review).map((r) => [r.dishId, r]));
+
 let skipped = 0;
 const recipes = lines(input).flatMap((line, n) => {
   const raw = JSON.parse(line) as { skip?: string };
@@ -46,6 +50,7 @@ const recipes = lines(input).flatMap((line, n) => {
   return [{
     id: r.dishId, title: r.title, servings: r.servings, time: r.timeMin, advance: r.advanceHours, difficulty: r.difficulty, steps: r.steps,
     meal: dish?.meal ?? "", cuisine: dish?.cuisine ?? "", classic: dish?.classic ?? false,
+    reviewer: reviews.get(r.dishId) ?? null,
     hash: createHash("sha1").update(line).digest("hex").slice(0, 10),
     ingredients: r.ingredients.map((i) => ({
       name: name(i.id), qty: i.qty, unit: i.unit, required: i.required, note: i.note, subs: i.substitutes.map(name),
@@ -110,6 +115,7 @@ ol { margin: 0; padding-left: 24px; } li { padding: 0 0 14px 6px; } li::marker {
       <select id="meal" aria-label="Posiłek"><option value="">Każdy posiłek</option></select>
       <select id="status" aria-label="Ocena"><option value="">Każda ocena</option><option value="none">Nieocenione</option><option value="ok">Dobre</option><option value="fix">Do poprawy</option></select>
     </div>
+    <select id="reviewer" aria-label="Uwagi recenzenta"><option value="">Z uwagami recenzenta i bez</option><option value="do sprawdzenia">Recenzent ma wątpliwości</option><option value="poprawiony">Poprawione przez recenzenta</option><option value="none">Bez uwag recenzenta</option></select>
     <button id="copy">Kopiuj oceny i uwagi</button>
   </div>
   <nav id="list" aria-label="Przepisy"></nav>
@@ -150,8 +156,9 @@ function amount(i) {
   return qty + " " + unit;
 }
 function visible() {
-  const q = $("search").value.trim().toLowerCase(), meal = $("meal").value, status = $("status").value;
+  const q = $("search").value.trim().toLowerCase(), meal = $("meal").value, status = $("status").value, reviewer = $("reviewer").value;
   return recipes.filter((r) => (!meal || r.meal === meal) && (!status || (review(r).status || "none") === status)
+    && (!reviewer || (r.reviewer ? r.reviewer.status : "none") === reviewer)
     && (!q || r.title.toLowerCase().includes(q) || r.ingredients.some((i) => i.name.includes(q))));
 }
 function renderList() {
@@ -191,6 +198,7 @@ function renderRecipe() {
       el("span", {}, "Trudność: ", el("b", { textContent: r.difficulty })),
       el("span", {}, "Składniki spoza podstawowych: ", el("b", { textContent: r.ingredients.filter((i) => !i.staple).length }))),
     r.advance ? el("div", { className: "notice", textContent: "Trzeba zacząć ok. " + r.advance + " godz. wcześniej. Nie wlicza się to w czas." }) : null,
+    r.reviewer ? el("div", { className: "notice", textContent: (r.reviewer.status === "poprawiony" ? "Poprawione przez recenzenta: " : "Do sprawdzenia: ") + r.reviewer.note }) : null,
     el("div", { className: "muted", textContent: diets.join(" · ") }),
     el("div", { className: "columns" },
       el("section", { className: "box" }, el("h3", { textContent: "Składniki" }), ...need.map(ingredient),
@@ -231,7 +239,7 @@ $("copy").onclick = async () => {
   catch { prompt("Skopiuj tekst:", text); }
 };
 for (const m of [...new Set(recipes.map((r) => r.meal))]) $("meal").append(el("option", { value: m, textContent: m }));
-for (const id of ["search", "meal", "status"]) $(id).oninput = renderList;
+for (const id of ["search", "meal", "status", "reviewer"]) $(id).oninput = renderList;
 addEventListener("keydown", (e) => {
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   const r = recipes.find((x) => x.id === current), key = e.key.toLowerCase();

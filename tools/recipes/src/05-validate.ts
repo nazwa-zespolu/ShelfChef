@@ -135,8 +135,8 @@ function checkRecipe(r: Recipe, dish: Dish | undefined): { errors: Finding[]; wa
   if (/(^|[^\p{L}])((po|do|o)s[óo]l|osolon|posolon)/iu.test(r.steps.join(" "))) mentioned.add("en:salts");
   for (const id of ids) if (![...mentioned].some((m) => covers(m, id))) warn("składnik nienazwany w krokach", name(id));
 
-  const nonStaple = ids.filter((id) => !byId.get(id)!.staple).length;
-  if (nonStaple > MAX_NON_STAPLE) warn("składniki spoza podstawowych", `${nonStaple}, limit ${MAX_NON_STAPLE}`);
+  const nonStaple = requiredIds(r).filter((id) => !byId.get(id)!.staple).length;
+  if (nonStaple > MAX_NON_STAPLE) error("wymagane składniki spoza podstawowych", `${nonStaple}, limit ${MAX_NON_STAPLE}`);
   for (const i of r.ingredients) {
     if (i.unit !== null && i.qty === null) warn("ilość", `${name(i.id)}: jednostka bez ilości`);
     if (i.unit === null && i.qty !== null) warn("ilość", `${name(i.id)}: ilość bez jednostki`);
@@ -216,8 +216,8 @@ function main() {
   });
   pairs.sort((x, y) => y.score - x.score);
   for (const p of pairs.filter((x) => x.score >= JACCARD_LIMIT)) {
-    const finding = { recipe: p.a.dishId, rule: "duplikat (Jaccard)", message: `${p.score.toFixed(2)} z ${p.b.dishId}` };
-    (p.sameMeal ? errors : warnings).push(finding);
+    // Te same składniki to często różne dania (muffiny i placuszki dyniowe), więc rozstrzyga człowiek.
+    warnings.push({ recipe: p.a.dishId, rule: "możliwy duplikat (Jaccard)", message: `${p.score.toFixed(2)} z ${p.b.dishId}${p.sameMeal ? ", ten sam posiłek" : ""}` });
   }
 
   // Raport
@@ -256,7 +256,7 @@ function main() {
     "",
     "## Najbardziej podobne pary",
     "",
-    `Indeks Jaccarda na składnikach wymaganych. Próg ${JACCARD_LIMIT}: ten sam posiłek to błąd, inny to ostrzeżenie.`,
+    `Indeks Jaccarda na składnikach wymaganych. Pary od progu ${JACCARD_LIMIT} są w ostrzeżeniach.`,
     "",
     "| para | Jaccard | ten sam posiłek |",
     "| --- | --- | --- |",
