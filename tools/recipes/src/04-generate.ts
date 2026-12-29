@@ -8,6 +8,7 @@
  * Porcja: napisanie → walidacja i poprawki → recenzja w osobnym uruchomieniu → dopisanie do data/recipes.jsonl.
  * Model nie ma narzędzi: dostaje tekst i oddaje wiersze JSON, a pliki zapisuje tylko ten skrypt.
  * Każdy etap porcji zostaje w .cache/generate/<porcja>/, więc po przerwaniu wystarczy uruchomić to samo jeszcze raz.
+ * Po trafieniu w limit abonamentu ponawia co 10 minut, aż limit się odnowi.
  * Uwagi recenzenta trafiają do data/recipe-reviews.jsonl i na stronę z `npm run preview`.
  */
 import { spawn } from "node:child_process";
@@ -64,7 +65,7 @@ function parseAnswer(text: string): Record<string, unknown>[] {
   });
 }
 
-/** Zatrzymuje całość: limit abonamentu, brak logowania itp. Ponawianie nic by nie dało. */
+/** Zatrzymuje całość: brak logowania, limit nieodnowiony mimo czekania itp. */
 class StopError extends Error {}
 let stopped = false;
 
@@ -86,7 +87,29 @@ const childEnv: NodeJS.ProcessEnv = { ...process.env, CLAUDE_CODE_MAX_OUTPUT_TOK
 for (const key of Object.keys(childEnv))
   if (/^(ANTHROPIC_|CLAUDECODE$|CLAUDE_CODE_|CLAUDE_PID$|CLAUDE_EFFORT$)/.test(key) && key !== "CLAUDE_CODE_MAX_OUTPUT_TOKENS") delete childEnv[key];
 
+/** Limit abonamentu albo chwilowa awaria serwera: warto poczekać i spróbować jeszcze raz. */
+const LIMIT_HIT = /limit|resets|\b429\b/i;
+const TEMPORARY = /overloaded|timed? ?out|connection|network|ECONN|ENOTFOUND|EAI_AGAIN|fetch failed|\b5\d\d\b/i;
+const WAIT_MINUTES = Number(process.env.GENERATE_WAIT_MINUTES ?? 10);
+const MAX_WAIT_HOURS = 14;
+
 async function ask(batch: string, stage: string, systemFile: string, message: string): Promise<string> {
+  const giveUp = Date.now() + MAX_WAIT_HOURS * 3_600_000;
+  for (;;) {
+    try {
+      return await askOnce(batch, stage, systemFile, message);
+    } catch (e) {
+      const text = (e as Error).message;
+      const limit = LIMIT_HIT.test(text);
+      if (!(e instanceof StopError) || stopped || Date.now() > giveUp || !(limit || TEMPORARY.test(text))) throw e;
+      const minutes = limit ? WAIT_MINUTES : WAIT_MINUTES / 5;
+      say(batch, `czekam ${minutes} min i ponawiam (${text.slice(0, 160)})`);
+      await new Promise((r) => setTimeout(r, minutes * 60_000));
+    }
+  }
+}
+
+async function askOnce(batch: string, stage: string, systemFile: string, message: string): Promise<string> {
   const args = ["-p", "--restricted", "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
     "--system-prompt-file", systemFile, "--model", opt.model!, "--effort", opt.effort!, "--output-format", "json"];
   const started = Date.now();
@@ -245,7 +268,7 @@ async function main() {
   };
   await Promise.all(Array.from({ length: PARALLEL }, worker));
   if (failed) {
-    console.log("Niedokończone porcje wznowi to samo polecenie. Jeśli to limit abonamentu, poczekaj na jego odnowienie.");
+    console.log("Niedokończone porcje wznowi to samo polecenie. Limit abonamentu skrypt przeczekuje sam.");
     process.exitCode = 1;
   }
 }
